@@ -1,0 +1,10 @@
+# Preserve binary integrity on all platforms
+*.pdf binary
+*.docx binary
+*.png binary
+*.xlsx binary
+
+# Keep LF endings for SHA-256 verified report artefacts
+report/final_report.md text eol=lf
+report/solar_frozen_prompt.md text eol=lf
+report/solar_generation_receipt.json text eol=lf
