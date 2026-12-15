@@ -1,0 +1,215 @@
+{
+  "counts": {
+    "total_probes": 95184,
+    "named_probes": 95184,
+    "significant_probes": 18,
+    "significant_unique_native_genes": 17,
+    "mapped_human_orthologs": 11,
+    "unmapped_excluded": 5,
+    "fdr_significant_probes": 6,
+    "sensitivity_probes": 504,
+    "sensitivity_unique_native_genes": 473,
+    "sensitivity_mapped_human_orthologs": 352,
+    "sensitivity_unmapped_excluded": 123,
+    "lfc_cut": 1.0,
+    "neg_log10_p_cut": 1.3,
+    "lfc_cut_sensitivity": 0.5,
+    "query_date": "2026-12-14",
+    "note": "primary set = mandated |log2FC|>=1 & p<0.05 (Tier-3 network edges); sensitivity set = |log2FC|>=0.5 & p<0.05, used only for the Axis-3 GEO-overlap term and reported separately"
+  },
+  "selected": [
+    {
+      "gds": "GDS1608",
+      "drug_term": "cocaine",
+      "taxon": "Rattus norvegicus",
+      "title": "Cocaine addiction effect on reward-related brain regions",
+      "contrast": "protocol: 1 h access vs control",
+      "n_control": 21,
+      "n_treated": 21,
+      "total_probes": 1322
+    },
+    {
+      "gds": "GDS5047",
+      "drug_term": "cocaine",
+      "taxon": "Homo sapiens",
+      "title": "Cocaine abuse effect on the midbrain",
+      "contrast": "agent: cocaine vs control",
+      "n_control": 30,
+      "n_treated": 30,
+      "total_probes": 48761
+    },
+    {
+      "gds": "GDS2815",
+      "drug_term": "morphine",
+      "taxon": "Mus musculus",
+      "title": "Morphine effect on the striatum",
+      "contrast": "agent: morphine vs saline",
+      "n_control": 12,
+      "n_treated": 24,
+      "total_probes": 45101
+    }
+  ],
+  "rejected": [],
+  "unmapped_examples": [
+    [
+      "Mus musculus",
+      "--Control"
+    ],
+    [
+      "Mus musculus",
+      "1700012B07Rik"
+    ],
+    [
+      "Mus musculus",
+      "1700048M11Rik"
+    ],
+    [
+      "Mus musculus",
+      "1700101I19Rik"
+    ],
+    [
+      "Mus musculus",
+      "1810012K16Rik"
+    ],
+    [
+      "Mus musculus",
+      "2700008E08Rik"
+    ],
+    [
+      "Mus musculus",
+      "2810429I04Rik"
+    ],
+    [
+      "Mus musculus",
+      "3010001F23Rik"
+    ],
+    [
+      "Mus musculus",
+      "3110037L02Rik"
+    ],
+    [
+      "Mus musculus",
+      "3830403N18Rik"
+    ],
+    [
+      "Mus musculus",
+      "3830422I06Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930402H05Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930443O20Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930448E06Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930481B07Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930517G19Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930529I22Rik"
+    ],
+    [
+      "Mus musculus",
+      "4930556M19Rik"
+    ],
+    [
+      "Mus musculus",
+      "4931409D07Rik"
+    ],
+    [
+      "Mus musculus",
+      "4933402C05Rik"
+    ],
+    [
+      "Mus musculus",
+      "4933431J24Rik"
+    ],
+    [
+      "Mus musculus",
+      "4933440N22Rik"
+    ],
+    [
+      "Mus musculus",
+      "5031426D15Rik"
+    ],
+    [
+      "Mus musculus",
+      "5830444B04Rik"
+    ],
+    [
+      "Mus musculus",
+      "9330179C17Rik"
+    ],
+    [
+      "Mus musculus",
+      "A730041O05Rik"
+    ],
+    [
+      "Mus musculus",
+      "A930008B05Rik"
+    ],
+    [
+      "Mus musculus",
+      "AA517864"
+    ],
+    [
+      "Mus musculus",
+      "AF014454"
+    ],
+    [
+      "Mus musculus",
+      "AF133910"
+    ],
+    [
+      "Mus musculus",
+      "AI467657"
+    ],
+    [
+      "Mus musculus",
+      "AI506066"
+    ],
+    [
+      "Mus musculus",
+      "AI506097"
+    ],
+    [
+      "Mus musculus",
+      "AI506888"
+    ],
+    [
+      "Mus musculus",
+      "AI551284"
+    ],
+    [
+      "Mus musculus",
+      "AK016897"
+    ],
+    [
+      "Mus musculus",
+      "AU022166"
+    ],
+    [
+      "Mus musculus",
+      "AU023663"
+    ],
+    [
+      "Mus musculus",
+      "AU024700"
+    ],
+    [
+      "Mus musculus",
+      "AV300114"
+    ]
+  ]
+}

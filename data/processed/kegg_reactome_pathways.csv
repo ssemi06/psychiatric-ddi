@@ -1,0 +1,1062 @@
+﻿gene_symbol,entrez_id,source_db,pathway_id,pathway_name,query_date
+OPRM1,4988,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+OPRM1,4988,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+OPRM1,4988,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+OPRM1,4988,KEGG,hsa04915,Estrogen signaling pathway - Homo sapiens (human),2026-12-14
+OPRM1,4988,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+OPRK1,4986,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+OPRK1,4986,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+OPRK1,4986,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+OPRK1,4986,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+OPRD1,4985,KEGG,hsa04022,cGMP-PKG signaling pathway - Homo sapiens (human),2026-12-14
+OPRD1,4985,KEGG,hsa04071,Sphingolipid signaling pathway - Homo sapiens (human),2026-12-14
+OPRD1,4985,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+OPRD1,4985,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+OPRD1,4985,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+SLC6A4,6532,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+SLC6A4,6532,KEGG,hsa04721,Synaptic vesicle cycle - Homo sapiens (human),2026-12-14
+SLC6A4,6532,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa04721,Synaptic vesicle cycle - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+SLC6A3,6531,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+SLC6A2,6530,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+SLC6A2,6530,KEGG,hsa04721,Synaptic vesicle cycle - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa04721,Synaptic vesicle cycle - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+SLC18A2,6571,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04540,Gap junction - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+DRD1,1812,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04015,Rap1 signaling pathway - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04540,Gap junction - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+DRD2,1813,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+DRD3,1814,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+DRD3,1814,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+DRD3,1814,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+DRD3,1814,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+HTR1A,3350,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+HTR1A,3350,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+HTR1A,3350,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+HTR1A,3350,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+HTR1A,3350,KEGG,hsa04742,Taste transduction - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04540,Gap junction - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+HTR2A,3356,KEGG,hsa04750,Inflammatory mediator regulation of TRP channels - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04540,Gap junction - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+HTR2C,3358,KEGG,hsa04750,Inflammatory mediator regulation of TRP channels - Homo sapiens (human),2026-12-14
+CHRNA4,1137,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+CHRNA4,1137,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+CHRNA4,1137,KEGG,hsa04725,Cholinergic synapse - Homo sapiens (human),2026-12-14
+CHRNA4,1137,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+CHRNA4,1137,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04742,Taste transduction - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRA1,2554,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04742,Taste transduction - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRA2,2555,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04742,Taste transduction - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRA3,2556,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04742,Taste transduction - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRA5,2558,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRB2,2561,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04519,Cadherin signaling - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04727,GABAergic synapse - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa05032,Morphine addiction - Homo sapiens (human),2026-12-14
+GABRG2,2566,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04014,Ras signaling pathway - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04015,Rap1 signaling pathway - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04713,Circadian entrainment - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04720,Long-term potentiation - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04724,Glutamatergic synapse - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05017,Spinocerebellar ataxia - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GRIN1,2902,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04014,Ras signaling pathway - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04015,Rap1 signaling pathway - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04713,Circadian entrainment - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04720,Long-term potentiation - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04724,Glutamatergic synapse - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05017,Spinocerebellar ataxia - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05033,Nicotine addiction - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+GRIN2B,2904,KEGG,hsa05322,Systemic lupus erythematosus - Homo sapiens (human),2026-12-14
+TAAR1,134864,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+SIGMAR1,10280,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+SIGMAR1,10280,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+CNR1,1268,KEGG,hsa04015,Rap1 signaling pathway - Homo sapiens (human),2026-12-14
+CNR1,1268,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+CNR1,1268,KEGG,hsa04714,Thermogenesis - Homo sapiens (human),2026-12-14
+CNR1,1268,KEGG,hsa04723,Retrograde endocannabinoid signaling - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04022,cGMP-PKG signaling pathway - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04261,Adrenergic signaling in cardiomyocytes - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04270,Vascular smooth muscle contraction - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+ADRA1A,146,KEGG,hsa04970,Salivary secretion - Homo sapiens (human),2026-12-14
+HRH1,3269,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+HRH1,3269,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+HRH1,3269,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+HRH1,3269,KEGG,hsa04750,Inflammatory mediator regulation of TRP channels - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04080,Neuroactive ligand-receptor interaction - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04082,Neuroactive ligand signaling - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04151,PI3K-Akt signaling pathway - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04725,Cholinergic synapse - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa04810,Regulation of actin cytoskeleton - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+CHRM1,1128,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00260,"Glycine, serine and threonine metabolism - Homo sapiens (human)",2026-12-14
+MAOA,4128,KEGG,hsa00330,Arginine and proline metabolism - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00340,Histidine metabolism - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00350,Tyrosine metabolism - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00360,Phenylalanine metabolism - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00380,Tryptophan metabolism - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+MAOA,4128,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00260,"Glycine, serine and threonine metabolism - Homo sapiens (human)",2026-12-14
+MAOB,4129,KEGG,hsa00330,Arginine and proline metabolism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00340,Histidine metabolism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00350,Tyrosine metabolism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00360,Phenylalanine metabolism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00380,Tryptophan metabolism - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+MAOB,4129,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa00350,Tyrosine metabolism - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa00790,Folate biosynthesis - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa04917,Prolactin signaling pathway - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+TH,7054,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+COMT,1312,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+COMT,1312,KEGG,hsa00350,Tyrosine metabolism - Homo sapiens (human),2026-12-14
+COMT,1312,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+COMT,1312,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa04014,Ras signaling pathway - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa04151,PI3K-Akt signaling pathway - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa04722,Neurotrophin signaling pathway - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+BDNF,627,KEGG,hsa05034,Alcoholism - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa01524,Platinum drug resistance - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04115,p53 signaling pathway - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04148,Efferocytosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04215,Apoptosis - multiple species - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04623,Cytosolic DNA-sensing pathway - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04650,Natural killer cell mediated cytotoxicity - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa04936,Alcoholic liver disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05120,Epithelial cell signaling in Helicobacter pylori infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05134,Legionellosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05145,Toxoplasmosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05160,Hepatitis C - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05162,Measles - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05163,Human cytomegalovirus infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05164,Influenza A - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05165,Human papillomavirus infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05167,Kaposi sarcoma-associated herpesvirus infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05168,Herpes simplex virus 1 infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05169,Epstein-Barr virus infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05170,Human immunodeficiency virus 1 infection - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05203,Viral carcinogenesis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05205,Proteoglycans in cancer - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05206,MicroRNAs in cancer - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05210,Colorectal cancer - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05222,Small cell lung cancer - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05416,Viral myocarditis - Homo sapiens (human),2026-12-14
+CASP3,836,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+GFAP,2670,KEGG,hsa04630,JAK-STAT signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa01523,Antifolate resistance - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04060,Cytokine-cytokine receptor interaction - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04061,Viral protein interaction with cytokine and cytokine receptor - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04064,NF-kappa B signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04071,Sphingolipid signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04150,mTOR signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04217,Necroptosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04350,TGF-beta signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04380,Osteoclast differentiation - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04612,Antigen processing and presentation - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04621,NOD-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04622,RIG-I-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04640,Hematopoietic cell lineage - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04650,Natural killer cell mediated cytotoxicity - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04660,T cell receptor signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04664,Fc epsilon RI signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04920,Adipocytokine signaling pathway - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04930,Type II diabetes mellitus - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04931,Insulin resistance - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04936,Alcoholic liver disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa04940,Type I diabetes mellitus - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05131,Shigellosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05134,Legionellosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05143,African trypanosomiasis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05144,Malaria - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05145,Toxoplasmosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05160,Hepatitis C - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05163,Human cytomegalovirus infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05164,Influenza A - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05165,Human papillomavirus infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05168,Herpes simplex virus 1 infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05169,Epstein-Barr virus infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05170,Human immunodeficiency virus 1 infection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05205,Proteoglycans in cancer - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05310,Asthma - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05321,Inflammatory bowel disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05322,Systemic lupus erythematosus - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05330,Allograft rejection - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05332,Graft-versus-host disease - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05410,Hypertrophic cardiomyopathy - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05414,Dilated cardiomyopathy - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+TNF,7124,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa01523,Antifolate resistance - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04060,Cytokine-cytokine receptor interaction - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04064,NF-kappa B signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04217,Necroptosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04380,Osteoclast differentiation - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04621,NOD-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04623,Cytosolic DNA-sensing pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04640,Hematopoietic cell lineage - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04659,Th17 cell differentiation - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04750,Inflammatory mediator regulation of TRP channels - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04936,Alcoholic liver disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa04940,Type I diabetes mellitus - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05131,Shigellosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05134,Legionellosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05143,African trypanosomiasis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05144,Malaria - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05162,Measles - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05163,Human cytomegalovirus infection - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05164,Influenza A - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05168,Herpes simplex virus 1 infection - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05321,Inflammatory bowel disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05332,Graft-versus-host disease - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+IL1B,3553,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa01521,EGFR tyrosine kinase inhibitor resistance - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa01523,Antifolate resistance - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04060,Cytokine-cytokine receptor interaction - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04061,Viral protein interaction with cytokine and cytokine receptor - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04066,HIF-1 signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04068,FoxO signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04151,PI3K-Akt signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04218,Cellular senescence - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04621,NOD-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04623,Cytosolic DNA-sensing pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04630,JAK-STAT signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04640,Hematopoietic cell lineage - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04659,Th17 cell differentiation - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04672,Intestinal immune network for IgA production - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04931,Insulin resistance - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa04936,Alcoholic liver disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05134,Legionellosis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05143,African trypanosomiasis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05144,Malaria - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05162,Measles - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05163,Human cytomegalovirus infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05164,Influenza A - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05167,Kaposi sarcoma-associated herpesvirus infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05168,Herpes simplex virus 1 infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05169,Epstein-Barr virus infection - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05202,Transcriptional misregulation in cancer - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05321,Inflammatory bowel disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05332,Graft-versus-host disease - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05410,Hypertrophic cardiomyopathy - Homo sapiens (human),2026-12-14
+IL6,3569,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa04141,Protein processing in endoplasmic reticulum - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05225,Hepatocellular carcinoma - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+NFE2L2,4780,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa03060,Protein export - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa04141,Protein processing in endoplasmic reticulum - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa04156,Integrated stress response (ISR) signaling pathway - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa04612,Antigen processing and presentation - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa04918,Thyroid hormone synthesis - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+HSPA5,3309,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa04141,Protein processing in endoplasmic reticulum - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa04156,Integrated stress response (ISR) signaling pathway - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05202,Transcriptional misregulation in cancer - Homo sapiens (human),2026-12-14
+DDIT3,1649,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa01522,Endocrine resistance - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04380,Osteoclast differentiation - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04658,Th1 and Th2 cell differentiation - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04659,Th17 cell differentiation - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04660,T cell receptor signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04662,B cell receptor signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04713,Circadian entrainment - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04725,Cholinergic synapse - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04915,Estrogen signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04917,Prolactin signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04921,Oxytocin signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04926,Relaxin signaling pathway - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04928,"Parathyroid hormone synthesis, secretion and action - Homo sapiens (human)",2026-12-14
+FOS,2353,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa04935,"Growth hormone synthesis, secretion and action - Homo sapiens (human)",2026-12-14
+FOS,2353,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05162,Measles - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05167,Kaposi sarcoma-associated herpesvirus infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05170,Human immunodeficiency virus 1 infection - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05210,Colorectal cancer - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05224,Breast cancer - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05231,Choline metabolism in cancer - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05235,PD-L1 expression and PD-1 checkpoint pathway in cancer - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+FOS,2353,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa01522,Endocrine resistance - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04012,ErbB signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04137,Mitophagy - animal - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04310,Wnt signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04380,Osteoclast differentiation - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04510,Focal adhesion - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04530,Tight junction - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04621,NOD-like receptor signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04658,Th1 and Th2 cell differentiation - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04659,Th17 cell differentiation - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04660,T cell receptor signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04662,B cell receptor signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04722,Neurotrophin signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04912,GnRH signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04915,Estrogen signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04921,Oxytocin signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04926,Relaxin signaling pathway - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05030,Cocaine addiction - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05031,Amphetamine addiction - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05120,Epithelial cell signaling in Helicobacter pylori infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05131,Shigellosis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05162,Measles - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05167,Kaposi sarcoma-associated herpesvirus infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05169,Epstein-Barr virus infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05170,Human immunodeficiency virus 1 infection - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05203,Viral carcinogenesis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05210,Colorectal cancer - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05211,Renal cell carcinoma - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05224,Breast cancer - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05231,Choline metabolism in cancer - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05235,PD-L1 expression and PD-1 checkpoint pathway in cancer - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05321,Inflammatory bowel disease - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+JUN,3725,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04151,PI3K-Akt signaling pathway - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04925,Aldosterone synthesis and secretion - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04927,Cortisol synthesis and secretion - Homo sapiens (human),2026-12-14
+NR4A1,3164,KEGG,hsa04934,Cushing syndrome - Homo sapiens (human),2026-12-14
+ARC,8996,KEGG,hsa04210,Apoptosis - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa00860,Porphyrin metabolism - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa04066,HIF-1 signaling pathway - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa04216,Ferroptosis - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa04978,Mineral absorption - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa05206,MicroRNAs in cancer - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa05225,Hepatocellular carcinoma - Homo sapiens (human),2026-12-14
+HMOX1,3162,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa04146,Peroxisome - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa04213,Longevity regulating pathway - multiple species - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05012,Parkinson disease - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05020,Prion disease - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+SOD1,6647,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa04068,FoxO signaling pathway - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa04146,Peroxisome - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa04211,Longevity regulating pathway - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa04213,Longevity regulating pathway - multiple species - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa05016,Huntington disease - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+SOD2,6648,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa00220,Arginine biosynthesis - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa00330,Arginine and proline metabolism - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04081,Hormone signaling - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04145,Phagocytosis - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04371,Apelin signaling pathway - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04713,Circadian entrainment - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04730,Long-term depression - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04926,Relaxin signaling pathway - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa04970,Salivary secretion - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05410,Hypertrophic cardiomyopathy - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05412,Arrhythmogenic right ventricular cardiomyopathy - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05414,Dilated cardiomyopathy - Homo sapiens (human),2026-12-14
+NOS1,4842,KEGG,hsa05416,Viral myocarditis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa00220,Arginine biosynthesis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa00330,Arginine and proline metabolism - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa04020,Calcium signaling pathway - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa04066,HIF-1 signaling pathway - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa04146,Peroxisome - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa04371,Apelin signaling pathway - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa04926,Relaxin signaling pathway - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05014,Amyotrophic lateral sclerosis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05133,Pertussis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05145,Toxoplasmosis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),2026-12-14
+NOS2,4843,KEGG,hsa05222,Small cell lung cancer - Homo sapiens (human),2026-12-14
+CYP2D6,1565,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2D6,1565,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2D6,1565,KEGG,hsa01522,Endocrine resistance - Homo sapiens (human),2026-12-14
+CYP2D6,1565,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00591,Linoleic acid metabolism - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa00983,Drug metabolism - other enzymes - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa04976,Bile secretion - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+CYP3A4,1576,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP3A5,1577,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa00590,Arachidonic acid metabolism - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+CYP2B6,1555,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa00590,Arachidonic acid metabolism - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa00591,Linoleic acid metabolism - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+CYP2C19,1557,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa00590,Arachidonic acid metabolism - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa00591,Linoleic acid metabolism - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa04726,Serotonergic synapse - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+CYP2C9,1559,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00232,Caffeine metabolism - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00380,Tryptophan metabolism - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00591,Linoleic acid metabolism - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+CYP1A2,1544,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00040,Pentose and glucuronate interconversions - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00053,Ascorbate and aldarate metabolism - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00860,Porphyrin metabolism - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa00983,Drug metabolism - other enzymes - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa01240,Biosynthesis of cofactors - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa04976,Bile secretion - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+UGT2B7,7364,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00040,Pentose and glucuronate interconversions - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00053,Ascorbate and aldarate metabolism - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00860,Porphyrin metabolism - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa00983,Drug metabolism - other enzymes - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa01240,Biosynthesis of cofactors - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa04976,Bile secretion - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),2026-12-14
+UGT1A1,54658,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2026-12-14
+ABCB1,5243,KEGG,hsa02010,ABC transporters - Homo sapiens (human),2026-12-14
+ABCB1,5243,KEGG,hsa04976,Bile secretion - Homo sapiens (human),2026-12-14
+ABCB1,5243,KEGG,hsa05206,MicroRNAs in cancer - Homo sapiens (human),2026-12-14
+ABCB1,5243,KEGG,hsa05226,Gastric cancer - Homo sapiens (human),2026-12-14
+CES1,4502,KEGG,hsa04978,Mineral absorption - Homo sapiens (human),2026-12-14
+SLC22A1,6580,KEGG,hsa04976,Bile secretion - Homo sapiens (human),2026-12-14
+SLC22A1,6580,KEGG,hsa05231,Choline metabolism in cancer - Homo sapiens (human),2026-12-14
+OPRM1,4988,Reactome,R-HSA-111885,Opioid Signalling,2026-12-14
+OPRM1,4988,Reactome,R-HSA-202040,G-protein activation,2026-12-14
+OPRM1,4988,Reactome,R-HSA-375276,Peptide ligand-binding receptors,2026-12-14
+OPRM1,4988,Reactome,R-HSA-418594,G alpha (i) signalling events,2026-12-14
+OPRM1,4988,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+OPRM1,4988,Reactome,R-HSA-9022699,MECP2 regulates neuronal receptors and channels,2026-12-14
+OPRK1,4986,Reactome,R-HSA-375276,Peptide ligand-binding receptors,2026-12-14
+OPRK1,4986,Reactome,R-HSA-418594,G alpha (i) signalling events,2026-12-14
+OPRK1,4986,Reactome,R-HSA-9022699,MECP2 regulates neuronal receptors and channels,2026-12-14
+OPRD1,4985,Reactome,R-HSA-375276,Peptide ligand-binding receptors,2026-12-14
+OPRD1,4985,Reactome,R-HSA-418594,G alpha (i) signalling events,2026-12-14
+OPRD1,4985,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+SLC6A4,6532,Reactome,R-HSA-380615,Serotonin clearance from the synaptic cleft,2026-12-14
+SLC6A4,6532,Reactome,R-HSA-442660,SLC-mediated transport of neurotransmitters,2026-12-14
+SLC6A3,6531,Reactome,R-HSA-379401,Dopamine clearance from the synaptic cleft,2026-12-14
+SLC6A3,6531,Reactome,R-HSA-442660,SLC-mediated transport of neurotransmitters,2026-12-14
+SLC6A3,6531,Reactome,R-HSA-5619081,Defective neurotransmitter clearance by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),2026-12-14
+SLC6A3,6531,Reactome,R-HSA-5660724,Defective transport of neurotransmitters by SLC6A3 causes Parkinsonism-dystonia infantile (PKDYS),2026-12-14
+SLC6A2,6530,Reactome,R-HSA-442660,SLC-mediated transport of neurotransmitters,2026-12-14
+SLC6A2,6530,Reactome,R-HSA-5619109,Defective SLC6A2 causes orthostatic intolerance (OI),2026-12-14
+SLC18A2,6571,Reactome,R-HSA-181429,Serotonin Neurotransmitter Release Cycle,2026-12-14
+SLC18A2,6571,Reactome,R-HSA-181430,Norepinephrine Neurotransmitter Release Cycle,2026-12-14
+SLC18A2,6571,Reactome,R-HSA-212676,Dopamine Neurotransmitter Release Cycle,2026-12-14
+DRD1,1812,Reactome,R-HSA-390651,Dopamine receptors,2026-12-14
+DRD1,1812,Reactome,R-HSA-418555,G alpha (s) signalling events,2026-12-14
+DRD2,1813,Reactome,R-HSA-390651,Dopamine receptors,2026-12-14
+DRD3,1814,Reactome,R-HSA-390651,Dopamine receptors,2026-12-14
+DRD3,1814,Reactome,R-HSA-418594,G alpha (i) signalling events,2026-12-14
+HTR1A,3350,Reactome,R-HSA-390666,Serotonin receptors,2026-12-14
+HTR2A,3356,Reactome,R-HSA-390666,Serotonin receptors,2026-12-14
+HTR2A,3356,Reactome,R-HSA-416476,G alpha (q) signalling events,2026-12-14
+HTR2C,3358,Reactome,R-HSA-390666,Serotonin receptors,2026-12-14
+HTR2C,3358,Reactome,R-HSA-416476,G alpha (q) signalling events,2026-12-14
+CHRNA4,1137,Reactome,R-HSA-629587,Highly sodium permeable postsynaptic acetylcholine nicotinic receptors,2026-12-14
+CHRNA4,1137,Reactome,R-HSA-629594,Highly calcium permeable postsynaptic nicotinic acetylcholine receptors,2026-12-14
+CHRNA4,1137,Reactome,R-HSA-629597,Highly calcium permeable nicotinic acetylcholine receptors,2026-12-14
+GABRA1,2554,Reactome,R-HSA-1236394,Signaling by ERBB4,2026-12-14
+GABRA1,2554,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GABRA2,2555,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GABRA3,2556,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GABRA5,2558,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GABRB2,2561,Reactome,R-HSA-1236394,Signaling by ERBB4,2026-12-14
+GABRB2,2561,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GABRG2,2566,Reactome,R-HSA-1236394,Signaling by ERBB4,2026-12-14
+GABRG2,2566,Reactome,R-HSA-977443,GABA receptor activation,2026-12-14
+GRIN1,2902,Reactome,R-HSA-3928662,EPHB-mediated forward signaling,2026-12-14
+GRIN1,2902,Reactome,R-HSA-438066,"Unblocking of NMDA receptors, glutamate binding and activation",2026-12-14
+GRIN1,2902,Reactome,R-HSA-442982,Ras activation upon Ca2+ influx through NMDA receptor,2026-12-14
+GRIN1,2902,Reactome,R-HSA-5673001,RAF/MAP kinase cascade,2026-12-14
+GRIN1,2902,Reactome,R-HSA-6794361,Neurexins and neuroligins,2026-12-14
+GRIN1,2902,Reactome,R-HSA-8849932,Synaptic adhesion-like molecules,2026-12-14
+GRIN1,2902,Reactome,R-HSA-9609736,Assembly and cell surface presentation of NMDA receptors,2026-12-14
+GRIN1,2902,Reactome,R-HSA-9617324,Negative regulation of NMDA receptor-mediated neuronal transmission,2026-12-14
+GRIN1,2902,Reactome,R-HSA-9620244,Long-term potentiation,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-3928662,EPHB-mediated forward signaling,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-438066,"Unblocking of NMDA receptors, glutamate binding and activation",2026-12-14
+GRIN2B,2904,Reactome,R-HSA-442982,Ras activation upon Ca2+ influx through NMDA receptor,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-5673001,RAF/MAP kinase cascade,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-6794361,Neurexins and neuroligins,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-8849932,Synaptic adhesion-like molecules,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-9022699,MECP2 regulates neuronal receptors and channels,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-9032500,Activated NTRK2 signals through FYN,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-9609736,Assembly and cell surface presentation of NMDA receptors,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-9617324,Negative regulation of NMDA receptor-mediated neuronal transmission,2026-12-14
+GRIN2B,2904,Reactome,R-HSA-9620244,Long-term potentiation,2026-12-14
+KCNH2,3757,Reactome,R-HSA-1296072,Voltage gated Potassium channels,2026-12-14
+KCNH2,3757,Reactome,R-HSA-5576890,Phase 3 - rapid repolarisation,2026-12-14
+TAAR1,134864,Reactome,R-HSA-375280,Amine ligand-binding receptors,2026-12-14
+TAAR1,134864,Reactome,R-HSA-418555,G alpha (s) signalling events,2026-12-14
+SIGMAR1,10280,Reactome,R-HSA-9679191,Potential therapeutics for SARS,2026-12-14
+CNR1,1268,Reactome,R-HSA-373076,Class A/1 (Rhodopsin-like receptors),2026-12-14
+CNR1,1268,Reactome,R-HSA-418594,G alpha (i) signalling events,2026-12-14
+ADRA1A,146,Reactome,R-HSA-390696,Adrenoceptors,2026-12-14
+ADRA1A,146,Reactome,R-HSA-416476,G alpha (q) signalling events,2026-12-14
+ADRA1A,146,Reactome,R-HSA-416482,G alpha (12/13) signalling events,2026-12-14
+HRH1,3269,Reactome,R-HSA-390650,Histamine receptors,2026-12-14
+HRH1,3269,Reactome,R-HSA-416476,G alpha (q) signalling events,2026-12-14
+CHRM1,1128,Reactome,R-HSA-390648,Muscarinic acetylcholine receptors,2026-12-14
+CHRM1,1128,Reactome,R-HSA-416476,G alpha (q) signalling events,2026-12-14
+MAOA,4128,Reactome,R-HSA-141333,Biogenic amines are oxidatively deaminated to aldehydes by MAOA and MAOB,2026-12-14
+MAOA,4128,Reactome,R-HSA-181430,Norepinephrine Neurotransmitter Release Cycle,2026-12-14
+MAOA,4128,Reactome,R-HSA-379397,Enzymatic degradation of dopamine by COMT,2026-12-14
+MAOA,4128,Reactome,R-HSA-379398,Enzymatic degradation of Dopamine by monoamine oxidase,2026-12-14
+MAOA,4128,Reactome,R-HSA-379401,Dopamine clearance from the synaptic cleft,2026-12-14
+MAOA,4128,Reactome,R-HSA-380612,Metabolism of serotonin,2026-12-14
+MAOA,4128,Reactome,R-HSA-5579012,Defective MAOA causes BRUNS,2026-12-14
+MAOA,4128,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+MAOB,4129,Reactome,R-HSA-141333,Biogenic amines are oxidatively deaminated to aldehydes by MAOA and MAOB,2026-12-14
+TH,7054,Reactome,R-HSA-209905,Catecholamine biosynthesis,2026-12-14
+COMT,1312,Reactome,R-HSA-156581,Methylation,2026-12-14
+COMT,1312,Reactome,R-HSA-379397,Enzymatic degradation of dopamine by COMT,2026-12-14
+COMT,1312,Reactome,R-HSA-379398,Enzymatic degradation of Dopamine by monoamine oxidase,2026-12-14
+COMT,1312,Reactome,R-HSA-9679191,Potential therapeutics for SARS,2026-12-14
+BDNF,627,Reactome,R-HSA-1257604,PIP3 activates AKT signaling,2026-12-14
+BDNF,627,Reactome,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer,2026-12-14
+BDNF,627,Reactome,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",2026-12-14
+BDNF,627,Reactome,R-HSA-9022702,MECP2 regulates transcription of neuronal ligands,2026-12-14
+BDNF,627,Reactome,R-HSA-9024909,BDNF activates NTRK2 (TRKB) signaling,2026-12-14
+BDNF,627,Reactome,R-HSA-9026519,Activated NTRK2 signals through RAS,2026-12-14
+BDNF,627,Reactome,R-HSA-9026527,Activated NTRK2 signals through PLCG1,2026-12-14
+BDNF,627,Reactome,R-HSA-9028335,Activated NTRK2 signals through PI3K,2026-12-14
+BDNF,627,Reactome,R-HSA-9028731,Activated NTRK2 signals through FRS2 and FRS3,2026-12-14
+BDNF,627,Reactome,R-HSA-9032500,Activated NTRK2 signals through FYN,2026-12-14
+BDNF,627,Reactome,R-HSA-9032759,NTRK2 activates RAC1,2026-12-14
+BDNF,627,Reactome,R-HSA-9032845,Activated NTRK2 signals through CDK5,2026-12-14
+BDNF,627,Reactome,R-HSA-9768919,NPAS4 regulates expression of target genes,2026-12-14
+CASP3,836,Reactome,R-HSA-111459,Activation of caspases through apoptosome-mediated cleavage,2026-12-14
+CASP3,836,Reactome,R-HSA-111463,SMAC (DIABLO) binds to IAPs ,2026-12-14
+CASP3,836,Reactome,R-HSA-111464,SMAC(DIABLO)-mediated dissociation of IAP:caspase complexes ,2026-12-14
+CASP3,836,Reactome,R-HSA-111465,Apoptotic cleavage of cellular proteins,2026-12-14
+CASP3,836,Reactome,R-HSA-111469,"SMAC, XIAP-regulated apoptotic response",2026-12-14
+CASP3,836,Reactome,R-HSA-140342,Apoptosis induced DNA fragmentation,2026-12-14
+CASP3,836,Reactome,R-HSA-1474228,Degradation of the extracellular matrix,2026-12-14
+CASP3,836,Reactome,R-HSA-2028269,Signaling by Hippo,2026-12-14
+CASP3,836,Reactome,R-HSA-205025,NADE modulates death signalling,2026-12-14
+CASP3,836,Reactome,R-HSA-211736,Stimulation of the cell death response by PAK-2p34,2026-12-14
+CASP3,836,Reactome,R-HSA-264870,Caspase-mediated cleavage of cytoskeletal proteins,2026-12-14
+CASP3,836,Reactome,R-HSA-351906,Apoptotic cleavage of cell adhesion  proteins,2026-12-14
+CASP3,836,Reactome,R-HSA-418889,Caspase activation via Dependence Receptors in the absence of ligand,2026-12-14
+CASP3,836,Reactome,R-HSA-449836,Other interleukin signaling,2026-12-14
+CASP3,836,Reactome,R-HSA-5620971,Pyroptosis,2026-12-14
+CASP3,836,Reactome,R-HSA-9960519,CASP4-mediated substrate cleavage,2026-12-14
+CASP3,836,Reactome,R-HSA-9960525,CASP5-mediated substrate cleavage,2026-12-14
+GFAP,2670,Reactome,R-HSA-1251985,Nuclear signaling by ERBB4,2026-12-14
+GFAP,2670,Reactome,R-HSA-9613829,Chaperone Mediated Autophagy,2026-12-14
+TNF,7124,Reactome,R-HSA-381340,Transcriptional regulation of white adipocyte differentiation,2026-12-14
+TNF,7124,Reactome,R-HSA-5357786,TNFR1-induced proapoptotic signaling,2026-12-14
+TNF,7124,Reactome,R-HSA-5357905,Regulation of TNFR1 signaling,2026-12-14
+TNF,7124,Reactome,R-HSA-5357956,TNFR1-induced NF-kappa-B signaling pathway,2026-12-14
+TNF,7124,Reactome,R-HSA-5626978,TNFR1-mediated ceramide production,2026-12-14
+TNF,7124,Reactome,R-HSA-5668541,TNFR2 non-canonical NF-kB pathway,2026-12-14
+TNF,7124,Reactome,R-HSA-6783783,Interleukin-10 signaling,2026-12-14
+TNF,7124,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+TNF,7124,Reactome,R-HSA-75893,TNF signaling,2026-12-14
+TNF,7124,Reactome,R-HSA-9942503,Differentiation of naive CD4+ T cells to T helper 1 cells (Th1 cells),2026-12-14
+TNF,7124,Reactome,R-HSA-9968734,Differentiation of Circulating Monocytes,2026-12-14
+IL1B,3553,Reactome,R-HSA-448706,Interleukin-1 processing,2026-12-14
+IL1B,3553,Reactome,R-HSA-5620971,Pyroptosis,2026-12-14
+IL1B,3553,Reactome,R-HSA-5660668,CLEC7A/inflammasome pathway,2026-12-14
+IL1B,3553,Reactome,R-HSA-6783783,Interleukin-10 signaling,2026-12-14
+IL1B,3553,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+IL1B,3553,Reactome,R-HSA-9020702,Interleukin-1 signaling,2026-12-14
+IL1B,3553,Reactome,R-HSA-9660826,Purinergic signaling in leishmaniasis infection,2026-12-14
+IL1B,3553,Reactome,R-HSA-9960519,CASP4-mediated substrate cleavage,2026-12-14
+IL1B,3553,Reactome,R-HSA-9960525,CASP5-mediated substrate cleavage,2026-12-14
+IL1B,3553,Reactome,R-HSA-9968734,Differentiation of Circulating Monocytes,2026-12-14
+IL6,3569,Reactome,R-HSA-1059683,Interleukin-6 signaling,2026-12-14
+IL6,3569,Reactome,R-HSA-110056,MAPK3 (ERK1) activation,2026-12-14
+IL6,3569,Reactome,R-HSA-112411,MAPK1 (ERK2) activation,2026-12-14
+IL6,3569,Reactome,R-HSA-2559582,Senescence-Associated Secretory Phenotype (SASP),2026-12-14
+IL6,3569,Reactome,R-HSA-381426,Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Prot,2026-12-14
+IL6,3569,Reactome,R-HSA-6783783,Interleukin-10 signaling,2026-12-14
+IL6,3569,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+IL6,3569,Reactome,R-HSA-8853884,Transcriptional Regulation by VENTX,2026-12-14
+IL6,3569,Reactome,R-HSA-8957275,Post-translational protein phosphorylation,2026-12-14
+IL6,3569,Reactome,R-HSA-9660821,ADORA2B mediated anti-inflammatory cytokines production,2026-12-14
+IL6,3569,Reactome,R-HSA-9662834,CD163 mediating an anti-inflammatory response,2026-12-14
+IL6,3569,Reactome,R-HSA-9958825,Activation of STAT3 by cadherin engagement,2026-12-14
+IL6,3569,Reactome,R-HSA-9968734,Differentiation of Circulating Monocytes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-8951664,Neddylation,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9679191,Potential therapeutics for SARS,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9707587,Regulation of HMOX1 expression and activity,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9707616,Heme signaling,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9755511,KEAP1-NFE2L2 pathway,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9759194,Nuclear events mediated by NFE2L2,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9762114,GSK3B and BTRC:CUL1-mediated-degradation of NFE2L2,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818025,NFE2L2 regulating TCA cycle genes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818026,NFE2L2 regulating inflammation associated genes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818027,NFE2L2 regulating anti-oxidant/detoxification enzymes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818028,NFE2L2 regulates pentose phosphate pathway genes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818030,NFE2L2 regulating tumorigenic genes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818032,NFE2L2 regulating MDR associated enzymes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818035,NFE2L2 regulating ER-stress associated genes,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9818749,Regulation of NFE2L2 gene expression,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9909649,Regulation of PD-L1(CD274) transcription,2026-12-14
+NFE2L2,4780,Reactome,R-HSA-9943962,"CHD6, CHD7, CHD8, CHD9 subfamily",2026-12-14
+HSPA5,3309,Reactome,R-HSA-114608,Platelet degranulation ,2026-12-14
+HSPA5,3309,Reactome,R-HSA-3371453,Regulation of HSF1-mediated heat shock response,2026-12-14
+HSPA5,3309,Reactome,R-HSA-381033,ATF6 (ATF6-alpha) activates chaperones,2026-12-14
+HSPA5,3309,Reactome,R-HSA-381042,PERK regulates gene expression,2026-12-14
+HSPA5,3309,Reactome,R-HSA-381070,IRE1alpha activates chaperones,2026-12-14
+HSPA5,3309,Reactome,R-HSA-381183,ATF6 (ATF6-alpha) activates chaperone genes,2026-12-14
+HSPA5,3309,Reactome,R-HSA-8874177,ATF6B (ATF6-beta) activates chaperones,2026-12-14
+HSPA5,3309,Reactome,R-HSA-983170,"Antigen Presentation: Folding, assembly and peptide loading of class I MHC",2026-12-14
+HSPA5,3309,Reactome,R-HSA-9909505,Modulation of host responses by IFN-stimulated genes,2026-12-14
+HSPA5,3309,Reactome,R-HSA-9918432,Maturation of DENV proteins,2026-12-14
+HSPA5,3309,Reactome,R-HSA-9918485,Dengue Virus Attachment and Entry,2026-12-14
+HSPA5,3309,Reactome,R-HSA-9986646,Cotranslational targeting of proteins to the endoplasmic reticulum,2026-12-14
+DDIT3,1649,Reactome,R-HSA-380994,ATF4 activates genes in response to endoplasmic reticulum  stress,2026-12-14
+DDIT3,1649,Reactome,R-HSA-381183,ATF6 (ATF6-alpha) activates chaperone genes,2026-12-14
+DDIT3,1649,Reactome,R-HSA-9614657,FOXO-mediated transcription of cell death genes,2026-12-14
+DDIT3,1649,Reactome,R-HSA-9633012,Response of EIF2AK4 (GCN2) to amino acid deficiency,2026-12-14
+DDIT3,1649,Reactome,R-HSA-9648895,Response of EIF2AK1 (HRI) to heme deficiency,2026-12-14
+FOS,2353,Reactome,R-HSA-2559580,Oxidative Stress Induced Senescence,2026-12-14
+FOS,2353,Reactome,R-HSA-2559582,Senescence-Associated Secretory Phenotype (SASP),2026-12-14
+FOS,2353,Reactome,R-HSA-2871796,FCERI mediated MAPK activation,2026-12-14
+FOS,2353,Reactome,R-HSA-450341,Activation of the AP-1 family of transcription factors,2026-12-14
+FOS,2353,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+FOS,2353,Reactome,R-HSA-6796648,TP53 Regulates Transcription of DNA Repair Genes,2026-12-14
+FOS,2353,Reactome,R-HSA-9018519,Estrogen-dependent gene expression,2026-12-14
+FOS,2353,Reactome,R-HSA-9031628,NGF-stimulated transcription,2026-12-14
+FOS,2353,Reactome,R-HSA-9634638,Estrogen-dependent nuclear events downstream of ESR-membrane signaling,2026-12-14
+FOS,2353,Reactome,R-HSA-9768919,NPAS4 regulates expression of target genes,2026-12-14
+FOS,2353,Reactome,R-HSA-9909649,Regulation of PD-L1(CD274) transcription,2026-12-14
+FOS,2353,Reactome,R-HSA-9976102,Differentiation of naive CD4+ T cells to T helper 2 cells (Th2 cells),2026-12-14
+JUN,3725,Reactome,R-HSA-1912408,Pre-NOTCH Transcription and Translation,2026-12-14
+JUN,3725,Reactome,R-HSA-2559580,Oxidative Stress Induced Senescence,2026-12-14
+JUN,3725,Reactome,R-HSA-2559582,Senescence-Associated Secretory Phenotype (SASP),2026-12-14
+JUN,3725,Reactome,R-HSA-2871796,FCERI mediated MAPK activation,2026-12-14
+JUN,3725,Reactome,R-HSA-450341,Activation of the AP-1 family of transcription factors,2026-12-14
+JUN,3725,Reactome,R-HSA-5617472,Activation of anterior HOX genes in hindbrain development during early embryogenesis,2026-12-14
+JUN,3725,Reactome,R-HSA-5687128,MAPK6/MAPK4 signaling,2026-12-14
+JUN,3725,Reactome,R-HSA-6796648,TP53 Regulates Transcription of DNA Repair Genes,2026-12-14
+JUN,3725,Reactome,R-HSA-8862803,Deregulated CDK5 triggers multiple neurodegenerative pathways in Alzheimer's disease models,2026-12-14
+JUN,3725,Reactome,R-HSA-8943724,Regulation of PTEN gene transcription,2026-12-14
+JUN,3725,Reactome,R-HSA-9018519,Estrogen-dependent gene expression,2026-12-14
+JUN,3725,Reactome,R-HSA-9673324,WNT5:FZD7-mediated leishmania damping,2026-12-14
+JUN,3725,Reactome,R-HSA-9725370,Signaling by ALK fusions and activated point mutants,2026-12-14
+JUN,3725,Reactome,R-HSA-9909649,Regulation of PD-L1(CD274) transcription,2026-12-14
+JUN,3725,Reactome,R-HSA-9976102,Differentiation of naive CD4+ T cells to T helper 2 cells (Th2 cells),2026-12-14
+NR4A1,3164,Reactome,R-HSA-198693,AKT phosphorylates targets in the nucleus,2026-12-14
+NR4A1,3164,Reactome,R-HSA-383280,Nuclear Receptor transcription pathway,2026-12-14
+NR4A1,3164,Reactome,R-HSA-5674400,Constitutive Signaling by AKT1 E17K in Cancer,2026-12-14
+HMOX1,3162,Reactome,R-HSA-189483,Heme degradation,2026-12-14
+HMOX1,3162,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+HMOX1,3162,Reactome,R-HSA-844456,The NLRP3 inflammasome,2026-12-14
+HMOX1,3162,Reactome,R-HSA-917937,Iron uptake and transport,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9609523,Insertion of tail-anchored proteins into the endoplasmic reticulum membrane,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9660826,Purinergic signaling in leishmaniasis infection,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9707564,Cytoprotection by HMOX1,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9707587,Regulation of HMOX1 expression and activity,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9707616,Heme signaling,2026-12-14
+HMOX1,3162,Reactome,R-HSA-9818027,NFE2L2 regulating anti-oxidant/detoxification enzymes,2026-12-14
+SOD1,6647,Reactome,R-HSA-114608,Platelet degranulation ,2026-12-14
+SOD1,6647,Reactome,R-HSA-3299685,Detoxification of Reactive Oxygen Species,2026-12-14
+SOD1,6647,Reactome,R-HSA-8950505,Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation,2026-12-14
+SOD2,6648,Reactome,R-HSA-2151201,Transcriptional activation of mitochondrial biogenesis,2026-12-14
+SOD2,6648,Reactome,R-HSA-3299685,Detoxification of Reactive Oxygen Species,2026-12-14
+SOD2,6648,Reactome,R-HSA-8862803,Deregulated CDK5 triggers multiple neurodegenerative pathways in Alzheimer's disease models,2026-12-14
+SOD2,6648,Reactome,R-HSA-8950505,Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation,2026-12-14
+SOD2,6648,Reactome,R-HSA-9615017,"FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",2026-12-14
+SOD2,6648,Reactome,R-HSA-9841251,Mitochondrial unfolded protein response (UPRmt),2026-12-14
+NOS1,4842,Reactome,R-HSA-1222556,ROS and RNS production in phagocytes,2026-12-14
+NOS1,4842,Reactome,R-HSA-392154,Nitric oxide stimulates guanylate cyclase,2026-12-14
+NOS1,4842,Reactome,R-HSA-5578775,Ion homeostasis,2026-12-14
+NOS2,4843,Reactome,R-HSA-1222556,ROS and RNS production in phagocytes,2026-12-14
+NOS2,4843,Reactome,R-HSA-392154,Nitric oxide stimulates guanylate cyclase,2026-12-14
+NOS2,4843,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2026-12-14
+NOS2,4843,Reactome,R-HSA-9033241,Peroxisomal protein import,2026-12-14
+NOS2,4843,Reactome,R-HSA-9636249,Inhibition of nitric oxide production,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-211935,Fatty acids,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-211958,Miscellaneous substrates,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-211999,CYP2E1 reactions,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-9027307,Biosynthesis of maresin-like SPMs,2026-12-14
+CYP2D6,1565,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-211945,Phase I - Functionalization of compounds,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-5423646,Aflatoxin activation and detoxification,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-9027307,Biosynthesis of maresin-like SPMs,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-9754706,Atorvastatin ADME,2026-12-14
+CYP3A4,1576,Reactome,R-HSA-9757110,Prednisone ADME,2026-12-14
+CYP3A5,1577,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP3A5,1577,Reactome,R-HSA-5423646,Aflatoxin activation and detoxification,2026-12-14
+CYP2B6,1555,Reactome,R-HSA-211935,Fatty acids,2026-12-14
+CYP2B6,1555,Reactome,R-HSA-211945,Phase I - Functionalization of compounds,2026-12-14
+CYP2B6,1555,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP2B6,1555,Reactome,R-HSA-211999,CYP2E1 reactions,2026-12-14
+CYP2C19,1557,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP2C19,1557,Reactome,R-HSA-211999,CYP2E1 reactions,2026-12-14
+CYP2C19,1557,Reactome,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),2026-12-14
+CYP2C19,1557,Reactome,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),2026-12-14
+CYP2C19,1557,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+CYP2C9,1559,Reactome,R-HSA-211981,Xenobiotics,2026-12-14
+CYP2C9,1559,Reactome,R-HSA-211999,CYP2E1 reactions,2026-12-14
+CYP2C9,1559,Reactome,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),2026-12-14
+CYP2C9,1559,Reactome,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),2026-12-14
+CYP2C9,1559,Reactome,R-HSA-9027307,Biosynthesis of maresin-like SPMs,2026-12-14
+CYP2C9,1559,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+CYP1A2,1544,Reactome,R-HSA-156581,Methylation,2026-12-14
+CYP1A2,1544,Reactome,R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2,2026-12-14
+CYP1A2,1544,Reactome,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),2026-12-14
+CYP1A2,1544,Reactome,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),2026-12-14
+CYP1A2,1544,Reactome,R-HSA-5423646,Aflatoxin activation and detoxification,2026-12-14
+CYP1A2,1544,Reactome,R-HSA-9018681,Biosynthesis of protectins,2026-12-14
+CYP1A2,1544,Reactome,R-HSA-9027307,Biosynthesis of maresin-like SPMs,2026-12-14
+UGT2B7,7364,Reactome,R-HSA-156588,Glucuronidation,2026-12-14
+UGT2B7,7364,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+UGT2B7,7364,Reactome,R-HSA-9757110,Prednisone ADME,2026-12-14
+UGT1A1,54658,Reactome,R-HSA-156588,Glucuronidation,2026-12-14
+UGT1A1,54658,Reactome,R-HSA-189483,Heme degradation,2026-12-14
+UGT1A1,54658,Reactome,R-HSA-5579002,Defective UGT1A1 causes hyperbilirubinemia,2026-12-14
+UGT1A1,54658,Reactome,R-HSA-9749641,Aspirin ADME,2026-12-14
+UGT1A1,54658,Reactome,R-HSA-9753281,Paracetamol ADME,2026-12-14
+ABCB1,5243,Reactome,R-HSA-2161517,Abacavir transmembrane transport,2026-12-14
+ABCB1,5243,Reactome,R-HSA-382556,ABC-family protein mediated transport,2026-12-14
+ABCB1,5243,Reactome,R-HSA-9754706,Atorvastatin ADME,2026-12-14
+ABCB1,5243,Reactome,R-HSA-9757110,Prednisone ADME,2026-12-14
+CES1,4502,Reactome,R-HSA-5661231,Metallothioneins bind metals,2026-12-14
+CES1,4502,Reactome,R-HSA-877300,Interferon gamma signaling,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-112311,Neurotransmitter clearance,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-181430,Norepinephrine Neurotransmitter Release Cycle,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-2161517,Abacavir transmembrane transport,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-442660,SLC-mediated transport of neurotransmitters,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-549127,SLC-mediated transport of organic cations,2026-12-14
+SLC22A1,6580,Reactome,R-HSA-9793528,Ciprofloxacin ADME,2026-12-14

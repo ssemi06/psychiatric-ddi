@@ -1,0 +1,3032 @@
+{
+  "source_table": "data/processed/pair_convergence_scores.csv",
+  "n_pairs": 1261,
+  "no_new_external_data": true,
+  "A1_weight_sensitivity": {
+    "recompute_check_spearman_vs_shipped_rank_column": 0.999978,
+    "baseline_weights": {
+      "S_PK": 0.25,
+      "S_PD_AOP": 0.3,
+      "S_TX": 0.2,
+      "S_ClinPGx": 0.25
+    },
+    "n_models": 20,
+    "n_loao": 4,
+    "n_grid": 16,
+    "spearman_min": 0.8672,
+    "spearman_max": 0.9989,
+    "spearman_mean": 0.9794,
+    "spearman_min_loao": 0.8672,
+    "spearman_min_grid": 0.9782,
+    "least_robust_model": "LOAO-S_PD_AOP",
+    "focus_rank_excursion_all_models": {
+      "FENTANYL + BUPRENORPHINE": {
+        "shipped": 127,
+        "min": 79,
+        "max": 294,
+        "span": 215
+      },
+      "METHADONE + FLUOXETINE": {
+        "shipped": 3,
+        "min": 1,
+        "max": 17,
+        "span": 16
+      },
+      "FENTANYL + LORAZEPAM": {
+        "shipped": 1035,
+        "min": 952,
+        "max": 1191,
+        "span": 239
+      }
+    },
+    "focus_rank_excursion_grid_only": {
+      "FENTANYL + BUPRENORPHINE": {
+        "shipped": 127,
+        "min": 88,
+        "max": 204,
+        "span": 116
+      },
+      "METHADONE + FLUOXETINE": {
+        "shipped": 3,
+        "min": 1,
+        "max": 13,
+        "span": 12
+      },
+      "FENTANYL + LORAZEPAM": {
+        "shipped": 1035,
+        "min": 1015,
+        "max": 1055,
+        "span": 40
+      }
+    },
+    "focus_rank_excursion_loao_only": {
+      "FENTANYL + BUPRENORPHINE": {
+        "shipped": 127,
+        "min": 79,
+        "max": 294,
+        "span": 215
+      },
+      "METHADONE + FLUOXETINE": {
+        "shipped": 3,
+        "min": 1,
+        "max": 17,
+        "span": 16
+      },
+      "FENTANYL + LORAZEPAM": {
+        "shipped": 1035,
+        "min": 952,
+        "max": 1191,
+        "span": 239
+      }
+    },
+    "models": [
+      {
+        "model": "LOAO-S_PK",
+        "kind": "loao",
+        "weights": {
+          "S_PK": 0.0,
+          "S_PD_AOP": 0.4,
+          "S_TX": 0.2667,
+          "S_ClinPGx": 0.3333
+        },
+        "spearman_vs_shipped": 0.9745,
+        "kendall_free_top50_overlap": 33,
+        "top50_jaccard": 0.4925,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 83,
+          "METHADONE + FLUOXETINE": 17,
+          "FENTANYL + LORAZEPAM": 1025
+        },
+        "excluded_pair_rank": 3
+      },
+      {
+        "model": "LOAO-S_PD_AOP",
+        "kind": "loao",
+        "weights": {
+          "S_PK": 0.3571,
+          "S_PD_AOP": 0.0,
+          "S_TX": 0.2857,
+          "S_ClinPGx": 0.3571
+        },
+        "spearman_vs_shipped": 0.8672,
+        "kendall_free_top50_overlap": 28,
+        "top50_jaccard": 0.3889,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 259,
+          "METHADONE + FLUOXETINE": 1,
+          "FENTANYL + LORAZEPAM": 952
+        },
+        "excluded_pair_rank": 8
+      },
+      {
+        "model": "LOAO-S_TX",
+        "kind": "loao",
+        "weights": {
+          "S_PK": 0.3125,
+          "S_PD_AOP": 0.375,
+          "S_TX": 0.0,
+          "S_ClinPGx": 0.3125
+        },
+        "spearman_vs_shipped": 0.9103,
+        "kendall_free_top50_overlap": 36,
+        "top50_jaccard": 0.5625,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 79,
+          "METHADONE + FLUOXETINE": 11,
+          "FENTANYL + LORAZEPAM": 954
+        },
+        "excluded_pair_rank": 3
+      },
+      {
+        "model": "LOAO-S_ClinPGx",
+        "kind": "loao",
+        "weights": {
+          "S_PK": 0.3333,
+          "S_PD_AOP": 0.4,
+          "S_TX": 0.2667,
+          "S_ClinPGx": 0.0
+        },
+        "spearman_vs_shipped": 0.9439,
+        "kendall_free_top50_overlap": 39,
+        "top50_jaccard": 0.6393,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 294,
+          "METHADONE + FLUOXETINE": 8,
+          "FENTANYL + LORAZEPAM": 1191
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PK-0.10",
+        "kind": "grid",
+        "weights": {
+          "S_PK": 0.15,
+          "S_PD_AOP": 0.34,
+          "S_TX": 0.2267,
+          "S_ClinPGx": 0.2833
+        },
+        "spearman_vs_shipped": 0.9956,
+        "kendall_free_top50_overlap": 41,
+        "top50_jaccard": 0.6949,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 101,
+          "METHADONE + FLUOXETINE": 4,
+          "FENTANYL + LORAZEPAM": 1033
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PK-0.05",
+        "kind": "grid",
+        "weights": {
+          "S_PK": 0.2,
+          "S_PD_AOP": 0.32,
+          "S_TX": 0.2133,
+          "S_ClinPGx": 0.2667
+        },
+        "spearman_vs_shipped": 0.9989,
+        "kendall_free_top50_overlap": 44,
+        "top50_jaccard": 0.7857,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 116,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1034
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PK+0.05",
+        "kind": "grid",
+        "weights": {
+          "S_PK": 0.3,
+          "S_PD_AOP": 0.28,
+          "S_TX": 0.1867,
+          "S_ClinPGx": 0.2333
+        },
+        "spearman_vs_shipped": 0.9989,
+        "kendall_free_top50_overlap": 48,
+        "top50_jaccard": 0.9231,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 148,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1037
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PK+0.10",
+        "kind": "grid",
+        "weights": {
+          "S_PK": 0.35,
+          "S_PD_AOP": 0.26,
+          "S_TX": 0.1733,
+          "S_ClinPGx": 0.2167
+        },
+        "spearman_vs_shipped": 0.9956,
+        "kendall_free_top50_overlap": 46,
+        "top50_jaccard": 0.8519,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 167,
+          "METHADONE + FLUOXETINE": 2,
+          "FENTANYL + LORAZEPAM": 1037
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PD_AOP-0.10",
+        "kind": "grid",
+        "weights": {
+          "S_PD_AOP": 0.2,
+          "S_PK": 0.2857,
+          "S_TX": 0.2286,
+          "S_ClinPGx": 0.2857
+        },
+        "spearman_vs_shipped": 0.9883,
+        "kendall_free_top50_overlap": 43,
+        "top50_jaccard": 0.7544,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 148,
+          "METHADONE + FLUOXETINE": 1,
+          "FENTANYL + LORAZEPAM": 1029
+        },
+        "excluded_pair_rank": 2
+      },
+      {
+        "model": "S_PD_AOP-0.05",
+        "kind": "grid",
+        "weights": {
+          "S_PD_AOP": 0.25,
+          "S_PK": 0.2679,
+          "S_TX": 0.2143,
+          "S_ClinPGx": 0.2679
+        },
+        "spearman_vs_shipped": 0.9973,
+        "kendall_free_top50_overlap": 47,
+        "top50_jaccard": 0.8868,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 134,
+          "METHADONE + FLUOXETINE": 2,
+          "FENTANYL + LORAZEPAM": 1031
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PD_AOP+0.05",
+        "kind": "grid",
+        "weights": {
+          "S_PD_AOP": 0.35,
+          "S_PK": 0.2321,
+          "S_TX": 0.1857,
+          "S_ClinPGx": 0.2321
+        },
+        "spearman_vs_shipped": 0.9977,
+        "kendall_free_top50_overlap": 43,
+        "top50_jaccard": 0.7544,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 124,
+          "METHADONE + FLUOXETINE": 4,
+          "FENTANYL + LORAZEPAM": 1040
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_PD_AOP+0.10",
+        "kind": "grid",
+        "weights": {
+          "S_PD_AOP": 0.4,
+          "S_PK": 0.2143,
+          "S_TX": 0.1714,
+          "S_ClinPGx": 0.2143
+        },
+        "spearman_vs_shipped": 0.9916,
+        "kendall_free_top50_overlap": 38,
+        "top50_jaccard": 0.6129,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 119,
+          "METHADONE + FLUOXETINE": 13,
+          "FENTANYL + LORAZEPAM": 1041
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_TX-0.10",
+        "kind": "grid",
+        "weights": {
+          "S_TX": 0.1,
+          "S_PK": 0.2812,
+          "S_PD_AOP": 0.3375,
+          "S_ClinPGx": 0.2812
+        },
+        "spearman_vs_shipped": 0.9782,
+        "kendall_free_top50_overlap": 39,
+        "top50_jaccard": 0.6393,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 99,
+          "METHADONE + FLUOXETINE": 7,
+          "FENTANYL + LORAZEPAM": 1015
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_TX-0.05",
+        "kind": "grid",
+        "weights": {
+          "S_TX": 0.15,
+          "S_PK": 0.2656,
+          "S_PD_AOP": 0.3187,
+          "S_ClinPGx": 0.2656
+        },
+        "spearman_vs_shipped": 0.9946,
+        "kendall_free_top50_overlap": 44,
+        "top50_jaccard": 0.7857,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 113,
+          "METHADONE + FLUOXETINE": 4,
+          "FENTANYL + LORAZEPAM": 1031
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_TX+0.05",
+        "kind": "grid",
+        "weights": {
+          "S_TX": 0.25,
+          "S_PK": 0.2344,
+          "S_PD_AOP": 0.2812,
+          "S_ClinPGx": 0.2344
+        },
+        "spearman_vs_shipped": 0.9952,
+        "kendall_free_top50_overlap": 47,
+        "top50_jaccard": 0.8868,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 151,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1046
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_TX+0.10",
+        "kind": "grid",
+        "weights": {
+          "S_TX": 0.3,
+          "S_PK": 0.2187,
+          "S_PD_AOP": 0.2625,
+          "S_ClinPGx": 0.2187
+        },
+        "spearman_vs_shipped": 0.9821,
+        "kendall_free_top50_overlap": 44,
+        "top50_jaccard": 0.7857,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 204,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1046
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_ClinPGx-0.10",
+        "kind": "grid",
+        "weights": {
+          "S_ClinPGx": 0.15,
+          "S_PK": 0.2833,
+          "S_PD_AOP": 0.34,
+          "S_TX": 0.2267
+        },
+        "spearman_vs_shipped": 0.9915,
+        "kendall_free_top50_overlap": 45,
+        "top50_jaccard": 0.8182,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 173,
+          "METHADONE + FLUOXETINE": 5,
+          "FENTANYL + LORAZEPAM": 1055
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_ClinPGx-0.05",
+        "kind": "grid",
+        "weights": {
+          "S_ClinPGx": 0.2,
+          "S_PK": 0.2667,
+          "S_PD_AOP": 0.32,
+          "S_TX": 0.2133
+        },
+        "spearman_vs_shipped": 0.9978,
+        "kendall_free_top50_overlap": 47,
+        "top50_jaccard": 0.8868,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 157,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1053
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_ClinPGx+0.05",
+        "kind": "grid",
+        "weights": {
+          "S_ClinPGx": 0.3,
+          "S_PK": 0.2333,
+          "S_PD_AOP": 0.28,
+          "S_TX": 0.1867
+        },
+        "spearman_vs_shipped": 0.9977,
+        "kendall_free_top50_overlap": 48,
+        "top50_jaccard": 0.9231,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 106,
+          "METHADONE + FLUOXETINE": 4,
+          "FENTANYL + LORAZEPAM": 1027
+        },
+        "excluded_pair_rank": 1
+      },
+      {
+        "model": "S_ClinPGx+0.10",
+        "kind": "grid",
+        "weights": {
+          "S_ClinPGx": 0.35,
+          "S_PK": 0.2167,
+          "S_PD_AOP": 0.26,
+          "S_TX": 0.1733
+        },
+        "spearman_vs_shipped": 0.9918,
+        "kendall_free_top50_overlap": 44,
+        "top50_jaccard": 0.7857,
+        "focus_ranks": {
+          "FENTANYL + BUPRENORPHINE": 88,
+          "METHADONE + FLUOXETINE": 3,
+          "FENTANYL + LORAZEPAM": 1022
+        },
+        "excluded_pair_rank": 4
+      }
+    ]
+  },
+  "A2_pk_pd_quadrants": {
+    "n_pairs": 1261,
+    "S_PD_AOP_median": 6.935,
+    "n_PK_positive": 288,
+    "n_PK_zero": 973,
+    "n_PD_positive": 904,
+    "n_PD_zero": 357,
+    "counts_median_split": {
+      "Q1_PKpos_PDhigh": 182,
+      "Q2_PKzero_PDhigh": 447,
+      "Q3_PKpos_PDlow": 106,
+      "Q4_PKzero_PDlow": 526
+    },
+    "counts_zero_split": {
+      "Q1_PKpos_PDpos": 220,
+      "Q2_PKzero_PDpos": 684,
+      "Q3_PKpos_PDzero": 68,
+      "Q4_PKzero_PDzero": 289
+    },
+    "quadrant_profile_zero_split": {
+      "Q1_PKpos_PDpos": {
+        "n": 220,
+        "mean_S_conv": 30.629,
+        "median_rank": 173,
+        "n_in_top50": 43
+      },
+      "Q2_PKzero_PDpos": {
+        "n": 684,
+        "mean_S_conv": 15.652,
+        "median_rank": 605,
+        "n_in_top50": 6
+      },
+      "Q3_PKpos_PDzero": {
+        "n": 68,
+        "mean_S_conv": 17.37,
+        "median_rank": 552,
+        "n_in_top50": 1
+      },
+      "Q4_PKzero_PDzero": {
+        "n": 289,
+        "mean_S_conv": 5.893,
+        "median_rank": 1047,
+        "n_in_top50": 0
+      }
+    },
+    "top50_share_of_Q1_pct": 86.0,
+    "pair_locations": {
+      "FENTANYL + BUPRENORPHINE": {
+        "S_PK": 0.0,
+        "S_PD_AOP": 49.018,
+        "S_conv": 32.199,
+        "rank": 127,
+        "quadrant_median_split": "Q2_PKzero_PDhigh",
+        "quadrant_zero_split": "Q2_PKzero_PDpos"
+      },
+      "METHADONE + FLUOXETINE": {
+        "S_PK": 73.077,
+        "S_PD_AOP": 39.156,
+        "S_conv": 60.178,
+        "rank": 3,
+        "quadrant_median_split": "Q1_PKpos_PDhigh",
+        "quadrant_zero_split": "Q1_PKpos_PDpos"
+      },
+      "FENTANYL + LORAZEPAM": {
+        "S_PK": 0.0,
+        "S_PD_AOP": 0.0,
+        "S_conv": 4.598,
+        "rank": 1033,
+        "quadrant_median_split": "Q4_PKzero_PDlow",
+        "quadrant_zero_split": "Q4_PKzero_PDzero"
+      },
+      "MDMA + FLUOXETINE": {
+        "S_PK": 76.923,
+        "S_PD_AOP": 94.612,
+        "S_conv": 66.246,
+        "rank": 1,
+        "quadrant_median_split": "Q1_PKpos_PDhigh",
+        "quadrant_zero_split": "Q1_PKpos_PDpos"
+      }
+    }
+  },
+  "A3_methadone_partner_alternatives": {
+    "n_methadone_psych_partners": 14,
+    "fluoxetine_reference": {
+      "partner": "FLUOXETINE",
+      "rank": 3,
+      "S_PK": 73.077,
+      "S_PD_AOP": 39.156,
+      "S_TX": 52.31,
+      "S_ClinPGx": 78.797,
+      "S_conv": 60.178,
+      "shared_pgx_genes": 3,
+      "shared_pgx_gene_list": "ABCB1|CYP2D6|SLC6A4",
+      "has_cyp_pk_edge": true,
+      "interaction_class": "Strong"
+    },
+    "n_lower_on_PK_PD_and_PGx": 1,
+    "n_PK_free_partners": 0,
+    "n_PK_free_and_lower_PGx": 0,
+    "pct_PK_free": 0.0,
+    "lowest_burden_alternative": {
+      "partner": "ESCITALOPRAM",
+      "rank": 168,
+      "S_PK": 15.385,
+      "S_PD_AOP": 34.088,
+      "S_TX": 7.473,
+      "S_ClinPGx": 57.469,
+      "S_conv": 29.934,
+      "shared_pgx_genes": 3,
+      "shared_pgx_gene_list": "CYP2C19|CYP2D6|SLC6A4",
+      "has_cyp_pk_edge": true,
+      "interaction_class": "Strong"
+    },
+    "S_conv_drop_vs_fluoxetine": 30.244,
+    "rank_drop_vs_fluoxetine": 165,
+    "partners": [
+      {
+        "partner": "FLUOXETINE",
+        "rank": 3,
+        "S_PK": 73.077,
+        "S_PD_AOP": 39.156,
+        "S_TX": 52.31,
+        "S_ClinPGx": 78.797,
+        "S_conv": 60.178,
+        "shared_pgx_genes": 3,
+        "shared_pgx_gene_list": "ABCB1|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "SERTRALINE",
+        "rank": 4,
+        "S_PK": 73.077,
+        "S_PD_AOP": 47.402,
+        "S_TX": 12.455,
+        "S_ClinPGx": 97.199,
+        "S_conv": 59.28,
+        "shared_pgx_genes": 5,
+        "shared_pgx_gene_list": "ABCB1|CYP2B6|CYP2C19|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "FLUVOXAMINE",
+        "rank": 15,
+        "S_PK": 96.154,
+        "S_PD_AOP": 20.939,
+        "S_TX": 9.964,
+        "S_ClinPGx": 70.923,
+        "S_conv": 50.044,
+        "shared_pgx_genes": 4,
+        "shared_pgx_gene_list": "ABCB1|COMT|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "HALOPERIDOL",
+        "rank": 17,
+        "S_PK": 65.385,
+        "S_PD_AOP": 51.54,
+        "S_TX": 0.0,
+        "S_ClinPGx": 68.846,
+        "S_conv": 49.02,
+        "shared_pgx_genes": 2,
+        "shared_pgx_gene_list": "COMT|CYP2D6",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "PAROXETINE",
+        "rank": 24,
+        "S_PK": 34.615,
+        "S_PD_AOP": 54.234,
+        "S_TX": 9.964,
+        "S_ClinPGx": 79.814,
+        "S_conv": 46.871,
+        "shared_pgx_genes": 4,
+        "shared_pgx_gene_list": "ABCB1|COMT|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "AMITRIPTYLINE",
+        "rank": 28,
+        "S_PK": 26.923,
+        "S_PD_AOP": 59.263,
+        "S_TX": 2.491,
+        "S_ClinPGx": 79.445,
+        "S_conv": 44.869,
+        "shared_pgx_genes": 3,
+        "shared_pgx_gene_list": "ABCB1|CYP2C19|CYP2D6",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "RISPERIDONE",
+        "rank": 33,
+        "S_PK": 26.923,
+        "S_PD_AOP": 34.643,
+        "S_TX": 4.982,
+        "S_ClinPGx": 100.0,
+        "S_conv": 43.12,
+        "shared_pgx_genes": 5,
+        "shared_pgx_gene_list": "ABCB1|COMT|CYP2D6|DRD2|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "DULOXETINE",
+        "rank": 38,
+        "S_PK": 76.923,
+        "S_PD_AOP": 45.068,
+        "S_TX": 2.491,
+        "S_ClinPGx": 36.15,
+        "S_conv": 42.287,
+        "shared_pgx_genes": 0,
+        "shared_pgx_gene_list": "",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "CLOZAPINE",
+        "rank": 63,
+        "S_PK": 11.539,
+        "S_PD_AOP": 51.556,
+        "S_TX": 4.982,
+        "S_ClinPGx": 77.042,
+        "S_conv": 38.608,
+        "shared_pgx_genes": 3,
+        "shared_pgx_gene_list": "ABCB1|COMT|DRD2",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "QUETIAPINE",
+        "rank": 64,
+        "S_PK": 15.385,
+        "S_PD_AOP": 55.312,
+        "S_TX": 9.964,
+        "S_ClinPGx": 64.146,
+        "S_conv": 38.469,
+        "shared_pgx_genes": 2,
+        "shared_pgx_gene_list": "COMT|CYP3A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "CITALOPRAM",
+        "rank": 68,
+        "S_PK": 11.539,
+        "S_PD_AOP": 35.721,
+        "S_TX": 14.946,
+        "S_ClinPGx": 82.913,
+        "S_conv": 37.318,
+        "shared_pgx_genes": 4,
+        "shared_pgx_gene_list": "ABCB1|CYP2C19|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "BUPROPION",
+        "rank": 149,
+        "S_PK": 15.385,
+        "S_PD_AOP": 17.631,
+        "S_TX": 2.491,
+        "S_ClinPGx": 85.492,
+        "S_conv": 31.007,
+        "shared_pgx_genes": 5,
+        "shared_pgx_gene_list": "COMT|CYP2B6|CYP2C19|DRD2|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "ESCITALOPRAM",
+        "rank": 168,
+        "S_PK": 15.385,
+        "S_PD_AOP": 34.088,
+        "S_TX": 7.473,
+        "S_ClinPGx": 57.469,
+        "S_conv": 29.934,
+        "shared_pgx_genes": 3,
+        "shared_pgx_gene_list": "CYP2C19|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      },
+      {
+        "partner": "VENLAFAXINE",
+        "rank": 188,
+        "S_PK": 11.539,
+        "S_PD_AOP": 10.596,
+        "S_TX": 0.0,
+        "S_ClinPGx": 90.407,
+        "S_conv": 28.665,
+        "shared_pgx_genes": 5,
+        "shared_pgx_gene_list": "ABCB1|COMT|CYP2C19|CYP2D6|SLC6A4",
+        "has_cyp_pk_edge": true,
+        "interaction_class": "Strong"
+      }
+    ]
+  },
+  "A4_methadone_escitalopram_contrast": {
+    "design": "METHADONE + ESCITALOPRAM, the only METHADONE partner below FLUOXETINE on S_PK, S_PD_AOP and S_ClinPGx at once (A3), profiled as the METHADONE-track contrast symmetric to FENTANYL + LORAZEPAM; FAERS under the identical METHADONE + FLUOXETINE conditions",
+    "query_date": "2026-12-14",
+    "scores": {
+      "FLUOXETINE": {
+        "pair": "METHADONE + FLUOXETINE",
+        "role": "reference",
+        "rank": 3,
+        "S_PK": 73.077,
+        "S_PD_AOP": 39.156,
+        "S_TX": 52.31,
+        "S_ClinPGx": 78.797,
+        "S_conv": 60.178,
+        "interaction_class": "Strong",
+        "shared_pd_targets": "KCNH2|OPRK1",
+        "shared_pgx_gene_list": "ABCB1|CYP2D6|SLC6A4",
+        "n_pk_edges": 4,
+        "n_cyp_inhibition_edges": 3,
+        "cyp_edges_into_methadone": [
+          "FLUOXETINE -| CYP2D6 (p=6.2)",
+          "FLUOXETINE -| CYP2C19 (p=7.4)",
+          "FLUOXETINE -| CYP3A4 (p=5.4)"
+        ],
+        "pk_edges": [
+          {
+            "inhibitor": "METHADONE",
+            "enzyme_or_transporter": "ABCB1",
+            "victim": "FLUOXETINE",
+            "pIC50_like": 5.1,
+            "kind": "transporter"
+          },
+          {
+            "inhibitor": "FLUOXETINE",
+            "enzyme_or_transporter": "CYP2D6",
+            "victim": "METHADONE",
+            "pIC50_like": 6.2,
+            "kind": "CYP"
+          },
+          {
+            "inhibitor": "FLUOXETINE",
+            "enzyme_or_transporter": "CYP2C19",
+            "victim": "METHADONE",
+            "pIC50_like": 7.4,
+            "kind": "CYP"
+          },
+          {
+            "inhibitor": "FLUOXETINE",
+            "enzyme_or_transporter": "CYP3A4",
+            "victim": "METHADONE",
+            "pIC50_like": 5.4,
+            "kind": "CYP"
+          }
+        ]
+      },
+      "ESCITALOPRAM": {
+        "pair": "METHADONE + ESCITALOPRAM",
+        "role": "contrast",
+        "rank": 168,
+        "S_PK": 15.385,
+        "S_PD_AOP": 34.088,
+        "S_TX": 7.473,
+        "S_ClinPGx": 57.469,
+        "S_conv": 29.934,
+        "interaction_class": "Strong",
+        "shared_pd_targets": "KCNH2|OPRM1",
+        "shared_pgx_gene_list": "CYP2C19|CYP2D6|SLC6A4",
+        "n_pk_edges": 1,
+        "n_cyp_inhibition_edges": 1,
+        "cyp_edges_into_methadone": [
+          "ESCITALOPRAM -| CYP2C19 (p=5.5)"
+        ],
+        "pk_edges": [
+          {
+            "inhibitor": "ESCITALOPRAM",
+            "enzyme_or_transporter": "CYP2C19",
+            "victim": "METHADONE",
+            "pIC50_like": 5.5,
+            "kind": "CYP"
+          }
+        ]
+      },
+      "SERTRALINE": {
+        "pair": "METHADONE + SERTRALINE",
+        "role": "within-class substitution (scores only)",
+        "rank": 4,
+        "S_PK": 73.077,
+        "S_PD_AOP": 47.402,
+        "S_TX": 12.455,
+        "S_ClinPGx": 97.199,
+        "S_conv": 59.28,
+        "interaction_class": "Strong",
+        "shared_pd_targets": "KCNH2|OPRK1|OPRM1",
+        "shared_pgx_gene_list": "ABCB1|CYP2B6|CYP2C19|CYP2D6|SLC6A4",
+        "n_pk_edges": 4,
+        "n_cyp_inhibition_edges": 3,
+        "cyp_edges_into_methadone": [
+          "SERTRALINE -| CYP2D6 (p=5.9)",
+          "SERTRALINE -| CYP3A4 (p=6.1)",
+          "SERTRALINE -| CYP2C19 (p=6.5)"
+        ],
+        "pk_edges": [
+          {
+            "inhibitor": "METHADONE",
+            "enzyme_or_transporter": "ABCB1",
+            "victim": "SERTRALINE",
+            "pIC50_like": 5.1,
+            "kind": "transporter"
+          },
+          {
+            "inhibitor": "SERTRALINE",
+            "enzyme_or_transporter": "CYP2D6",
+            "victim": "METHADONE",
+            "pIC50_like": 5.9,
+            "kind": "CYP"
+          },
+          {
+            "inhibitor": "SERTRALINE",
+            "enzyme_or_transporter": "CYP3A4",
+            "victim": "METHADONE",
+            "pIC50_like": 6.1,
+            "kind": "CYP"
+          },
+          {
+            "inhibitor": "SERTRALINE",
+            "enzyme_or_transporter": "CYP2C19",
+            "victim": "METHADONE",
+            "pIC50_like": 6.5,
+            "kind": "CYP"
+          }
+        ]
+      }
+    },
+    "delta_fluoxetine_minus_escitalopram": {
+      "S_PK": 57.692,
+      "S_PD_AOP": 5.068,
+      "S_TX": 44.837,
+      "S_ClinPGx": 21.328,
+      "S_conv": 30.244
+    },
+    "clinpgx": {
+      "FLUOXETINE": {
+        "pharmacogenes_annotated": [
+          "CYP2B6",
+          "CYP2C19",
+          "CYP2D6",
+          "CYP3A4",
+          "OPRM1",
+          "SLC6A4"
+        ],
+        "n_unique_pharmacogenes": 6,
+        "n_phenoconversion_cells": 9,
+        "phenoconversion_cells": [
+          "METHADONE CYP2D6 IM->PM",
+          "METHADONE CYP2D6 NM->PM",
+          "METHADONE CYP2D6 UM->IM",
+          "METHADONE CYP2C19 IM->PM",
+          "METHADONE CYP2C19 NM->PM",
+          "METHADONE CYP2C19 UM->IM",
+          "METHADONE CYP3A4 IM->PM",
+          "METHADONE CYP3A4 NM->PM",
+          "METHADONE CYP3A4 UM->IM"
+        ],
+        "phenoconverted_genes": [
+          "CYP2C19",
+          "CYP2D6",
+          "CYP3A4"
+        ],
+        "best_evidence_level_by_gene": {
+          "CYP2B6": "2A",
+          "CYP2C19": "4",
+          "CYP2D6": "3",
+          "CYP3A4": "3",
+          "OPRM1": "3",
+          "SLC6A4": "3"
+        }
+      },
+      "ESCITALOPRAM": {
+        "pharmacogenes_annotated": [
+          "CYP2B6",
+          "CYP2C19",
+          "CYP2D6",
+          "CYP3A4",
+          "OPRM1",
+          "SLC6A4"
+        ],
+        "n_unique_pharmacogenes": 6,
+        "n_phenoconversion_cells": 3,
+        "phenoconversion_cells": [
+          "METHADONE CYP2C19 IM->PM",
+          "METHADONE CYP2C19 NM->PM",
+          "METHADONE CYP2C19 UM->IM"
+        ],
+        "phenoconverted_genes": [
+          "CYP2C19"
+        ],
+        "best_evidence_level_by_gene": {
+          "CYP2B6": "2A",
+          "CYP2C19": "4",
+          "CYP2D6": "3",
+          "CYP3A4": "3",
+          "OPRM1": "3",
+          "SLC6A4": "3"
+        }
+      }
+    },
+    "faers": {
+      "FLUOXETINE": [
+        {
+          "pair": "METHADONE + FLUOXETINE",
+          "adverse_event": "serotonin syndrome",
+          "is_negative_control": false,
+          "universe": "all reports",
+          "n111": 19,
+          "n11_tot": 1336,
+          "n10_tot": 45159,
+          "n01_tot": 132284,
+          "n00_tot": 20875380,
+          "n101": 297,
+          "n011": 2452,
+          "n001": 16457,
+          "estimable": true,
+          "ROR": 15.8,
+          "ROR_lo95": 10.043,
+          "ROR_hi95": 24.856,
+          "f11": 0.01422156,
+          "f10": 0.00657676,
+          "f01": 0.01853588,
+          "f00": 0.00078834,
+          "expected_E111": 32.23,
+          "omega": -0.747,
+          "omega_025": -1.517,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": null,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + FLUOXETINE",
+          "adverse_event": "serotonin syndrome",
+          "is_negative_control": false,
+          "universe": "class-restricted",
+          "n111": 1,
+          "n11_tot": 61,
+          "n10_tot": 945,
+          "n01_tot": 6902,
+          "n00_tot": 81812,
+          "n101": 15,
+          "n011": 113,
+          "n001": 912,
+          "estimable": true,
+          "ROR": 1.42,
+          "ROR_lo95": 0.197,
+          "ROR_hi95": 10.257,
+          "f11": 0.01639344,
+          "f10": 0.01587302,
+          "f01": 0.01637207,
+          "f00": 0.01114751,
+          "expected_E111": 1.28,
+          "omega": -0.25,
+          "omega_025": -4.033,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": null,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + FLUOXETINE",
+          "adverse_event": "rash",
+          "is_negative_control": true,
+          "universe": "all reports",
+          "n111": 32,
+          "n11_tot": 1336,
+          "n10_tot": 45159,
+          "n01_tot": 132284,
+          "n00_tot": 20875380,
+          "n101": 588,
+          "n011": 3798,
+          "n001": 659065,
+          "estimable": true,
+          "ROR": 0.754,
+          "ROR_lo95": 0.531,
+          "ROR_hi95": 1.071,
+          "f11": 0.0239521,
+          "f10": 0.01302066,
+          "f01": 0.02871096,
+          "f00": 0.0315714,
+          "expected_E111": 42.18,
+          "omega": -0.393,
+          "omega_025": -0.983,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": true,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + FLUOXETINE",
+          "adverse_event": "rash",
+          "is_negative_control": true,
+          "universe": "class-restricted",
+          "n111": 2,
+          "n11_tot": 61,
+          "n10_tot": 945,
+          "n01_tot": 6902,
+          "n00_tot": 81812,
+          "n101": 5,
+          "n011": 163,
+          "n001": 2646,
+          "estimable": true,
+          "ROR": 1.046,
+          "ROR_lo95": 0.255,
+          "ROR_hi95": 4.284,
+          "f11": 0.03278689,
+          "f10": 0.00529101,
+          "f01": 0.02361634,
+          "f00": 0.03234244,
+          "expected_E111": 1.97,
+          "omega": 0.016,
+          "omega_025": -2.577,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": true,
+          "query_date": "2026-12-14"
+        }
+      ],
+      "ESCITALOPRAM": [
+        {
+          "pair": "METHADONE + ESCITALOPRAM",
+          "adverse_event": "serotonin syndrome",
+          "is_negative_control": false,
+          "universe": "all reports",
+          "n111": 2,
+          "n11_tot": 396,
+          "n10_tot": 46099,
+          "n01_tot": 73844,
+          "n00_tot": 20933820,
+          "n101": 314,
+          "n011": 1475,
+          "n001": 17434,
+          "estimable": true,
+          "ROR": 5.555,
+          "ROR_lo95": 1.384,
+          "ROR_hi95": 22.29,
+          "f11": 0.00505051,
+          "f10": 0.00681143,
+          "f01": 0.01997454,
+          "f00": 0.00083282,
+          "expected_E111": 10.19,
+          "omega": -2.096,
+          "omega_025": -4.689,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": null,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + ESCITALOPRAM",
+          "adverse_event": "serotonin syndrome",
+          "is_negative_control": false,
+          "universe": "class-restricted",
+          "n111": 1,
+          "n11_tot": 19,
+          "n10_tot": 987,
+          "n01_tot": 1485,
+          "n00_tot": 87229,
+          "n101": 15,
+          "n011": 10,
+          "n001": 1015,
+          "estimable": true,
+          "ROR": 4.736,
+          "ROR_lo95": 0.632,
+          "ROR_hi95": 35.512,
+          "f11": 0.05263158,
+          "f10": 0.01519757,
+          "f01": 0.00673401,
+          "f00": 0.01163604,
+          "expected_E111": 0.29,
+          "omega": 0.927,
+          "omega_025": -2.856,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": null,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + ESCITALOPRAM",
+          "adverse_event": "rash",
+          "is_negative_control": true,
+          "universe": "all reports",
+          "n111": 13,
+          "n11_tot": 396,
+          "n10_tot": 46099,
+          "n01_tot": 73844,
+          "n00_tot": 20933820,
+          "n101": 607,
+          "n011": 2415,
+          "n001": 660448,
+          "estimable": true,
+          "ROR": 1.043,
+          "ROR_lo95": 0.6,
+          "ROR_hi95": 1.813,
+          "f11": 0.03282828,
+          "f10": 0.01316731,
+          "f01": 0.03270408,
+          "f00": 0.03154933,
+          "expected_E111": 12.95,
+          "omega": 0.005,
+          "omega_025": -0.933,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": true,
+          "query_date": "2026-12-14"
+        },
+        {
+          "pair": "METHADONE + ESCITALOPRAM",
+          "adverse_event": "rash",
+          "is_negative_control": true,
+          "universe": "class-restricted",
+          "n111": 0,
+          "n11_tot": 19,
+          "n10_tot": 987,
+          "n01_tot": 1485,
+          "n00_tot": 87229,
+          "n101": 7,
+          "n011": 112,
+          "n001": 2697,
+          "estimable": false,
+          "ROR": null,
+          "ROR_lo95": null,
+          "ROR_hi95": null,
+          "f11": 0.0,
+          "f10": 0.0070922,
+          "f01": 0.07542088,
+          "f00": 0.03091862,
+          "expected_E111": 1.43,
+          "omega": -1.951,
+          "omega_025": -12.275,
+          "omega_estimable": true,
+          "omega_note": "Noren (2008) as published; E111 = g11 * n11_tot",
+          "signal_omega025_gt0": false,
+          "neg_control_passes_omega025_le0": true,
+          "query_date": "2026-12-14"
+        }
+      ]
+    },
+    "faers_fluoxetine_requery_drift": [
+      {
+        "adverse_event": "serotonin syndrome",
+        "universe": "all reports",
+        "shipped_n111": 19,
+        "requery_n111": 19,
+        "shipped_n11_tot": 1336,
+        "requery_n11_tot": 1336,
+        "shipped_omega_025": -1.517,
+        "requery_omega_025": -1.517
+      },
+      {
+        "adverse_event": "serotonin syndrome",
+        "universe": "class-restricted",
+        "shipped_n111": 1,
+        "requery_n111": 1,
+        "shipped_n11_tot": 61,
+        "requery_n11_tot": 61,
+        "shipped_omega_025": -4.033,
+        "requery_omega_025": -4.033
+      },
+      {
+        "adverse_event": "rash",
+        "universe": "all reports",
+        "shipped_n111": 32,
+        "requery_n111": 32,
+        "shipped_n11_tot": 1336,
+        "requery_n11_tot": 1336,
+        "shipped_omega_025": -0.983,
+        "requery_omega_025": -0.983
+      },
+      {
+        "adverse_event": "rash",
+        "universe": "class-restricted",
+        "shipped_n111": 2,
+        "requery_n111": 2,
+        "shipped_n11_tot": 61,
+        "requery_n11_tot": 61,
+        "shipped_omega_025": -2.577,
+        "requery_omega_025": -2.577
+      }
+    ],
+    "faers_summary": {
+      "ESCITALOPRAM_serotonin_all": {
+        "n111": 2,
+        "n11_tot": 396,
+        "ROR": 5.555,
+        "ROR_lo95": 1.384,
+        "ROR_hi95": 22.29,
+        "omega": -2.096,
+        "omega_025": -4.689
+      },
+      "ESCITALOPRAM_serotonin_class": {
+        "n111": 1,
+        "n11_tot": 19,
+        "ROR": 4.736,
+        "ROR_lo95": 0.632,
+        "ROR_hi95": 35.512,
+        "omega": 0.927,
+        "omega_025": -2.856
+      },
+      "ESCITALOPRAM_rash_all": {
+        "n111": 13,
+        "n11_tot": 396,
+        "omega_025": -0.933,
+        "neg_control_passes_omega025_le0": true
+      },
+      "ESCITALOPRAM_rash_class": {
+        "n111": 0,
+        "n11_tot": 19,
+        "omega_025": -12.275,
+        "neg_control_passes_omega025_le0": true
+      },
+      "FLUOXETINE_serotonin_all_requery": {
+        "n111": 19,
+        "n11_tot": 1336,
+        "ROR": 15.8,
+        "omega_025": -1.517
+      },
+      "FLUOXETINE_serotonin_class_requery": {
+        "n111": 1,
+        "n11_tot": 61,
+        "ROR": 1.42,
+        "omega_025": -4.033
+      },
+      "class_restricted_serotonin_sparse": true,
+      "all_reports_serotonin_sparse": true
+    }
+  },
+  "A5_faers_leakage_ablation": {
+    "design": "the shipped S_ClinPGx carries no FAERS term (sub-weights renormalised to 0.40/0.75 and 0.35/0.75); this audit re-adds 0.25*norm(faers_log_couse) under the earlier 0.40/0.35/0.25 weighting and re-scores all 1261 pairs",
+    "shipped_subweights": {
+      "shared_pgx_genes": 0.5333,
+      "psych_network": 0.4667,
+      "faers_log_couse": 0.0
+    },
+    "counterfactual_subweights": {
+      "pgx": 0.4,
+      "psych": 0.35,
+      "faers": 0.25
+    },
+    "renormalised_subweights": {
+      "shared_pgx_genes": 0.5333,
+      "psych_network": 0.4667
+    },
+    "reconstruction_check_spearman_vs_shipped_S_ClinPGx": 1.0,
+    "reconstruction_check_max_abs_deviation": 0.0,
+    "n_pairs_with_nonzero_faers_term": 12,
+    "pct_pairs_with_nonzero_faers_term": 0.95,
+    "spearman_S_conv_shipped_vs_ablated": 0.9985,
+    "spearman_rank_shipped_vs_ablated": 0.9985,
+    "spearman_S_ClinPGx_shipped_vs_ablated": 0.9949,
+    "top50_overlap_of_50": 49,
+    "n_pairs_rank_unchanged": 76,
+    "max_abs_rank_change": 346,
+    "faers_term_carriers": [
+      {
+        "pair": "OXYCODONE + ALPRAZOLAM",
+        "faers_log_couse": 3.176,
+        "faers_ae": "death",
+        "shipped_rank": 615,
+        "ablated_rank": 280
+      },
+      {
+        "pair": "OXYCODONE + QUETIAPINE",
+        "faers_log_couse": 2.781,
+        "faers_ae": "death",
+        "shipped_rank": 150,
+        "ablated_rank": 54
+      },
+      {
+        "pair": "MORPHINE + DIAZEPAM",
+        "faers_log_couse": 2.78,
+        "faers_ae": "death",
+        "shipped_rank": 450,
+        "ablated_rank": 214
+      },
+      {
+        "pair": "METHADONE + DIAZEPAM",
+        "faers_log_couse": 2.753,
+        "faers_ae": "death",
+        "shipped_rank": 319,
+        "ablated_rank": 145
+      },
+      {
+        "pair": "METHADONE + ALPRAZOLAM",
+        "faers_log_couse": 2.747,
+        "faers_ae": "death",
+        "shipped_rank": 553,
+        "ablated_rank": 281
+      },
+      {
+        "pair": "FENTANYL + MIDAZOLAM",
+        "faers_log_couse": 2.467,
+        "faers_ae": "death",
+        "shipped_rank": 256,
+        "ablated_rank": 117
+      },
+      {
+        "pair": "HYDROMORPHONE + LORAZEPAM",
+        "faers_log_couse": 2.398,
+        "faers_ae": "death",
+        "shipped_rank": 1200,
+        "ablated_rank": 853
+      },
+      {
+        "pair": "OXYCODONE + PAROXETINE",
+        "faers_log_couse": 2.267,
+        "faers_ae": "death",
+        "shipped_rank": 101,
+        "ablated_rank": 39
+      },
+      {
+        "pair": "CODEINE + BUPROPION",
+        "faers_log_couse": 1.845,
+        "faers_ae": "death",
+        "shipped_rank": 869,
+        "ablated_rank": 578
+      },
+      {
+        "pair": "METHYLPHENIDATE + FLUOXETINE",
+        "faers_log_couse": 1.708,
+        "faers_ae": "death",
+        "shipped_rank": 6,
+        "ablated_rank": 3
+      },
+      {
+        "pair": "HYDROCODONE + FLUOXETINE",
+        "faers_log_couse": 1.556,
+        "faers_ae": "death",
+        "shipped_rank": 112,
+        "ablated_rank": 67
+      },
+      {
+        "pair": "CODEINE + PAROXETINE",
+        "faers_log_couse": 1.0,
+        "faers_ae": "death",
+        "shipped_rank": 140,
+        "ablated_rank": 104
+      }
+    ],
+    "focus_ranks": {
+      "FENTANYL + BUPRENORPHINE": {
+        "shipped_rank": 127,
+        "ablated_rank": 130,
+        "rank_change": 3,
+        "carries_faers_term": false,
+        "shipped_S_ClinPGx": 69.975,
+        "ablated_S_ClinPGx": 69.975,
+        "shipped_S_conv": 32.199,
+        "ablated_S_conv": 32.199
+      },
+      "METHADONE + FLUOXETINE": {
+        "shipped_rank": 3,
+        "ablated_rank": 4,
+        "rank_change": 1,
+        "carries_faers_term": false,
+        "shipped_S_ClinPGx": 78.797,
+        "ablated_S_ClinPGx": 78.797,
+        "shipped_S_conv": 60.178,
+        "ablated_S_conv": 60.178
+      },
+      "FENTANYL + LORAZEPAM": {
+        "shipped_rank": 1035,
+        "ablated_rank": 1036,
+        "rank_change": 1,
+        "carries_faers_term": false,
+        "shipped_S_ClinPGx": 18.392,
+        "ablated_S_ClinPGx": 18.393,
+        "shipped_S_conv": 4.598,
+        "ablated_S_conv": 4.598
+      },
+      "FENTANYL + MIDAZOLAM": {
+        "shipped_rank": 256,
+        "ablated_rank": 117,
+        "rank_change": -139,
+        "carries_faers_term": true,
+        "shipped_S_ClinPGx": 40.788,
+        "ablated_S_ClinPGx": 72.09,
+        "shipped_S_conv": 25.317,
+        "ablated_S_conv": 33.143
+      }
+    },
+    "reading": "FAERS is excluded from Stage-1 scoring, so no pair is ranked by the same source that validates it in Stage 2. The term would have been non-zero on only 12 of 1261 pairs, and re-adding it leaves the cohort ordering essentially unchanged (Spearman 0.9985, 49 of the Top-50 retained): FENTANYL + BUPRENORPHINE would move from its shipped rank 127 to 130; METHADONE + FLUOXETINE would move from its shipped rank 3 to 4; FENTANYL + LORAZEPAM would move from its shipped rank 1035 to 1036; FENTANYL + MIDAZOLAM would move from its shipped rank 256 to 117. The shipped selection therefore rests on prior pharmacology and cross-MIE evidence, not on co-reporting counts."
+  },
+  "A6_target_degree_confounding": {
+    "design": "OLS S_conv ~ log1p(n_targets_a) + log1p(n_targets_b) + log1p(n_targets_a):log1p(n_targets_b) over all 1261 pairs; the cohort is re-ranked on the residuals",
+    "n_pairs": 1261,
+    "r_squared": 0.5775,
+    "r_squared_adj": 0.5765,
+    "coefficients": [
+      {
+        "term": "intercept",
+        "beta": 0.9346,
+        "se": 1.0748,
+        "t": 0.87,
+        "p_value": 0.38470404341531234
+      },
+      {
+        "term": "log1p(n_targets_a)",
+        "beta": 0.2949,
+        "se": 0.7573,
+        "t": 0.389,
+        "p_value": 0.6969895516160988
+      },
+      {
+        "term": "log1p(n_targets_b)",
+        "beta": 4.3667,
+        "se": 0.4962,
+        "t": 8.8,
+        "p_value": 4.435016635379967e-18
+      },
+      {
+        "term": "log1p(n_targets_a):log1p(n_targets_b)",
+        "beta": 3.1912,
+        "se": 0.3527,
+        "t": 9.047,
+        "p_value": 5.430145553677455e-19
+      }
+    ],
+    "spearman_S_conv_vs_degree_product": 0.7342,
+    "spearman_residual_vs_degree_product": -0.0812,
+    "spearman_shipped_vs_degree_controlled_rank": 0.4829,
+    "spearman_shipped_vs_percentile_normalised": 0.9624,
+    "top50_overlap_degree_controlled_of_50": 30,
+    "top50_overlap_percentile_of_50": 29,
+    "n_pairs_with_a_zero_target_drug": 355,
+    "focus_ranks": {
+      "FENTANYL + BUPRENORPHINE": {
+        "shipped_rank": 127,
+        "degree_controlled_rank": 85,
+        "percentile_rank": 294,
+        "n_targets_a": 8,
+        "n_targets_b": 4,
+        "residual": 12.303
+      },
+      "METHADONE + FLUOXETINE": {
+        "shipped_rank": 3,
+        "degree_controlled_rank": 5,
+        "percentile_rank": 3,
+        "n_targets_a": 5,
+        "n_targets_b": 16,
+        "residual": 30.143
+      },
+      "FENTANYL + LORAZEPAM": {
+        "shipped_rank": 1035,
+        "degree_controlled_rank": 335,
+        "percentile_rank": 1095,
+        "n_targets_a": 8,
+        "n_targets_b": 0,
+        "residual": 3.015
+      },
+      "FENTANYL + MIDAZOLAM": {
+        "shipped_rank": 256,
+        "degree_controlled_rank": 433,
+        "percentile_rank": 128,
+        "n_targets_a": 8,
+        "n_targets_b": 6,
+        "residual": 1.593
+      }
+    },
+    "reading": "target degree is a real confounder: S_conv correlates with the raw degree product at Spearman 0.7342 and OLS explains 57.75% of variance. Re-ranking on residuals leaves METHADONE + FLUOXETINE at rank 5 and FENTANYL + MIDAZOLAM at rank 433 (whole-cohort Spearman 0.4829, 30/50 Top-50 retained); FENTANYL + LORAZEPAM moves from 1035 to 335. Percentile normalisation reproduces the shipped order at Spearman 0.9624."
+  },
+  "A7_ot_background_sensitivity": {
+    "design": "refit the one-sided Fisher enrichment with the pre-declared CNS/PK panel as the background universe instead of the 19,500 protein-coding genes",
+    "n_network_genes": 57,
+    "n_network_genes_from_predeclared_panel": 46,
+    "pct_network_genes_from_panel": 80.7,
+    "panel_size": 63,
+    "n_diseases": 10,
+    "n_significant_panel_background": 0,
+    "per_disease": [
+      {
+        "disease": "MDD",
+        "disease_class": "central (psychiatric)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 19,
+        "disease_genes_score_ge_cut": 317,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 19,
+        "disease_genes_in_panel": 29,
+        "odds_ratio_19500_background": 32.122,
+        "p_value_19500_background": 2.1717135929854688e-20,
+        "odds_ratio_panel_background": 0.493,
+        "p_value_panel_background": 0.9362001737150774,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Bipolar disorder",
+        "disease_class": "central (psychiatric)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 15,
+        "disease_genes_score_ge_cut": 168,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 15,
+        "disease_genes_in_panel": 23,
+        "odds_ratio_19500_background": 45.028,
+        "p_value_19500_background": 9.132769660420079e-19,
+        "odds_ratio_panel_background": 0.544,
+        "p_value_panel_background": 0.9107898074670397,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Pain",
+        "disease_class": "nociceptive (central + peripheral)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 16,
+        "disease_genes_score_ge_cut": 286,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 16,
+        "disease_genes_in_panel": 25,
+        "odds_ratio_19500_background": 27.712,
+        "p_value_19500_background": 1.0169430851938916e-16,
+        "odds_ratio_panel_background": 0.474,
+        "p_value_panel_background": 0.9441327402589635,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Schizophrenia",
+        "disease_class": "central (psychiatric)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 16,
+        "disease_genes_score_ge_cut": 350,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 16,
+        "disease_genes_in_panel": 21,
+        "odds_ratio_19500_background": 22.327,
+        "p_value_19500_background": 2.4501230042368685e-15,
+        "odds_ratio_panel_background": 1.28,
+        "p_value_panel_background": 0.46647540231649254,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Respiratory depression",
+        "disease_class": "central (brainstem depressant endpoint)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 3,
+        "disease_genes_score_ge_cut": 3,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 3,
+        "disease_genes_in_panel": 3,
+        "odds_ratio_19500_background": null,
+        "p_value_19500_background": 2.3680373905561214e-08,
+        "odds_ratio_panel_background": null,
+        "p_value_panel_background": 0.382261841807056,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Opioid use disorder",
+        "disease_class": "central (addiction)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 4,
+        "disease_genes_score_ge_cut": 13,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 4,
+        "disease_genes_in_panel": 4,
+        "odds_ratio_19500_background": 162.969,
+        "p_value_19500_background": 4.598459853650973e-08,
+        "odds_ratio_panel_background": null,
+        "p_value_panel_background": 0.2739543199617234,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Peripheral nervous system disorder",
+        "disease_class": "peripheral",
+        "n_network_genes": 57,
+        "overlap_19500_background": 11,
+        "disease_genes_score_ge_cut": 746,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 11,
+        "disease_genes_in_panel": 14,
+        "odds_ratio_19500_background": 6.087,
+        "p_value_19500_background": 8.821402548784314e-06,
+        "odds_ratio_panel_background": 1.467,
+        "p_value_panel_background": 0.43687281706233044,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "ADHD",
+        "disease_class": "central (psychiatric)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 7,
+        "disease_genes_score_ge_cut": 275,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 6,
+        "disease_genes_in_panel": 12,
+        "odds_ratio_19500_background": 10.017,
+        "p_value_19500_background": 1.4878435465544768e-05,
+        "odds_ratio_panel_background": 0.275,
+        "p_value_panel_background": 0.9883769686079049,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Neuropathic pain",
+        "disease_class": "nociceptive (peripheral)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 4,
+        "disease_genes_score_ge_cut": 54,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 4,
+        "disease_genes_in_panel": 6,
+        "odds_ratio_19500_background": 29.272,
+        "p_value_19500_background": 1.860486699768083e-05,
+        "odds_ratio_panel_background": 0.714,
+        "p_value_panel_background": 0.8074527384961844,
+        "significant_panel_background_0.05": false
+      },
+      {
+        "disease": "Substance use disorder",
+        "disease_class": "central (addiction)",
+        "n_network_genes": 57,
+        "overlap_19500_background": 2,
+        "disease_genes_score_ge_cut": 121,
+        "n_network_genes_in_panel": 46,
+        "overlap_panel_background": 1,
+        "disease_genes_in_panel": 2,
+        "odds_ratio_19500_background": 5.905,
+        "p_value_19500_background": 0.04884654588447478,
+        "odds_ratio_panel_background": 0.356,
+        "p_value_panel_background": 0.9303635432667691,
+        "significant_panel_background_0.05": false
+      }
+    ],
+    "reading": "46 of the 57 network genes (80.7%) are members of the pharmacologically pre-declared CNS/PK panel, so the 19,500-gene background makes the nervous-system overlap look far rarer than it is and every odds ratio is an over-estimate; against the panel background 0 of the 10 disease terms stays significant at 0.05, and the enrichment must be read as a consistency check on a deliberately CNS-weighted panel, not as a discovery"
+  },
+  "stage8_source": "experiment/08_leakage_degree_audit.py; A5/A6 read only data/processed/pair_convergence_scores.csv, A7 only the four already-collected tables behind the 64-gene network; no new external data",
+  "A8_twosides_cohort_benchmark": {
+    "meta": {
+      "source": "nSIDES / TWOSIDES (Tatonetti Lab, effect_nsides-2019-11-13), stored at data/processed/twosides_cohort_pairs_summary.csv",
+      "query_date": "2026-12-14",
+      "rows_scanned": 42920391,
+      "elapsed_seconds": 499.7,
+      "n_pool_drugs_in_twosides": 56,
+      "pool_drugs_absent_from_twosides": [
+        "BENZFETAMINE",
+        "ETHYLMORPHINE",
+        "ETORPHINE",
+        "LEVMETAMFETAMINE",
+        "LEVORPHANOL",
+        "MDMA",
+        "METAMFETAMINE RACEMATE",
+        "PHENAZEPAM"
+      ],
+      "n_pairs_both_drugs_in_twosides": 980,
+      "n_pairs_with_any_twosides_row": 780,
+      "primary_positive_definition": "At least one TWOSIDES condition with PRR >= 2.0 and co-exposed report count A >= 5 (identical to PRR >= 2.0 & A >= 5 & PRR_lo95 > 1.0 in this cohort)",
+      "delong_method": "Exact two-sided correlated ROC comparison (DeLong et al. 1988; Sun & Xu 2014 fast structural components)"
+    },
+    "benchmarks": {
+      "full_cohort_prr2_a5": {
+        "description": "All 1,261 pairs; positive = >=1 TWOSIDES condition with PRR >= 2.0 and A >= 5",
+        "n_pairs": 1261,
+        "n_positive": 706,
+        "prevalence": 0.5599,
+        "metrics": {
+          "S_conv": {
+            "auroc": 0.7017,
+            "auroc_ci95": [
+              0.6728,
+              0.7306
+            ],
+            "auprc": 0.7218,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 40,
+              "precision_at_k_shipped_order": 0.8,
+              "expected_hits_tie_averaged": 40.0,
+              "precision_at_k_tie_averaged": 0.8,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.429
+            }
+          },
+          "S_base": {
+            "auroc": 0.6504,
+            "auroc_ci95": [
+              0.6235,
+              0.6773
+            ],
+            "auprc": 0.6524,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 33,
+              "precision_at_k_shipped_order": 0.66,
+              "expected_hits_tie_averaged": 32.86,
+              "precision_at_k_tie_averaged": 0.6571,
+              "boundary_tie_group_size": 42,
+              "lift_at_k_tie_averaged": 1.174
+            }
+          },
+          "S_PK": {
+            "auroc": 0.5583,
+            "auroc_ci95": [
+              0.5356,
+              0.5811
+            ],
+            "auprc": 0.6038,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 40,
+              "precision_at_k_shipped_order": 0.8,
+              "expected_hits_tie_averaged": 39.16,
+              "precision_at_k_tie_averaged": 0.7831,
+              "boundary_tie_group_size": 32,
+              "lift_at_k_tie_averaged": 1.399
+            }
+          },
+          "S_indirect": {
+            "auroc": 0.6934,
+            "auroc_ci95": [
+              0.6642,
+              0.7226
+            ],
+            "auprc": 0.7131,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 39,
+              "precision_at_k_shipped_order": 0.78,
+              "expected_hits_tie_averaged": 39.0,
+              "precision_at_k_tie_averaged": 0.78,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.393
+            }
+          }
+        },
+        "delong_tests": {
+          "S_conv_vs_S_base": {
+            "auc_1": 0.7017,
+            "auc_2": 0.6504,
+            "delta_auc": 0.0513,
+            "se_diff": 0.0125,
+            "z": 4.1066,
+            "p_value": 4.015e-05
+          },
+          "S_PK_vs_S_base": {
+            "auc_1": 0.5583,
+            "auc_2": 0.6504,
+            "delta_auc": -0.0921,
+            "se_diff": 0.017,
+            "z": -5.4232,
+            "p_value": 5.855e-08
+          },
+          "S_conv_vs_S_PK": {
+            "auc_1": 0.7017,
+            "auc_2": 0.5583,
+            "delta_auc": 0.1434,
+            "se_diff": 0.0139,
+            "z": 10.2951,
+            "p_value": 7.417e-25
+          },
+          "S_indirect_vs_S_base": {
+            "auc_1": 0.6934,
+            "auc_2": 0.6504,
+            "delta_auc": 0.043,
+            "se_diff": 0.0136,
+            "z": 3.1559,
+            "p_value": 0.0016
+          }
+        }
+      },
+      "covered_subset_prr2_a5": {
+        "description": "980 pairs with both drugs present in TWOSIDES (56/64 drugs); positive = PRR >= 2.0 and A >= 5",
+        "n_pairs": 980,
+        "n_positive": 706,
+        "prevalence": 0.7204,
+        "metrics": {
+          "S_conv": {
+            "auroc": 0.7366,
+            "auroc_ci95": [
+              0.7033,
+              0.7698
+            ],
+            "auprc": 0.8769,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 50,
+              "precision_at_k_shipped_order": 1.0,
+              "expected_hits_tie_averaged": 50.0,
+              "precision_at_k_tie_averaged": 1.0,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.388
+            }
+          },
+          "S_base": {
+            "auroc": 0.6959,
+            "auroc_ci95": [
+              0.6672,
+              0.7246
+            ],
+            "auprc": 0.8252,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 47,
+              "precision_at_k_shipped_order": 0.94,
+              "expected_hits_tie_averaged": 46.27,
+              "precision_at_k_tie_averaged": 0.9255,
+              "boundary_tie_group_size": 62,
+              "lift_at_k_tie_averaged": 1.285
+            }
+          },
+          "S_PK": {
+            "auroc": 0.5688,
+            "auroc_ci95": [
+              0.5425,
+              0.5951
+            ],
+            "auprc": 0.7656,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 48,
+              "precision_at_k_shipped_order": 0.96,
+              "expected_hits_tie_averaged": 46.59,
+              "precision_at_k_tie_averaged": 0.9319,
+              "boundary_tie_group_size": 27,
+              "lift_at_k_tie_averaged": 1.294
+            }
+          },
+          "S_indirect": {
+            "auroc": 0.7311,
+            "auroc_ci95": [
+              0.6975,
+              0.7648
+            ],
+            "auprc": 0.8726,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 49,
+              "precision_at_k_shipped_order": 0.98,
+              "expected_hits_tie_averaged": 49.0,
+              "precision_at_k_tie_averaged": 0.98,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.36
+            }
+          }
+        },
+        "delong_tests": {
+          "S_conv_vs_S_base": {
+            "auc_1": 0.7366,
+            "auc_2": 0.6959,
+            "delta_auc": 0.0407,
+            "se_diff": 0.0161,
+            "z": 2.5316,
+            "p_value": 0.01136
+          },
+          "S_PK_vs_S_base": {
+            "auc_1": 0.5688,
+            "auc_2": 0.6959,
+            "delta_auc": -0.1271,
+            "se_diff": 0.0192,
+            "z": -6.6149,
+            "p_value": 3.718e-11
+          },
+          "S_conv_vs_S_PK": {
+            "auc_1": 0.7366,
+            "auc_2": 0.5688,
+            "delta_auc": 0.1678,
+            "se_diff": 0.0155,
+            "z": 10.7983,
+            "p_value": 3.508e-27
+          },
+          "S_indirect_vs_S_base": {
+            "auc_1": 0.7311,
+            "auc_2": 0.6959,
+            "delta_auc": 0.0352,
+            "se_diff": 0.0174,
+            "z": 2.0215,
+            "p_value": 0.04323
+          }
+        }
+      },
+      "full_cohort_prr5_a10": {
+        "description": "All 1,261 pairs; sensitivity high-stringency positive = PRR >= 5.0 and A >= 10",
+        "n_pairs": 1261,
+        "n_positive": 593,
+        "prevalence": 0.4703,
+        "metrics": {
+          "S_conv": {
+            "auroc": 0.7057,
+            "auroc_ci95": [
+              0.6771,
+              0.7343
+            ],
+            "auprc": 0.6497,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 38,
+              "precision_at_k_shipped_order": 0.76,
+              "expected_hits_tie_averaged": 38.0,
+              "precision_at_k_tie_averaged": 0.76,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.616
+            }
+          },
+          "S_base": {
+            "auroc": 0.643,
+            "auroc_ci95": [
+              0.6156,
+              0.6704
+            ],
+            "auprc": 0.5662,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 31,
+              "precision_at_k_shipped_order": 0.62,
+              "expected_hits_tie_averaged": 31.05,
+              "precision_at_k_tie_averaged": 0.621,
+              "boundary_tie_group_size": 42,
+              "lift_at_k_tie_averaged": 1.32
+            }
+          },
+          "S_PK": {
+            "auroc": 0.5613,
+            "auroc_ci95": [
+              0.5379,
+              0.5848
+            ],
+            "auprc": 0.5155,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 36,
+              "precision_at_k_shipped_order": 0.72,
+              "expected_hits_tie_averaged": 33.94,
+              "precision_at_k_tie_averaged": 0.6787,
+              "boundary_tie_group_size": 32,
+              "lift_at_k_tie_averaged": 1.443
+            }
+          },
+          "S_indirect": {
+            "auroc": 0.6976,
+            "auroc_ci95": [
+              0.6687,
+              0.7264
+            ],
+            "auprc": 0.641,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 37,
+              "precision_at_k_shipped_order": 0.74,
+              "expected_hits_tie_averaged": 37.0,
+              "precision_at_k_tie_averaged": 0.74,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.574
+            }
+          }
+        },
+        "delong_tests": {
+          "S_conv_vs_S_base": {
+            "auc_1": 0.7057,
+            "auc_2": 0.643,
+            "delta_auc": 0.0627,
+            "se_diff": 0.0127,
+            "z": 4.9527,
+            "p_value": 7.318e-07
+          },
+          "S_PK_vs_S_base": {
+            "auc_1": 0.5613,
+            "auc_2": 0.643,
+            "delta_auc": -0.0817,
+            "se_diff": 0.0173,
+            "z": -4.7305,
+            "p_value": 2.24e-06
+          },
+          "S_conv_vs_S_PK": {
+            "auc_1": 0.7057,
+            "auc_2": 0.5613,
+            "delta_auc": 0.1443,
+            "se_diff": 0.0137,
+            "z": 10.5069,
+            "p_value": 8.028e-26
+          },
+          "S_indirect_vs_S_base": {
+            "auc_1": 0.6976,
+            "auc_2": 0.643,
+            "delta_auc": 0.0546,
+            "se_diff": 0.0138,
+            "z": 3.9414,
+            "p_value": 8.101e-05
+          }
+        }
+      },
+      "full_cohort_target_endpoints_prr2_a5": {
+        "description": "All 1,261 pairs; CNS/cardiac/respiratory/serotonergic/QT/overdose endpoint with PRR >= 2.0 and A >= 5",
+        "n_pairs": 1261,
+        "n_positive": 553,
+        "prevalence": 0.4385,
+        "metrics": {
+          "S_conv": {
+            "auroc": 0.6908,
+            "auroc_ci95": [
+              0.6615,
+              0.72
+            ],
+            "auprc": 0.6177,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 39,
+              "precision_at_k_shipped_order": 0.78,
+              "expected_hits_tie_averaged": 39.0,
+              "precision_at_k_tie_averaged": 0.78,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.779
+            }
+          },
+          "S_base": {
+            "auroc": 0.6183,
+            "auroc_ci95": [
+              0.5902,
+              0.6464
+            ],
+            "auprc": 0.5129,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 27,
+              "precision_at_k_shipped_order": 0.54,
+              "expected_hits_tie_averaged": 26.81,
+              "precision_at_k_tie_averaged": 0.5362,
+              "boundary_tie_group_size": 42,
+              "lift_at_k_tie_averaged": 1.223
+            }
+          },
+          "S_PK": {
+            "auroc": 0.5796,
+            "auroc_ci95": [
+              0.5557,
+              0.6035
+            ],
+            "auprc": 0.4998,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 37,
+              "precision_at_k_shipped_order": 0.74,
+              "expected_hits_tie_averaged": 34.53,
+              "precision_at_k_tie_averaged": 0.6906,
+              "boundary_tie_group_size": 32,
+              "lift_at_k_tie_averaged": 1.575
+            }
+          },
+          "S_indirect": {
+            "auroc": 0.6866,
+            "auroc_ci95": [
+              0.6571,
+              0.716
+            ],
+            "auprc": 0.6132,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 38,
+              "precision_at_k_shipped_order": 0.76,
+              "expected_hits_tie_averaged": 38.0,
+              "precision_at_k_tie_averaged": 0.76,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.733
+            }
+          }
+        },
+        "delong_tests": {
+          "S_conv_vs_S_base": {
+            "auc_1": 0.6908,
+            "auc_2": 0.6183,
+            "delta_auc": 0.0724,
+            "se_diff": 0.0129,
+            "z": 5.6348,
+            "p_value": 1.753e-08
+          },
+          "S_PK_vs_S_base": {
+            "auc_1": 0.5796,
+            "auc_2": 0.6183,
+            "delta_auc": -0.0387,
+            "se_diff": 0.0176,
+            "z": -2.2046,
+            "p_value": 0.02748
+          },
+          "S_conv_vs_S_PK": {
+            "auc_1": 0.6908,
+            "auc_2": 0.5796,
+            "delta_auc": 0.1112,
+            "se_diff": 0.014,
+            "z": 7.9491,
+            "p_value": 1.879e-15
+          },
+          "S_indirect_vs_S_base": {
+            "auc_1": 0.6866,
+            "auc_2": 0.6183,
+            "delta_auc": 0.0682,
+            "se_diff": 0.014,
+            "z": 4.8717,
+            "p_value": 1.106e-06
+          }
+        }
+      },
+      "covered_subset_target_endpoints_prr2_a5": {
+        "description": "980 covered pairs; CNS/cardiac/respiratory/serotonergic/QT/overdose endpoint with PRR >= 2.0 and A >= 5",
+        "n_pairs": 980,
+        "n_positive": 553,
+        "prevalence": 0.5643,
+        "metrics": {
+          "S_conv": {
+            "auroc": 0.6954,
+            "auroc_ci95": [
+              0.6627,
+              0.7281
+            ],
+            "auprc": 0.7523,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 48,
+              "precision_at_k_shipped_order": 0.96,
+              "expected_hits_tie_averaged": 48.0,
+              "precision_at_k_tie_averaged": 0.96,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.701
+            }
+          },
+          "S_base": {
+            "auroc": 0.6262,
+            "auroc_ci95": [
+              0.5949,
+              0.6575
+            ],
+            "auprc": 0.6488,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 40,
+              "precision_at_k_shipped_order": 0.8,
+              "expected_hits_tie_averaged": 37.39,
+              "precision_at_k_tie_averaged": 0.7477,
+              "boundary_tie_group_size": 62,
+              "lift_at_k_tie_averaged": 1.325
+            }
+          },
+          "S_PK": {
+            "auroc": 0.5877,
+            "auroc_ci95": [
+              0.562,
+              0.6134
+            ],
+            "auprc": 0.6324,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 41,
+              "precision_at_k_shipped_order": 0.82,
+              "expected_hits_tie_averaged": 40.78,
+              "precision_at_k_tie_averaged": 0.8156,
+              "boundary_tie_group_size": 27,
+              "lift_at_k_tie_averaged": 1.445
+            }
+          },
+          "S_indirect": {
+            "auroc": 0.6949,
+            "auroc_ci95": [
+              0.6622,
+              0.7276
+            ],
+            "auprc": 0.7522,
+            "precision_at_50": {
+              "k": 50,
+              "hits_shipped_order": 47,
+              "precision_at_k_shipped_order": 0.94,
+              "expected_hits_tie_averaged": 47.0,
+              "precision_at_k_tie_averaged": 0.94,
+              "boundary_tie_group_size": 1,
+              "lift_at_k_tie_averaged": 1.666
+            }
+          }
+        },
+        "delong_tests": {
+          "S_conv_vs_S_base": {
+            "auc_1": 0.6954,
+            "auc_2": 0.6262,
+            "delta_auc": 0.0692,
+            "se_diff": 0.0149,
+            "z": 4.6585,
+            "p_value": 3.185e-06
+          },
+          "S_PK_vs_S_base": {
+            "auc_1": 0.5877,
+            "auc_2": 0.6262,
+            "delta_auc": -0.0385,
+            "se_diff": 0.0195,
+            "z": -1.9724,
+            "p_value": 0.04856
+          },
+          "S_conv_vs_S_PK": {
+            "auc_1": 0.6954,
+            "auc_2": 0.5877,
+            "delta_auc": 0.1077,
+            "se_diff": 0.0154,
+            "z": 7.0053,
+            "p_value": 2.464e-12
+          },
+          "S_indirect_vs_S_base": {
+            "auc_1": 0.6949,
+            "auc_2": 0.6262,
+            "delta_auc": 0.0687,
+            "se_diff": 0.0162,
+            "z": 4.2339,
+            "p_value": 2.297e-05
+          }
+        }
+      }
+    }
+  },
+  "A9_cpic_alfa_population_frequencies": {
+    "meta": {
+      "query_date": "2026-12-14",
+      "sources": {
+        "CYP2B6_CYP2D6_CYP2C19": "CPIC official API (https://api.cpicpgx.org/v1/allele & /v1/diplotype; PharmGKB/ClinPGx-curated multi-study biogeographical allele frequency tables, Hardy-Weinberg equilibrium diplotype-to-phenotype derivation)",
+        "UGT2B15": "NCBI dbSNP ALFA (PRJNA507278) via NCBI Variation API (https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/1902023/frequency); rs1902023 GRCh38 ref=A (coding c.253T, p.Tyr85 = UGT2B15*2) vs alt=C (coding c.253G, p.Asp85 = UGT2B15*1)"
+      },
+      "populations_reported": [
+        "East Asian",
+        "European",
+        "Sub-Saharan African",
+        "African American/Afro-Caribbean"
+      ],
+      "note": "CPIC distinguishes Sub-Saharan African and African American/Afro-Caribbean; both are reported. NCBI ALFA reports East Asian (SAMN10492697), European (SAMN10492695), and African (SAMN10492703)."
+    },
+    "genes": {
+      "CYP2B6": {
+        "key_allele_frequencies": {
+          "*1": {
+            "clinical_function": "Normal function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.64,
+              "European": 0.4907,
+              "Sub-Saharan African": 0.3147,
+              "African American/Afro-Caribbean": 0.4135
+            }
+          },
+          "*4": {
+            "clinical_function": "Increased function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.0842,
+              "European": 0.0409,
+              "Sub-Saharan African": 0.0,
+              "African American/Afro-Caribbean": 0.0103
+            }
+          },
+          "*6": {
+            "clinical_function": "Decreased function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.1745,
+              "European": 0.233,
+              "Sub-Saharan African": 0.3749,
+              "African American/Afro-Caribbean": 0.317
+            }
+          },
+          "*9": {
+            "clinical_function": "Decreased function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.0344,
+              "European": 0.0147,
+              "Sub-Saharan African": null,
+              "African American/Afro-Caribbean": 0.0465
+            }
+          },
+          "*18": {
+            "clinical_function": "No function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.0,
+              "European": 0.0,
+              "Sub-Saharan African": 0.0577,
+              "African American/Afro-Caribbean": 0.033
+            }
+          }
+        },
+        "phenotype_frequencies_hwe": {
+          "East Asian": {
+            "Indeterminate": 0.02,
+            "Intermediate Metabolizer": 0.3263,
+            "Normal Metabolizer": 0.4856,
+            "Poor Metabolizer": 0.0436,
+            "Rapid Metabolizer": 0.1173,
+            "Ultrarapid Metabolizer": 0.0071,
+            "PM_total": 0.0436,
+            "IM_total": 0.3263,
+            "PM_plus_IM": 0.3699,
+            "star6_star6_hwe": 0.0304
+          },
+          "European": {
+            "Indeterminate": 0.0615,
+            "Intermediate Metabolizer": 0.3795,
+            "Normal Metabolizer": 0.4295,
+            "Poor Metabolizer": 0.0743,
+            "Rapid Metabolizer": 0.0536,
+            "Ultrarapid Metabolizer": 0.0017,
+            "PM_total": 0.0743,
+            "IM_total": 0.3795,
+            "PM_plus_IM": 0.4538,
+            "star6_star6_hwe": 0.0543
+          },
+          "Sub-Saharan African": {
+            "Indeterminate": 0.2521,
+            "Intermediate Metabolizer": 0.3681,
+            "Normal Metabolizer": 0.1431,
+            "Poor Metabolizer": 0.2367,
+            "PM_total": 0.2367,
+            "IM_total": 0.3681,
+            "PM_plus_IM": 0.6048,
+            "star6_star6_hwe": 0.1405
+          },
+          "African American/Afro-Caribbean": {
+            "Indeterminate": 0.0312,
+            "Intermediate Metabolizer": 0.4661,
+            "Normal Metabolizer": 0.3336,
+            "Poor Metabolizer": 0.1571,
+            "Rapid Metabolizer": 0.0119,
+            "Ultrarapid Metabolizer": 0.0001,
+            "PM_total": 0.1571,
+            "IM_total": 0.4661,
+            "PM_plus_IM": 0.6232,
+            "star6_star6_hwe": 0.1005
+          }
+        }
+      },
+      "CYP2D6": {
+        "key_allele_frequencies": {
+          "*1": {
+            "clinical_function": "Normal function",
+            "activity_value": "1.0",
+            "frequencies": {
+              "East Asian": 0.2535,
+              "European": 0.285,
+              "Sub-Saharan African": 0.1568,
+              "African American/Afro-Caribbean": 0.2112
+            }
+          },
+          "*2": {
+            "clinical_function": "Normal function",
+            "activity_value": "1.0",
+            "frequencies": {
+              "East Asian": 0.1192,
+              "European": 0.1854,
+              "Sub-Saharan African": 0.1739,
+              "African American/Afro-Caribbean": 0.1547
+            }
+          },
+          "*4": {
+            "clinical_function": "No function",
+            "activity_value": "0.0",
+            "frequencies": {
+              "East Asian": 0.0053,
+              "European": 0.1848,
+              "Sub-Saharan African": 0.0287,
+              "African American/Afro-Caribbean": 0.0481
+            }
+          },
+          "*5": {
+            "clinical_function": "No function",
+            "activity_value": "0.0",
+            "frequencies": {
+              "East Asian": 0.0482,
+              "European": 0.0295,
+              "Sub-Saharan African": 0.0622,
+              "African American/Afro-Caribbean": 0.0542
+            }
+          },
+          "*10": {
+            "clinical_function": "Decreased function",
+            "activity_value": "0.25",
+            "frequencies": {
+              "East Asian": 0.4284,
+              "European": 0.0157,
+              "Sub-Saharan African": 0.0486,
+              "African American/Afro-Caribbean": 0.0382
+            }
+          },
+          "*17": {
+            "clinical_function": "Decreased function",
+            "activity_value": "0.5",
+            "frequencies": {
+              "East Asian": 0.0001,
+              "European": 0.0039,
+              "Sub-Saharan African": 0.1936,
+              "African American/Afro-Caribbean": 0.1688
+            }
+          },
+          "*29": {
+            "clinical_function": "Decreased function",
+            "activity_value": "0.5",
+            "frequencies": {
+              "East Asian": 0.0001,
+              "European": 0.001,
+              "Sub-Saharan African": 0.1083,
+              "African American/Afro-Caribbean": 0.0874
+            }
+          },
+          "*41": {
+            "clinical_function": "Decreased function",
+            "activity_value": "0.25",
+            "frequencies": {
+              "East Asian": 0.0232,
+              "European": 0.0924,
+              "Sub-Saharan African": 0.0449,
+              "African American/Afro-Caribbean": 0.0371
+            }
+          }
+        },
+        "phenotype_frequencies_hwe": {
+          "East Asian": {
+            "Indeterminate": 0.0687,
+            "Intermediate Metabolizer": 0.3847,
+            "Normal Metabolizer": 0.5318,
+            "Poor Metabolizer": 0.0081,
+            "Ultrarapid Metabolizer": 0.0066,
+            "PM_total": 0.0081,
+            "IM_total": 0.3847,
+            "PM_plus_IM": 0.3929
+          },
+          "European": {
+            "Indeterminate": 0.0406,
+            "Intermediate Metabolizer": 0.3825,
+            "Normal Metabolizer": 0.4919,
+            "Poor Metabolizer": 0.065,
+            "Ultrarapid Metabolizer": 0.02,
+            "PM_total": 0.065,
+            "IM_total": 0.3825,
+            "PM_plus_IM": 0.4476
+          },
+          "Sub-Saharan African": {
+            "Indeterminate": 0.0996,
+            "Intermediate Metabolizer": 0.381,
+            "Normal Metabolizer": 0.4635,
+            "Poor Metabolizer": 0.0204,
+            "Ultrarapid Metabolizer": 0.0354,
+            "PM_total": 0.0204,
+            "IM_total": 0.381,
+            "PM_plus_IM": 0.4014
+          },
+          "African American/Afro-Caribbean": {
+            "Indeterminate": 0.0389,
+            "Intermediate Metabolizer": 0.3589,
+            "Normal Metabolizer": 0.5379,
+            "Poor Metabolizer": 0.0235,
+            "Ultrarapid Metabolizer": 0.0408,
+            "PM_total": 0.0235,
+            "IM_total": 0.3589,
+            "PM_plus_IM": 0.3824
+          }
+        }
+      },
+      "CYP2C19": {
+        "key_allele_frequencies": {
+          "*1": {
+            "clinical_function": "Normal function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.5955,
+              "European": 0.6251,
+              "Sub-Saharan African": 0.5515,
+              "African American/Afro-Caribbean": 0.5468
+            }
+          },
+          "*2": {
+            "clinical_function": "No function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.2835,
+              "European": 0.1469,
+              "Sub-Saharan African": 0.1568,
+              "African American/Afro-Caribbean": 0.1815
+            }
+          },
+          "*3": {
+            "clinical_function": "No function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.0725,
+              "European": 0.0016,
+              "Sub-Saharan African": 0.0027,
+              "African American/Afro-Caribbean": 0.0028
+            }
+          },
+          "*17": {
+            "clinical_function": "Increased function",
+            "activity_value": null,
+            "frequencies": {
+              "East Asian": 0.0205,
+              "European": 0.2154,
+              "Sub-Saharan African": 0.1733,
+              "African American/Afro-Caribbean": 0.2072
+            }
+          }
+        },
+        "phenotype_frequencies_hwe": {
+          "East Asian": {
+            "Indeterminate": 0.0034,
+            "Intermediate Metabolizer": 0.4593,
+            "Likely Intermediate Metabolizer": 0.0008,
+            "Likely Poor Metabolizer": 0.0004,
+            "Normal Metabolizer": 0.3806,
+            "Poor Metabolizer": 0.1298,
+            "Rapid Metabolizer": 0.0253,
+            "Ultrarapid Metabolizer": 0.0004,
+            "PM_total": 0.1302,
+            "IM_total": 0.4601,
+            "PM_plus_IM": 0.5903
+          },
+          "European": {
+            "Intermediate Metabolizer": 0.2611,
+            "Likely Intermediate Metabolizer": 0.0011,
+            "Likely Poor Metabolizer": 0.0002,
+            "Normal Metabolizer": 0.3961,
+            "Poor Metabolizer": 0.0239,
+            "Rapid Metabolizer": 0.2712,
+            "Ultrarapid Metabolizer": 0.0464,
+            "PM_total": 0.0241,
+            "IM_total": 0.2622,
+            "PM_plus_IM": 0.2863
+          },
+          "Sub-Saharan African": {
+            "Intermediate Metabolizer": 0.2995,
+            "Likely Intermediate Metabolizer": 0.0429,
+            "Likely Poor Metabolizer": 0.0103,
+            "Normal Metabolizer": 0.3698,
+            "Poor Metabolizer": 0.0367,
+            "Rapid Metabolizer": 0.2108,
+            "Ultrarapid Metabolizer": 0.03,
+            "PM_total": 0.047,
+            "IM_total": 0.3423,
+            "PM_plus_IM": 0.3894
+          },
+          "African American/Afro-Caribbean": {
+            "Indeterminate": 0.0022,
+            "Intermediate Metabolizer": 0.314,
+            "Likely Intermediate Metabolizer": 0.0278,
+            "Likely Poor Metabolizer": 0.0071,
+            "Normal Metabolizer": 0.3281,
+            "Poor Metabolizer": 0.0405,
+            "Rapid Metabolizer": 0.2374,
+            "Ultrarapid Metabolizer": 0.0429,
+            "PM_total": 0.0476,
+            "IM_total": 0.3418,
+            "PM_plus_IM": 0.3894
+          }
+        }
+      },
+      "UGT2B15": {
+        "rsid": "rs1902023",
+        "hgvs_coding": "NM_001076.4:c.253T>G (p.Tyr85Asp); GRCh38 ref A = *2 (Tyr85, reduced lorazepam clearance), alt C = *1 (Asp85)",
+        "populations": {
+          "East Asian": {
+            "biosample": "SAMN10492697",
+            "n_alleles": 5592,
+            "star2_allele_freq": 0.4676,
+            "star1_allele_freq": 0.5324,
+            "star2_star2_homozygote_hwe": 0.2187,
+            "star1_star2_heterozygote_hwe": 0.4979
+          },
+          "European": {
+            "biosample": "SAMN10492695",
+            "n_alleles": 249264,
+            "star2_allele_freq": 0.5253,
+            "star1_allele_freq": 0.4747,
+            "star2_star2_homozygote_hwe": 0.2759,
+            "star1_star2_heterozygote_hwe": 0.4987
+          },
+          "African": {
+            "biosample": "SAMN10492703",
+            "n_alleles": 39366,
+            "star2_allele_freq": 0.416,
+            "star1_allele_freq": 0.584,
+            "star2_star2_homozygote_hwe": 0.173,
+            "star1_star2_heterozygote_hwe": 0.4859
+          },
+          "African American": {
+            "biosample": "SAMN10492698",
+            "n_alleles": 37888,
+            "star2_allele_freq": 0.4156,
+            "star1_allele_freq": 0.5844,
+            "star2_star2_homozygote_hwe": 0.1728,
+            "star1_star2_heterozygote_hwe": 0.4858
+          },
+          "Total": {
+            "biosample": "SAMN10492705",
+            "n_alleles": 327010,
+            "star2_allele_freq": 0.5077,
+            "star1_allele_freq": 0.4923,
+            "star2_star2_homozygote_hwe": 0.2577,
+            "star1_star2_heterozygote_hwe": 0.4999
+          }
+        }
+      }
+    }
+  },
+  "A10_faers_qt_methadone_fluoxetine": {
+    "meta": {
+      "pair": "METHADONE + FLUOXETINE",
+      "query_date": "2026-12-14",
+      "openfda_universes": {
+        "all reports": "Unrestricted openFDA FAERS (_exists_:patient)",
+        "class-restricted": "Table 5a universe: patient.drug.openfda.pharm_class_epc:\"Serotonin Reuptake Inhibitor\" (rash neg-control passes Omega025 = -2.577)",
+        "class-restricted (Opioid Agonist)": "Sensitivity opioid-class universe: patient.drug.openfda.pharm_class_epc:\"Opioid Agonist\" (rash neg-control passes Omega025 = -1.721)"
+      },
+      "twosides_source": "data/processed/twosides_core_pairs_all_conditions.csv (effect_nsides-2019-11-13)",
+      "endpoints_queried": [
+        "electrocardiogram qt prolonged",
+        "torsade de pointes",
+        "long qt syndrome"
+      ]
+    },
+    "openfda_faers_rows": [
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "electrocardiogram qt prolonged",
+        "universe": "all reports",
+        "n11_tot": 1336,
+        "n111": 60,
+        "expected_E111": 36.89,
+        "n10_tot": 45159,
+        "n101": 875,
+        "n01_tot": 132284,
+        "n011": 1343,
+        "n00_tot": 20875380,
+        "n001": 33718,
+        "n_reports_total": 21054159,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 27.5,
+        "ROR_lo95": 21.223,
+        "ROR_hi95": 35.635,
+        "f11": 0.04491018,
+        "f10": 0.01937598,
+        "f01": 0.0101524,
+        "f00": 0.0016152,
+        "g11": 0.02761339,
+        "omega": 0.694,
+        "omega_025": 0.266,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "electrocardiogram qt prolonged",
+        "universe": "class-restricted",
+        "n11_tot": 61,
+        "n111": 2,
+        "expected_E111": 2.71,
+        "n10_tot": 945,
+        "n101": 42,
+        "n01_tot": 6902,
+        "n011": 48,
+        "n00_tot": 81812,
+        "n001": 1254,
+        "n_reports_total": 89720,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 2.227,
+        "ROR_lo95": 0.544,
+        "ROR_hi95": 9.126,
+        "f11": 0.03278689,
+        "f10": 0.04444444,
+        "f01": 0.00695451,
+        "f00": 0.01532782,
+        "g11": 0.04444444,
+        "omega": -0.361,
+        "omega_025": -2.954,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "electrocardiogram qt prolonged",
+        "universe": "class-restricted (Opioid Agonist)",
+        "n11_tot": 228,
+        "n111": 18,
+        "expected_E111": 3.73,
+        "n10_tot": 10219,
+        "n101": 108,
+        "n01_tot": 6573,
+        "n011": 55,
+        "n00_tot": 341978,
+        "n001": 851,
+        "n_reports_total": 358998,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 30.241,
+        "ROR_lo95": 18.614,
+        "ROR_hi95": 49.132,
+        "f11": 0.07894737,
+        "f10": 0.01056855,
+        "f01": 0.00836756,
+        "f00": 0.00248846,
+        "g11": 0.01635307,
+        "omega": 2.129,
+        "omega_025": 1.337,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "torsade de pointes",
+        "universe": "all reports",
+        "n11_tot": 1336,
+        "n111": 59,
+        "expected_E111": 14.72,
+        "n10_tot": 45159,
+        "n101": 402,
+        "n01_tot": 132284,
+        "n011": 330,
+        "n00_tot": 20875380,
+        "n001": 7060,
+        "n_reports_total": 21054159,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 124.785,
+        "ROR_lo95": 96.029,
+        "ROR_hi95": 162.152,
+        "f11": 0.04416168,
+        "f10": 0.00890188,
+        "f01": 0.00249463,
+        "f00": 0.0003382,
+        "g11": 0.01102157,
+        "omega": 1.966,
+        "omega_025": 1.534,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "torsade de pointes",
+        "universe": "class-restricted",
+        "n11_tot": 61,
+        "n111": 0,
+        "expected_E111": 1.1,
+        "n10_tot": 945,
+        "n101": 17,
+        "n01_tot": 6902,
+        "n011": 14,
+        "n00_tot": 81812,
+        "n001": 259,
+        "n_reports_total": 89720,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": false,
+        "ROR": null,
+        "ROR_lo95": null,
+        "ROR_hi95": null,
+        "f11": 0.0,
+        "f10": 0.01798942,
+        "f01": 0.0020284,
+        "f00": 0.00316579,
+        "g11": 0.01798942,
+        "omega": -1.676,
+        "omega_025": -11.999,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "torsade de pointes",
+        "universe": "class-restricted (Opioid Agonist)",
+        "n11_tot": 228,
+        "n111": 4,
+        "expected_E111": 1.37,
+        "n10_tot": 10219,
+        "n101": 40,
+        "n01_tot": 6573,
+        "n011": 18,
+        "n00_tot": 341978,
+        "n001": 220,
+        "n_reports_total": 358998,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 23.027,
+        "ROR_lo95": 8.508,
+        "ROR_hi95": 62.325,
+        "f11": 0.01754386,
+        "f10": 0.00391428,
+        "f01": 0.00273848,
+        "f00": 0.00064332,
+        "g11": 0.00599576,
+        "omega": 1.269,
+        "omega_025": -0.496,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "long qt syndrome",
+        "universe": "all reports",
+        "n11_tot": 1336,
+        "n111": 5,
+        "expected_E111": 2.17,
+        "n10_tot": 45159,
+        "n101": 48,
+        "n01_tot": 132284,
+        "n011": 89,
+        "n00_tot": 20875380,
+        "n001": 2348,
+        "n_reports_total": 21054159,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 31.822,
+        "ROR_lo95": 13.212,
+        "ROR_hi95": 76.647,
+        "f11": 0.00374251,
+        "f10": 0.00106291,
+        "f01": 0.00067279,
+        "f00": 0.00011248,
+        "g11": 0.00162216,
+        "omega": 1.044,
+        "omega_025": -0.518,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "long qt syndrome",
+        "universe": "class-restricted",
+        "n11_tot": 61,
+        "n111": 1,
+        "expected_E111": 0.07,
+        "n10_tot": 945,
+        "n101": 0,
+        "n01_tot": 6902,
+        "n011": 1,
+        "n00_tot": 81812,
+        "n001": 99,
+        "n_reports_total": 89720,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": true,
+        "ROR": 14.926,
+        "ROR_lo95": 2.049,
+        "ROR_hi95": 108.756,
+        "f11": 0.01639344,
+        "f10": 0.0,
+        "f01": 0.00014489,
+        "f00": 0.00121009,
+        "g11": 0.00121009,
+        "omega": 1.386,
+        "omega_025": -2.397,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "long qt syndrome",
+        "universe": "class-restricted (Opioid Agonist)",
+        "n11_tot": 228,
+        "n111": 0,
+        "expected_E111": 0.07,
+        "n10_tot": 10219,
+        "n101": 3,
+        "n01_tot": 6573,
+        "n011": 0,
+        "n00_tot": 341978,
+        "n001": 65,
+        "n_reports_total": 358998,
+        "cell_partition_delta": 0,
+        "cell_event_partition_delta": 0,
+        "estimable": false,
+        "ROR": null,
+        "ROR_lo95": null,
+        "ROR_hi95": null,
+        "f11": 0.0,
+        "f10": 0.00029357,
+        "f01": 0.0,
+        "f00": 0.00019007,
+        "g11": 0.00029357,
+        "omega": -0.181,
+        "omega_025": -10.505,
+        "omega_estimable": true,
+        "omega_invariants_ok": true
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "adverse_event": "rash",
+        "universe": "class-restricted (Opioid Agonist)",
+        "is_negative_control": true,
+        "n11_tot": 228,
+        "n111": 8,
+        "expected_E111": 11.59,
+        "n10_tot": 10219,
+        "n101": 103,
+        "n01_tot": 6573,
+        "n011": 196,
+        "n00_tot": 341978,
+        "n001": 17389,
+        "n_reports_total": 358998,
+        "cell_partition_delta": 0,
+        "estimable": true,
+        "ROR": 0.701,
+        "ROR_lo95": 0.346,
+        "ROR_hi95": 1.42,
+        "f11": 0.03508772,
+        "f10": 0.01007926,
+        "f01": 0.02981896,
+        "f00": 0.0508483,
+        "g11": 0.0508483,
+        "omega": -0.509,
+        "omega_025": -1.721,
+        "omega_estimable": true,
+        "omega_invariants_ok": true,
+        "neg_control_passes_omega025_le0": true
+      }
+    ],
+    "twosides_qt_rows": [
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "meddra_term": "Electrocardiogram QT prolonged",
+        "A": 20,
+        "B": 555,
+        "C": 10,
+        "D": 5740,
+        "PRR": 20.0,
+        "PRR_error": 0.385,
+        "PRR_ci95_approx": [
+          9.407,
+          42.52
+        ],
+        "mean_reporting_frequency": 0.034783
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "meddra_term": "Torsade de pointes",
+        "A": 10,
+        "B": 565,
+        "C": 1,
+        "D": 5749,
+        "PRR": 100.0,
+        "PRR_error": 1.048,
+        "PRR_ci95_approx": [
+          12.824,
+          779.813
+        ],
+        "mean_reporting_frequency": 0.017391
+      },
+      {
+        "pair": "METHADONE + FLUOXETINE",
+        "meddra_term": "Long QT syndrome",
+        "A": 1,
+        "B": 574,
+        "C": 4,
+        "D": 5746,
+        "PRR": 2.5,
+        "PRR_error": 1.117,
+        "PRR_ci95_approx": [
+          0.28,
+          22.331
+        ],
+        "mean_reporting_frequency": 0.001739
+      }
+    ]
+  }
+}

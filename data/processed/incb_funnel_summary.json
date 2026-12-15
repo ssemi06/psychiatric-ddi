@@ -1,0 +1,35 @@
+{
+  "source_csv": "experiment/incb_full_funnel_audit.csv",
+  "cutoff_rule": "Option 2 (openfda.generic_name): PubChem single CID (excluding mixtures, statistical codes and structural ambiguities) AND mechanistic DB (ChEMBL human <10 uM OR PubChem BioAssay human Active OR BindingDB >= 1) AND clinical DB (DailyMed v2 OR ClinPGx OR openFDA FAERS generic_name >= 1)",
+  "n_incb_unique_total": 354,
+  "n_incb_unique_yellow": 178,
+  "n_incb_unique_green": 176,
+  "n_excluded_stage0": 35,
+  "n_excluded_breakdown": {
+    "statistical_reporting_codes": 28,
+    "plant_and_process_mixtures": 5,
+    "structural_ambiguity": 2
+  },
+  "n_pubchem_single_cid_total": 319,
+  "n_pubchem_single_cid_yellow": 145,
+  "n_pubchem_single_cid_green": 174,
+  "n_mech_only_pass": 152,
+  "n_clin_only_pass": 58,
+  "n_incb_survived_total": 50,
+  "n_incb_survived_yellow": 17,
+  "n_incb_survived_green": 33,
+  "n_psychiatric_comeds": 14,
+  "n_total_pool": 64,
+  "n_pairs_yellow_x_green": 561,
+  "n_pairs_incb_x_psych": 700,
+  "n_candidate_pairs": 1261,
+  "query_date": "2026-12-14",
+  "core5_present": [
+    "METHADONE",
+    "FENTANYL",
+    "MIDAZOLAM",
+    "LORAZEPAM",
+    "MDMA"
+  ],
+  "core5_count": 5
+}

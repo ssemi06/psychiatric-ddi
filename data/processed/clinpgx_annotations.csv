@@ -1,0 +1,1008 @@
+﻿clinical_annotation_id,gene_symbol,queried_gene,variant_or_allele,alleles,n_allele_rows,evidence_level,phenotype_category,related_chemicals,related_diseases,source_host,query_date
+PA166135161,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10",*1;*3;*4;*5;*6;*10,6,2A,,tramadol,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135389,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10",*1;*10,2,4,,propranolol,,https://api.clinpgx.org/v1,2026-12-14
+PA166170554,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*87;*88;*89;*90;*91;*93;*94;*95;*97;*98,11,3,,amitriptyline,,https://api.clinpgx.org/v1,2026-12-14
+PA166135170,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,Selective serotonin reuptake inhibitors,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166211222,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*6",*1;*1xN;*2;*2xN;*3;*4;*6,7,3,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166211201,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*6",*1;*1xN;*3;*4;*6,5,3,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166211221,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*6",*1;*1xN;*2xN;*3;*4;*6,6,3,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166229061,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10",*1;*10,2,3,,propafenone,Cardiac rhythm disease,https://api.clinpgx.org/v1,2026-12-14
+PA166170559,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*87, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*95, CYP2D6*98",*1;*87;*90;*91;*93;*95;*98,7,3,,tamoxifen,,https://api.clinpgx.org/v1,2026-12-14
+PA166170548,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*87;*88;*89;*90;*91;*93;*94;*95;*97;*98,11,3,,atomoxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166170562,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*10, CYP2D6*87, CYP2D6*89, CYP2D6*90, CYP2D6*93, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*2;*10;*87;*89;*90;*93;*95;*97;*98,10,4,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166153027,CYP2D6,CYP2D6,rs777560972,AA;AG;GG,3,3,,bufuralol;dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166153031,CYP2D6,CYP2D6,rs750996195,CC;CT;TT,3,3,,bufuralol;dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166153032,CYP2D6,CYP2D6,rs745746329,CC;CT;TT,3,3,,bufuralol;dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166134025,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1/*1;*1/*1xN;*1/*3;*1/*4;*1/*5;*1/*6;*4/*1xN;*4/*4;*4/*5;*6/*1xN,10,3,,donepezil,Alzheimer Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166153525,CYP2D6,CYP2D6,CYP2D6*1,*1/*1xN,1,4,,dolasetron;granisetron,Postoperative Nausea and Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166136039,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*7, CYP2D6*8, CYP2D6*10, CYP2D6*11, CYP2D6*12, CYP2D6*18, CYP2D6*41, CYP2D6*59, CYP2D6*62",*1/*1;*2xN/*2;*3/*4;*4/*4;*4/*5;*4/*6;*4/*10;*4/*11;*4/*12;*4/*59;*5/*7;*5/*8;*5/*10;*5/*18;*10/*10;*35xN/*1;*41/*62,17,3,,sparteine,,https://api.clinpgx.org/v1,2026-12-14
+PA166228881,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*6",*1;*2;*2xN;*3;*4;*6,6,4,,oxycodone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166226241,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*17, CYP2D6*40",*1;*4;*5;*6;*17;*40,6,1A,,codeine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166211481,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*17",*1;*3;*4;*5;*6;*10;*17,7,1A,,tramadol,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166207341,CYP2D6,CYP2D6,"CYP2D6*5, CYP2D6*17",*5;*17,2,1A,,hydrocodone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166170549,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*10;*87;*88;*89;*90;*91;*93;*94;*95;*97;*98,12,3,,dapoxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135353,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*5, CYP2D6*10",*1/*1;*1/*10;*5/*5;*5/*10;*10/*10,5,3,,lovastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135400,CYP2D6,CYP2D6,rs1080985,CC;CG;GG,3,3,,debrisoquine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135160,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*7",*1;*1xN;*2;*2xN;*3;*4;*5;*6;*7,9,2A,,oxycodone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166134892,CYP2D6,CYP2D6,rs5030655,AA;DEL/A;DEL/DEL,3,3,,antipsychotics,,https://api.clinpgx.org/v1,2026-12-14
+PA166153100,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5",*1/*1;*1/*4;*1/*5;*4/*4,4,3,,tolperisone,,https://api.clinpgx.org/v1,2026-12-14
+PA166153037,CYP2D6,CYP2D6,rs371793722,AA;AG;GG,3,3,,bufuralol;dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166153038,CYP2D6,CYP2D6,rs138417770,CC;CT;TT,3,3,,bufuralol;dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166135089,CYP2D6,CYP2D6,rs1065852,AA;AG;GG,3,3,,iloperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135648,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*41",*1/*1;*1/*4;*1/*41;*3/*4;*4/*1xN;*4/*4;*4/*5;*4/*41;*5/*41;*6/*41,10,3,,galantamine,Dementia,https://api.clinpgx.org/v1,2026-12-14
+PA166135182,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*10, CYP2D6*17, CYP2D6*41",*1;*3;*4;*5;*10;*17;*41,7,4,,citalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166236141,CYP2D6,CYP2D6,rs1065852,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134260,CYP2D6,CYP2D6,rs5030655,A/del;AA;del/del,3,3,,metoprolol,,https://api.clinpgx.org/v1,2026-12-14
+PA166135339,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5",*1/*1;*3/*3;*3/*4;*4/*4;*5/*4,5,3,,timolol,,https://api.clinpgx.org/v1,2026-12-14
+PA166134645,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*4, CYP2D6*5, CYP2D6*10",*1;*1xN;*2;*2xN;*4;*5;*10;*35xN,8,1A,,ondansetron,Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166136114,CYP2D6,CYP2D6,rs1065852,AA;AG;GG,3,3,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166222341,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*81",*1;*3;*4;*5;*6;*81,6,1A,,venlafaxine,Agitation;Alcohol-Related Disorders;Cardiotoxicity;Depression;Depressive Disorder;Drug Toxicity;dysphoria;Edema;Major Depressive Disorder;Na,https://api.clinpgx.org/v1,2026-12-14
+PA166134738,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10",*1;*3;*4;*5;*6;*10,6,1A,,venlafaxine,Depressive Disorder;Obsessive-Compulsive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136146,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*10",*1;*4;*10,3,1A,,vortioxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134650,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*17, CYP2D6*29, CYP2D6*35, CYP2D6*41",*1;*2;*3;*4;*5;*6;*10;*17;*29;*35;*41,11,1A,,tamoxifen,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166237861,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,atorvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166237881,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,rosuvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166237902,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,fluvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166237901,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,simvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166211602,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2",*1;*1xN;*2;*2xN,4,1A,,tramadol,Cardiotoxicity;Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166135130,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10",*1;*2;*3;*4;*5;*6;*10,7,3,,carvedilol,Heart Diseases,https://api.clinpgx.org/v1,2026-12-14
+PA166180258,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*10",*1;*3;*4;*10,4,3,,carvedilol,Heart Failure,https://api.clinpgx.org/v1,2026-12-14
+PA166240721,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*10",*1;*4;*10,3,3,,citalopram,,https://api.clinpgx.org/v1,2026-12-14
+PA166240741,CYP2D6,CYP2D6,CYP2D6*1,*1;*1xN;*2xN,3,3,,citalopram,,https://api.clinpgx.org/v1,2026-12-14
+PA166240761,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,citalopram,,https://api.clinpgx.org/v1,2026-12-14
+PA166136044,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*8, CYP2D6*9, CYP2D6*10, CYP2D6*15, CYP2D6*17, CYP2D6*18, CYP2D6*21, CYP2D6*29, CYP2D6*38",*1;*2;*2xN;*3;*4;*4xN;*5;*6;*8;*9;*10;*15;*17;*18;*21;*29;*36xN;*38,18,2A,,debrisoquine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135213,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*17",*1;*1xN;*3;*4;*5;*6;*10;*17,8,3,,fluoxetine,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136024,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*5, CYP2D6*10",*1;*2;*5;*10,4,3,,gefitinib,Adenocarcinoma;Drug Toxicity;Exanthema;Non-Small Cell Lung Carcinoma;Toxic liver disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135327,CYP2D6,CYP2D6,"CYP2D6*2, CYP2D6*10",*2;*10,2,3,,methylphenidate,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166240941,CYP2D6,CYP2D6,"CYP2D6*4, CYP2D6*5",*4;*5,2,3,,atomoxetine;methylphenidate,,https://api.clinpgx.org/v1,2026-12-14
+PA166135330,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,olanzapine,Schizophrenia;Weight gain,https://api.clinpgx.org/v1,2026-12-14
+PA166152963,CYP2D6,CYP2D6,rs28371706,AA;AG;GG,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135173,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*1xN;*3;*4;*5;*6,6,2A,,mirtazapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166210902,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,oxycodone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166234961,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,sertraline,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166223141,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*41",*1;*1xN;*2;*3;*4;*5;*6;*10;*41,9,1A,,amitriptyline,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166134819,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*41",*1;*1xN;*2;*3;*4;*5;*6;*10;*41,9,1A,,clomipramine,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134829,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*9, CYP2D6*10, CYP2D6*35, CYP2D6*41",*1;*1xN;*2xN;*3;*4;*5;*9;*10;*35;*35xN;*41,11,1A,,doxepin,,https://api.clinpgx.org/v1,2026-12-14
+PA166223921,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*3;*4;*5;*6,5,1A,,imipramine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166226221,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2",*1;*1xN;*2;*2xN,4,1A,,codeine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166223981,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*3;*4;*5;*6,5,1A,,clomipramine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135141,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5",*1;*3;*4;*5,4,1A,,imipramine,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135764,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*5, CYP2D6*10",*1;*5;*10,3,3,,mianserin,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166223961,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5",*1;*1xN;*2xN;*4;*5,5,1A,,imipramine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166225801,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10",*1;*3;*4;*5;*6;*10,6,1A,,nortriptyline,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135165,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*17",*1;*1xN;*2;*2xN;*3;*4;*5;*6;*10;*17,10,1A,,nortriptyline,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135403,CYP2D6,CYP2D6,rs1080985,CC;CG;GG,3,3,,thioridazine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135189,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5, CYP2D6*10, CYP2D6*21, CYP2D6*36",*1;*4;*5;*10;*21;*36,6,1A,,flecainide,Cardiac rhythm disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135188,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*9, CYP2D6*10, CYP2D6*14, CYP2D6*41",*1;*1xN;*2;*2xN;*3;*4;*5;*9;*10;*14;*41,11,1A,,paroxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166241441,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*45, CYP2D6*46",*1;*45;*46,3,3,,metoprolol,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166241461,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*87;*88;*89;*90;*91;*93;*94;*95;*97;*98,11,3,,risperidone,,https://api.clinpgx.org/v1,2026-12-14
+PA166241521,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*97, CYP2D6*98",*1;*87;*88;*89;*90;*91;*93;*94;*95;*97;*98,11,3,,venlafaxine,,https://api.clinpgx.org/v1,2026-12-14
+PA166228861,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*6",*1;*2;*2xN;*3;*4;*6,6,4,,oxycodone,CNS depression;Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166136424,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1/*1;*1/*4;*4/*4,3,3,,maprotiline;opipramol,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166134261,CYP2D6,CYP2D6,rs3892097,CC;CT;TT,3,3,,metoprolol,,https://api.clinpgx.org/v1,2026-12-14
+PA166159153,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10",*1/*1;*1/*10;*10/*10,3,3,,berberine;coptisine,,https://api.clinpgx.org/v1,2026-12-14
+PA166136489,CYP2D6,CYP2D6,"CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*7, CYP2D6*10, CYP2D6*14",*3;*4;*5;*6;*7;*10;*14,7,3,,antipsychotics,Dystonia,https://api.clinpgx.org/v1,2026-12-14
+PA166135172,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*41",*1;*4;*5;*6;*10;*41,6,1A,,aripiprazole,Psychotic Disorder;Schizoaffective disorder;Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135237,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*10, CYP2D6*17",*1;*2;*3;*4;*5;*10;*17,7,1A,,haloperidol,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135193,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*14",*1;*1xN;*3;*4;*5;*6;*10;*14,8,1A,,risperidone,Psychotic Disorder;Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135185,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*5, CYP2D6*10, CYP2D6*36",*1;*2;*5;*10;*36,5,1A,,propafenone,Cardiac rhythm disease;Tachycardia,https://api.clinpgx.org/v1,2026-12-14
+PA166225781,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*7, CYP2D6*9, CYP2D6*10, CYP2D6*11, CYP2D6*17, CYP2D6*21, CYP2D6*36, CYP2D6*41",*1;*2;*3;*4;*5;*6;*7;*9;*10;*10x2;*11;*17;*21;*36;*41,15,1A,,tamoxifen,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135326,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5, CYP2D6*10, CYP2D6*17, CYP2D6*92, CYP2D6*96",*1;*4;*4xN;*5;*10;*17;*92;*96,8,1A,,atomoxetine,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166182828,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,1A,,metoprolol,Heart Failure,https://api.clinpgx.org/v1,2026-12-14
+PA166135146,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,1A,,zuclopenthixol,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135151,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*41",*1;*1xN;*2;*3;*4;*5;*6;*10;*41,9,1A,,amitriptyline,Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166170555,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*92, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*96, CYP2D6*97, CYP2D6*98",*1;*10;*87;*88;*89;*90;*91;*92;*93;*94;*95;*96;*97;*98,14,3,,tolterodine,,https://api.clinpgx.org/v1,2026-12-14
+PA166195261,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*9, CYP2D6*29",*1/*1;*9;*29,3,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166210842,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,ethylmorphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166210901,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,codeine,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166210921,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4",*1;*3;*4,3,3,,hydrocodone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166210981,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4",*1;*4,2,3,,dihydrocodeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166178728,CYP2D6,CYP2D6,CYP2D6*1,*1;*2xN,2,3,,hydrocodone,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166215401,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10",*1;*10,2,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166215441,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*9, CYP2D6*10, CYP2D6*17, CYP2D6*41",*1;*2;*3;*4;*5;*6;*9;*10;*17;*41,10,3,,ketoprofen;tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166207322,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*4, CYP2D6*5, CYP2D6*17, CYP2D6*41",*1;*2;*4;*5;*17;*41,6,1A,,hydrocodone,,https://api.clinpgx.org/v1,2026-12-14
+PA166185459,CYP2D6,CYP2D6,CYP2D6*1,*1;*1xN;*2xN,3,1A,,tropisetron,Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166135194,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*9, CYP2D6*10",*1;*2;*2xN;*4;*5;*6;*9;*10,8,1A,,desipramine,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135190,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*3;*4;*5;*6,5,1A,,trimipramine,Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166185462,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10",*1;*2xN;*3;*4;*5;*6;*10,7,1A,,tropisetron,,https://api.clinpgx.org/v1,2026-12-14
+PA166229261,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*3;*4;*5;*6,5,1A,,desipramine,Depressive Disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135333,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*10",*1;*3;*4;*5;*10,5,3,,tolterodine,,https://api.clinpgx.org/v1,2026-12-14
+PA166170560,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*7, CYP2D6*9, CYP2D6*10, CYP2D6*12, CYP2D6*14, CYP2D6*17, CYP2D6*18, CYP2D6*22, CYP2D6*23, CYP2D6*24, CYP2D6*25, CYP2D6*26, CYP2D6*27, CYP2D6*28, CYP2D6*29, CYP2D6*30, CYP2D6*31, CYP2D6*32, CYP2D6*33, CYP2D6*36, CYP2D6*37, CYP2D6*40, CYP2D6*43, CYP2D6*45, CYP2D6*46, CYP2D6*47, CYP2D6*49, CYP2D6*50, CYP2D6*51, CYP2D6*52, CYP2D6*54, CYP2D6*55, CYP2D6*61, CYP2D6*62, CYP2D6*63, CYP2D6*64, CYP2D6*65, CYP2D6*70, CYP2D6*71, CYP2D6*114",*1;*7;*9;*10;*12;*14;*17;*18;*22;*23;*24;*25;*26;*27;*28;*29;*30;*31;*32;*33;*36;*37;*40;*43;*45;*46;*47;*49;*50;*51;*52;*54;*55;*61;*62;*63;*64;*65;*70;*71;*11,41,3,,N-desmethyltamoxifen,,https://api.clinpgx.org/v1,2026-12-14
+PA166135991,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*9, CYP2D6*10, CYP2D6*17, CYP2D6*29, CYP2D6*31, CYP2D6*35, CYP2D6*41",*1;*2;*3;*4;*5;*6;*9;*10;*17;*29;*31;*35;*41,13,1A,,metoprolol,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166135388,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*14",*1;*4;*5;*6;*10;*14,6,1A,,fluvoxamine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166225581,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6",*1;*3;*4;*4xN;*5;*6,6,1A,,atomoxetine,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166135140,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*17, CYP2D6*29, CYP2D6*36, CYP2D6*41",*1;*1xN;*2;*2xN;*3;*4;*5;*6;*10;*17;*29;*36;*41,13,1A,,codeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166170540,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*24",*1;*24,2,3,,codeine;N-desmethyltamoxifen,,https://api.clinpgx.org/v1,2026-12-14
+PA166136184,CYP2D6,CYP2D6,rs28360521,CC;CT;TT,3,3,,aspirin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135575,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*7, CYP2D6*12, CYP2D6*26, CYP2D6*37, CYP2D6*47, CYP2D6*50, CYP2D6*51, CYP2D6*54, CYP2D6*62, CYP2D6*64, CYP2D6*71, CYP2D6*72, CYP2D6*75, CYP2D6*87, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*92, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*96, CYP2D6*97, CYP2D6*98, CYP2D6*114, CYP2D6*134, CYP2D6*153, CYP2D6*169",*1;*7;*12;*26;*37;*47;*50;*51;*54;*62;*64;*71;*72;*75;*87;*89;*90;*91;*92;*93;*94;*95;*96;*97;*98;*114;*134;*153;*169,29,3,,dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166135581,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*7, CYP2D6*10, CYP2D6*12, CYP2D6*14, CYP2D6*17, CYP2D6*18, CYP2D6*27, CYP2D6*29, CYP2D6*36, CYP2D6*37, CYP2D6*39, CYP2D6*40, CYP2D6*47, CYP2D6*48, CYP2D6*49, CYP2D6*50, CYP2D6*51, CYP2D6*53, CYP2D6*54, CYP2D6*55, CYP2D6*62, CYP2D6*71, CYP2D6*72, CYP2D6*75, CYP2D6*87, CYP2D6*88, CYP2D6*89, CYP2D6*90, CYP2D6*91, CYP2D6*92, CYP2D6*93, CYP2D6*94, CYP2D6*95, CYP2D6*96, CYP2D6*97, CYP2D6*98, CYP2D6*114",*1;*7;*10;*12;*14;*17;*18;*27;*29;*36;*37;*39;*40;*47;*48;*49;*50;*51;*53;*54;*55;*62;*71;*72;*75;*87;*88;*89;*90;*91;*92;*93;*94;*95;*96;*97;*98;*114,38,3,,bufuralol,,https://api.clinpgx.org/v1,2026-12-14
+PA166135577,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*10, CYP2D6*13, CYP2D6*14, CYP2D6*15, CYP2D6*17, CYP2D6*18, CYP2D6*21, CYP2D6*29, CYP2D6*31, CYP2D6*36, CYP2D6*40, CYP2D6*41, CYP2D6*42, CYP2D6*44, CYP2D6*49, CYP2D6*52, CYP2D6*55, CYP2D6*56, CYP2D6*59, CYP2D6*69, CYP2D6*84, CYP2D6*100, CYP2D6*101",*1;*2;*3;*4;*4x2;*4xN;*5;*6;*10;*10x2;*13;*14;*15;*17;*18;*21;*29;*31;*36;*40;*41;*42;*44;*49;*52;*55;*56;*59;*69;*84;*100;*101,32,1B,,dextromethorphan,,https://api.clinpgx.org/v1,2026-12-14
+PA166430141,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*10, CYP2D6*41",*1;*10;*41,3,3,,brexpiprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166211521,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*3, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*9, CYP2D6*10, CYP2D6*17, CYP2D6*41",*1;*1xN;*2;*3;*4;*5;*6;*9;*10;*17;*41,11,1A,,tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166437221,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*4, CYP2D6*5, CYP2D6*6, CYP2D6*9, CYP2D6*10, CYP2D6*41",*1;*2;*4;*5;*6;*9;*10;*41,8,1A,,primaquine,"Malaria;Malaria, Vivax;Recurrence",https://api.clinpgx.org/v1,2026-12-14
+PA166437721,CYP2D6,CYP2D6,"CYP2D6*1, CYP2D6*2, CYP2D6*4, CYP2D6*5, CYP2D6*9, CYP2D6*41",*1;*2;*4;*5;*9;*41,6,1A,,primaquine,"Malaria;Malaria, Vivax",https://api.clinpgx.org/v1,2026-12-14
+PA166185638,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*3, CYP3A4*20, CYP3A4*22",*1;*3;*20;*22,4,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166178636,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*18",*1;*18,2,4,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166152788,CYP3A4,CYP3A4,rs4986910,AA;AG;GG,3,3,,fluvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135334,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*18, CYP3A4*20, CYP3A4*22",*1;*18;*20;*22,4,2A,,tacrolimus,Kidney Transplantation;Laparoscopic sleeve gastrectomy;Liver transplantation;Lung transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166286781,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,2A,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166287401,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,2A,,tacrolimus,Kidney Transplantation;Liver transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166286741,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,sufentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166286762,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,atorvastatin,Hyperlipidemias,https://api.clinpgx.org/v1,2026-12-14
+PA166286761,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,tacrolimus,Liver transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166287381,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166286742,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,sufentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166222161,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*3, CYP3A4*20, CYP3A4*22",*1;*3;*20;*22,4,2A,,tacrolimus,Kidney Transplantation;Organ Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166254321,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*2, CYP3A4*3, CYP3A4*4, CYP3A4*5, CYP3A4*6, CYP3A4*7, CYP3A4*8, CYP3A4*9, CYP3A4*10, CYP3A4*11, CYP3A4*12, CYP3A4*13, CYP3A4*14, CYP3A4*15, CYP3A4*16, CYP3A4*17, CYP3A4*18, CYP3A4*19, CYP3A4*20, CYP3A4*21, CYP3A4*22, CYP3A4*23, CYP3A4*24, CYP3A4*26, CYP3A4*28, CYP3A4*29, CYP3A4*30, CYP3A4*31, CYP3A4*32, CYP3A4*33, CYP3A4*34",*1;*2;*3;*4;*5;*6;*7;*8;*9;*10;*11;*12;*13;*14;*15;*16;*17;*18;*19;*20;*21;*22;*23;*24;*26;*28;*29;*30;*31;*32;*33;*34,32,3,,oxycodone,,https://api.clinpgx.org/v1,2026-12-14
+PA166152846,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,tamoxifen,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166152947,CYP3A4,CYP3A4,rs3735451,CC;CT;TT,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166153191,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134967,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*4",*1/*1;*1/*4,2,3,,simvastatin,Hyperlipidemias,https://api.clinpgx.org/v1,2026-12-14
+PA166134175,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,indinavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135369,CYP3A4,CYP3A4,rs28371759,AA;AG;GG,3,3,,cyclosporine,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135007,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,4,,amlodipine,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166136243,CYP3A4,CYP3A4,rs4646437,AA;AG;GG,3,3,,cyclosporine,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134679,CYP3A4,CYP3A4,rs35599367,AA;AG;GG,3,3,,midazolam,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135011,CYP3A4,CYP3A4,rs2246709,AA;AG;GG,3,4,,amlodipine,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166161805,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1/*1;*1/*22;*22/*22,3,3,,exemestane,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135336,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,sirolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134169,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*17",*1;*17,2,3,,nifedipine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135906,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166208721,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1;*22,2,3,,alprazolam,Alcohol abuse;Anxiety Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166238181,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1;*22,2,4,,everolimus,Breast Neoplasms;Kidney Neoplasms;Kidney Transplantation;Neuroendocrine Tumors,https://api.clinpgx.org/v1,2026-12-14
+PA166182304,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,bleomycin;cisplatin;etoposide,Alopecia;Testicular Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134134,CYP3A4,CYP3A4,rs12721627,CC;CG;GG,3,3,,paclitaxel,Neoplasms;Non-Small Cell Lung Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166134369,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,cyclophosphamide,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134475,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166152950,CYP3A4,CYP3A4,rs2246709,AA;AG;GG,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166152948,CYP3A4,CYP3A4,rs4646440,AA;AG;GG,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166152949,CYP3A4,CYP3A4,rs4646437,AA;AG;GG,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166134680,CYP3A4,CYP3A4,rs35599367,AA;AG;GG,3,3,,erythromycin,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166171226,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,buprenorphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166134290,CYP3A4,CYP3A4,rs12721627,CC;CG;GG,3,3,,midazolam,,https://api.clinpgx.org/v1,2026-12-14
+PA166163853,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,atazanavir,,https://api.clinpgx.org/v1,2026-12-14
+PA166286721,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,sufentanil,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166162475,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1/*1;*1/*22;*22/*22,3,4,,sirolimus,,https://api.clinpgx.org/v1,2026-12-14
+PA166176745,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1/*1;*1/*22,2,3,,sildenafil,Heart Failure,https://api.clinpgx.org/v1,2026-12-14
+PA166286701,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,sufentanil,Hypoventilation,https://api.clinpgx.org/v1,2026-12-14
+PA166136049,CYP3A4,CYP3A4,rs35599367,AA;AG;GG,3,3,,cyclosporine,Organ Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166267081,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*3",*1;*3,2,3,,quetiapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166267181,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1;*22,2,3,,alprazolam,adverse events;Alcohol abuse;Anxiety Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136160,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*8, CYP3A4*20, CYP3A4*22",*1;*8;*20;*22,4,3,,paclitaxel,Breast Neoplasms;Ovarian Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166186048,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,cyclosporine,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134131,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,docetaxel,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166170876,CYP3A4,CYP3A4,rs2740574,CT;TT,2,3,,cyclosporine;tacrolimus,Kidney Transplantation;Transplant rejection,https://api.clinpgx.org/v1,2026-12-14
+PA166170872,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,lumefantrine,Malaria,https://api.clinpgx.org/v1,2026-12-14
+PA166185651,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166158967,CYP3A4,CYP3A4,rs56324128,CC;CT,2,3,,ticagrelor,Acute coronary syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166136523,CYP3A4,CYP3A4,rs4646437,AA;AG;GG,3,3,,voriconazole,Fungal infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166152864,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,atorvastatin;simvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166136462,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166134740,CYP3A4,CYP3A4,rs2242480,CC;CT;TT,3,4,,clopidogrel,Coronary Artery Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166177601,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,buprenorphine,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166195241,CYP3A4,CYP3A4,rs2740574,CT;TT,2,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166198742,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1/*1;*1/*22;*22/*22,3,3,,lopinavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166208701,CYP3A4,CYP3A4,rs35599367,AA;AG;GG,3,3,,alprazolam,,https://api.clinpgx.org/v1,2026-12-14
+PA166209421,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*3, CYP3A4*20, CYP3A4*22",*1/*1;*3;*20;*22,4,3,,imatinib,,https://api.clinpgx.org/v1,2026-12-14
+PA166209402,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*3, CYP3A4*20, CYP3A4*22",*1/*1;*3;*20;*22,4,3,,fesoterodine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135710,CYP3A4,CYP3A4,rs4646437,AA;AG;GG,3,2A,,tacrolimus,Kidney Transplantation;Liver transplantation;Proteinuria,https://api.clinpgx.org/v1,2026-12-14
+PA166136435,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*22",*1/*1;*1/*22;*22/*22,3,3,,simvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166346602,CYP3A4,CYP3A4,rs2740574,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166209441,CYP3A4,CYP3A4,"CYP3A4*1, CYP3A4*20, CYP3A4*22",*1;*20;*22,3,1A,,quetiapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135818,CYP3A4,CYP3A4,rs35599367,AA;AG;GG,3,4,,simvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166136159,CYP2B6,CYP2B6,rs28399499,CC;CT;TT,3,2A,,nevirapine,Stevens-Johnson Syndrome;Toxic Epidermal Necrolysis,https://api.clinpgx.org/v1,2026-12-14
+PA166219741,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1;*6,2,3,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166219742,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1;*6,2,3,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166232481,CYP2B6,CYP2B6,rs16974799,CC;CT;TT,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166213361,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1;*6,2,4,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135936,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6;*6/*6,3,3,,ketamine,Neoplasms;Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166162606,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,"3,4-methylenedioxymethamphetamine",,https://api.clinpgx.org/v1,2026-12-14
+PA166152859,CYP2B6,CYP2B6,rs36118214,AA;AG;GG,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166159245,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*6, CYP2B6*18",*1;*4;*6;*18,4,2A,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166165112,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6;*6/*6,3,3,,ethambutol;isoniazid;pyrazinamide;rifampin,Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166135413,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166136398,CYP2B6,CYP2B6,rs3211371,CC;CT;TT,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136212,CYP2B6,CYP2B6,rs2054675,CC;CT;TT,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166136213,CYP2B6,CYP2B6,rs3786547,CC;CT;TT,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134860,CYP2B6,CYP2B6,rs12721655,AA;AG;GG,3,3,,cyclophosphamide;doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134859,CYP2B6,CYP2B6,rs3211371,CC;TC;TT,3,3,,cyclophosphamide;doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166152968,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,"Antivirals for treatment of HIV infections, combinations;Drugs For Treatment Of Tuberculosis",HIV infectious disease;Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166183824,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6,2,3,,cotinine;nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135810,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135658,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6;*6/*6,3,3,,cyclophosphamide,"Leukemia, Lymphocytic, Chronic, B-Cell",https://api.clinpgx.org/v1,2026-12-14
+PA166135101,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*5, CYP2B6*6, CYP2B6*7",*1/*1;*1/*4;*1/*5;*1/*6;*1/*7;*4/*6;*5/*5;*5/*6;*6/*6,9,3,,mirtazapine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166162743,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,4,,propofol,,https://api.clinpgx.org/v1,2026-12-14
+PA166236121,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166177618,CYP2B6,CYP2B6,rs8192709,CC;CT;TT,3,3,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166177619,CYP2B6,CYP2B6,rs3211371,CC;CT;TT,3,3,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166289101,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*6, CYP2B6*9",*1;*4;*6;*9,4,1A,,sertraline,,https://api.clinpgx.org/v1,2026-12-14
+PA166135453,CYP2B6,CYP2B6,rs2279345,CC;CT;TT,3,3,,efavirenz,HIV infectious disease;Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166184153,CYP2B6,CYP2B6,rs8109525,AA;AG;GG,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136454,CYP2B6,CYP2B6,rs4803419,CC;CT;TT,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134368,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,3,,cyclophosphamide,Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134370,CYP2B6,CYP2B6,rs8192709,CC;CT;TT,3,3,,cyclophosphamide,Cystitis;Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134502,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,cyclophosphamide;doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134501,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,cyclophosphamide,Hepatic Veno-Occlusive Disease;Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166136019,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6;*6/*6,3,3,,cyclophosphamide,"Lymphoma, B-Cell",https://api.clinpgx.org/v1,2026-12-14
+PA166152803,CYP2B6,CYP2B6,"CYP2B6*27, CYP2B6*28",*27;*28,2,3,,efavirenz,,https://api.clinpgx.org/v1,2026-12-14
+PA166135412,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135874,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,propofol,,https://api.clinpgx.org/v1,2026-12-14
+PA166136467,CYP2B6,CYP2B6,rs4802101,CC;CT;TT,3,3,,cyclophosphamide,Lupus erythematosus,https://api.clinpgx.org/v1,2026-12-14
+PA166136466,CYP2B6,CYP2B6,rs7254579,CC;CT;TT,3,3,,cyclophosphamide,Lupus erythematosus,https://api.clinpgx.org/v1,2026-12-14
+PA166134825,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*5",*1;*5,2,3,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166134954,CYP2B6,CYP2B6,rs3745274,GG;TG;TT,3,3,,mitotane,Adrenocortical Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166135100,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*5, CYP2B6*6, CYP2B6*7",*1/*1;*1/*4;*1/*5;*1/*6;*1/*7;*4/*6;*5/*5;*5/*6;*6/*6,9,3,,mirtazapine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166134452,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,1A,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135650,CYP2B6,CYP2B6,rs58425034,CC;CG;GG,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166165264,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,4,,nevirapine,Drug Reaction with Eosinophilia and Systemic Symptoms;HIV infectious disease;Stevens-Johnson Syndrome;Toxic liver disease,https://api.clinpgx.org/v1,2026-12-14
+PA166184107,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4",*1/*1;*1/*4;*4/*4,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136236,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,imatinib,"Chronic myelogenous leukemia, BCR-ABL1 positive",https://api.clinpgx.org/v1,2026-12-14
+PA166136423,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135962,CYP2B6,CYP2B6,rs8192709,CC;CT;TT,3,3,,efavirenz,,https://api.clinpgx.org/v1,2026-12-14
+PA166136099,CYP2B6,CYP2B6,rs35303484,AA;AG;GG,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166253602,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166152764,CYP2B6,CYP2B6,rs8192719,CC;CT;TT,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135651,CYP2B6,CYP2B6,rs12721646,CC;TC;TT,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166183813,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*1/*6;*6/*6,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166200801,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6",*1/*1;*6/*6,2,3,,artemether,,https://api.clinpgx.org/v1,2026-12-14
+PA166202861,CYP2B6,CYP2B6,rs3211371,CC;CT;TT,3,4,,efavirenz,,https://api.clinpgx.org/v1,2026-12-14
+PA166218961,CYP2B6,CYP2B6,rs2279343,AA;AG;GG,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166218983,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166134481,CYP2B6,CYP2B6,rs28399499,CC;CT;TT,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166221561,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*2, CYP2B6*6, CYP2B6*18, CYP2B6*38",*1;*2;*6;*18;*38,5,1A,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134453,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,1A,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135495,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*6, CYP2B6*9, CYP2B6*18, CYP2B6*28",*1;*4;*6;*9;*18;*28,6,1A,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166221441,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*6, CYP2B6*26",*1;*6;*26,3,1A,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134500,CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,2A,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166338524,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,cyclophosphamide,Lupus Nephritis,https://api.clinpgx.org/v1,2026-12-14
+PA166263661,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135910,CYP2B6,CYP2B6,"CYP2B6*1, CYP2B6*4, CYP2B6*5, CYP2B6*6, CYP2B6*18, CYP2B6*22, CYP2B6*30",*1;*4;*5;*6;*18;*22;*30,7,2A,,bupropion,,https://api.clinpgx.org/v1,2026-12-14
+PA166338541,CYP2A7P1;CYP2B6,CYP2B6,rs3745274,GG;GT;TT,3,4,,cyclophosphamide,Diarrhea;Drug Toxicity;Infectious disease;Lupus Nephritis;Toxic liver disease,https://api.clinpgx.org/v1,2026-12-14
+PA166280001,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,"sulfonamides, urea derivatives","Diabetes Mellitus, Type 2",https://api.clinpgx.org/v1,2026-12-14
+PA166221861,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,clobazam,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166221881,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,clobazam,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166136037,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*14, CYP2C19*23",*1;*14;*23,3,3,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166158962,CYP2C19,CYP2C19,rs3814637,CC;CT;TT,3,3,,warfarin,,https://api.clinpgx.org/v1,2026-12-14
+PA166226321,CYP2C19,CYP2C19,rs3814637,CC;CT;TT,3,3,,warfarin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135218,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,esomeprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166134362,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*17",*1;*17,2,3,,clopidogrel,Acute coronary syndrome;Coronary Artery Disease;Hemorrhage;Myocardial Infarction,https://api.clinpgx.org/v1,2026-12-14
+PA166219821,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,4,,methadone,,https://api.clinpgx.org/v1,2026-12-14
+PA166222321,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1;*2,2,4,,venlafaxine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134389,CYP2C19,CYP2C19,rs12248560,CC;CT;TT,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166180300,CYP2C19,CYP2C19,rs12248560,CC;CT;TT,3,3,,cyclophosphamide;doxorubicin;fluorouracil,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134507,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,cyclophosphamide;doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166186120,CYP2C19,CYP2C19,rs144928727,AA;AG;GG,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135561,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*5, CYP2C19*6, CYP2C19*8, CYP2C19*9, CYP2C19*10, CYP2C19*11, CYP2C19*13, CYP2C19*14, CYP2C19*15, CYP2C19*16, CYP2C19*18, CYP2C19*19, CYP2C19*22, CYP2C19*23, CYP2C19*24, CYP2C19*25, CYP2C19*26",*1/*1;*5;*6;*8;*9;*10;*11 + *13 + *15 + *18;*14;*16;*19;*22;*23;*24;*25;*26,15,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166186116,CYP2C19,CYP2C19,rs61311738,CC;CT;TT,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166186119,CYP2C19,CYP2C19,rs1187513719,AA;AG;GG,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166159564,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1/*1;*1/*2;*1/*3;*2/*2;*2/*3;*3/*3,6,3,,warfarin,Atrial Fibrillation,https://api.clinpgx.org/v1,2026-12-14
+PA166135129,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1/*1;*1/*2;*2/*2,3,3,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135217,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,2A,,rabeprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166134752,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,prasugrel,Acute coronary syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166177455,CYP2C19,CYP2C19,rs11568732,GG;GT;TT,3,3,,clopidogrel,Hemorrhage;Myocardial Infarction,https://api.clinpgx.org/v1,2026-12-14
+PA166134386,CYP2C19,CYP2C19,rs11188072,CC;CT;TT,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135325,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,diazepam,,https://api.clinpgx.org/v1,2026-12-14
+PA166136298,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166136284,CYP2C19,CYP2C19,rs12768009,AA;AG;GG,3,3,,nevirapine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135169,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,sertraline,Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166153066,CYP2C19,CYP2C19,rs28399504,AA;AG;GG,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166180301,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,cyclophosphamide;doxorubicin;fluorouracil,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135570,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*23, CYP2C19*29, CYP2C19*30, CYP2C19*31, CYP2C19*33",*1;*23;*29;*30;*31;*33,6,3,,omeprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166152800,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,nelfinavir,HIV infectious disease;Pancreatic Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134508,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,cyclophosphamide,Systemic lupus erythematosus,https://api.clinpgx.org/v1,2026-12-14
+PA166135571,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*16",*1/*1;*2/*16,2,3,,methylphenobarbital,,https://api.clinpgx.org/v1,2026-12-14
+PA166135765,CYP2C19,CYP2C19,rs4244285,AA;AG;GG,3,3,,etravirine,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135212,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,rabeprazole,Gastroesophageal Reflux;Helicobacter Infections;Peptic Ulcer Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135159,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1;*2,2,1A,,doxepin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135154,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,amitriptyline,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135295,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,3,,esomeprazole,Gastroesophageal Reflux;Helicobacter Infections,https://api.clinpgx.org/v1,2026-12-14
+PA166135744,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*17",*1;*17,2,3,,prasugrel,Acute coronary syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166225621,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,clopidogrel,Cardiovascular Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135128,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1/*1;*1/*2;*2/*2,3,3,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135866,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1/*1;*1/*2,2,4,,carisoprodol,,https://api.clinpgx.org/v1,2026-12-14
+PA166185675,CYP2C19,CYP2C19,rs4986893,AA;AG;GG,3,3,,ethambutol;isoniazid;pyrazinamide;rifampin,Maculopapular Exanthema;Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166136234,CYP2C19,CYP2C19,rs12248560,CC;CT;TT,3,3,,busulfan,Hematopoietic stem cell transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135315,CYP2C19,CYP2C19,CYP2C19*2,*2,1,3,,venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135184,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,citalopram,Depressive Disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166225681,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*4",*1;*2;*3;*4,4,1A,,citalopram,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166266461,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,4,,citalopram,Major Depressive Disorder;Obsessive-Compulsive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166186118,CYP2C19,CYP2C19,rs145119820,AA;AG;GG,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135603,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1/*1;*1/*2;*2/*2,3,3,,bupropion,,https://api.clinpgx.org/v1,2026-12-14
+PA166180942,CYP2C19,CYP2C19,rs12248560,CC;CT;TT,3,3,,phenazepam,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166135342,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1/*1;*1/*2;*1/*3,3,3,,icotinib,,https://api.clinpgx.org/v1,2026-12-14
+PA166153497,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1/*1;*1/*2 + *1/*3;*2/*2 + *2/*3 + *3/*3,3,3,,brivaracetam,,https://api.clinpgx.org/v1,2026-12-14
+PA166136260,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*5, CYP2C19*6, CYP2C19*7, CYP2C19*8",*1/*1;*2/*2;*2/*3;*2/*5;*2/*6;*2/*7;*2/*8;*3/*3,8,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166225641,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*4, CYP2C19*5, CYP2C19*6, CYP2C19*8, CYP2C19*17",*1;*2;*3;*4;*5;*6;*8;*17,8,1A,,clopidogrel,Acute coronary syndrome;Cardiovascular Disease;Stroke;Transient Ischemic Attack,https://api.clinpgx.org/v1,2026-12-14
+PA166135139,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,clomipramine,Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135227,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,1A,,omeprazole,Esophagitis;Gastroesophageal Reflux;Helicobacter Infections;Peptic Ulcer Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135209,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,pantoprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166135224,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,1A,,lansoprazole,Gastroesophageal Reflux;Helicobacter Infections,https://api.clinpgx.org/v1,2026-12-14
+PA166135229,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*9, CYP2C19*10, CYP2C19*17, CYP2C19*24, CYP2C19*26",*1;*2;*3;*9;*10;*17;*24;*26,8,1A,,omeprazole,Gastroesophageal Reflux,https://api.clinpgx.org/v1,2026-12-14
+PA166134797,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*8, CYP2C19*10, CYP2C19*17, CYP2C19*19, CYP2C19*25, CYP2C19*26",*1;*2;*3;*8;*10;*17;*19;*25;*26,9,1A,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166135210,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,1A,,pantoprazole,Helicobacter Infections;Ulcer,https://api.clinpgx.org/v1,2026-12-14
+PA166135328,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,voriconazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166225661,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,escitalopram,Major Depressive Disorder;Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135142,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*17",*1;*2;*3;*17,4,1A,,imipramine,Depressive Disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166183462,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3, CYP2C19*8, CYP2C19*9, CYP2C19*17",*1;*2;*3;*8;*9;*17,6,1A,,lansoprazole,Gastroesophageal Reflux,https://api.clinpgx.org/v1,2026-12-14
+PA166136494,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*17",*1/*1;*1/*2;*1/*17 + *17/*17;*2/*2,4,3,,tamoxifen,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166163682,CYP2C19,CYP2C19,rs4986893,AA;AG;GG,3,3,,phenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166186117,CYP2C19,CYP2C19,rs183701923,CC;CT;TT,3,3,,mephenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166160677,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1/*1;*1/*2;*1/*3;*2/*3,4,4,,valproic acid,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166162607,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*17",*1/*1;*1/*2;*2/*2;*2/*17,4,3,,"3,4-methylenedioxymethamphetamine",,https://api.clinpgx.org/v1,2026-12-14
+PA166162608,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*17",*1/*2;*1/*17;*2/*17;*17/*17,4,3,,"3,4-methylenedioxymethamphetamine",,https://api.clinpgx.org/v1,2026-12-14
+PA166203881,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*17",*1/*1;*1/*2;*2/*17,3,3,,progesterone,,https://api.clinpgx.org/v1,2026-12-14
+PA166206521,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1/*1;*1/*2;*2/*2,3,3,,dipyrone,,https://api.clinpgx.org/v1,2026-12-14
+PA166205541,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,1A,,dexlansoprazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166135192,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2",*1;*2,2,1A,,trimipramine,,https://api.clinpgx.org/v1,2026-12-14
+PA166136259,CYP2C19,CYP2C19,"CYP2C19*1, CYP2C19*2, CYP2C19*3",*1;*2;*3,3,2A,,clobazam;norclobazam,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166136165,CYP1A2,CYP1A2,rs2470890,CC;CT;TT,3,3,,deferasirox,Beta-thalassemia and related diseases,https://api.clinpgx.org/v1,2026-12-14
+PA166135153,CYP1A2,CYP1A2,rs4646427,CC;CT;TT,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135200,CYP1A2,CYP1A2,rs2069526,GG;GT;TT,3,3,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136410,CYP1A2,CYP1A2,rs2472304,AA;AG;GG,3,3,,erlotinib,,https://api.clinpgx.org/v1,2026-12-14
+PA166178678,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,caffeine,Insomnia,https://api.clinpgx.org/v1,2026-12-14
+PA166134283,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166366761,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,clozapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166368401,CYP1A2,CYP1A2,"CYP1A2*1, CYP1A2*8",*1;*8,2,3,,clozapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166185876,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,imatinib,Gastrointestinal Stromal Tumors,https://api.clinpgx.org/v1,2026-12-14
+PA166134184,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,4,,leflunomide,Rheumatoid arthritis,https://api.clinpgx.org/v1,2026-12-14
+PA166134266,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,caffeine,Myocardial Infarction,https://api.clinpgx.org/v1,2026-12-14
+PA166134484,CYP1A2,CYP1A2,rs2069514,AA;AG;GG,3,4,,antipsychotics,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135152,CYP1A2,CYP1A2,rs4646425,CC;CT;TT,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166134692,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135149,CYP1A2,CYP1A2,rs2470890,CC;CT;TT,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135150,CYP1A2,CYP1A2,rs2472304,AA;AG;GG,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135201,CYP1A2,CYP1A2,rs4646425,CC;TC;TT,3,3,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135202,CYP1A2,CYP1A2,rs4646427,CC;CT;TT,3,3,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166176654,CYP1A2,CYP1A2,rs2069514,AA;AG;GG,3,3,,caffeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134659,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166153101,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,carbamazepine,,https://api.clinpgx.org/v1,2026-12-14
+PA166176655,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,caffeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135278,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,antipsychotics,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166136164,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,deferasirox,Beta-thalassemia and related diseases,https://api.clinpgx.org/v1,2026-12-14
+PA166346587,CYP1A2,CYP1A2,rs2069514,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166367281,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,clozapine,Schizophrenia;Seizures,https://api.clinpgx.org/v1,2026-12-14
+PA166367301,CYP1A2,CYP1A2,rs762551,AA;AC;CC,3,3,,caffeine,"Abortion, Spontaneous",https://api.clinpgx.org/v1,2026-12-14
+PA166134938,CYP1A2,CYP1A2,rs72547516,AA;AG;AT;GG;TT,5,3,,clozapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166152998,UGT2B7,UGT2B7,rs4292394,CC;CG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166153181,UGT2B7,UGT2B7,rs28365062,AA;AG;GG,3,4,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166152999,UGT2B7,UGT2B7,rs6600893,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136443,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,codeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166153186,UGT2B7,UGT2B7,rs28365063,AA;AG;GG,3,3,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166158965,UGT2B7,UGT2B7,rs61361928,CT;TT,2,3,,ticagrelor,Acute coronary syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166135796,UGT2B7,UGT2B7,rs7438135,AA;AG;GG,3,3,,mycophenolate mofetil,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166178344,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,oxycodone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166177452,UGT2B7,UGT2B7,rs7668258,CC;CT;TT,3,3,,valproic acid,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134915,UGT2B7,UGT2B7,rs28365062,AA;GA;GG,3,3,,zidovudine,,https://api.clinpgx.org/v1,2026-12-14
+PA166273621,UGT2B7,UGT2B7,rs7662029,AA;AG;GG,3,3,,buprenorphine / naloxone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166273721,UGT2B7,UGT2B7,rs7439366,CC;CT,2,3,,buprenorphine / naloxone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166158964,UGT2B7,UGT2B7,rs28365063,AA;AG;GG,3,4,,lamotrigine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166239761,UGT2B7,UGT2B7,rs7668258,CC;CT;TT,3,3,,lamotrigine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166178539,UGT2B7,UGT2B7,rs7668282,CC;CT;TT,3,3,,morphine,Sickle Cell Anemia,https://api.clinpgx.org/v1,2026-12-14
+PA166135897,UGT2B7,UGT2B7,rs7438135,AA;AG;GG,3,3,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166170815,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,oxcarbazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166180093,UGT2B7,UGT2B7,rs4587017,GG;GT;TT,3,3,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166177453,UGT2B7,UGT2B7,rs12233719,GG;GT;TT,3,3,,valproic acid,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166152996,UGT2B7,UGT2B7,rs7668258,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135314,UGT2B7,UGT2B7,rs7668258,CC;CT;TT,3,3,,lamotrigine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134536,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,4,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166152984,UGT2B7,UGT2B7,rs6600879,CC;CG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152990,UGT2B7,UGT2B7,rs6600880,AA;AT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152992,UGT2B7,UGT2B7,rs4554144,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152993,UGT2B7,UGT2B7,rs11940316,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152994,UGT2B7,UGT2B7,rs7438135,AA;AG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152995,UGT2B7,UGT2B7,rs7662029,AA;AG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152997,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166180095,UGT2B7,UGT2B7,rs10028494,AA;AC;CC,3,3,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166134691,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,4,,valproic acid,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166176418,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,4,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166201261,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,morphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166201281,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166180094,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,fentanyl,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166178317,UGT2B7,UGT2B7,rs7439366,CC;CT;TT,3,3,,levomethadone;methadone;S-EDDP,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134554,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,cisplatin;fluorouracil,Neoplasm of esophagus,https://api.clinpgx.org/v1,2026-12-14
+PA166134555,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,fluorouracil,Colorectal Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134557,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,rhodamine 123,,https://api.clinpgx.org/v1,2026-12-14
+PA166185878,ABCB1;RUNDC3B,ABCB1,rs28656907,CC;CT;TT,3,3,,imatinib,Drug Toxicity;Gastrointestinal Stromal Tumors,https://api.clinpgx.org/v1,2026-12-14
+PA166185451,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,fentanyl,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166135272,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,ondansetron,Postoperative Nausea and Vomiting;Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166135273,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,ondansetron,Postoperative Nausea and Vomiting;Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166134333,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,nevirapine,HIV infectious disease;Toxic liver disease,https://api.clinpgx.org/v1,2026-12-14
+PA166229702,ABCB1,ABCB1,rs3842,CC;CT;TT,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166229741,ABCB1,ABCB1,rs10248420,AA;AG;GG,3,3,,olanzapine,Somnolence,https://api.clinpgx.org/v1,2026-12-14
+PA166229722,ABCB1,ABCB1,rs4728709,AA;AG;GG,3,3,,olanzapine,Asthenia,https://api.clinpgx.org/v1,2026-12-14
+PA166229761,ABCB1,ABCB1,rs3842,CC;CT;TT,3,3,,olanzapine,Cardiac rhythm disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134929,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;TT,5,3,,atorvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166231682,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,opioids,Low Back Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166205081,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,sufentanil,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166134485,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,antiepileptics,"Epilepsies, Partial;Epilepsy;Epilepsy, idiopathic generalized",https://api.clinpgx.org/v1,2026-12-14
+PA166134591,ABCB1,ABCB1,rs2032582,CC;CT;TT,3,3,,cyclophosphamide;doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134097,ABCB1,ABCB1,rs2229109,CC;CT;TT,3,3,,paclitaxel,,https://api.clinpgx.org/v1,2026-12-14
+PA166161227,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,gefitinib,Non-Small Cell Lung Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166152797,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,simvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166136119,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,ritonavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166136329,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,codeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166183852,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166185454,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166185456,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,oxycodone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166159992,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,Platinum compounds,Non-Small Cell Lung Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166185453,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methadone,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166134049,ABCB1,ABCB1,rs2032583,AA;AG;GG,3,3,,amitriptyline;antidepressants;citalopram;fluvoxamine;paroxetine;sertraline;venlafaxine,Depression;Depressive Disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135357,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tamoxifen,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135912,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,daptomycin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134587,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,phenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166136510,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,modafinil,Narcolepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166136010,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,silibinin,,https://api.clinpgx.org/v1,2026-12-14
+PA166159258,ABCB1,ABCB1,rs2032582,CC;CT;TT,3,3,,atorvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134597,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,4,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134973,ABCB1,ABCB1,rs1922242,AA;AT;TT,3,3,,fluvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166152726,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,tipifarnib,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135550,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,HMG-CoA reductase inhibitors,,https://api.clinpgx.org/v1,2026-12-14
+PA166136512,ABCB1,ABCB1,rs2229109,CC;CT;TT,3,3,,bleomycin;cyclophosphamide;doxorubicin;prednisone;rituximab;vincristine;vindesine,Non-Hodgkin Lymphoma,https://api.clinpgx.org/v1,2026-12-14
+PA166152967,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,"Antivirals for treatment of HIV infections, combinations;Drugs For Treatment Of Tuberculosis",HIV infectious disease;Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166170907,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,remifentanil;sevoflurane,tonsillectomy,https://api.clinpgx.org/v1,2026-12-14
+PA166135643,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,imatinib,"Chronic myelogenous leukemia, BCR-ABL1 positive",https://api.clinpgx.org/v1,2026-12-14
+PA166136369,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,imatinib,"Chronic myelogenous leukemia, BCR-ABL1 positive",https://api.clinpgx.org/v1,2026-12-14
+PA166134922,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,simvastatin,Hypercholesterolemia;Myalgia,https://api.clinpgx.org/v1,2026-12-14
+PA166165194,ABCB1,ABCB1,rs2032582,AA;AT;TT,3,3,,clopidogrel,Coronary Artery Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134552,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,clopidogrel,Acute coronary syndrome;Myocardial Infarction,https://api.clinpgx.org/v1,2026-12-14
+PA166135177,ABCB1,ABCB1,rs11983225,CC;CT;TT,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135215,ABCB1,ABCB1,rs4148740,AA;AG;GG,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135019,ABCB1,ABCB1,rs7787082,AA;AG;GG,3,3,,clozapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166136334,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,etoposide,Acute lymphoblastic leukemia,https://api.clinpgx.org/v1,2026-12-14
+PA166135175,ABCB1,ABCB1,rs10248420,AA;AG;GG,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166162610,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,tacrolimus,Ulcerative Colitis,https://api.clinpgx.org/v1,2026-12-14
+PA166135725,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tacrolimus,Ulcerative Colitis,https://api.clinpgx.org/v1,2026-12-14
+PA166136508,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,modafinil,Narcolepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166159002,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,codeine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135635,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,sorafenib,Hypertension;Renal Cell Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166135097,ABCB1,ABCB1,rs10248420,AA;AG;GG,3,3,,clozapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135778,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,fluoxetine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135779,ABCB1,ABCB1,rs2032582,CC;CT;TT,3,4,,carbamazepine;phenytoin;valproic acid,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134174,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,lansoprazole;tacrolimus,Gastroesophageal Reflux;Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166162405,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,rivaroxaban,,https://api.clinpgx.org/v1,2026-12-14
+PA166162406,ABCB1,ABCB1,rs2032582,AA;AC;CC;CT;TT,5,3,,dabigatran,,https://api.clinpgx.org/v1,2026-12-14
+PA166162407,ABCB1,ABCB1,rs2032582,AA;AC;CC;CT;TT,5,3,,rivaroxaban,,https://api.clinpgx.org/v1,2026-12-14
+PA166178318,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136127,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,olanzapine,Psychotic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166165389,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,everolimus,Breast Neoplasms;Lymphopenia,https://api.clinpgx.org/v1,2026-12-14
+PA166165390,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,everolimus,Breast Neoplasms;Mucositis,https://api.clinpgx.org/v1,2026-12-14
+PA166135907,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,cytarabine,"Leukemia, Myeloid, Acute",https://api.clinpgx.org/v1,2026-12-14
+PA166135179,ABCB1,ABCB1,rs2235040,CC;CT;TT,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135216,ABCB1,ABCB1,rs2235067,CC;CT;TT,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135091,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,sirolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135271,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,anthracyclines and related substances;taxanes,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135763,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,phenobarbital,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166136388,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134920,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,atorvastatin,Coronary Artery Disease;Myalgia,https://api.clinpgx.org/v1,2026-12-14
+PA166135686,ABCB1,ABCB1,rs17160359,GG;GT;TT,3,3,,capecitabine;fluorouracil,Metastatic neoplasm,https://api.clinpgx.org/v1,2026-12-14
+PA166136180,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134720,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,oxaliplatin,Colorectal Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166331321,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,antidepressants,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166159402,ABCB1,ABCB1,rs2235047,AA;AC;CC,3,4,,anthracyclines and related substances,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166331301,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,aripiprazole,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136258,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166285021,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,rivaroxaban,,https://api.clinpgx.org/v1,2026-12-14
+PA166185457,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tramadol,"Fractures, Bone;Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166158883,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,tramadol,"Fractures, Bone;Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166134931,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;TT,5,3,,simvastatin,Hypercholesterolemia;Myalgia,https://api.clinpgx.org/v1,2026-12-14
+PA166135599,ABCB1,ABCB1,rs10267099,AA;AG;GG,3,3,,atenolol,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166134286,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,efavirenz;nelfinavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135332,ABCB1,ABCB1,rs28401781,CC;CT;TT,3,3,,citalopram;fluoxetine;paroxetine;sertraline,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135214,ABCB1,ABCB1,rs4148739,CC;CT;TT,3,3,,amitriptyline;citalopram;fluoxetine;paroxetine;sertraline;venlafaxine,Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136333,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methylprednisolone;prednisolone,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134548,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,cyclosporine,Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166273781,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tramadol,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166180311,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,cyclophosphamide;doxorubicin;fluorouracil,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134930,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;TT,5,3,,simvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166182286,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,methylphenidate,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166182303,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,bleomycin;cisplatin;etoposide,Testicular Neoplasms;Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166176361,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166240281,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,temozolomide,Glioma,https://api.clinpgx.org/v1,2026-12-14
+PA166134550,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,phenytoin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134556,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,dexamethasone;doxorubicin;vincristine,Multiple Myeloma,https://api.clinpgx.org/v1,2026-12-14
+PA166134558,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,dicloxacillin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134559,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,capecitabine,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134544,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,4,,antiepileptics,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134592,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,dexamethasone;doxorubicin;vincristine,Multiple Myeloma,https://api.clinpgx.org/v1,2026-12-14
+PA166134593,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,doxorubicin,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134595,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,digoxin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134078,ABCB1,ABCB1,rs2032582,AC;CC;CT,3,3,,Platinum compounds;taxanes,Ovarian Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134119,ABCB1,ABCB1,rs2032582,AA;AT;TT,3,3,,Platinum compounds;taxanes,Ovarian Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134125,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,cyclosporine,Ulcerative Colitis,https://api.clinpgx.org/v1,2026-12-14
+PA166134379,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,risperidone,Autism,https://api.clinpgx.org/v1,2026-12-14
+PA166136026,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134400,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,prednisone;tacrolimus,Organ Transplantation;Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134306,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,fexofenadine,,https://api.clinpgx.org/v1,2026-12-14
+PA166185452,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,fentanyl,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135700,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,pantoprazole,Helicobacter Infections,https://api.clinpgx.org/v1,2026-12-14
+PA166239561,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,oseltamivir,,https://api.clinpgx.org/v1,2026-12-14
+PA166136502,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,venlafaxine,Depressive Disorder;Narcolepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166136005,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,Selective serotonin reuptake inhibitors,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166177573,ABCB1,ABCB1,rs2229109,CC;CT,2,3,,dexamethasone;lenalidomide,Multiple Myeloma;Progression-free survival,https://api.clinpgx.org/v1,2026-12-14
+PA166135598,ABCB1,ABCB1,rs3213619,AA;AG;GG,3,3,,atenolol,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166152798,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,simvastatin,Hypercholesterolemia,https://api.clinpgx.org/v1,2026-12-14
+PA166134594,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,antiepileptics;carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166152857,ABCB1,ABCB1,rs3789243,AA;AG;GG,3,3,,antiepileptics,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166153188,ABCB1,ABCB1,rs4148740,AA;AG;GG,3,3,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166180143,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,fentanyl,"Hypoventilation;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166153106,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,antipsychotics,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166159026,ABCB1,ABCB1,rs4148738,CC;CT;TT,3,3,,dabigatran,Atrial Fibrillation,https://api.clinpgx.org/v1,2026-12-14
+PA166136254,ABCB1,ABCB1,rs2032582,AA;AC;CC;CT;TT,5,4,,tacrolimus,Kidney Transplantation;Liver transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135703,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,tacrolimus,Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166161265,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,granisetron,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166135636,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,atazanavir;ritonavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166136501,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,agomelatine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166152805,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,cyclosporine;dicloxacillin,Cystic Fibrosis,https://api.clinpgx.org/v1,2026-12-14
+PA166152892,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,capecitabine,Colorectal Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166136376,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,sunitinib,Renal Cell Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166134111,ABCB1,ABCB1,rs72552784,CC;CT;TT,3,3,,paclitaxel,,https://api.clinpgx.org/v1,2026-12-14
+PA166250601,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,rivaroxaban,,https://api.clinpgx.org/v1,2026-12-14
+PA166250621,ABCB1,ABCB1,rs4148738,CC;CT;TT,3,3,,apixaban,,https://api.clinpgx.org/v1,2026-12-14
+PA166135176,ABCB1,ABCB1,rs10280101,AA;AC;CC,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135178,ABCB1,ABCB1,rs12720067,CC;CT;TT,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135728,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134753,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,cyclosporine;mycophenolate mofetil,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166136463,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,capecitabine,Colorectal Neoplasms;Hand-foot syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166135244,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,talinolol,,https://api.clinpgx.org/v1,2026-12-14
+PA166152860,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,Drugs For Treatment Of Tuberculosis;isoniazid,Tuberculosis,https://api.clinpgx.org/v1,2026-12-14
+PA166134729,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,verapamil,,https://api.clinpgx.org/v1,2026-12-14
+PA166134173,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,nortriptyline,Depression;Depressive Disorder;Hypotensive disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166134721,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,oxaliplatin,Colorectal Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134713,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,clomipramine;lithium;nefazodone;paroxetine;venlafaxine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166134676,ABCB1,ABCB1,rs7787082,AA;AG;GG,3,3,,amitriptyline;citalopram;paroxetine;venlafaxine,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136081,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,morphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166134728,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,verapamil,,https://api.clinpgx.org/v1,2026-12-14
+PA166135148,ABCB1,ABCB1,rs2235040,CC;CT;TT,3,3,,antidepressants;citalopram;fluvoxamine;paroxetine;sertraline;venlafaxine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135131,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,digoxin,,https://api.clinpgx.org/v1,2026-12-14
+PA166135080,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,sirolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166177929,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,antineoplastic agents,Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134104,ABCB1,ABCB1,rs9282564,CC;CT;TT,3,3,,paclitaxel,,https://api.clinpgx.org/v1,2026-12-14
+PA166170956,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,sirolimus;temsirolimus,Hematopoietic stem cell transplantation;Kidney Transplantation;Urinary Bladder Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166176363,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166178319,ABCB1,ABCB1,rs9282564,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134733,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,cisplatin;cyclophosphamide;doxorubicin;methotrexate;vincristine,Osteosarcoma,https://api.clinpgx.org/v1,2026-12-14
+PA166134732,ABCB1,ABCB1,rs4148737,CC;CT;TT,3,3,,cisplatin;cyclophosphamide;doxorubicin;methotrexate;vincristine,Osteosarcoma,https://api.clinpgx.org/v1,2026-12-14
+PA166136330,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,opioids,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166185455,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,morphine,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166135500,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,morphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166180141,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,fentanyl,"Hypoventilation;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166180142,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,fentanyl,"Hypoventilation;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166180234,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,fentanyl,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166135549,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,HMG-CoA reductase inhibitors,,https://api.clinpgx.org/v1,2026-12-14
+PA166170816,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,oxcarbazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166179550,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,warfarin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134543,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,tacrolimus,Ulcerative Colitis,https://api.clinpgx.org/v1,2026-12-14
+PA166134050,ABCB1,ABCB1,rs2235015,AA;AC;CC,3,3,,amitriptyline;antidepressants;citalopram;paroxetine;venlafaxine,Depression;Depressive Disorder;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166161245,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,clozapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134294,ABCB1,ABCB1,rs2032582,AA;AT;CA;CC;CT;TT,6,3,,paclitaxel,Breast Neoplasms;Ovarian Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166178835,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,propofol;remifentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166180204,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,fentanyl,Neoplasms;Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166134418,ABCB1,ABCB1,rs2032582,AA;AC;CC;CT,4,3,,cyclosporine,,https://api.clinpgx.org/v1,2026-12-14
+PA166170764,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166134551,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134547,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,paclitaxel,Breast Neoplasms;Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166267361,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,docetaxel,Breast Neoplasms;Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166134546,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,paclitaxel,Drug Toxicity;Neoplasms;Neutropenia;Peripheral Nervous System Diseases,https://api.clinpgx.org/v1,2026-12-14
+PA166135566,ABCB1,ABCB1,rs4728709,AA;AG;GG,3,3,,vincristine,Acute lymphoblastic leukemia,https://api.clinpgx.org/v1,2026-12-14
+PA166136032,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,vincristine,Acute lymphoblastic leukemia,https://api.clinpgx.org/v1,2026-12-14
+PA166180446,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,risperidone,Bipolar Disorder;Depression;Psychotic Disorder;Schizophrenia;Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166176357,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,tramadol,,https://api.clinpgx.org/v1,2026-12-14
+PA166153190,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166253962,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,methotrexate,Acute lymphoblastic leukemia,https://api.clinpgx.org/v1,2026-12-14
+PA166134553,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,digoxin,,https://api.clinpgx.org/v1,2026-12-14
+PA166159573,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,losartan,Hypertension,https://api.clinpgx.org/v1,2026-12-14
+PA166152670,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,Platinum compounds,Non-Small Cell Lung Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166152671,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,voriconazole,,https://api.clinpgx.org/v1,2026-12-14
+PA166163392,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166158991,ABCB1,ABCB1,rs9282564,CC;CT;TT,3,3,,tacrolimus,Kidney Transplantation;Lung transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166204265,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,morphine;nortriptyline,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166136371,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,rocuronium,,https://api.clinpgx.org/v1,2026-12-14
+PA166136421,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,sunitinib,Renal Cell Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166135928,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,sunitinib,Neutropenia;Renal Cell Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166136422,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC,4,3,,sunitinib,Renal Cell Carcinoma,https://api.clinpgx.org/v1,2026-12-14
+PA166176787,ABCB1,ABCB1,rs2235040,CC;CT;TT,3,3,,imatinib,Gastrointestinal Stromal Tumors,https://api.clinpgx.org/v1,2026-12-14
+PA166180835,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,tacrolimus,Nephrotic Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166180834,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,tacrolimus,Nephrotic Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166151949,ABCB1,ABCB1,rs2032582,AC;CC;CT,3,3,,modafinil,Narcolepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166159690,ABCB1,ABCB1,rs2229109,CC;CT,2,3,,valganciclovir,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166153189,ABCB1,ABCB1,rs4148739,CC;CT;TT,3,3,,carbamazepine,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166134126,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,cyclosporine,Kidney Transplantation;Myasthenia Gravis,https://api.clinpgx.org/v1,2026-12-14
+PA166153097,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,antipsychotics,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166136391,ABCB1,ABCB1,rs2229109,CC;CT;TT,3,3,,doxorubicin;methotrexate;prednisolone;vincristine,Acute lymphoblastic leukemia,https://api.clinpgx.org/v1,2026-12-14
+PA166162361,ABCB1,ABCB1,rs12720066,AA;AC;CC,3,3,,irinotecan,Colorectal Neoplasms;Neutropenia,https://api.clinpgx.org/v1,2026-12-14
+PA166170961,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,sirolimus;temsirolimus,Urinary Bladder Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166163643,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,anastrozole,Arthralgia;Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166163644,ABCB1,ABCB1,rs2032582,AA;AC;CC,3,3,,anastrozole,Breast Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166163786,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,atazanavir,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166177026,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,omeprazole,Gastroesophageal Reflux,https://api.clinpgx.org/v1,2026-12-14
+PA166163651,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,clopidogrel,Coronary Disease;Hemorrhage,https://api.clinpgx.org/v1,2026-12-14
+PA166163681,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,clopidogrel,platelet reactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166180848,ABCB1,ABCB1,rs2229109,CC;CT;TT,3,3,,tacrolimus,Kidney Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166134924,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;CT;TT,6,3,,pravastatin,Acute coronary syndrome;Hyperlipoproteinemia Type II,https://api.clinpgx.org/v1,2026-12-14
+PA166135896,ABCB1,ABCB1,rs9282564,CC;CT;TT,3,3,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166253961,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methotrexate,"Acute lymphoblastic leukemia;Burkitt Lymphoma;Lymphoma, T-Cell",https://api.clinpgx.org/v1,2026-12-14
+PA166162404,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,dabigatran,,https://api.clinpgx.org/v1,2026-12-14
+PA166257021,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,methotrexate,Acute lymphoblastic leukemia;Lymphoma;Mucositis;Osteosarcoma,https://api.clinpgx.org/v1,2026-12-14
+PA166136102,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methotrexate,"Acute lymphoblastic leukemia;Burkitt Lymphoma;Drug Toxicity;Lymphoma, T-Cell",https://api.clinpgx.org/v1,2026-12-14
+PA166186841,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,cyclosporine,Hematopoietic stem cell transplantation;Neurotoxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166176849,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,methotrexate,Rheumatoid arthritis,https://api.clinpgx.org/v1,2026-12-14
+PA166134274,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,methotrexate,Rheumatoid arthritis,https://api.clinpgx.org/v1,2026-12-14
+PA166134921,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,simvastatin,,https://api.clinpgx.org/v1,2026-12-14
+PA166134918,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,atorvastatin,Coronary Artery Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166257022,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,methotrexate,Juvenile Rheumatoid Arthritis;Rheumatoid arthritis,https://api.clinpgx.org/v1,2026-12-14
+PA166135340,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,highly active antiretroviral therapy (haart),HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166199561,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,remifentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166199562,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,remifentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166202181,ABCB1,ABCB1,rs2229109,CC;CT;TT,3,3,,temozolomide,Glioma,https://api.clinpgx.org/v1,2026-12-14
+PA166135496,ABCB1,ABCB1,rs3842,CC;CT;TT,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166136011,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135513,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166205101,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,sufentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166134308,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,cytarabine,"Leukemia, Myeloid, Acute",https://api.clinpgx.org/v1,2026-12-14
+PA166258561,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,paclitaxel,Breast Neoplasms;Peripheral Nervous System Diseases,https://api.clinpgx.org/v1,2026-12-14
+PA166134549,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,phenytoin,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166215161,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,3,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166216561,ABCB1,ABCB1,rs9282564,CC;CT;TT,3,3,,opioids,Death;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136257,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,4,,tacrolimus,Organ Transplantation,https://api.clinpgx.org/v1,2026-12-14
+PA166135322,ABCB1,ABCB1,rs2032582,AA;AC;AT;CC;TT,5,3,,cytarabine;daunorubicin;dexrazoxane;idarubicin,"Leukemia, Myeloid, Acute",https://api.clinpgx.org/v1,2026-12-14
+PA166349801,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,topiramate,Migraine with Aura;Migraine without Aura,https://api.clinpgx.org/v1,2026-12-14
+PA166135595,ABCB1,ABCB1,rs1045642,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166152856,ABCB1,ABCB1,rs1128503,AA;AG;GG,3,4,,antiepileptics,Epilepsy,https://api.clinpgx.org/v1,2026-12-14
+PA166221021,OPRM1,OPRM1,rs495491,AA;AG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183745,OPRM1,OPRM1,rs495491,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166185187,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,alfentanil,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166180099,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,alfentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166185188,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,alfentanil,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166185186,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,alfentanil,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166185721,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,buprenorphine;fentanyl;tramadol,adverse events;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166185636,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,fentanyl,Somnolence,https://api.clinpgx.org/v1,2026-12-14
+PA166180137,OPRM1,OPRM1,rs540825,AA;AT;TT,3,3,,fentanyl,Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166185195,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,fentanyl,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166185191,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,fentanyl,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166136120,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,hydrocodone,Constipation;Dry mouth;Respiratory Insufficiency,https://api.clinpgx.org/v1,2026-12-14
+PA166218941,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,morphine,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166185189,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,codeine,,https://api.clinpgx.org/v1,2026-12-14
+PA166205022,OPRM1,OPRM1,rs1323040,AA;AG;GG,3,3,,sufentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166185200,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,acetaminophen;tramadol,Neuropathic pain,https://api.clinpgx.org/v1,2026-12-14
+PA166183935,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,opioids,adverse events;Nausea;Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166185202,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,opioids,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166204961,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,oxycodone,,https://api.clinpgx.org/v1,2026-12-14
+PA166151950,OPRM1,OPRM1,rs2075572,CC;CG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166151951,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,methadone,Opioid-Related Disorders;Sleep Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134708,OPRM1,OPRM1,rs558025,AA;AG;GG,3,3,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166218921,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166183899,OPRM1,OPRM1,rs510769,CC;CT;TT,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166185201,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,opioids,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166231321,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,morphine,Sleep Apnea Syndromes,https://api.clinpgx.org/v1,2026-12-14
+PA166231381,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,opioids,Sleep Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166231441,OPRM1,OPRM1,rs79910351,CC;CT;TT,3,3,,fentanyl,,https://api.clinpgx.org/v1,2026-12-14
+PA166231461,OPRM1,OPRM1,rs79910351,CC;CT;TT,3,3,,remifentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166185199,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,sufentanil,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166134563,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166134565,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,Drugs used in nicotine dependence;nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166231821,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,sufentanil,"adverse events;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166134564,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,naltrexone,Alcohol abuse;Amplification of sexual behavior;Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166183741,OPRM1,OPRM1,rs3778156,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183809,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166183728,OPRM1,OPRM1,rs524731,AA;AC;CC,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166134718,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,morphine,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166184714,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166180265,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,Opioid anesthetics;Other general anesthetics;volatile anesthetics,,https://api.clinpgx.org/v1,2026-12-14
+PA166183532,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,cannabinoids;cocaine;ethanol;nicotine;opioids,Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166184686,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184797,OPRM1,OPRM1,rs3778150,CC;CT;TT,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183731,OPRM1,OPRM1,rs524731,AA;AC;CC,3,3,,heroin;opioids,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166184819,OPRM1,OPRM1,rs10485057,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166183697,OPRM1,OPRM1,rs2075572,CC;CG;GG,3,3,,methamphetamine,Methamphetamine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184766,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,antidepressants;antipsychotics;benzodiazepine derivatives;opioids;Sympathomimetics,Cardiac Arrest;Overdose;Respiratory Insufficiency,https://api.clinpgx.org/v1,2026-12-14
+PA166183726,OPRM1,OPRM1,rs511435,CC;CT;TT,3,3,,heroin;opioids,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183747,OPRM1,OPRM1,rs648893,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166184611,OPRM1,OPRM1,rs9479757,AA;AG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184862,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184800,OPRM1,OPRM1,rs562859,CC;CT;TT,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184821,OPRM1,OPRM1,rs10485057,AA;AG;GG,3,3,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135604,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,"Analgesics;Antiinflammatory agents, non-steroids;Ergot alkaloids;opioids;sumatriptan",Substance Withdrawal Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166183455,OPRM1,OPRM1,rs1799972,CC;CT;TT,3,4,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183453,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134890,OPRM1,OPRM1,rs510769,CC;CT;TT,3,3,,amphetamine,,https://api.clinpgx.org/v1,2026-12-14
+PA166236081,OPRM1,OPRM1,rs510769,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166178538,OPRM1,OPRM1,rs1799972,CC;CT;TT,3,3,,cocaine;ethanol;nicotine,Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183736,OPRM1,OPRM1,rs3823010,AA;AG;GG,3,3,,heroin;opioids,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166184820,OPRM1,OPRM1,rs10485057,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166184822,OPRM1,OPRM1,rs10485057,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166184863,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,cannabinoids,Marijuana Abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166273341,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,naloxone;oxycodone,Erythema,https://api.clinpgx.org/v1,2026-12-14
+PA166183542,OPRM1,OPRM1,rs9479757,AA;AG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183739,OPRM1,OPRM1,rs3778156,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166183744,OPRM1,OPRM1,rs495491,AA;AG;GG,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183874,OPRM1,OPRM1,rs524731,AA;AC;CC,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183876,OPRM1,OPRM1,rs648007,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166237181,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,tramadol,"Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166185196,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,morphine,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166184861,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166183730,OPRM1,OPRM1,rs524731,AA;AC;CC,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184915,OPRM1,OPRM1,rs3778150,CC;CT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166184246,OPRM1,OPRM1,rs2236256,AA;AC;CC,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184622,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183878,OPRM1,OPRM1,rs1461773,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166185197,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134246,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,naloxone,,https://api.clinpgx.org/v1,2026-12-14
+PA166183905,OPRM1,OPRM1,rs3778151,CC;CT;TT,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183742,OPRM1,OPRM1,rs609148,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183746,OPRM1,OPRM1,rs548646,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183725,OPRM1,OPRM1,rs511435,CC;CT;TT,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166183734,OPRM1,OPRM1,rs3823010,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166183735,OPRM1,OPRM1,rs3823010,AA;AG;GG,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166177829,OPRM1,OPRM1,rs12209447,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177828,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166185198,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,oxycodone,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166263281,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,oxycodone,adverse events;Constipation;Delirium;Nausea;Pruritus;Somnolence;Urinary Retention,https://api.clinpgx.org/v1,2026-12-14
+PA166134891,OPRM1,OPRM1,rs2281617,CC;CT;TT,3,3,,amphetamine,,https://api.clinpgx.org/v1,2026-12-14
+PA166161948,OPRM1,OPRM1,rs10485058,AA;AG;GG,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135592,OPRM1,OPRM1,rs9479757,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135246,OPRM1,OPRM1,rs544093,GG;GT;TT,3,3,,carboplatin;docetaxel;paclitaxel,Ovarian Neoplasms,https://api.clinpgx.org/v1,2026-12-14
+PA166177963,OPRM1,OPRM1,rs62638690,GG;GT;TT,3,3,,cocaine;heroin,Cocaine dependence;Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183873,OPRM1,OPRM1,rs553202,CC;CT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166177827,OPRM1,OPRM1,rs6912029,GG;GT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177836,OPRM1,OPRM1,rs589046,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166183495,OPRM1,OPRM1,rs2075572,CC;CG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166177826,OPRM1,OPRM1,rs1074287,AA;AG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177833,OPRM1,OPRM1,rs7748401,GG;GT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177830,OPRM1,OPRM1,rs510769,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177831,OPRM1,OPRM1,rs3798676,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177832,OPRM1,OPRM1,rs553202,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177834,OPRM1,OPRM1,rs495491,AA;AG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166341801,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,methadone,Heroin Dependence;Opioid-Related Disorders;Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166177835,OPRM1,OPRM1,rs10457090,AA;AG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177837,OPRM1,OPRM1,rs3778152,AA;AG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177838,OPRM1,OPRM1,rs563649,CC;CT;TT,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166177839,OPRM1,OPRM1,rs2075572,CC;CG;GG,3,3,,cotinine;nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166184191,OPRM1,OPRM1,rs671531,AA;AG;GG,3,3,,highly active antiretroviral therapy (haart),HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166182181,OPRM1,OPRM1,rs3192723,CC;CT;TT,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166177783,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166184916,OPRM1,OPRM1,rs3778150,CC;CT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183875,OPRM1,OPRM1,rs548646,CC;CT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183877,OPRM1,OPRM1,rs3778148,GG;GT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183879,OPRM1,OPRM1,rs2075572,CC;CG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166183880,OPRM1,OPRM1,rs681243,CC;CT;TT,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166186044,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,tianeptine,Major Depressive Disorder;suicidal ideation,https://api.clinpgx.org/v1,2026-12-14
+PA166178576,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166183738,OPRM1,OPRM1,rs1381376,CC;CT;TT,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166183740,OPRM1,OPRM1,rs3778156,AA;AG;GG,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166185174,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166184871,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166258101,OPRM1,OPRM1,rs62436463,CC;CT;TT,3,3,,hydrocodone,adverse events,https://api.clinpgx.org/v1,2026-12-14
+PA166258102,OPRM1,OPRM1,rs62436463,CC;CT;TT,3,3,,oxycodone,adverse events,https://api.clinpgx.org/v1,2026-12-14
+PA166258121,OPRM1,OPRM1,rs62436463,CC;CT;TT,3,3,,tramadol,adverse events,https://api.clinpgx.org/v1,2026-12-14
+PA166183743,OPRM1,OPRM1,rs495491,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166205701,OPRM1,OPRM1,rs10457090,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166205721,OPRM1,OPRM1,rs589046,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183592,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166258081,OPRM1,OPRM1,rs62436463,CC;CT;TT,3,3,,codeine,adverse events,https://api.clinpgx.org/v1,2026-12-14
+PA166180181,OPRM1,OPRM1,rs9397685,AA;AG;GG,3,3,,fentanyl,"Nausea;Pain, Postoperative;Vomiting",https://api.clinpgx.org/v1,2026-12-14
+PA166185185,OPRM1,OPRM1,rs1799971,AA;AG;GG,3,4,,morphine,"adverse events;Constipation;Delirium;Dizziness;Nausea;Pain, Postoperative;Postoperative Nausea and Vomiting;Pruritus;Respiratory Insufficien",https://api.clinpgx.org/v1,2026-12-14
+PA166135506,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,risperidone,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166136071,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,mirtazapine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166158961,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,peginterferon alfa-2b;ribavirin,Chronic hepatitis C virus infection,https://api.clinpgx.org/v1,2026-12-14
+PA166135157,SLC6A4,SLC6A4,rs57098334,(AGCCCACCC)12/(AGCCCACCC)12,1,3,,antidepressants,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135504,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR short form ,3,4,,escitalopram,Depression;Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135614,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,4,,citalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135844,SLC6A4,SLC6A4,rs25531,CC;CT;TT,3,4,,citalopram,,https://api.clinpgx.org/v1,2026-12-14
+PA166136110,SLC6A4,SLC6A4,rs57098334,(CCCACCCGA)9;(CCCACCCGA)10;CCCACCCGA)12/(CCCACCCGA)12,3,4,,sertraline,Major Depressive Disorder;Panic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166237341,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,4,,sertraline,Anxiety Disorders;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136070,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,4,,sertraline,Major Depressive Disorder;Panic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135520,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR long form (L allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,paroxetine,Major Depressive Disorder;Mood Disorder;Panic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166153520,SLC6A4,SLC6A4,rs57098334,(CCCACCCGA)9/(CCCACCCGA)9;(CCCACCCGA)10/(CCCACCCGA)9;(CCCACCCGA)10/(CCCACCCGA)10;(CCCACCCGA)12/(CCCACCCGA)9;(CCCACCCGA)12/(CCCACCCGA)10;(CCCACCCGA)12/(CCCACCCGA,6,3,,paroxetine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135616,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,fluvoxamine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135156,SLC6A4,SLC6A4,rs57098334,(AGCCCACCC)12/(AGCCCACCC)12,1,3,,fluoxetine,Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136068,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,4,,fluoxetine,Major Depressive Disorder;Obsessive-Compulsive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166134053,SLC6A4,SLC6A4,rs25531,CC;CT;TT,3,4,,fluoxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136069,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,fluoxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294741,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele) / HTTLPR short for,3,4,,venlafaxine,Anxiety Disorders;Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166183996,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135503,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,Selective serotonin reuptake inhibitors,,https://api.clinpgx.org/v1,2026-12-14
+PA166134964,SLC6A4,SLC6A4,rs1042173,AA;AC;CC,3,3,,ondansetron,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166135505,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,ondansetron,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166135502,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,clomipramine,,https://api.clinpgx.org/v1,2026-12-14
+PA166178529,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,buprenorphine;methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166201081,SLC6A4,SLC6A4,"SLC6A4 HTTLPR long form (L allele), SLC6A4 HTTLPR short form (S allele)",HTTLPR long form (L allele)/HTTLPR long form (L allele);HTTLPR long form (L allele)/HTTLPR short form (S allele);HTTLPR short form (S allele)/HTTLPR short form ,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166201101,SLC6A4,SLC6A4,rs2066713,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166201121,SLC6A4,SLC6A4,rs25531,CC;CT;TT,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166201141,SLC6A4,SLC6A4,rs4251417,CC;CT;TT,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166209961,SLC6A4,SLC6A4,rs1042173,AA;AC;CC,3,3,,morphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166219102,COMT,COMT,rs4680,AA;AG;GG,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166219141,COMT,COMT,rs740603,AA;AG;GG,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166134511,COMT,COMT,rs4680,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166221981,COMT,COMT,rs4680,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166221061,COMT,COMT,rs4680,AA;AG;GG,3,3,,buprenorphine;fentanyl;tramadol,Exanthema;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166219021,COMT,COMT,rs4680,AA;AG;GG,3,3,,buprenorphine,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166219001,COMT,COMT,rs4680,AA;AG;GG,3,3,,buprenorphine,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166219123,COMT,COMT,rs740603,AA;AG;GG,3,3,,buprenorphine,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166221721,COMT,COMT,rs4680,AA;AG;GG,3,3,,fentanyl,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166185637,COMT,COMT,rs4680,AA;AG;GG,3,3,,fentanyl,Somnolence,https://api.clinpgx.org/v1,2026-12-14
+PA166134243,COMT,COMT,rs4680,AA;AG;GG,3,3,,morphine,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166221722,COMT,COMT,rs4680,AA;AG;GG,3,3,,remifentanil,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166221801,COMT,COMT,rs4680,AA;AG;GG,3,3,,opioids,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166221761,COMT,COMT,rs4680,AA;AG;GG,3,3,,oxycodone,,https://api.clinpgx.org/v1,2026-12-14
+PA166219101,COMT,COMT,rs4680,AA;AG;GG,3,3,,methadone,Neonatal Abstinence Syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166221781,COMT,COMT,rs4680,AA;AG;GG,3,3,,opioids,"Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166234462,COMT,COMT,rs4680,AA;AG;GG,3,3,,propranolol,Temporomandibular joint dysfunction syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166221741,COMT,COMT,rs4680,AA;AG;GG,3,3,,sufentanil,,https://api.clinpgx.org/v1,2026-12-14
+PA166134343,COMT,COMT,rs4646316,CC;CT;TT,3,3,,cisplatin,Drug Toxicity;Neoplasms;Ototoxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166134346,COMT,COMT,rs9332377,CC;CT;TT,3,3,,cisplatin,Drug Toxicity;Neoplasms;Ototoxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166165133,COMT,COMT,rs4646316,CC;CT;TT,3,3,,cisplatin,Neoplasms;Nephrotoxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166165134,COMT,COMT,rs9332377,CC;CT;TT,3,3,,cisplatin,Neoplasms;Nephrotoxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166161181,COMT,COMT,rs4818,CC;CG;GG,3,3,,quetiapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135831,COMT,COMT,rs4680,AA;AG;GG,3,3,,entacapone,Parkinson Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166135609,COMT,COMT,rs4680,AA;AG;GG,3,3,,"Analgesics;Antiinflammatory agents, non-steroids;Ergot alkaloids;opioids;sumatriptan",,https://api.clinpgx.org/v1,2026-12-14
+PA166183536,COMT,COMT,rs4680,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166273361,COMT,COMT,rs4680,AA;AG;GG,3,3,,naloxone;oxycodone,Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166273362,COMT,COMT,rs4680,AA;AG;GG,3,3,,naloxone;oxycodone,Erythema,https://api.clinpgx.org/v1,2026-12-14
+PA166161178,COMT,COMT,rs5993883,GG;GT;TT,3,3,,quetiapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166161180,COMT,COMT,rs6269,AA;AG;GG,3,3,,quetiapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134842,COMT,COMT,rs4680,AA;AG;GG,3,3,,fluvoxamine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166185722,COMT,COMT,rs4680,AA;AG;GG,3,3,,buprenorphine;fentanyl;tramadol,adverse events;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166221821,COMT,COMT,rs4680,AA;AG;GG,3,3,,morphine,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166237641,COMT,COMT,rs6269,AA;AG;GG,3,3,,morphine,,https://api.clinpgx.org/v1,2026-12-14
+PA166237661,COMT,COMT,rs6269,AA;AG;GG,3,4,,morphine,"Neoplasms;Pain;Pain, Postoperative",https://api.clinpgx.org/v1,2026-12-14
+PA166237662,COMT,COMT,rs4633,CC;CT;TT,3,3,,butorphanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166237681,COMT,COMT,rs6269,AA;AG;GG,3,3,,butorphanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166135850,COMT,COMT,rs4680,AA;AG;GG,3,3,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135300,COMT,COMT,rs13306278,CC;CT;TT,3,3,,Selective serotonin reuptake inhibitors,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166184171,COMT,COMT,rs4680,AA;AG;GG,3,3,,modafinil,Methamphetamine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166134220,COMT,COMT,rs165599,AA;AG;GG,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134512,COMT,COMT,rs4680,AA;AG;GG,3,3,,antipsychotics,Tardive Dyskinesia,https://api.clinpgx.org/v1,2026-12-14
+PA166134513,COMT,COMT,rs4680,AA;AG;GG,3,3,,antipsychotics,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166185360,COMT,COMT,rs4633,CC;CT;TT,3,4,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166263301,COMT,COMT,rs4680,AA;AG;GG,3,4,,oxycodone,adverse events;Constipation;Delirium;Nausea;Pruritus;Somnolence;Urinary Retention,https://api.clinpgx.org/v1,2026-12-14
+PA166135548,COMT,COMT,rs4680,AA;AG;GG,3,3,,opioids,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135511,COMT,COMT,rs6269,AA;AG;GG,3,3,,opioids,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135547,COMT,COMT,rs4633,CC;CT;TT,3,3,,opioids,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166135512,COMT,COMT,rs4818,CC;CG;GG,3,3,,opioids,Pain,https://api.clinpgx.org/v1,2026-12-14
+PA166182486,COMT,COMT,rs4680,AA;AG;GG,3,4,,methylphenidate,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166136366,COMT,COMT,rs4680,AA;AG;GG,3,3,,antipsychotics,,https://api.clinpgx.org/v1,2026-12-14
+PA166136367,COMT,COMT,rs4680,AA;AG;GG,3,3,,antipsychotics,,https://api.clinpgx.org/v1,2026-12-14
+PA166134850,COMT,COMT,rs4680,AA;AG;GG,3,3,,venlafaxine,Anxiety Disorders;Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166185358,COMT,COMT,rs4818,CC;CG;GG,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166185361,COMT,COMT,rs4680,AA;AG;GG,3,4,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166136218,COMT,COMT,rs4680,AA;AG;GG,3,3,,haloperidol,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166263282,COMT,COMT,rs4680,AA;AG;GG,3,4,,morphine,adverse events;Constipation;Delirium;Nausea;Pruritus;Somnolence;Urinary Retention,https://api.clinpgx.org/v1,2026-12-14
+PA166134664,COMT,COMT,rs9606186,CC;CG;GG,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134271,COMT,COMT,rs165599,AA;AG;GG,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136390,COMT,COMT,rs4680,AA;AG;GG,3,3,,clozapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166204481,COMT,COMT,rs4633,CC;CT;TT,3,3,,opioids,Dizziness,https://api.clinpgx.org/v1,2026-12-14
+PA166204581,COMT,COMT,rs4633,CC;CT;TT,3,3,,opioids,Physiological sexual disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166209582,COMT;TXNRD2,COMT,rs933271,CC;CT;TT,3,3,,methadone,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166209701,COMT,COMT,rs4680,AA;AG;GG,3,3,,opioids,Hyperalgesia,https://api.clinpgx.org/v1,2026-12-14
+PA166216581,COMT,COMT,rs4680,AA;AG;GG,3,3,,opioids,Death;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166349501,COMT,COMT,rs4680,AA;AG;GG,3,3,,erenumab,Migraine with Aura;Migraine without Aura,https://api.clinpgx.org/v1,2026-12-14
+PA166349521,COMT,COMT,rs4680,AA;AG;GG,3,3,,fremanezumab,Migraine with Aura;Migraine without Aura,https://api.clinpgx.org/v1,2026-12-14
+PA166349522,COMT,COMT,rs4680,AA;AG;GG,3,3,,galcanezumab,Migraine with Aura;Migraine without Aura,https://api.clinpgx.org/v1,2026-12-14
+PA166152818,DRD2,DRD2,rs1076560,AA;AC;CC,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166360702,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,nemonapride,,https://api.clinpgx.org/v1,2026-12-14
+PA166135350,DRD2,DRD2,rs1124493,GG;GT;TT,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135607,DRD2,DRD2,rs6275,AA;AG;GG,3,3,,"Analgesics;Antiinflammatory agents, non-steroids;Ergot alkaloids;opioids;sumatriptan",,https://api.clinpgx.org/v1,2026-12-14
+PA166184243,DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,ethanol,,https://api.clinpgx.org/v1,2026-12-14
+PA166184767,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166184867,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166184868,DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166184098,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166184853,DRD2,DRD2,rs2514218,CC;CT;TT,3,3,,aripiprazole;risperidone,Psychotic Disorder;Schizoaffective disorder;Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166161296,DRD2,DRD2,rs1124491,AA;AG;GG,3,3,,antipsychotics,Psychotic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166184537,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,prochlorperazine,Nausea,https://api.clinpgx.org/v1,2026-12-14
+PA166184538,DRD2,DRD2,rs1079597,CC;CT;TT,3,3,,prochlorperazine,Nausea,https://api.clinpgx.org/v1,2026-12-14
+PA166136509,DRD2,DRD2,rs1076560,AA;AC;CC,3,3,,olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166136302,DRD2,DRD2,rs4460839,CC;CT;TT,3,3,,Selective serotonin reuptake inhibitors,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166236042,DRD2,DRD2,rs1079596,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166236061,DRD2,DRD2,rs1125394,CC;CT;TT,3,3,,opioids,Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166183587,DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166347461,DRD2,DRD2,rs6275,AA;AG;GG,3,3,,rizatriptan,Migraine without Aura,https://api.clinpgx.org/v1,2026-12-14
+PA166134707,DRD2,DRD2,rs2283265,AA;AC;CC,3,3,,methadone,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135858,DRD2,DRD2,rs2734842,CC;CG;GG,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135859,DRD2,DRD2,rs4436578,CC;CT;TT,3,3,,clozapine;olanzapine;risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166178258,DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,ethanol,Alcohol abuse;Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166135964,DRD2,DRD2,rs6277,AA;AG;GG,3,3,,aripiprazole,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134279,DRD2,DRD2,rs1079598,AA;AG;GG,3,3,,antipsychotics;clozapine;olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166183915,DRD2,DRD2,rs6277,AA;AG;GG,3,3,,nicotine,,https://api.clinpgx.org/v1,2026-12-14
+PA166134383,DRD2,DRD2,rs1799978,CC;CT;TT,3,4,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166158982,DRD2,DRD2,rs2283265,AA;AC;CC,3,3,,rasagiline,Parkinson Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166158980,DRD2,DRD2,rs1076560,AA;AC;CC,3,3,,rasagiline,Parkinson Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134280,DRD2,DRD2,rs6277,AA;AG;GG,3,3,,antipsychotics;clozapine;olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134946,DRD2,DRD2,rs2283265,AA;AC;CC,3,3,,disulfiram,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166135038,DRD2,DRD2,rs2440390,CC;CT;TT,3,3,,olanzapine,Mental Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166161879,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,levodopa,Parkinson Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166184854,DRD2,DRD2,rs2514218,CC;CT;TT,3,3,,aripiprazole,Psychomotor Agitation,https://api.clinpgx.org/v1,2026-12-14
+PA166135857,DRD2,DRD2,rs2734841,AA;AC;CC,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166136321,DRD2,DRD2,rs2734833,AA;AG;GG,3,3,,Selective serotonin reuptake inhibitors,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166176029,DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,ethanol,Alcohol abuse;Death,https://api.clinpgx.org/v1,2026-12-14
+PA166159199,DRD2,DRD2,rs12364283,AA;AG;GG,3,3,,amphetamine,,https://api.clinpgx.org/v1,2026-12-14
+PA166159237,DRD2,DRD2,rs1125394,CC;CT;TT,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166159238,DRD2,DRD2,rs6279,CC;CG;GG,3,3,,olanzapine,Bipolar Disorder;Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166159239,DRD2,DRD2,rs6275,AA;AG;GG,3,3,,olanzapine,Bipolar Disorder;Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166152817,DRD2,DRD2,rs2283265,AA;AC;CC,3,3,,cocaine,Cocaine dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166254261,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,bupropion;naltrexone,Obesity,https://api.clinpgx.org/v1,2026-12-14
+PA166158995,DRD2,DRD2,rs6277,AA;AG;GG,3,4,,methadone,Substance-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166136014,DRD2,DRD2,rs1079597,CC;CT;TT,3,3,,amisulpride,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166182292,DRD2,DRD2,rs2283265,AA;AC;CC,3,3,,methylphenidate,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166152732,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,bupropion,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166152733,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,nicotine,Tobacco Use Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166158912,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,antipsychotics,Psychotic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166152946,DRD2,DRD2,rs1799978,CC;CT;TT,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166184139,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166134519,DRD2,DRD2,rs6275,AA;AG;GG,3,3,,methadone,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166196602,DRD2,DRD2,rs12364283,AA;AG;GG,3,3,,heroin,Heroin Dependence,https://api.clinpgx.org/v1,2026-12-14
+PA166177966,DRD2,DRD2,rs1076560,AA;AC;CC,3,3,,opioids,Heroin Dependence;Opioid-Related Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166134569,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,ethanol,Alcohol abuse,https://api.clinpgx.org/v1,2026-12-14
+PA166134217,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,4,,risperidone,Autism;Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134281,ANKK1;DRD2,DRD2,rs1800497,AA;AG;GG,3,3,,risperidone,Autism;Hyperprolactinemia;Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166135770,DRD2,DRD2,rs1799978,CC;CT;TT,3,3,,olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134384,DRD2,DRD2,rs1799978,CC;CT;TT,3,3,,risperidone,Hyperprolactinemia,https://api.clinpgx.org/v1,2026-12-14
+PA166134401,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166360681,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166360701,DRD2,DRD2,rs1799732,G/del;GG;del/del,3,3,,bromperidol,,https://api.clinpgx.org/v1,2026-12-14
+PA166135608,HTR2A,HTR2A,rs6305,AA;AG;GG,3,3,,"Analgesics;Antiinflammatory agents, non-steroids;Ergot alkaloids;opioids;sumatriptan",,https://api.clinpgx.org/v1,2026-12-14
+PA166135450,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,antipsychotics,Tardive Dyskinesia,https://api.clinpgx.org/v1,2026-12-14
+PA166161298,HTR2A,HTR2A,rs9567733,AA;AG;GG,3,3,,antipsychotics,Psychotic Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135168,HTR2A,HTR2A,rs6314,AA;AG;GG,3,3,,antidepressants,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135077,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,efavirenz,HIV infectious disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134195,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,olanzapine,Schizophrenia;Weight gain,https://api.clinpgx.org/v1,2026-12-14
+PA166134284,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,3,,olanzapine,,https://api.clinpgx.org/v1,2026-12-14
+PA166135221,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,risperidone,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166134439,HTR2A,HTR2A,rs9316233,CC;CG;GG,3,3,,escitalopram,Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294341,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166136279,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,escitalopram,Anxiety Disorders;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295261,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,4,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294321,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,escitalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166237362,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,citalopram,Major Depressive Disorder;Physiological sexual disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294361,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,citalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294362,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,citalopram,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295381,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,sertraline,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166237361,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,sertraline,Major Depressive Disorder;Physiological sexual disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294301,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,paroxetine,Major Depressive Disorder;Obsessive-Compulsive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294281,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295401,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,4,,paroxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166185596,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,citalopram,Major Depressive Disorder;Nausea;Vomiting,https://api.clinpgx.org/v1,2026-12-14
+PA166134090,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,3,,citalopram,Depression;Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294121,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,sertraline,Anxiety Disorders;Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166295421,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,4,,sertraline,Anxiety Disorders;Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166237382,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,sertraline,Major Depressive Disorder;Physiological sexual disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295361,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,paroxetine,Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135166,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,paroxetine,Depression,https://api.clinpgx.org/v1,2026-12-14
+PA166135652,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,fluvoxamine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135802,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,fluvoxamine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295321,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,fluvoxamine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295281,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,4,,fluoxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166295341,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,fluoxetine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294021,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,fluoxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166294001,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,fluoxetine,,https://api.clinpgx.org/v1,2026-12-14
+PA166294222,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,venlafaxine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166294221,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,venlafaxine,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166135891,HTR2A,HTR2A,rs6313,AA;AG;GG,3,4,,antidepressants,Bipolar Disorder;Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166269441,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,Selective serotonin reuptake inhibitors,Diarrhea;Diminished ability to concentrate;Dizziness;Major Depressive Disorder;Tremor,https://api.clinpgx.org/v1,2026-12-14
+PA166240061,HTR2A,HTR2A,rs6311,CC;CT;TT,3,4,,antidepressants,Bipolar Disorder;Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166240063,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,antidepressants,adverse events;Bipolar Disorder;Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166240062,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,antidepressants,adverse events;Bipolar Disorder;Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166184263,HTR2A,HTR2A,rs2770296,CC;CT;TT,3,3,,bupropion,Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166240064,HTR2A,HTR2A,rs7997012,AA;AG;GG,3,3,,antidepressants,Bipolar Disorder;Depression;Major Depressive Disorder,https://api.clinpgx.org/v1,2026-12-14
+PA166134196,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,olanzapine;risperidone,Alzheimer Disease,https://api.clinpgx.org/v1,2026-12-14
+PA166134380,HTR2A,HTR2A,rs6311,CC;CT;TT,3,3,,risperidone,Autism,https://api.clinpgx.org/v1,2026-12-14
+PA166151940,HTR2A,HTR2A,rs6314,AA;AG;GG,3,3,,olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166210682,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,risperidone,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166210701,HTR2A,HTR2A,rs6313,AA;AG;GG,3,3,,olanzapine,Schizophrenia,https://api.clinpgx.org/v1,2026-12-14
+PA166134748,HTR2A,HTR2A,rs7997012,AA;GA;GG,3,3,,venlafaxine,Anxiety Disorders,https://api.clinpgx.org/v1,2026-12-14
+PA166222461,CES1,CES1,rs71647871,CC;CT;TT,3,2B,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166134662,CES1,CES1,rs71647871,CC;CT;TT,3,2B,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166200941,CES1,CES1,rs778068631,A/del;AA;del/del,3,3,,clopidogrel,,https://api.clinpgx.org/v1,2026-12-14
+PA166134495,CES1,CES1,rs71647871,CC;CT;TT,3,3,,methylphenidate,,https://api.clinpgx.org/v1,2026-12-14
+PA166230841,CES1,CES1,rs71647871,CC;CT;TT,3,3,,methylphenidate,Attention Deficit Disorder with Hyperactivity,https://api.clinpgx.org/v1,2026-12-14
+PA166136428,CES1,CES1,rs71647871,CC;CT;TT,3,3,,enalapril,,https://api.clinpgx.org/v1,2026-12-14
+PA166205441,CES1,CES1,rs71647871,CC;CT;TT,3,3,,heroin,,https://api.clinpgx.org/v1,2026-12-14
+PA166163248,CES1,CES1,rs3217164,G/del;GG;del/del,3,3,,capecitabine,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166163249,CES1,CES1,rs2244614,AA;AG;GG,3,3,,capecitabine,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166170790,CES1,CES1,rs2307240,CC;CT;TT,3,3,,clopidogrel,Acute coronary syndrome,https://api.clinpgx.org/v1,2026-12-14
+PA166163250,CES1,CES1,rs2244613,GG;GT;TT,3,3,,capecitabine,Drug Toxicity,https://api.clinpgx.org/v1,2026-12-14
+PA166134943,CES1,CES1,rs2244613,GG;GT;TT,3,3,,dabigatran,Atrial Fibrillation,https://api.clinpgx.org/v1,2026-12-14
+PA166159027,CES1,CES1,rs8192935,AA;AG;GG,3,3,,dabigatran,Atrial Fibrillation,https://api.clinpgx.org/v1,2026-12-14
+PA166265981,CES1,CES1,rs71647871,CC;CT;TT,3,3,,sacubitril,,https://api.clinpgx.org/v1,2026-12-14
+PA166170753,CES1,CES1,rs200707504,CC;CT;TT,3,3,,oseltamivir,,https://api.clinpgx.org/v1,2026-12-14
+PA166162330,CES1,CES1,rs8192950,GG;GT;TT,3,3,,clopidogrel,Cerebrovascular Disorders;Stroke;Transient Ischemic Attack,https://api.clinpgx.org/v1,2026-12-14

@@ -1,0 +1,61 @@
+[
+ {
+  "run": 1,
+  "attempts": 5,
+  "passed": true,
+  "failures": [
+   {
+    "attempt": 1,
+    "errors": [
+     "FAIL  [A12 paragraph repetition] delete this sentence, its values (22, 249,554) are already stated earlier in the same paragraph: 'Integration of 22/22 usable databases including TWOSIDES retained 249,554 integrated pipeline rows across 10 UniProt targets with BindingDB recovered via offici'",
+     "FAIL  [C12 figure lead-in] line 16: the image line in '2. Multi-Database Integration and Screen' comes before any prose of that section",
+     "FAIL  [C9 citations] only 4 inline bracketed numeric citations ([1], [2, 3]) found in body prose; at least 15 are required",
+     "FAIL  [A9 Open Targets scope] Section 4.3 states a retired Open Targets result: the genome-wide MDD odds ratio was retired with the gene-universe background -> '32.122'",
+     "FAIL  [A9 Open Targets scope] Section 4.3 states a retired Open Targets result: the genome-wide opioid-use-disorder odds ratio was retired with the gene-universe background -> '162.969'",
+     "FAIL  [A9 Open Targets scope] Section 4.3 states a retired Open Targets result: Open Targets is a panel-background consistency check in which 0 of 10 terms reach p < 0.05; no term may be reported as enriched -> 'All 6 psychiatric disorders are enriched'",
+     "FAIL  [A9 Open Targets scope] Section 4.3 states a retired Open Targets result: the BH-FDR enrichment claim belonged to the retired gene-universe background -> 'enriched at BH-FDR'"
+    ]
+   },
+   {
+    "attempt": 2,
+    "errors": [
+     "FAIL  [A12 paragraph repetition] 42.5 is printed 2 times in one paragraph; keep it once and drop or merge the other mention: ...fall outside the S_base Top-50 (median rank gain 42.5, max 491), at a median rank gain of 42.5 positions...."
+    ]
+   },
+   {
+    "attempt": 3,
+    "errors": [
+     "FAIL  [A4 abstract] abstract does not state ClinPGx (the ClinPGx evidence that does drive the top ranks)"
+    ]
+   },
+   {
+    "attempt": 4,
+    "errors": [
+     "FAIL  [A4 abstract] abstract does not state ClinPGx (the ClinPGx evidence that does drive the top ranks)"
+    ]
+   }
+  ],
+  "repairs": 1,
+  "stalled_repairs": 1
+ },
+ {
+  "run": 2,
+  "attempts": 2,
+  "passed": true,
+  "failures": [
+   {
+    "attempt": 1,
+    "errors": [
+     "FAIL  [A4 abstract] abstract does not state ClinPGx (the ClinPGx evidence that does drive the top ranks)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": 3,
+  "attempts": 1,
+  "passed": true,
+  "failures": [],
+  "repairs": 1
+ }
+]

@@ -1,0 +1,11 @@
+﻿drug_term,gds,title,taxon,n_samples,gpl
+cocaine,GDS5047,Cocaine abuse effect on the midbrain,Homo sapiens,60,6947
+cocaine,GDS2993,Histone deacetylase 5 deficient nucleus accumbens response to cocaine,Mus musculus,30,4234
+cocaine,GDS1608,Cocaine addiction effect on reward-related brain regions,Rattus norvegicus,63,88
+cocaine,GDS255,Cocaine effect on brain,Rattus norvegicus,10,85
+morphine,GDS5009,Neonatal stress and morphine effects on right hippocampus,Mus musculus,15,6246
+morphine,GDS2815,Morphine effect on the striatum,Mus musculus,36,1261
+haloperidol,GDS2537,Antipsychotic agents clozapine and haloperidol effects on the brain (I),Mus musculus,9,81
+haloperidol,GDS2531,Antipsychotic agents clozapine and haloperidol effects on the brain (II),Mus musculus,30,339
+fluoxetine,GDS2803,Fluoxetine effect on the hippocampus,Mus musculus,4,1261
+methylphenidate,GDS5497,Methylphenidate effect on substantia nigra: dose response,Mus musculus,9,11180

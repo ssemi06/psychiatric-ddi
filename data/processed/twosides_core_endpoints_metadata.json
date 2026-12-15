@@ -1,0 +1,10 @@
+{
+ "source": "http://tatonettilab-resources.s3-us-west-1.amazonaws.com/nsides/TWOSIDES.csv.xz",
+ "release": "nSIDES / TWOSIDES (Tatonetti Lab), effect_nsides-2019-11-13",
+ "query_date": "2026-12-14",
+ "rows_scanned": 42920391,
+ "rows_matching_core_pairs": 4971,
+ "rows_on_the_three_endpoints": 27,
+ "method": "PRR against a propensity-score-matched control group, as published; no value recomputed here",
+ "elapsed_seconds": 447.4
+}

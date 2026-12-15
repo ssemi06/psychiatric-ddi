@@ -1,0 +1,13 @@
+﻿# Raw API response cache - regenerable, not part of the submission
+data/cache/
+experiment/_log_*.txt
+__pycache__/
+*.pyc
+
+# Local working backups, scratch plans, temporary locks, and intermediate run dumps
+_backup_*/
+report/backup_*/
+report/runs/
+report/runs_loop*.log
+~$*.docx
+*.bak

@@ -1,0 +1,99 @@
+﻿drug_a,drug_b,adverse_event,is_negative_control,n_AB_event,n_A_only_event,n_B_only_event,n_AB_total,n_A_only_total,n_B_only_total,query_date
+methadone,alprazolam,respiratory depression,False,62,923,516,4093,42402,202955,2026-12-14
+methadone,alprazolam,serotonin syndrome,False,25,291,627,4093,42402,202955,2026-12-14
+methadone,alprazolam,seizure,False,57,452,1929,4093,42402,202955,2026-12-14
+methadone,alprazolam,sedation,False,24,368,998,4093,42402,202955,2026-12-14
+methadone,alprazolam,coma,False,115,868,3107,4093,42402,202955,2026-12-14
+methadone,alprazolam,death,False,557,3623,7585,4093,42402,202955,2026-12-14
+methadone,alprazolam,rash,True,53,567,6887,4093,42402,202955,2026-12-14
+methadone,diazepam,respiratory depression,False,217,768,858,5101,41394,117719,2026-12-14
+methadone,diazepam,serotonin syndrome,False,31,285,832,5101,41394,117719,2026-12-14
+methadone,diazepam,seizure,False,47,462,3082,5101,41394,117719,2026-12-14
+methadone,diazepam,sedation,False,56,336,1228,5101,41394,117719,2026-12-14
+methadone,diazepam,coma,False,329,654,3377,5101,41394,117719,2026-12-14
+methadone,diazepam,death,False,565,3615,4405,5101,41394,117719,2026-12-14
+methadone,diazepam,rash,True,47,573,3220,5101,41394,117719,2026-12-14
+oxycodone,alprazolam,respiratory depression,False,94,969,484,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,serotonin syndrome,False,28,715,624,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,seizure,False,238,1905,1748,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,sedation,False,85,1288,937,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,coma,False,210,1682,3012,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,death,False,1498,33436,6644,21820,360832,185228,2026-12-14
+oxycodone,alprazolam,rash,True,737,11745,6203,21820,360832,185228,2026-12-14
+fentanyl,midazolam,respiratory depression,False,116,1059,222,9109,106991,20797,2026-12-14
+fentanyl,midazolam,serotonin syndrome,False,292,1212,221,9109,106991,20797,2026-12-14
+fentanyl,midazolam,seizure,False,231,838,1984,9109,106991,20797,2026-12-14
+fentanyl,midazolam,sedation,False,95,579,267,9109,106991,20797,2026-12-14
+fentanyl,midazolam,coma,False,73,964,369,9109,106991,20797,2026-12-14
+fentanyl,midazolam,death,False,241,7917,1107,9109,106991,20797,2026-12-14
+fentanyl,midazolam,rash,True,233,2235,571,9109,106991,20797,2026-12-14
+morphine,diazepam,respiratory depression,False,145,1300,930,8484,184938,114336,2026-12-14
+morphine,diazepam,serotonin syndrome,False,35,441,828,8484,184938,114336,2026-12-14
+morphine,diazepam,seizure,False,148,1150,2981,8484,184938,114336,2026-12-14
+morphine,diazepam,sedation,False,155,1835,1129,8484,184938,114336,2026-12-14
+morphine,diazepam,coma,False,234,1490,3472,8484,184938,114336,2026-12-14
+morphine,diazepam,death,False,601,22285,4369,8484,184938,114336,2026-12-14
+morphine,diazepam,rash,True,196,5211,3071,8484,184938,114336,2026-12-14
+oxycodone,paroxetine,respiratory depression,False,44,1019,160,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,serotonin syndrome,False,42,701,1430,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,seizure,False,40,2103,776,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,sedation,False,18,1355,449,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,coma,False,60,1832,903,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,death,False,184,34750,1974,3636,379016,88319,2026-12-14
+oxycodone,paroxetine,rash,True,160,12322,2434,3636,379016,88319,2026-12-14
+codeine,paroxetine,respiratory depression,False,2,67,202,191,20384,91764,2026-12-14
+codeine,paroxetine,serotonin syndrome,False,6,47,1466,191,20384,91764,2026-12-14
+codeine,paroxetine,seizure,False,6,95,810,191,20384,91764,2026-12-14
+codeine,paroxetine,sedation,False,0,170,467,191,20384,91764,2026-12-14
+codeine,paroxetine,coma,False,2,225,961,191,20384,91764,2026-12-14
+codeine,paroxetine,death,False,9,1189,2149,191,20384,91764,2026-12-14
+codeine,paroxetine,rash,True,49,2077,2545,191,20384,91764,2026-12-14
+methamphetamine,paroxetine,respiratory depression,False,0,29,204,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,serotonin syndrome,False,0,33,1472,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,seizure,False,0,9,816,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,sedation,False,0,2,467,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,coma,False,0,4,963,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,death,False,0,107,2158,6,1074,91949,2026-12-14
+methamphetamine,paroxetine,rash,True,0,1,2594,6,1074,91949,2026-12-14
+methylphenidate,fluoxetine,respiratory depression,False,0,77,460,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,serotonin syndrome,False,50,269,2421,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,seizure,False,42,657,2048,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,sedation,False,29,299,823,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,coma,False,31,198,1443,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,death,False,34,741,3239,3338,69809,130282,2026-12-14
+methylphenidate,fluoxetine,rash,True,77,1635,3753,3338,69809,130282,2026-12-14
+hydrocodone,fluoxetine,respiratory depression,False,2,78,458,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,serotonin syndrome,False,1,41,2470,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,seizure,False,12,466,2078,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,sedation,False,9,125,843,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,coma,False,3,235,1471,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,death,False,35,15373,3238,1206,95332,132414,2026-12-14
+hydrocodone,fluoxetine,rash,True,40,987,3790,1206,95332,132414,2026-12-14
+oxycodone,quetiapine,respiratory depression,False,66,997,612,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,serotonin syndrome,False,101,642,1686,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,seizure,False,75,2068,2960,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,sedation,False,35,1338,3391,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,coma,False,134,1758,4213,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,death,False,603,34331,6784,9473,373179,184907,2026-12-14
+oxycodone,quetiapine,rash,True,1642,10840,4242,9473,373179,184907,2026-12-14
+hydromorphone,lorazepam,respiratory depression,False,64,163,656,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,serotonin syndrome,False,3,62,1173,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,seizure,False,40,560,3206,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,sedation,False,31,410,1660,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,coma,False,96,401,2092,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,death,False,249,15164,7320,4099,87728,176675,2026-12-14
+hydromorphone,lorazepam,rash,True,268,1643,7378,4099,87728,176675,2026-12-14
+buprenorphine,alprazolam,respiratory depression,False,43,417,535,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,serotonin syndrome,False,26,233,626,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,seizure,False,73,701,1913,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,sedation,False,36,474,986,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,coma,False,30,695,3192,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,death,False,151,14415,7991,2790,122900,204258,2026-12-14
+buprenorphine,alprazolam,rash,True,80,6556,6860,2790,122900,204258,2026-12-14
+codeine,bupropion,respiratory depression,False,0,69,166,464,20111,154206,2026-12-14
+codeine,bupropion,serotonin syndrome,False,0,53,1560,464,20111,154206,2026-12-14
+codeine,bupropion,seizure,False,1,100,3928,464,20111,154206,2026-12-14
+codeine,bupropion,sedation,False,6,164,663,464,20111,154206,2026-12-14
+codeine,bupropion,coma,False,2,225,685,464,20111,154206,2026-12-14
+codeine,bupropion,death,False,69,1129,2943,464,20111,154206,2026-12-14
+codeine,bupropion,rash,True,122,2004,6064,464,20111,154206,2026-12-14

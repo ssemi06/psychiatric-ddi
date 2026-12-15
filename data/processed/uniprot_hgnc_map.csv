@@ -1,0 +1,64 @@
+﻿gene_symbol,uniprot_ac,uniprot_id,entrez_id,hgnc_id,protein_name,gene_class,status,query_date
+OPRM1,P35372,OPRM_HUMAN,4988,HGNC:8156,Mu-type opioid receptor,PD,cached,2026-12-14
+OPRK1,P41145,OPRK_HUMAN,4986,HGNC:8154,Kappa-type opioid receptor,PD,cached,2026-12-14
+OPRD1,P41143,OPRD_HUMAN,4985,HGNC:8153,Delta-type opioid receptor,PD,cached,2026-12-14
+SLC6A4,P31645,SC6A4_HUMAN,6532,HGNC:11050,Sodium-dependent serotonin transporter,PD,cached,2026-12-14
+SLC6A3,Q01959,SC6A3_HUMAN,6531,HGNC:11049,Sodium-dependent dopamine transporter,PD,cached,2026-12-14
+SLC6A2,P23975,SC6A2_HUMAN,6530,HGNC:11048,Sodium-dependent noradrenaline transporter,PD,cached,2026-12-14
+SLC18A2,Q05940,VMAT2_HUMAN,6571,HGNC:10935,Synaptic vesicular amine transporter,PD,cached,2026-12-14
+DRD1,P21728,DRD1_HUMAN,1812,HGNC:3020,Dopamine receptor D1,PD,cached,2026-12-14
+DRD2,P14416,DRD2_HUMAN,1813,HGNC:3023,Dopamine receptor D2,PD,cached,2026-12-14
+DRD3,P35462,DRD3_HUMAN,1814,HGNC:3024,Dopamine receptor D3,PD,cached,2026-12-14
+HTR1A,P08908,5HT1A_HUMAN,3350,HGNC:5286,5-hydroxytryptamine receptor 1A,PD,cached,2026-12-14
+HTR2A,P28223,5HT2A_HUMAN,3356,HGNC:5293,5-hydroxytryptamine receptor 2A,PD,cached,2026-12-14
+HTR2C,P28335,5HT2C_HUMAN,3358,HGNC:5295,5-hydroxytryptamine receptor 2C,PD,cached,2026-12-14
+CHRNA4,P43681,ACHA4_HUMAN,1137,HGNC:1958,Neuronal acetylcholine receptor subunit alpha-4,PD,cached,2026-12-14
+GABRA1,P14867,GBRA1_HUMAN,2554,HGNC:4075,Gamma-aminobutyric acid receptor subunit alpha-1,PD,cached,2026-12-14
+GABRA2,P47869,GBRA2_HUMAN,2555,HGNC:4076,Gamma-aminobutyric acid receptor subunit alpha-2,PD,cached,2026-12-14
+GABRA3,P34903,GBRA3_HUMAN,2556,HGNC:4077,Gamma-aminobutyric acid receptor subunit alpha-3,PD,cached,2026-12-14
+GABRA5,P31644,GBRA5_HUMAN,2558,HGNC:4079,Gamma-aminobutyric acid receptor subunit alpha-5,PD,cached,2026-12-14
+GABRB2,P47870,GBRB2_HUMAN,2561,HGNC:4082,Gamma-aminobutyric acid receptor subunit beta-2,PD,cached,2026-12-14
+GABRG2,P18507,GBRG2_HUMAN,2566,HGNC:4087,Gamma-aminobutyric acid receptor subunit gamma-2,PD,cached,2026-12-14
+GRIN1,Q05586,NMDZ1_HUMAN,2902,HGNC:4584,"Glutamate receptor ionotropic, NMDA 1",PD,cached,2026-12-14
+GRIN2B,Q13224,NMDE2_HUMAN,2904,HGNC:4586,"Glutamate receptor ionotropic, NMDA 2B",PD,cached,2026-12-14
+KCNH2,Q12809,KCNH2_HUMAN,3757,HGNC:6251,Voltage-gated inwardly rectifying potassium channel KCNH2,PD,cached,2026-12-14
+TAAR1,Q96RJ0,TAAR1_HUMAN,134864,HGNC:17734,Trace amine-associated receptor 1,PD,cached,2026-12-14
+SIGMAR1,Q99720,SGMR1_HUMAN,10280,HGNC:8157,Sigma non-opioid intracellular receptor 1,PD,cached,2026-12-14
+CNR1,P21554,CNR1_HUMAN,1268,HGNC:2159,Cannabinoid receptor 1,PD,cached,2026-12-14
+ADRA1A,P25100,ADA1D_HUMAN,146,HGNC:280,Alpha-1D adrenergic receptor,PD,cached,2026-12-14
+HRH1,P35367,HRH1_HUMAN,3269,HGNC:5182,Histamine H1 receptor,PD,cached,2026-12-14
+CHRM1,P11229,ACM1_HUMAN,1128,HGNC:1950,Muscarinic acetylcholine receptor M1,PD,cached,2026-12-14
+MAOA,P21397,AOFA_HUMAN,4128,HGNC:6833,Amine oxidase [flavin-containing] A,PD,cached,2026-12-14
+MAOB,P27338,AOFB_HUMAN,4129,HGNC:6834,Amine oxidase [flavin-containing] B,PD,cached,2026-12-14
+TH,P07101,TY3H_HUMAN,7054,HGNC:11782,Tyrosine 3-monooxygenase,PD,cached,2026-12-14
+COMT,P21964,COMT_HUMAN,1312,HGNC:2228,Catechol O-methyltransferase,PD,cached,2026-12-14
+BDNF,P23560,BDNF_HUMAN,627,HGNC:1033,Neurotrophic factor BDNF precursor form,PD,cached,2026-12-14
+CASP3,P42574,CASP3_HUMAN,836,HGNC:1504,Caspase-3,PD,cached,2026-12-14
+GFAP,P14136,GFAP_HUMAN,2670,HGNC:4235,Glial fibrillary acidic protein,PD,cached,2026-12-14
+TNF,P01375,TNFA_HUMAN,7124,HGNC:11892,Tumor necrosis factor,PD,cached,2026-12-14
+IL1B,P01584,IL1B_HUMAN,3553,HGNC:5992,Interleukin-1 beta,PD,cached,2026-12-14
+IL6,P05231,IL6_HUMAN,3569,HGNC:6018,Interleukin-6,PD,cached,2026-12-14
+NFE2L2,Q16236,NF2L2_HUMAN,4780,HGNC:7782,Nuclear factor erythroid 2-related factor 2,PD,cached,2026-12-14
+HSPA5,P11021,BIP_HUMAN,3309,HGNC:5238,Endoplasmic reticulum chaperone BiP,PD,cached,2026-12-14
+DDIT3,P35638,DDIT3_HUMAN,1649,HGNC:2726,DNA damage-inducible transcript 3 protein,PD,cached,2026-12-14
+FOS,P01100,FOS_HUMAN,2353,HGNC:3796,Protein c-Fos,PD,cached,2026-12-14
+JUN,P05412,JUN_HUMAN,3725,HGNC:6204,Transcription factor Jun,PD,cached,2026-12-14
+NR4A1,P22736,NR4A1_HUMAN,3164,HGNC:7980,Nuclear receptor subfamily 4immunitygroup A member 1,PD,cached,2026-12-14
+ARC,O60936,NOL3_HUMAN,8996,HGNC:7869,Nucleolar protein 3,PD,cached,2026-12-14
+HMOX1,P09601,HMOX1_HUMAN,3162,HGNC:5013,Heme oxygenase 1,PD,cached,2026-12-14
+SOD1,P00441,SODC_HUMAN,6647,HGNC:11179,Superoxide dismutase [Cu-Zn],PD,cached,2026-12-14
+SOD2,P04179,SODM_HUMAN,6648,HGNC:11180,"Superoxide dismutase [Mn], mitochondrial",PD,cached,2026-12-14
+NOS1,P29475,NOS1_HUMAN,4842,HGNC:7872,Nitric oxide synthase 1,PD,cached,2026-12-14
+NOS2,P35228,NOS2_HUMAN,4843,HGNC:7873,"Nitric oxide synthase, inducible",PD,cached,2026-12-14
+CYP2D6,P10635,CP2D6_HUMAN,1565,HGNC:2625,Cytochrome P450 2D6,PK,cached,2026-12-14
+CYP3A4,P08684,CP3A4_HUMAN,1576,HGNC:2637,Cytochrome P450 3A4,PK,cached,2026-12-14
+CYP3A5,P20815,CP3A5_HUMAN,1577,HGNC:2638,Cytochrome P450 3A5,PK,cached,2026-12-14
+CYP2B6,P20813,CP2B6_HUMAN,1555,HGNC:2615,Cytochrome P450 2B6,PK,cached,2026-12-14
+CYP2C19,P33261,CP2CJ_HUMAN,1557,HGNC:2621,Cytochrome P450 2C19,PK,cached,2026-12-14
+CYP2C9,P11712,CP2C9_HUMAN,1559,HGNC:2623,Cytochrome P450 2C9,PK,cached,2026-12-14
+CYP1A2,P05177,CP1A2_HUMAN,1544,HGNC:2596,Cytochrome P450 1A2,PK,cached,2026-12-14
+UGT2B7,P16662,UD2B7_HUMAN,7364,HGNC:12554,UDP-glucuronosyltransferase 2B7,PK,cached,2026-12-14
+UGT1A1,P22309,UD11_HUMAN,54658,HGNC:12530,UDP-glucuronosyltransferase 1A1,PK,cached,2026-12-14
+ABCB1,P08183,MDR1_HUMAN,5243,HGNC:40,ATP-dependent translocase ABCB1,PK,cached,2026-12-14
+CES1,P02795,MT2_HUMAN,4502,HGNC:7406,Metallothionein-2,PK,cached,2026-12-14
+SLC22A1,O15245,S22A1_HUMAN,6580,HGNC:10963,Solute carrier family 22 member 1,PK,cached,2026-12-14

@@ -1,0 +1,57 @@
+﻿pair_key,pair,drug,pharmacogene,genetic_phenotype,functional_phenotype_after_co_exposure,phenoconversion,clinpgx_best_evidence_level,n_allele_annotation_rows,baseline_expectation,note
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP2D6,PM,PM,False,3,2,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP2D6,IM,IM,False,3,2,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP2D6,NM,NM,False,3,2,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP2D6,UM,UM,False,3,2,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP3A4,PM,PM,False,2A,6,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP3A4,IM,IM,False,2A,6,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP3A4,NM,NM,False,2A,6,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,CYP3A4,UM,UM,False,2A,6,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,CYP3A4,PM,PM,False,3,2,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,CYP3A4,IM,IM,False,3,2,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,CYP3A4,NM,NM,False,3,2,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,CYP3A4,UM,UM,False,3,2,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,OPRM1,PM,PM,False,3,7,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,OPRM1,IM,IM,False,3,7,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,OPRM1,NM,NM,False,3,7,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,FENTANYL,OPRM1,UM,UM,False,3,7,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,OPRM1,PM,PM,False,3,1,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,OPRM1,IM,IM,False,3,1,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,OPRM1,NM,NM,False,3,1,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,OPRM1,UM,UM,False,3,1,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,SLC6A4,PM,PM,False,3,1,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,SLC6A4,IM,IM,False,3,1,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,SLC6A4,NM,NM,False,3,1,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_1,FENTANYL + BUPRENORPHINE,BUPRENORPHINE,SLC6A4,UM,UM,False,3,1,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2D6,PM,PM,False,3,4,highest exposure of parent / loss of active metabolite,already PM; FLUOXETINE inhibition of CYP2D6 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2D6,IM,PM,True,3,4,intermediate exposure,already IM; FLUOXETINE inhibition of CYP2D6 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2D6,NM,PM,True,3,4,reference exposure,phenoconversion: co-exposure to FLUOXETINE inhibits CYP2D6; functional phenotype -> PM
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2D6,UM,IM,True,3,4,accelerated conversion,phenoconversion: co-exposure to FLUOXETINE inhibits CYP2D6; functional phenotype -> IM
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,CYP2D6,PM,PM,False,3,1,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,CYP2D6,IM,IM,False,3,1,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,CYP2D6,NM,NM,False,3,1,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,CYP2D6,UM,UM,False,3,1,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2B6,PM,PM,False,2A,12,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2B6,IM,IM,False,2A,12,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2B6,NM,NM,False,2A,12,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2B6,UM,UM,False,2A,12,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2C19,PM,PM,False,4,1,highest exposure of parent / loss of active metabolite,already PM; FLUOXETINE inhibition of CYP2C19 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2C19,IM,PM,True,4,1,intermediate exposure,already IM; FLUOXETINE inhibition of CYP2C19 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2C19,NM,PM,True,4,1,reference exposure,phenoconversion: co-exposure to FLUOXETINE inhibits CYP2C19; functional phenotype -> PM
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP2C19,UM,IM,True,4,1,accelerated conversion,phenoconversion: co-exposure to FLUOXETINE inhibits CYP2C19; functional phenotype -> IM
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP3A4,PM,PM,False,3,5,highest exposure of parent / loss of active metabolite,already PM; FLUOXETINE inhibition of CYP3A4 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP3A4,IM,PM,True,3,5,intermediate exposure,already IM; FLUOXETINE inhibition of CYP3A4 compounds the deficit
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP3A4,NM,PM,True,3,5,reference exposure,phenoconversion: co-exposure to FLUOXETINE inhibits CYP3A4; functional phenotype -> PM
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,CYP3A4,UM,IM,True,3,5,accelerated conversion,phenoconversion: co-exposure to FLUOXETINE inhibits CYP3A4; functional phenotype -> IM
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,OPRM1,PM,PM,False,3,7,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,OPRM1,IM,IM,False,3,7,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,OPRM1,NM,NM,False,3,7,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,OPRM1,UM,UM,False,3,7,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,SLC6A4,PM,PM,False,3,1,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,SLC6A4,IM,IM,False,3,1,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,SLC6A4,NM,NM,False,3,1,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,METHADONE,SLC6A4,UM,UM,False,3,1,accelerated conversion,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,SLC6A4,PM,PM,False,3,4,highest exposure of parent / loss of active metabolite,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,SLC6A4,IM,IM,False,3,4,intermediate exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,SLC6A4,NM,NM,False,3,4,reference exposure,no measured inhibition of this enzyme by the partner drug
+focus_pair_2,METHADONE + FLUOXETINE,FLUOXETINE,SLC6A4,UM,UM,False,3,4,accelerated conversion,no measured inhibition of this enzyme by the partner drug

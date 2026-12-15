@@ -1,0 +1,4 @@
+﻿gds,drug_term,taxon,title,contrast,n_control,n_treated,total_probes
+GDS1608,cocaine,Rattus norvegicus,Cocaine addiction effect on reward-related brain regions,protocol: 1 h access vs control,21,21,1322
+GDS5047,cocaine,Homo sapiens,Cocaine abuse effect on the midbrain,agent: cocaine vs control,30,30,48761
+GDS2815,morphine,Mus musculus,Morphine effect on the striatum,agent: morphine vs saline,12,24,45101

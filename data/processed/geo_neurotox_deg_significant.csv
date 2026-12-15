@@ -1,0 +1,19 @@
+﻿probe_id,gene_symbol_native,log2FC,p_value,neg_log10_p,fdr_bh,n_control,n_treated,gds,drug_term,taxon,contrast,title,human_symbol,human_entrez,ortholog_method,evidence_tier
+D64045_s_at,Pik3r1,-1.51937,0.0005,3.30487,0.32759,21,21,GDS1608,cocaine,Rattus norvegicus,protocol: 1 h access vs control,Cocaine addiction effect on reward-related brain regions,PIK3R1,5295.0,homologene,Tier 3 (rodent ortholog)
+ILMN_1762899,EGR1,1.08986,0.00104,2.98262,0.10191,30,30,GDS5047,cocaine,Homo sapiens,agent: cocaine vs control,Cocaine abuse effect on the midbrain,EGR1,,human_native,Tier 2
+ILMN_1806165,HSPA6,1.56944,0.00093,3.032,0.09825,30,30,GDS5047,cocaine,Homo sapiens,agent: cocaine vs control,Cocaine abuse effect on the midbrain,HSPA6,,human_native,Tier 2
+ILMN_1720048,CCL2,1.0946,1e-05,5.08968,0.01587,30,30,GDS5047,cocaine,Homo sapiens,agent: cocaine vs control,Cocaine abuse effect on the midbrain,CCL2,,human_native,Tier 2
+ILMN_1784602,CDKN1A,1.18249,1e-05,4.85609,0.02186,30,30,GDS5047,cocaine,Homo sapiens,agent: cocaine vs control,Cocaine abuse effect on the midbrain,CDKN1A,1026.0,homologene,Tier 2
+1419874_x_at,Zbtb16,1.35869,0.0,11.35166,0.0,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,ZBTB16,7704.0,homologene,Tier 3 (rodent ortholog)
+1424638_at,Cdkn1a,1.0433,0.0,9.47702,0.0,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,CDKN1A,1026.0,homologene,Tier 3 (rodent ortholog)
+1425170_a_at,Adam15,-1.86285,0.00052,3.2878,0.09189,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,ADAM15,8751.0,homologene,Tier 3 (rodent ortholog)
+1439163_at,Zbtb16,1.07798,0.0,6.22689,0.00093,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,ZBTB16,7704.0,homologene,Tier 3 (rodent ortholog)
+1442025_a_at,AI467657,1.31884,0.0,11.80675,0.0,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,,,unmapped,Tier 3 (rodent ortholog)
+1446383_at,BB463625,1.0528,0.00754,2.12257,0.3089,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,,,unmapped,Tier 3 (rodent ortholog)
+1453495_at,Klk12,1.1843,0.00388,2.41165,0.23814,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,KLK12,43849.0,homologene,Tier 3 (rodent ortholog)
+1454555_at,Zfp572,-1.15875,0.00038,3.42372,0.07693,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,,,unmapped,Tier 3 (rodent ortholog)
+1457010_at,3010001F23Rik,-1.03068,0.03454,1.46165,0.48836,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,,,unmapped,Tier 3 (rodent ortholog)
+1457135_at,Fat2,1.02264,0.04281,1.36847,0.51183,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,FAT2,2196.0,homologene,Tier 3 (rodent ortholog)
+1457844_a_at,Nol4l,-1.23087,0.00095,3.02274,0.1237,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,NOL4L,140688.0,homologene,Tier 3 (rodent ortholog)
+1459389_at,BB488490,-1.03275,0.02582,1.58797,0.44834,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,,,unmapped,Tier 3 (rodent ortholog)
+1459762_x_at,Wdr12,-1.06975,0.00301,2.5218,0.22018,12,24,GDS2815,morphine,Mus musculus,agent: morphine vs saline,Morphine effect on the striatum,WDR12,55759.0,homologene,Tier 3 (rodent ortholog)

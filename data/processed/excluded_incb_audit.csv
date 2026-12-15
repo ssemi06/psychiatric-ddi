@@ -1,0 +1,15 @@
+﻿ids_code,list,entry,provisional_identifier,decision,reason,query_date
+PM 017,Green,4-METHYLAMINOREX,provisional CID 92196,EXCLUDED,cis stereochemistry not confirmed in INCB entry; 1:1 structural mapping unsafe,2026-12-14
+PT 002,Green,TETRAHYDROCANNABINOL,provisional CID 16078,EXCLUDED,entry covers multiple isomers; no unique structure,2026-12-14
+NC 001,Yellow,"CANNABIS / CANNABIS RESIN (NC 001, NC 008)",n/a,EXCLUDED,"plant material / mixture, not a single chemical entity",2026-12-14
+NC 003,Yellow,COCA LEAF,n/a,EXCLUDED,plant material / mixture,2026-12-14
+NO 001,Yellow,OPIUM,n/a,EXCLUDED,plant-derived mixture,2026-12-14
+NC 020,Yellow,CONCENTRATE OF POPPY STRAW,n/a,EXCLUDED,process mixture,2026-12-14
+NC 020-NC 065,Yellow,CPS statistical codes,n/a,EXCLUDED,"INCB statistical reporting codes, not chemical entities",2026-12-14
+NX 010-NX 040,Yellow,NX statistical codes,n/a,EXCLUDED,"INCB statistical reporting codes, not chemical entities",2026-12-14
+abbrev,Green,DMA,CID 62787,NAME-TRAP,"abbreviation; resolve by full chemical name only (2,5-dimethoxyamfetamine)",2026-12-14
+abbrev,Green,DOC,CID 542036,NAME-TRAP,abbreviation; resolve by full chemical name only,2026-12-14
+abbrev,Green,PMA,CID 31721,NAME-TRAP,abbreviation; resolve by full chemical name only (p-methoxyamfetamine),2026-12-14
+PC 016,Green,CLONAZOLAM,CAS typo,TYPO-CORRECTED,INCB PDF prints CAS 33887-0-4; correct CAS is 33887-02-4,2026-12-14
+CTD-trap,n/a,Duloxetine,MeSH D000068736,QUERY-RULE,"CTD stores salt names (Duloxetine Hydrochloride); query by MeSH/CAS, never raw name",2026-12-14
+PubMed-trap,n/a,clinical trial counting,n/a,QUERY-RULE,inspect abstracts; exclude in-silico simulations mis-indexed as RCTs,2026-12-14
