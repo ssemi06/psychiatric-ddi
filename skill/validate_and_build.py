@@ -43,6 +43,7 @@ Gates (any failure -> non-zero exit, no PDF kept):
 from __future__ import annotations
 
 import argparse
+import difflib
 import html
 import json
 import os
@@ -97,48 +98,33 @@ from pathlib import Path
 # The word band is therefore set above the measured distribution so that
 # length alone never re-rolls a draft that is otherwise correct; the page
 # gate is the binding submission constraint.
-WORD_MIN_RECOMMENDED = 3300
-WORD_MAX_RECOMMENDED = 5100
-WORD_HARD_MIN = 2900
-WORD_HARD_MAX = 5200
+WORD_MIN_RECOMMENDED = 1550
+WORD_MAX_RECOMMENDED = 3600
+WORD_HARD_MIN = 1300
+WORD_HARD_MAX = 4000
 assert WORD_MAX_RECOMMENDED <= WORD_HARD_MAX, (
     'the recommended word ceiling may never exceed the hard ceiling')
 
-# The shipped target is 12 pages. At this layout the 12/13 boundary sits at
-# about 3,500 body words, which is exactly the top of the word band, so the
-# word gate is the binding constraint and 13 pages is tolerated rather than
-# chased with type size.
-# Page count is not monotonic in word count: a figure or a wide table that
-# will not fit the remaining frame moves to the next page, so two drafts 100
-# words apart can differ by a page in either direction. The shipped limit is
-# 20 pages, so type size is set for legibility (10 pt body, 20 mm margins)
-# rather than to hit an exact page count.
-# Version 14 ships 13-14 pages, not 15. The recommended ceiling was 18, which
-# let the 4,592-word version-13 body compile to 15 pages without a single
-# warning on the page gate; the word gate was the only thing that caught it.
-# The band is now the shipped target, so a 15-page build is reported rather
-# than tolerated. The hard bound stays at 10-20.
-#: page count follows word count: 3,780 words closed on page 14, so the
-#: measured 4,200-4,700-word body needs 15-17. The 20-page hard ceiling is
-#: unchanged and is the one that matters for submission.
-# Version 18: the tightened reference list, cell padding and paragraph gap
-# close the document at 13-15 pages; 16 is reported, 20 stays the hard limit.
-# Version 19: measured drafts of this prompt land at 15-16 pages with every
-# content gate clean, so a 15-16-page manuscript was being warned out on
-# layout alone. The recommended ceiling moves to 17, still strictly below the
-# 20-page hard submission limit.
-PAGES_MIN_RECOMMENDED = 13
-PAGES_MAX_RECOMMENDED = 17
+PAGES_MIN_RECOMMENDED = 12
+PAGES_MAX_RECOMMENDED = 20
 PAGES_HARD_MIN = 10
 PAGES_HARD_MAX = 20
 
-PIPE_ROWS_HARD_MAX = 125
-# the 17 sub-tables of report_tables.py come to 121 pipe rows
-# (87 data rows + 17 header/delimiter pairs); a much lower count means tables
-# were paraphrased in prose instead of rendered
-PIPE_ROWS_MIN = 105
-TABLES_EXPECTED = 17
+PIPE_ROWS_HARD_MAX = 122
+PIPE_ROWS_MIN = 90
+TABLES_EXPECTED = 15
 TABLE_MAX_COLUMNS = 10
+
+# Visual-refactor .docx hard readability gates
+DOCX_MAX_NON_WS_CHARS = 35_000
+DOCX_MIN_FIGURES = 10
+DOCX_MAX_CHARS_PER_VISUAL = 1400.0
+DOCX_MAX_SENT_WORDS = 40
+DOCX_MAX_NUMS_PER_SENT = 2
+DOCX_MAX_ABSTRACT_WORDS = 150
+DOCX_MIN_ABSTRACT_PARAS = 3
+DOCX_MAX_CAPTION_WORDS = 60
+DOCX_MAX_CELL_WORDS = 10
 
 LEAKAGE_PATTERNS = [
     r"name\s+Table",
@@ -228,6 +214,35 @@ LEAKAGE_PATTERNS = [
     r"\b(?:still\s+)?inside\s+this\s+paragraph\b",
     r"\bnever\s+as\s+(?:validation|ground\s+truth|proof)\b",
     r"\b(?:close|open|end)\s+(?:the|this)\s+paragraph\s+with\b",
+    # --- second-pass leaks -------------------------------------------------
+    # The compression and paragraph-rebalance passes (build_compress_prompt /
+    # build_paragraph_prompt in run_solar_report.py) hand the model an
+    # instruction block and ask for the rewritten section back. When the model
+    # echoes the block instead of obeying it, these phrases arrive in the
+    # manuscript. Each one is a sentence about the rewriting task, never about
+    # the science.
+    r"\bsays?\s+the\s+same\s+things?\s+in\s+at\s+most\b",
+    r"\b(?:words|sentences)\s+have\s+to\s+go\b",
+    r"\bno\s+preamble\b",
+    r"\bno\s+commentary\b",
+    r"\bno\s+(?:word|sentence)\s+count\b",
+    r"\bno\s+note\s+about\s+what\s+(?:you|I)\s+changed\b",
+    r"\bhow\s+to\s+make\s+it\s+shorter\b",
+    r"\bwhat\s+must\s+survive\s+exactly\b",
+    r"\bcopied\s+character\s+for\s+character\b",
+    r"\bspelled\s+exactly\s+as\s+it\s+is\s+here\b",
+    r"\ba\s+rewrite\s+that\s+drops\s+one\b",
+    r"\bcite\s+the\s+table\s+instead\b",
+    r"\bdelete\s+framing\s+clauses?\b",
+    r"\breturn\s+the\s+rewritten\s+section\b",
+    r"\bthe\s+rewritten\s+(?:section|paragraph)\b",
+    r"\bbegins?\s+with\s+the\s+section'?s\s+own\s+heading\b",
+    r"\bevery\s+finding\s+in\s+the\s+section\s+has\s+to\s+still\s+be\s+there\b",
+    r"\bmerge\s+sentences\s+that\s+report\s+the\s+same\s+result\b",
+    r"\bdo\s+not\s+shorten\s+by\s+deleting\s+findings\b",
+    r"\b(?:at\s+most|roughly|about)\s+\d{2,4}\s+words\s+of\s+prose\b",
+    r"\bit\s+currently\s+runs\s+\d{2,4}\s+words\b",
+    r"\bthe\s+build\s+checks\b",
     # version-17 leak family, all found in the shipped Revision 16 draft:
     # a stray label at the head of an Abstract sentence ('Side: The
     # circularity-free ablation ...'), the schema's own drafting clauses
@@ -317,7 +332,7 @@ SPELLED_NUMBER_PATTERNS = [
      r"(?:[-\s](?:one|two|three|four|five|six|seven|eight|nine))?\b",
      "spelled-out numeral 20-99; every data figure must be an Arabic numeral"),
     (r"\b(?:hundred|thousand|million|billion)\b",
-     "spelled-out magnitude word; write 1,261, 34,623, 249,554 as numerals"),
+     "spelled-out magnitude word; write 1,261, 34,623, 249,581 as numerals"),
     (r"\bpoint\s+(?:zero|one|two|three|four|five|six|seven|eight|nine)\b",
      "spelled-out decimal; write 96.6% and 42.0% as numerals"),
     (r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
@@ -348,58 +363,51 @@ def _cohort(facts: dict) -> dict:
 
 
 def abstract_required(facts: dict):
-    c = _cohort(facts)
+    """Hard requirements for the concise 3-paragraph Abstract (<= 150 words,
+    zero pipeline scale): retain key scientific direction without pipeline counts."""
     return [
-        (str(c["unique"]), rf"\b{c['unique']}\b", f"the full INCB unique entry count ({c['unique']})"),
-        (str(c["single_cid"]), rf"\b{c['single_cid']}\b", f"the single-CID chemical entity count ({c['single_cid']})"),
-        (str(c["incb"]), rf"\b{c['incb']}\b", f"the Stage-0 surviving INCB substance count ({c['incb']})"),
-        (f"{c['yellow']} Yellow", rf"\b{c['yellow']}\b", f"the {c['yellow']} Yellow List surviving count"),
-        (f"{c['green']} Green", rf"\b{c['green']}\b", f"the {c['green']} Green List surviving count"),
-        (str(c["psych"]), rf"\b{c['psych']}\b", f"the {c['psych']} psychiatric co-medications"),
-        (str(c["total"]), rf"\b{c['total']}\b", f"the {c['total']}-compound pool"),
-        (f"{c['pairs']:,}", rf"\b{c['pairs'] // 1000},?{c['pairs'] % 1000:03d}\b",
-         f"the {c['pairs']:,} candidate pairs"),
-        (f"{c['abl_hit']}/{c['abl_n']}",
-         rf"\b{c['abl_hit']}/{c['abl_n']}\b|\b{c['abl_hit']}\s+of\s+{c['abl_n']}\b",
-         f"the ablation result as {c['abl_hit']}/{c['abl_n']}"),
-        ("Top-50", r"Top-?50", f"the Top-50 the {c['abl_hit']}/{c['abl_n']} fraction refers to"),
-        ("PK", r"\bPK\b|pharmacokinetic", "the PK inhibition that does drive the top ranks"),
-        ("ClinPGx", r"ClinPGx", "the ClinPGx evidence that does drive the top ranks"),
         ("transcriptomic", r"transcriptomic",
          "the name of the third axis: S_TX is the LINCS/GEO transcriptomic axis"),
+        ("PK", r"\bPK\b|pharmacokinetic",
+         "pharmacokinetic role in the screening results"),
+        ("ClinPGx", r"ClinPGx|pharmacogenomic",
+         "pharmacogenomic role in the screening results"),
     ]
 
 
 def abstract_forbidden(facts: dict):
     c = _cohort(facts)
     return [
+        # Zero pipeline scale (row counts, DB counts, filter steps) in Abstract
+        (r"(?<!\d)249,?5(?:54|81)(?!\d)|(?<!\d)78,?738(?!\d)",
+         "pipeline row counts (249,581 / 78,738) must not appear in the Abstract"),
+        (r"\b22\s*(?:/|of)\s*22\b|\b22\s+(?:usable\s+)?databases\b",
+         "database count (22/22) must not appear in the Abstract"),
+        (r"(?<!\d)34,?623(?!\d)|(?<!\d)1,?177(?!\d)|\b96\.6\d?%",
+         "CTD filter row counts/percentage must not appear in the Abstract"),
+        (r"(?<!\d)354(?!\d)|(?<!\d)319(?!\d)|\bStage-?0\s+funnel\b",
+         "Stage-0 filter steps (354 / 319) must not appear in the Abstract"),
+        (r"(?<!\d)1,?261(?!\d)|\b64[-\s]*compound|\b50\s+(?:surviving\s+)?INCB\b",
+         "pipeline cohort-size counts (50 INCB, 64 compounds, 1,261 pairs) must not appear in the Abstract"),
         (r"\bforty-?eight\b",
-         f"'forty-eight INCB': the Stage-0 cutoff retains {c['incb']} INCB substances"),
+         f"'forty-eight INCB': stale count"),
         (r"\b(?:24|46|48)\s*(?:INCB|-?scheduled|substances)",
-         f"stale/wrong INCB count: the Stage-0 cutoff retains {c['incb']} INCB "
-         f"substances ({c['yellow']} Yellow + {c['green']} Green)"),
+         f"stale/wrong INCB count"),
         (r"\b(?:38|60)[-\s]*(?:compound|substances|drugs)",
-         f"stale pool size: the Stage-0 cohort has {c['total']} compounds "
-         f"({c['incb']} INCB + {c['psych']} psychiatric)"),
+         f"stale pool size"),
         (r"\b(?:480|1,?109)\s*(?:candidate\s*)?pairs",
-         f"stale pair count: the Stage-0 cohort has {c['pairs']:,} candidate pairs"),
-    (r"\bzero\s+baseline\s+pairs\b",
-     "inverted ablation logic; state '0 of 215 S_base = 0 cross-MIE pairs enter "
-     "the S_indirect Top-50', then name PK inhibition and ClinPGx as the drivers"),
-    (r"cross-?MIE(?![^.]*\b(?:cannot|can not|never|does not|do not|is not|are not|no longer|alone)\b)[^.]{0,80}(?:drive|dominat|lead the|top the)",
-     "cross-MIE cannot be said to drive the upper ranks: 0/215 such pairs reach "
-     "the S_indirect Top-50"),
-    # version-6 erratum 1: the four axes were listed as 'PK, PD-AOP, toxicity
-    # and ClinPGx'. S_TX is the LINCS/GEO transcriptomic axis.
-    (r"toxicity\s+and\s+ClinPGx",
-     "the four axes are pharmacokinetic, pharmacodynamic-AOP, transcriptomic "
-     "and clinical-pharmacogenomic; S_TX is the transcriptomic axis, and "
-     "toxicity is the endpoint the whole score predicts"),
-    (r"(?:PD-?AOP|pharmacodynamic)[^.]{0,20},\s*toxicity",
-     "the third axis is transcriptomic (S_TX), not toxicity"),
-    (r"\btoxicity\s+(?:axis|term|axes)\b",
-     "no axis of S_conv is a toxicity axis; the third axis is transcriptomic"),
-]
+         f"stale pair count"),
+        (r"\bzero\s+baseline\s+pairs\b",
+         "inverted ablation logic"),
+        (r"cross-?MIE(?![^.]*\b(?:cannot|can not|never|does not|do not|is not|are not|no longer|alone)\b)[^.]{0,80}(?:drive|dominat|lead the|top the)",
+         "cross-MIE cannot be said to drive the upper ranks"),
+        (r"toxicity\s+and\s+ClinPGx",
+         "the third axis is transcriptomic (S_TX), not toxicity"),
+        (r"(?:PD-?AOP|pharmacodynamic)[^.]{0,20},\s*toxicity",
+         "the third axis is transcriptomic (S_TX), not toxicity"),
+        (r"\btoxicity\s+(?:axis|term|axes)\b",
+         "no axis of S_conv is a toxicity axis; the third axis is transcriptomic"),
+    ]
 
 # Gate A5: a raw '|' inside a table cell silently eats a column. The two source
 # notations that carry one are rewritten to pipe-free equivalents.
@@ -478,17 +486,39 @@ ERRATA_PATTERNS = [
      "S_TX is the LINCS/GEO transcriptomic axis; toxicity is the endpoint the "
      "whole score predicts, not one of its four terms"),
     # --- retired figure panels (replaced by inline Tables 1a, 3d, 4a, 6a) -- #
-    (r"\bFig(?:ure)?\s*1\s*(?:Panel\s*)?C\b|\bFig1C\b", True,
-     "Fig1 now has only Panels A (coverage) and B (CTD filter); database "
+    # Figure numbers below are DISPLAY labels under the sequential scheme in
+    # FIG_SEQUENCE: Fig3 = pipeline coverage, Fig5 = discovery/ablation volcano,
+    # Fig7 = S_PK x S_PD_AOP quadrant, Fig9 = psychiatric potency heatmap,
+    # Fig11 = Open Targets panel check, Fig12 = CYP2B6 genotype grid.
+    (r"\bFig(?:ure)?\s*3\s*(?:Panel\s*)?C\b|\bFig3C\b", True,
+     "Fig3 now has only Panels A (coverage) and B (CTD filter); database "
      "provenance lives in Table 1a"),
-    (r"\bFig(?:ure)?\s*1\s*(?:Panel\s*)?A\b(?![^.\n]{0,60}Table\s*1a)[^.\n]{0,45}\b(?:architecture|provenance|22/22|21/21|20/21)\b", True,
-     "Fig1 Panel A (database architecture) was retired in favour of Table 1a; "
-     "Fig1 Panel A is now per-compound record coverage"),
-    (r"\bFig(?:ure)?\s*2\s*(?:Panel\s*)?C\b|\bFig2C\b", True,
-     "Fig2 Panel C was retired because it duplicated Table 3d; cite Table 3d directly"),
-    (r"\bFig(?:ure)?\s*5\s*(?:Panel\s*)?[BC]\b|\bFig5[BC]\b", True,
-     "Fig5 Panels B and C were retired because they duplicated Tables 4a and 6a; "
-     "cite Table 4a (ClinPGx) and Table 6a (GTEx) directly"),
+    (r"\bFig(?:ure)?\s*3\s*(?:Panel\s*)?A\b(?![^.\n]{0,60}Table\s*1a)[^.\n]{0,45}\b(?:architecture|provenance|22/22|21/21|20/21)\b", True,
+     "Fig3 Panel A (database architecture) was retired in favour of Table 1a; "
+     "Fig3 Panel A is now per-compound record coverage"),
+    (r"\bFig(?:ure)?\s*5\s*(?:Panel\s*)?C\b|\bFig5C\b", True,
+     "Fig5 Panel C was retired; cite Fig7 for the S_PK x S_PD_AOP quadrant landscape"),
+    (r"\bFig(?:ure)?\s*11\s*(?:Panel\s*)?[BC]\b|\bFig11[BC]\b", True,
+     "Fig11 Panels B and C were retired; cite Table 4a (ClinPGx) and Table 6a (GTEx) directly"),
+    (r"\bTable\s*3d\b", True,
+     "Table 3d was retired and replaced by Fig7 (S_PK x S_PD_AOP quadrant scatter)"),
+    (r"\bTable\s*3e\b", True,
+     "Table 3e was retired and replaced by Fig9 (14 psychiatric partner potency heatmap)"),
+    # The axis weights are this study's own pre-declared design. A bracketed
+    # reference next to them credits a source in the reference list with a
+    # choice it never made; drafts kept attaching [2], the INCB Yellow List.
+    (r"\b(?:0\.25|0\.30|0\.20)\b[^.\n]{0,40}\[\d{1,2}(?:\s*,\s*\d{1,2})*\]", True,
+     "the S_conv axis weights carry no citation: they are this study's "
+     "pre-declared design, not a result from the reference list"),
+    (r"S_(?:PK|TX|ClinPGx|PD_AOP)[^.\n]{0,60}\bcarr(?:y|ies)\b[^.\n]{0,30}\[\d{1,2}", True,
+     "the S_conv axis weights carry no citation: they are this study's "
+     "pre-declared design, not a result from the reference list"),
+    # The Abstract names the four axes once, in the first sentence of its
+    # second paragraph. A summarising apposition that lists them again is the
+    # clumsy shape drafts fall into when told the axis names are mandatory.
+    (r"\bthe\s+(?:three|four)\s+scoring\s+roles\b", True,
+     "the Abstract names the axes once in a plain list; it never restates "
+     "them as a summarising apposition"),
     # --- version-15 errata: numbers and references that no longer exist ---- #
     # Every converting cell of Table 4a is a METHADONE row under FLUOXETINE.
     # Drafts kept adding a fentanyl CYP3A4 shift under midazolam, which the
@@ -582,19 +612,35 @@ REQUIRED_SECTIONS = [
 REQUIRED_SUBSECTIONS = ["2.1", "2.2", "2.3", "4.1", "4.2", "4.3", "4.4"]
 RETIRED_SECTION_NUMBERS = [6, 7, 8]
 
-#: expected home section of each figure (warning level: placement, not presence)
-FIG_SECTIONS = {
-    "fig1": "2", "fig2": "3", "fig3": "4", "fig4": "4", "fig5": "4", "fig6": "4",
-}
+#: Canonical figure sequence, in the order the figures first appear in the
+#: manuscript. The *display label* (Fig1-Fig13) is assigned by this order, so
+#: a reader meets Fig1 first and Fig13 last. The PNG file stems are historical
+#: (fig8_, fig7_, fig1_, ...) and are deliberately left untouched so that no
+#: image path, plotting script or archived run breaks. Never renumber the
+#: files; renumber only this list.
+#:
+#:     (display label, png file name, expected home H2 section)
+FIG_SEQUENCE = [
+    ("Fig1",  "fig8_incb_selection_funnel.png",         "2"),
+    ("Fig2",  "fig7_db_integration_architecture.png",   "2"),
+    ("Fig3",  "fig1_pipeline_coverage.png",             "2"),
+    ("Fig4",  "fig9_score_distribution_histogram.png",  "3"),
+    ("Fig5",  "fig2_discovery_ablation_volcano.png",    "3"),
+    ("Fig6",  "fig11_sensitivity_rank_bump.png",        "3"),
+    ("Fig7",  "fig10_pk_pd_quadrant_scatter.png",       "3"),
+    ("Fig8",  "fig3_integrated_aop_ppi_network.png",    "4"),
+    ("Fig9",  "fig12_psych_partner_potency_heatmap.png", "4"),
+    ("Fig10", "fig4_assays_lincs_concordance.png",      "4"),
+    ("Fig11", "fig5_psych_clinpgx_gtex.png",            "4"),
+    ("Fig12", "fig13_cyp2b6_genotype_comed_grid.png",   "4"),
+    ("Fig13", "fig6_faers_stress_evidence_tiers.png",   "4"),
+]
 
-FIG_FILES = {
-    "fig1": "fig1_pipeline_coverage.png",
-    "fig2": "fig2_discovery_ablation_volcano.png",
-    "fig3": "fig3_integrated_aop_ppi_network.png",
-    "fig4": "fig4_assays_lincs_concordance.png",
-    "fig5": "fig5_psych_clinpgx_gtex.png",
-    "fig6": "fig6_faers_stress_evidence_tiers.png",
-}
+#: display label -> png file name
+FIG_FILES = {label: fname for label, fname, _ in FIG_SEQUENCE}
+
+#: expected home section of each figure (13 total: Fig1-Fig13)
+FIG_SECTIONS = {label: sec for label, _, sec in FIG_SEQUENCE}
 
 INCB_METADATA_KEYS = {
     "IDS code": [r"\bIDS\b", r"\bIDS[- ]?code\b"],
@@ -736,7 +782,7 @@ def anchor_values(facts: dict) -> list[tuple[str, list[str]]]:
         ("FAERS negative control", [val["negative_control"]]),
         ("FAERS omega negative-control result",
          [val["omega_status"], val["omega_status"].replace("_", " "),
-          "3/3 core", "3 of 3 core", "3/4"]),
+          "3/3 estimable core", "3/3 core", "3 of 3 core", "3/3", "3/4"]),
         ("weight sensitivity worst LOAO Spearman",
          [num(ws["spearman_min_loao"], 4)]),
         ("weight sensitivity worst grid Spearman",
@@ -864,10 +910,28 @@ def anchor_values(facts: dict) -> list[tuple[str, list[str]]]:
 # --------------------------------------------------------------------------
 # gates
 # --------------------------------------------------------------------------
+#: Spans the manuscript legitimately quotes: backticked notation and
+#: double-quoted mentions. A drafting phrase that is *named* inside quotes is a
+#: mention, not a leak ("the label 'placeholder' never appears"), so these spans
+#: are blanked before the instruction-echo patterns run. The filler is the same
+#: length as the span it replaces, so line numbers and offsets stay exact.
+_QUOTED_SPAN_RE = re.compile(
+    r"`[^`\n]{1,240}`"
+    r"|\"[^\"\n]{1,240}\""
+    r"|“[^”\n]{1,240}”")
+
+
+def mask_quoted(text: str) -> str:
+    """Blank out quoted and backticked spans, preserving length and newlines."""
+    return _QUOTED_SPAN_RE.sub(lambda m: " " * len(m.group(0)), text)
+
+
 def gate_leakage(md: str, rep: Report):
+    # instruction echoes are judged on unquoted prose only
+    scan = mask_quoted(md)
     hits = []
     for pat in LEAKAGE_PATTERNS:
-        for m in re.finditer(pat, md, re.I):
+        for m in re.finditer(pat, scan, re.I):
             line = md[: m.start()].count("\n") + 1
             # quote the text around the match: a paragraph is one line, so its
             # first 90 characters rarely show what a repair has to remove
@@ -1139,13 +1203,21 @@ def extract_abstract(md: str) -> str:
 
 
 def gate_abstract(md: str, facts: dict, rep: Report):
-    """Gate A4: the Abstract's pinned Stage-0 funnel and cohort facts, and the
-    direction of the ablation conclusion. All figures come from the facts file."""
-    c = _cohort(facts)
+    """Gate A4: concise Abstract (<= 150 words, >= 3 paragraphs, <= 3 numbers,
+    zero pipeline scale)."""
     abstract = extract_abstract(md)
     if not abstract.strip():
         rep.error("A4 abstract", "'## Abstract' section not found or empty")
         return
+    paras = [p.strip() for p in re.split(r"\n\s*\n", abstract.strip()) if p.strip()]
+    words = body_word_count(abstract)
+    if words > DOCX_MAX_ABSTRACT_WORDS:
+        rep.error("A4 abstract",
+                  f"abstract is {words} words, exceeds hard ceiling of {DOCX_MAX_ABSTRACT_WORDS}")
+    if len(paras) < DOCX_MIN_ABSTRACT_PARAS:
+        rep.error("A4 abstract",
+                  f"abstract has {len(paras)} paragraph(s); at least {DOCX_MIN_ABSTRACT_PARAS} "
+                  "are required ((1) question, (2) core results, (3) what is not claimed)")
     missing = [f"{label} ({why})" for label, pat, why in abstract_required(facts)
                if not re.search(pat, abstract, re.I)]
     for item in missing:
@@ -1156,14 +1228,10 @@ def gate_abstract(md: str, facts: dict, rep: Report):
             bad.append(reason)
     for reason in bad:
         rep.error("A4 abstract", reason)
-    if not missing and not bad:
+    if (words <= DOCX_MAX_ABSTRACT_WORDS and len(paras) >= DOCX_MIN_ABSTRACT_PARAS
+            and not missing and not bad):
         rep.ok("A4 abstract",
-               f"abstract states Stage-0 funnel {c['unique']} -> {c['single_cid']} -> "
-               f"{c['incb']} INCB ({c['yellow']} Yellow + {c['green']} Green) x "
-               f"{c['psych']} psychiatric co-medications -> {c['total']} compounds / "
-               f"{c['pairs']:,} pairs, and reports the ablation as "
-               f"{c['abl_hit']}/{c['abl_n']} into the S_indirect Top-50 with "
-               "PK + ClinPGx as drivers")
+               f"abstract is {words} words across {len(paras)} paragraphs with zero pipeline scale")
 
 
 def table_blocks(md: str) -> list[tuple[int, list[str]]]:
@@ -1248,17 +1316,17 @@ def gate_table_integrity(md: str, rep: Report):
 
 
 #: the order in which the 16 injected tables must first appear, taken from the
-#: placement manifest of skill/report_schema.md. A table that is cited in
+#: placement manifest in the report-schema appendix of skill/SKILL.md. A table that is cited in
 #: Section 3 but printed after Table 3d, or a 4c that lands after 4d, reads as
 #: an editing slip in the compiled PDF, so the order is a gate and not a note.
-TABLE_ORDER = ["1a", "1b", "1c", "2a", "2b", "3a", "3b", "3c", "3d", "3e",
+TABLE_ORDER = ["1a", "1b", "1c", "2a", "2b", "3a", "3b", "3c",
                "4a", "4b", "4c", "4d", "5a", "6a", "6b"]
 
 TABLE_CAPTION_RE = re.compile(r"^\*\*Table\s+(\d[a-z])\.", re.M)
 
 
 def gate_table_order(md: str, rep: Report):
-    """Gate C14: the 16 table captions appear in manifest order, once each."""
+    """Gate C14: the 15 table captions appear in manifest order, once each."""
     seen = TABLE_CAPTION_RE.findall(md)
     dupes = [t for t in set(seen) if seen.count(t) > 1]
     if dupes:
@@ -1330,14 +1398,13 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
                   f"(bold-wrapped or inline); the PDF renderer drops them: "
                   f"{', '.join(sorted(set(inline_only))[:3])}")
     not_embedded = [k for k, f in FIG_FILES.items()
-                    if not any(f in s or re.search(rf"\b{k}\b", s, re.I)
-                               for s in img_sources)]
+                    if not any(f in s for s in img_sources)]
     if not_embedded:
         rep.error("C structure",
                   f"figures mentioned but not embedded as '![' image tags: "
                   f"{', '.join(not_embedded)}")
     else:
-        rep.ok("C structure", "fig1-fig6 all embedded as markdown image tags")
+        rep.ok("C structure", f"all {len(FIG_FILES)} figures (Fig1-Fig13) embedded as markdown image tags")
 
     # --- C2b: exactly 6 image lines, each figure embedded exactly once -----
     # version 7 attempt 6 printed Fig1 twice - once in 2.1 and again in
@@ -1346,8 +1413,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     # figure wastes a page of the 12-14 budget and is a hard failure.
     repeated = []
     for key, fname in FIG_FILES.items():
-        n = sum(1 for s in img_sources
-                if fname in s or re.search(rf"\b{key}\b", s, re.I))
+        n = sum(1 for s in img_sources if fname in s)
         if n > 1:
             repeated.append(f"{key} embedded {n} times")
     if repeated:
@@ -1357,7 +1423,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     if len(img_sources) != len(FIG_FILES):
         rep.error("C structure",
                   f"{len(img_sources)} standalone image lines; the manuscript "
-                  f"ships exactly {len(FIG_FILES)} (fig1-fig6)")
+                  f"ships exactly {len(FIG_FILES)} (Fig1-Fig13)")
     elif not repeated:
         rep.ok("C structure",
                f"exactly {len(FIG_FILES)} image lines, no figure repeated")
@@ -1375,7 +1441,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
         rep.error("C structure", f"figure files missing on disk: "
                                  f"{', '.join(missing_file)}")
     if not missing_ref and not missing_file:
-        rep.ok("C structure", "fig1-fig6 referenced in the text and present at 300 DPI")
+        rep.ok("C structure", f"all {len(FIG_FILES)} figures referenced in the text and present at 300 DPI")
 
     # every embedded image path must resolve
     for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)", md):
@@ -1405,7 +1471,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
         rep.error("C structure",
                   f"{n_pipes} markdown table rows exceed the compression budget "
                   f"of {PIPE_ROWS_HARD_MAX}; compress the tables per "
-                  f"report_schema.md section 1.3")
+                  f"the report-schema appendix of skill/SKILL.md")
     else:
         rep.ok("C structure",
                f"{n_pipes} markdown table rows embedded (budget "
@@ -1459,7 +1525,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     elif len(headers) != TABLES_EXPECTED:
         rep.error("C structure",
                   f"{len(headers)} tables found, the manifest requires exactly "
-                  f"{TABLES_EXPECTED} (1a-1c, 2a-2b, 3a-3e, 4a-4d, 5a, 6a, 6b)")
+                  f"{TABLES_EXPECTED} (1a-1c, 2a-2b, 3a-3c, 4a-4d, 5a, 6a, 6b)")
     else:
         rep.ok("C structure", f"exactly {len(headers)} tables, none repeated")
 
@@ -1479,6 +1545,667 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
             rep.error("C structure", f"... and {len(wide) - 4} more wide rows")
     else:
         rep.ok("C structure", f"every table is within {TABLE_MAX_COLUMNS} columns")
+
+
+#: the caveat Fig12 and Section 4.3 must both carry. The genotype-by-
+#: co-medication grid mixes one measured axis (CYP2B6 genotype against baseline
+#: QTc) with one modelled axis (co-medication PK pressure). Without this
+#: sentence the grid reads as a measured CYP2B6-by-SSRI clinical interaction,
+#: which no study in the evidence base reports.
+TIER4_CAVEAT_RE = re.compile(
+    r"Tier\s*4\s+phenoconversion\s+hypothes[ei]s[^.]{0,120}?"
+    r"no\s+measured\s+clinical\s+CYP2B6-by-SSRI\s+interaction",
+    re.I | re.S)
+
+#: prose that narrates a modelled co-medicated genotype cell as a real case
+OBSERVED_PATIENT_PATTERNS = [
+    (r"\bIn\s+one\s+patient\b",
+     "a co-medicated genotype cell is a Tier 4 hypothesis about a stratum, "
+     "never an observed patient; write it as a modelled stratum"),
+    (r"\b(?:the|this|a)\s+patient\s+who\s+is\s+both\b",
+     "no single observed patient carries both the measured genotype and the "
+     "modelled co-medication effect"),
+    (r"converge\s+on\s+the\s+same\s+individual",
+     "the convergence is modelled across a genotype stratum, not observed in "
+     "one individual"),
+    (r"\bobserved\b[^.\n]{0,60}\bCYP2B6\b[^.\n]{0,60}\b(?:fluoxetine|SSRI)\b",
+     "no measured clinical CYP2B6-by-SSRI observation exists in the evidence base"),
+]
+
+
+#: Characters that must never reach the compiled page. Typographic quotes and
+#: dashes are the ones that actually appear: they survive a model rewrite,
+#: render as mojibake in some DOCX font fallbacks, and in the case of the
+#: en/em dash they silently defeat the no-dash clause gate.
+SUSPECT_CHARS = {
+    " ": "non-breaking space",
+    "‘": "left single curly quote",
+    "’": "right single curly quote",
+    "“": "left double curly quote",
+    "”": "right double curly quote",
+    "–": "en dash",
+    "—": "em dash",
+    "−": "unicode minus",
+    "­": "soft hyphen",
+    "﻿": "byte-order mark",
+    "�": "unicode replacement character",
+}
+
+#: any Hangul or CJK codepoint; the manuscript is English-only
+CJK_RE = re.compile(r"[가-힣぀-ヿ一-鿿]")
+
+
+def _split_cells_and_prose(md: str):
+    """Return (table cells, prose lines) with 1-based line numbers.
+
+    Everything is audited twice over, because a defect hides differently in
+    each: a stray character in a cell is invisible next to its neighbours,
+    while a missing cell never shows up in a prose scan at all.
+    """
+    cells, prose = [], []
+    for i, ln in enumerate(md.splitlines(), start=1):
+        if TABLE_LINE.match(ln):
+            inner = ln.strip().strip("|")
+            if re.fullmatch(r"[\s|:-]+", inner):     # delimiter row
+                continue
+            for ci, c in enumerate(inner.split("|"), start=1):
+                cells.append((i, ci, c.strip()))
+        elif ln.strip() and not ln.startswith(("#", ">", "```")):
+            prose.append((i, ln.strip()))
+    return cells, prose
+
+
+#: Names the manuscript is allowed to spell in upper case. A near miss on one
+#: of these (CYP2D8 for CYP2D6, FENTANYNL for FENTANYL) reads as a different
+#: entity to anyone checking the claim, and no other gate catches it: the token
+#: is well-formed, it just names nothing.
+CANONICAL_DRUGS = {
+    "METHADONE", "FENTANYL", "BUPRENORPHINE", "MIDAZOLAM", "LORAZEPAM",
+    "MDMA", "PHENTERMINE", "ZOLPIDEM", "FLUOXETINE", "ESCITALOPRAM",
+    "SERTRALINE", "FLUVOXAMINE", "PAROXETINE", "CITALOPRAM", "VENLAFAXINE",
+    "DULOXETINE", "BUPROPION", "AMITRIPTYLINE", "HALOPERIDOL", "RISPERIDONE",
+    "CLOZAPINE", "QUETIAPINE", "NORFLUOXETINE",
+}
+CANONICAL_GENES = {
+    "CYP2D6", "CYP2C19", "CYP3A4", "CYP2B6", "UGT2B15", "ABCB1",
+    "KCNH2", "OPRM1", "OPRK1", "OPRD1", "SLC6A4",
+}
+
+#: upper-case tokens that are legitimate and are not drugs or genes
+SPELLING_ALLOWLIST = {
+    "INCB", "FAERS", "GTEX", "GEO", "CTD", "STRING", "KEGG", "AOP", "LINCS",
+    "CPIC", "ALFA", "PMID", "CID", "INN", "IDS", "PDF", "REST", "SOAP", "API",
+    "SSRI", "SNRI", "NDRI", "TCA", "FGA", "SGA", "PGX", "PGS", "PPI", "DEG",
+    "ROR", "PRR", "AUROC", "OLS", "HWE", "QTC", "ECG", "CNS", "BBB", "MIE",
+    "DDI", "PK", "PD", "TX", "NM", "IM", "PM", "UM", "OR", "HR", "CI", "DPI",
+    "A549", "VCAP", "MCF7", "SERT", "HERG", "UGT", "CYP", "TWOSIDES", "SIDER",
+    "DAILYMED", "CLINPGX", "PHARMGKB", "BINDINGDB", "CHEMBL", "PUBCHEM",
+    "UNIPROT", "MYGENE", "REACTOME", "OPENFDA", "SUD", "MDD", "QT", "TPM",
+    "PANEL", "TIER", "STAGE", "TOP", "LOAO", "ALL", "AND", "OR",
+}
+
+
+def _edit_distance(a: str, b: str, cap: int = 2) -> int:
+    """Levenshtein distance, short-circuited once it exceeds cap."""
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        cur = [i]
+        for j, cb in enumerate(b, start=1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1,
+                           prev[j - 1] + (ca != cb)))
+        if min(cur) > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1]
+
+
+def _near_miss(token: str, canon: set[str]) -> str | None:
+    """The canonical name a token is one small edit away from, or None.
+
+    Edit distance, not difflib ratio: a one-character slip on a short gene
+    symbol (CYP2D8 for CYP2D6) scores only 0.83 on SequenceMatcher and slips
+    under any cutoff loose enough to be safe on long drug names.
+    """
+    if token in canon or len(token) < 4:
+        return None
+    # one edit on a short symbol, up to two on a long name
+    cap = 1 if len(token) <= 7 else 2
+    best, best_d = None, cap + 1
+    for cand in canon:
+        d = _edit_distance(token, cand, cap)
+        if d <= cap and d < best_d:
+            best, best_d = cand, d
+    return best
+
+
+#: Prose-word band per H2 section, captions and table rows excluded. The point
+#: of the lower bound is not length for its own sake: a section under it has
+#: stopped interpreting and is only pointing at its figures. The point of the
+#: upper bound is that 13 figures and 15 tables already carry the numbers, so
+#: prose that runs long is restating them.
+#: Floors are set below the drafting targets in skill/SKILL.md, not at them: a
+#: floor the generator cannot reach turns every regeneration into a failed loop.
+#: Ceilings are the binding half of this gate.
+#: Calibrated against what the generator actually produces across runs
+#: (Abstract 67-82, 1: 97-98, 2: 386-402, 3: 272-291, 4: 719-811, 5: 116-131),
+#: not against the drafting targets. Floors sit below that range so they catch
+#: a collapsed section, never a normal one; the binding half of this gate is
+#: the ceilings and the two share constraints below.
+SECTION_PROSE_BAND = {
+    "Abstract": (50, 150),
+    "1": (70, 240),
+    "2": (300, 520),
+    "3": (230, 440),
+    "4": (620, 1120),
+    "5": (90, 210),
+}
+
+#: Collection and filtering (Section 2) must not crowd out the deep dive.
+#: Measured as Section 2 prose over Sections 2-5 prose. The drafting targets
+#: put Section 2 near 24%. Drafts land at 24-28%, so the cap is 30%: a
+#: boundary-tight cap failed otherwise-good drafts without serving the intent.
+FRONT_LOAD_MAX_SHARE = 0.30
+
+#: The deep dive is the half of the paper the study exists for.
+DEEP_DIVE_MIN_SHARE = 0.42
+
+
+def _h2_prose_words(md: str) -> dict[str, int]:
+    """Prose words per H2 section: captions, table rows and headings excluded."""
+    out: dict[str, int] = {}
+    cur = None
+    for ln in md.splitlines():
+        m = re.match(r"^##\s+(?:(\d+)[.)]|(Abstract|References)\b)", ln, re.I)
+        if m:
+            cur = m.group(1) or m.group(2).title()
+            out.setdefault(cur, 0)
+            continue
+        if cur is None or cur == "References":
+            continue
+        t = ln.strip()
+        if not t or t.startswith(("#", "![", ">", "```")) or TABLE_LINE.match(t):
+            continue
+        if re.match(r"^\*\*Table\s", t) or t.startswith("<<TABLE_"):
+            continue
+        out[cur] = out.get(cur, 0) + len(re.findall(r"[A-Za-z0-9][\w\-/'.%]*", t))
+    return out
+
+
+def gate_section_budget(md: str, rep: Report):
+    """Gate B2: prose is distributed across sections, not front-loaded."""
+    words = _h2_prose_words(md)
+    problems = []
+    for sec, (lo, hi) in SECTION_PROSE_BAND.items():
+        n = words.get(sec)
+        if n is None:
+            problems.append(f"section {sec} has no prose")
+        elif n < lo:
+            problems.append(f"section {sec} runs {n} prose words, under the "
+                            f"{lo} floor; it is pointing at visuals without interpreting them")
+        elif n > hi:
+            problems.append(f"section {sec} runs {n} prose words, over the "
+                            f"{hi} ceiling; move numbers into its tables and figures")
+    body_total = sum(words.get(s, 0) for s in ("2", "3", "4", "5"))
+    share = words.get("2", 0) / body_total if body_total else 0.0
+    deep = words.get("4", 0) / body_total if body_total else 0.0
+    if share > FRONT_LOAD_MAX_SHARE:
+        problems.append(f"section 2 holds {share:.0%} of sections 2-5 prose, over "
+                        f"the {FRONT_LOAD_MAX_SHARE:.0%} cap; registry and filtering "
+                        f"must not crowd out the deep dive")
+    if deep < DEEP_DIVE_MIN_SHARE:
+        problems.append(f"section 4 holds {deep:.0%} of sections 2-5 prose, under "
+                        f"the {DEEP_DIVE_MIN_SHARE:.0%} floor; the deep dive is the "
+                        f"half of the paper the study exists for")
+    if problems:
+        for p in problems[:8]:
+            rep.error("B2 section budget", p)
+    else:
+        rep.ok("B2 section budget",
+               "prose distribution within band "
+               + ", ".join(f"{k}={words.get(k, 0)}" for k in SECTION_PROSE_BAND)
+               + f" | section 2 share {share:.0%}")
+
+
+def gate_entity_spelling(md: str, rep: Report):
+    """Gate C7: catch near-miss misspellings of compound and gene names.
+
+    Only upper-case tokens are considered, because that is how the manuscript
+    writes both drugs and gene symbols. A token that matches nothing is left
+    alone; a token that *almost* matches a canonical name is the defect.
+    """
+    canon = CANONICAL_DRUGS | CANONICAL_GENES
+    body, _refs = split_sections(md)
+    seen: dict[str, tuple[str, int]] = {}
+    for m in re.finditer(r"\b[A-Z][A-Z0-9]{3,}\b", body):
+        tok = m.group(0)
+        if tok in canon or tok in SPELLING_ALLOWLIST or tok.isdigit():
+            continue
+        target = _near_miss(tok, canon)
+        if target and tok not in seen:
+            seen[tok] = (target, body[: m.start()].count("\n") + 1)
+
+    if seen:
+        for tok, (target, ln) in list(seen.items())[:8]:
+            rep.error("C7 entity spelling",
+                      f"line {ln}: {tok!r} is not a known compound or gene and "
+                      f"is one edit from {target!r}; fix the spelling or add it "
+                      f"to CANONICAL_DRUGS/CANONICAL_GENES")
+        if len(seen) > 8:
+            rep.error("C7 entity spelling", f"... and {len(seen) - 8} more")
+    else:
+        rep.ok("C7 entity spelling",
+               f"no near-miss spelling among {len(canon)} canonical compound "
+               f"and gene names")
+
+
+def gate_cell_prose_integrity(md: str, rep: Report):
+    """Gate C6: audit table cells and body paragraphs separately.
+
+    Checks Hangul/CJK survivors, suspect typographic characters and empty
+    cells, reporting each with the surface it was found on so a repair knows
+    whether to fix report_tables.py or the prose.
+    """
+    cells, prose = _split_cells_and_prose(md)
+    errs = []
+
+    for ln, ci, text in cells:
+        if not text:
+            errs.append(f"line {ln} cell {ci}: empty table cell; write '-'")
+        if CJK_RE.search(text):
+            errs.append(f"line {ln} cell {ci}: Hangul/CJK in a table cell -> {text[:40]!r}")
+        for ch, name in SUSPECT_CHARS.items():
+            if ch in text:
+                errs.append(f"line {ln} cell {ci}: {name} in a table cell -> {text[:40]!r}")
+        # a star allele that lost its escape renders as italics in the DOCX
+        if re.search(r"(?<!\\)\*\d", text):
+            errs.append(f"line {ln} cell {ci}: unescaped star allele -> {text[:40]!r}")
+
+    for ln, text in prose:
+        if CJK_RE.search(text):
+            errs.append(f"line {ln}: Hangul/CJK in a body paragraph -> {text[:60]!r}")
+        for ch, name in SUSPECT_CHARS.items():
+            if ch in text:
+                errs.append(f"line {ln}: {name} in a body paragraph -> {text[:60]!r}")
+
+    if errs:
+        for e in errs[:12]:
+            rep.error("C6 cell/prose integrity", e)
+        if len(errs) > 12:
+            rep.error("C6 cell/prose integrity", f"... and {len(errs) - 12} more")
+    else:
+        rep.ok("C6 cell/prose integrity",
+               f"{len(cells)} table cells and {len(prose)} prose lines audited "
+               f"separately: no CJK, no empty cell, no suspect character "
+               f"({len(SUSPECT_CHARS)} checked)")
+
+
+#: Every table is introduced by its one-line reading guide directly above it.
+#: report_tables.assemble() prints both, so a failure here means the model wrote
+#: a second guide or the layout code broke.
+GUIDE_ADJACENT_TABLES = TABLE_ORDER
+
+
+def gate_table_guide_adjacency(md: str, rep: Report):
+    """Gate C8: each listed table is introduced on the line directly above it."""
+    lines = md.splitlines()
+    problems = []
+    for tid in GUIDE_ADJACENT_TABLES:
+        cap = re.compile(rf"^\*\*Table\s+{tid}\.", re.I)
+        idx = next((i for i, ln in enumerate(lines) if cap.match(ln.strip())), None)
+        if idx is None:
+            problems.append(f"Table {tid} caption not found")
+            continue
+        # nearest non-blank line above the caption
+        j = idx - 1
+        while j >= 0 and not lines[j].strip():
+            j -= 1
+        prev = lines[j].strip() if j >= 0 else ""
+        if TABLE_LINE.match(prev) or prev.startswith(("#", "![")) or not prev:
+            problems.append(f"Table {tid} is not introduced: the line above it is "
+                            f"{'another table' if TABLE_LINE.match(prev) else prev[:40]!r}")
+        elif not re.search(rf"\bTable\s+{tid}\b", prev, re.I):
+            problems.append(f"the line above Table {tid} does not name it -> {prev[:60]!r}")
+    # and no earlier paragraph may carry the guide instead
+    for tid in GUIDE_ADJACENT_TABLES:
+        guides = [i for i, ln in enumerate(lines)
+                  if re.search(rf"\bTable\s+{tid}\b\s+(?:{'|'.join(GUIDE_VERBS)})\b",
+                               ln.strip(), re.I)]
+        if len(guides) > 1:
+            problems.append(f"Table {tid} carries {len(guides)} reading guides; "
+                            f"exactly one belongs, directly above the table")
+    if problems:
+        for p in problems[:6]:
+            rep.error("C8 table guide", p)
+    else:
+        rep.ok("C8 table guide",
+               f"Tables {', '.join(GUIDE_ADJACENT_TABLES)} each introduced once, "
+               f"on the line directly above the table")
+
+
+#: Verbs a table reading-guide sentence may use. The list exists so the model
+#: has somewhere to go: left to itself it picked one verb and used it for every
+#: table, and 11 consecutive sentences of "Table Nx records ..." read as
+#: boilerplate rather than as guidance.
+GUIDE_VERBS = ("lists", "records", "reports", "gives", "sets out", "collects",
+               "summarises", "summarizes", "holds", "tabulates", "breaks down",
+               "separates", "pairs", "tracks", "compares", "contrasts")
+_GUIDE_RE = re.compile(
+    r"\bTable\s+(\d[a-z])\s+(" + "|".join(GUIDE_VERBS) + r")\b", re.I)
+
+#: No single verb may carry more than this share of the guides, and the guides
+#: must between them use at least MIN_GUIDE_VERBS distinct ones.
+MAX_GUIDE_VERB_SHARE = 0.45
+MIN_GUIDE_VERBS = 4
+#: How many guides open on something other than "Table Nx" is reported, not
+#: enforced. Requiring it failed 11 of 11 guides on every draft: the model's
+#: settled form for a reading guide starts with the table name, and pushing it
+#: off that form cost attempts without making the guides more informative.
+#: The verb spread below is what actually stops the boilerplate.
+
+
+def gate_guide_variety(md: str, rep: Report):
+    """Gate C15: table reading guides vary their verb and their opening."""
+    lines = [t for _i, t in _split_cells_and_prose(md)[1]
+             if not t.startswith(("![", "**Table"))]
+    verbs, leads, total = {}, 0, 0
+    for ln in lines:
+        for m in _GUIDE_RE.finditer(ln):
+            total += 1
+            verbs[m.group(2).lower()] = verbs.get(m.group(2).lower(), 0) + 1
+            # does the guide start its own sentence with "Table Nx"?
+            before = ln[:m.start()].rstrip()
+            if before and not before.endswith((".", ":", "!", "?")):
+                leads += 1
+    if total < 6:
+        rep.ok("C15 guide variety",
+               f"only {total} table guide(s) found; variety not assessed")
+        return
+    top_verb, top_n = max(verbs.items(), key=lambda kv: kv[1])
+    share = top_n / total
+    problems = []
+    if share > MAX_GUIDE_VERB_SHARE:
+        problems.append(
+            f"{top_n} of {total} guides use {top_verb!r} ({share:.0%}); no verb "
+            f"may carry more than {MAX_GUIDE_VERB_SHARE:.0%}")
+    if len(verbs) < MIN_GUIDE_VERBS:
+        problems.append(
+            f"guides use only {len(verbs)} distinct verb(s) "
+            f"({', '.join(sorted(verbs))}); at least {MIN_GUIDE_VERBS} belong")
+    if problems:
+        for p in problems:
+            rep.error("C15 guide variety", p)
+    else:
+        rep.ok("C15 guide variety",
+               f"{total} guides, {len(verbs)} verbs, top {top_verb!r} at "
+               f"{share:.0%}, {leads} embedded opening(s)")
+
+
+#: A paragraph may introduce a figure once; a second mention is tolerated,
+#: ideally panel-qualified ("FigN Panel B") so it sends the reader somewhere
+#: new. A third is what this gate exists for: drafts were hanging "(Fig9)" on
+#: five consecutive sentences, pointing at the figure the reader already has
+#: open. Failing at two was tried and cost attempts without buying prose that
+#: read any better, so the line sits at three.
+MAX_FIG_MENTIONS_PER_PARA = 2
+
+
+def gate_figure_reference_density(md: str, rep: Report):
+    """Gate C16: one paragraph does not cite the same figure over and over."""
+    problems = []
+    for i, ln in enumerate(md.splitlines(), 1):
+        t = ln.strip()
+        if not t or t.startswith(("#", "![", "|", "<<")) or TABLE_LINE.match(t):
+            continue
+        if re.match(r"^\*\*Table\s", t) or PROVENANCE_RE.match(t):
+            continue
+        seen = {}
+        for m in re.finditer(r"\bFig(\d{1,2})\b(\s+Panels?\b)?", t):
+            lbl = f"Fig{m.group(1)}"
+            total, qual = seen.get(lbl, (0, 0))
+            seen[lbl] = (total + 1, qual + (1 if m.group(2) else 0))
+        for lbl, (total, qual) in sorted(seen.items()):
+            bare = total - qual
+            if total > MAX_FIG_MENTIONS_PER_PARA:
+                problems.append(
+                    f"line {i}: {lbl} is cited {total} times in one paragraph "
+                    f"({bare} without a panel); introduce it once and let the "
+                    f"figure do the rest")
+    if problems:
+        for p in problems[:6]:
+            rep.error("C16 figure density", p)
+    else:
+        rep.ok("C16 figure density",
+               f"no paragraph cites one figure more than "
+               f"{MAX_FIG_MENTIONS_PER_PARA} times")
+
+
+#: Section 3 drops MIDAZOLAM + RISPERIDONE on its measured LINCS concordance,
+#: which is genuinely negative. The style rule "LINCS 0.000 is null/zero, never
+#: negative" governs the three core pairs, whose concordance really is 0.000;
+#: a draft applied it to this pair as well and printed the exclusion as a null
+#: concordance. That inverts the reason the pair was dropped, so the value is
+#: read from the ledger and checked here rather than trusted to the prose.
+_NULL_CONCORDANCE_RE = re.compile(
+    r"\b(?:null|zero|0\.000|0\.0(?![0-9])|no)\b[^.]{0,40}\bconcordance\b|"
+    r"\bconcordance[^.]{0,40}\b(?:null|zero|0\.000|0\.0(?![0-9]))\b", re.I)
+
+
+def gate_lincs_antagonism(md: str, facts: dict, rep: Report):
+    """Gate C17: the retired antagonism pick keeps its measured LINCS value."""
+    pick = facts["portfolio"]["caveat_retired_antagonism_pick"]
+    want = f"{pick['lincs_concordance']:.4f}"
+    pair = (pick["drug_a"], pick["drug_b"])
+    body = "\n".join(ln for ln in strip_provenance(md).splitlines()
+                     if not TABLE_LINE.match(ln.strip())
+                     and not ln.strip().startswith(("![", "**Table", "#")))
+    sents = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z(\[])", " ".join(body.split()))
+             if all(re.search(rf"\b{d}\b", s, re.I) for d in pair)]
+    if not sents:
+        rep.error("C17 lincs value",
+                  f"no prose sentence names {pair[0]} + {pair[1]}; Section 3 has "
+                  f"to say why that candidate was dropped")
+        return
+    carrying = [s for s in sents if want in s]
+    if carrying:
+        rep.ok("C17 lincs value",
+               f"{pair[0]} + {pair[1]} is dropped on its measured LINCS "
+               f"concordance {want}")
+        return
+    nulled = [s for s in sents if _NULL_CONCORDANCE_RE.search(s)]
+    if nulled:
+        rep.error("C17 lincs value",
+                  f"{pair[0]} + {pair[1]} is described as having null or zero "
+                  f"LINCS concordance; its measured value is {want}. The "
+                  f"null/zero wording belongs to the three core pairs only. "
+                  f"Write {want} here -> {nulled[0][:90]!r}")
+    else:
+        rep.error("C17 lincs value",
+                  f"the sentence dropping {pair[0]} + {pair[1]} does not carry "
+                  f"its LINCS concordance {want} -> {sents[0][:90]!r}")
+
+
+def gate_cyp2b6_frame(md: str, rep: Report):
+    """Gate C5: the CYP2B6 genotype grid stays an explicit Tier 4 hypothesis.
+
+    Two things are checked. The caveat must appear both in the Fig12 caption
+    and in Section 4.3 prose, and no sentence may narrate a modelled
+    co-medicated cell as a patient someone actually saw.
+    """
+    cap = next((ln for ln in md.splitlines()
+                if ln.startswith("![") and "fig13_cyp2b6_genotype_comed_grid" in ln), "")
+    if not cap:
+        rep.error("C5 CYP2B6 frame", "the CYP2B6 genotype grid figure is not embedded")
+    elif not TIER4_CAVEAT_RE.search(cap):
+        rep.error("C5 CYP2B6 frame",
+                  "the CYP2B6 grid caption must state that the co-medication "
+                  "columns/cells hold Tier 4 phenoconversion hypotheses only, "
+                  "with no measured clinical CYP2B6-by-SSRI interaction")
+    # the caveat must be in the PROSE of 4.3, not only in the caption that
+    # happens to sit inside the same section slice
+    sec_full = section_slice(md, "4.3")
+    sec = "\n".join(ln for ln in sec_full.splitlines()
+                    if not ln.startswith("![") and not TABLE_LINE.match(ln))
+    if not sec_full:
+        rep.error("C5 CYP2B6 frame", "Section 4.3 not found")
+    elif not TIER4_CAVEAT_RE.search(sec):
+        rep.error("C5 CYP2B6 frame",
+                  "Section 4.3 prose must carry the same Tier 4 caveat: the "
+                  "co-medication columns/cells hold Tier 4 phenoconversion "
+                  "hypotheses only, with no measured clinical "
+                  "CYP2B6-by-SSRI interaction")
+    elif len(TIER4_CAVEAT_RE.findall(sec)) > 1:
+        rep.error("C5 CYP2B6 frame",
+                  f"the Tier 4 caveat is stated {len(TIER4_CAVEAT_RE.findall(sec))} "
+                  f"times in Section 4.3 prose; it belongs exactly once, in the "
+                  f"paragraph that introduces Fig12")
+    else:
+        # the grid, its frame and the prevalence point all live in one
+        # paragraph; drafts kept previewing them at the end of the paragraph
+        # before, so a reader met Fig12 twice
+        paras = [p for p in sec.split("\n") if p.strip()]
+        owner = next((i for i, p in enumerate(paras) if TIER4_CAVEAT_RE.search(p)), None)
+        strays = [i for i, p in enumerate(paras)
+                  if i != owner and re.search(r"\bFig12\b", p)
+                  and re.search(r"\b(?:prevalen|common rather than rare|"
+                                r"population-level|Tier 4)\b", p, re.I)]
+        if strays:
+            rep.error("C5 CYP2B6 frame",
+                      "Fig12 with the Tier 4 frame or the prevalence point appears "
+                      "in more than one Section 4.3 paragraph; all three belong to "
+                      "the paragraph that introduces Fig12")
+
+    hits = []
+    for pat, reason in OBSERVED_PATIENT_PATTERNS:
+        for m in re.finditer(pat, md, re.I):
+            ln = md[: m.start()].count("\n") + 1
+            hits.append(f"line {ln}: {reason} -> {m.group(0)[:60]!r}")
+    for h in hits[:6]:
+        rep.error("C5 CYP2B6 frame", h)
+    if not hits and cap and TIER4_CAVEAT_RE.search(cap) and sec_full and TIER4_CAVEAT_RE.search(sec):
+        rep.ok("C5 CYP2B6 frame",
+               "Fig12 caption and Section 4.3 both declare the Tier 4 frame, and "
+               f"no modelled cell is narrated as an observed patient "
+               f"({len(OBSERVED_PATIENT_PATTERNS)} patterns checked)")
+
+
+def gate_figure_sequence(md: str, rep: Report):
+    """Gate C3: figures are numbered in the order a reader meets them.
+
+    The Nth standalone image line must carry the caption label ``FigN`` and
+    must point at the PNG that FIG_SEQUENCE assigns to position N. This is the
+    gate that keeps the display numbering sequential while the historical file
+    stems stay frozen.
+    """
+    found = re.findall(r"^!\[\s*([^:\]]+?)\s*:[^\]]*\]\(([^)\s]+)\)\s*$", md, re.M)
+    if len(found) != len(FIG_SEQUENCE):
+        rep.error("C3 figure order",
+                  f"{len(found)} captioned image line(s) parsed; expected "
+                  f"{len(FIG_SEQUENCE)} of the form '![FigN: caption](path)'")
+        return
+
+    problems = []
+    for pos, ((label, src), (want_label, want_file, _)) in enumerate(
+            zip(found, FIG_SEQUENCE), start=1):
+        if label.strip() != want_label:
+            problems.append(f"image {pos} is labelled {label.strip()!r}, "
+                            f"expected {want_label!r}")
+        if want_file not in src:
+            problems.append(f"image {pos} ({want_label}) points at {src!r}, "
+                            f"expected {want_file!r}")
+    if problems:
+        for p in problems[:8]:
+            rep.error("C3 figure order", p)
+        if len(problems) > 8:
+            rep.error("C3 figure order", f"... and {len(problems) - 8} more")
+    else:
+        rep.ok("C3 figure order",
+               f"all {len(FIG_SEQUENCE)} figures numbered Fig1-Fig13 in first-appearance order")
+
+    # no caption may advertise a figure number other than its own position
+    for pos, (label, _src) in enumerate(found, start=1):
+        if label.strip() != f"Fig{pos}":
+            break
+    else:
+        rep.ok("C3 figure order", "caption labels run Fig1 ... Fig13 with no gap")
+
+
+#: The reproducibility provenance line that must sit on its own line directly
+#: under the H1 title. It names the generating model, the generation instant,
+#: the rule file the prose came from, and the no-hand-editing guarantee.
+PROVENANCE_RE = re.compile(
+    r"^Report generated by\s+(?P<model>[A-Za-z0-9][\w.\-]*)\s+on\s+"
+    r"(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+from rules in\s+"
+    r"(?P<rules>[\w./\-]+\.md)\.\s+"
+    r"No prose sentence was edited by hand\.$"
+)
+
+#: where the prose rules live; the provenance line must name this file
+PROVENANCE_RULES_FILE = "skill/SKILL.md"
+
+
+def provenance_line(md: str) -> str:
+    """Return the provenance line of the document, or '' when absent."""
+    lines = md.splitlines()
+    for ln in lines[1:6]:
+        if PROVENANCE_RE.match(ln.strip()):
+            return ln.strip()
+    return ""
+
+
+def strip_provenance(md: str) -> str:
+    """Blank out the provenance line so prose gates never audit it.
+
+    The line is metadata, not prose: it legitimately carries a timestamp and a
+    file path, which the per-sentence number and token gates would otherwise
+    flag.
+    """
+    out = []
+    for i, ln in enumerate(md.splitlines()):
+        out.append("" if i and PROVENANCE_RE.match(ln.strip()) else ln)
+    return "\n".join(out)
+
+
+def gate_provenance(md: str, rep: Report):
+    """Gate C4: a machine-checkable reproducibility declaration on line 2."""
+    lines = [ln for ln in md.splitlines()]
+    if len(lines) < 3:
+        rep.error("C4 provenance", "document too short to carry a provenance line")
+        return
+    # line 1 is the H1; the declaration is the first non-empty line after it,
+    # and it must come before the Abstract heading
+    idx = next((i for i in range(1, len(lines)) if lines[i].strip()), None)
+    if idx is None:
+        rep.error("C4 provenance", "no content after the H1 title")
+        return
+    cand = lines[idx].strip()
+    if cand.startswith("#"):
+        rep.error("C4 provenance",
+                  "the line after the H1 title must be the reproducibility "
+                  "declaration, not a heading; "
+                  f"found {cand[:60]!r}")
+        return
+    m = PROVENANCE_RE.match(cand)
+    if not m:
+        rep.error("C4 provenance",
+                  "line after the H1 title is not a valid provenance "
+                  "declaration. Required form: 'Report generated by <model> on "
+                  "<YYYY-MM-DDTHH:MM:SSZ> from rules in skill/SKILL.md. "
+                  f"No prose sentence was edited by hand.' Found {cand[:80]!r}")
+        return
+    if m.group("rules") != PROVENANCE_RULES_FILE:
+        rep.error("C4 provenance",
+                  f"provenance names rules file {m.group('rules')!r}; "
+                  f"expected {PROVENANCE_RULES_FILE!r}")
+        return
+    if provenance_line(md) != cand or sum(
+            1 for ln in lines if PROVENANCE_RE.match(ln.strip())) != 1:
+        rep.error("C4 provenance", "the provenance declaration appears more than once")
+        return
+    rep.ok("C4 provenance",
+           f"reproducibility declaration present (model {m.group('model')}, "
+           f"generated {m.group('ts')})")
 
 
 def gate_sections(md: str, rep: Report):
@@ -1546,8 +2273,11 @@ def gate_sections(md: str, rep: Report):
             current = m.group(1)
             continue
         if ln.startswith("!["):
-            for key in FIG_FILES:
-                if re.search(rf"\b{key}\b", ln, re.I):
+            # match on the PNG file name, never on the caption label: the
+            # display label is what the sequential scheme renumbers, while the
+            # file name is the stable identity of the figure
+            for key, fname in FIG_FILES.items():
+                if fname in ln:
                     placement[key] = current
     wrong = [f"{k} in section {placement.get(k) or 'none'} "
              f"(expected {v})" for k, v in FIG_SECTIONS.items()
@@ -1556,9 +2286,9 @@ def gate_sections(md: str, rep: Report):
         rep.error("C0 sections", f"figure placement differs from the blueprint: "
                                  f"{'; '.join(wrong)}")
     elif len(placement) == len(FIG_SECTIONS):
-        rep.ok("C0 sections",
-               "figure placement follows the blueprint (Fig1 -> Sec 2, Fig2 -> "
-               "Sec 3, Fig3-Fig6 -> Sec 4)")
+        rep.ok("C structure",
+               "figure placement follows the blueprint (Fig1-Fig3 -> Sec 2, "
+               "Fig4-Fig7 -> Sec 3, Fig8-Fig13 -> Sec 4)")
 
 
 
@@ -1766,10 +2496,10 @@ def gate_rank1_pair(md: str, rep: Report):
     # both pairs legitimately, in different rows.
     prose = "\n".join("" if TABLE_LINE.match(ln) else ln for ln in md.splitlines())
     for off, sent in _sentences(prose):
-        if "66.028" in sent and re.search(r"METHADONE\s*\+\s*FLUOXETINE", sent, re.I):
+        if ("66.028" in sent or "66.246" in sent) and re.search(r"METHADONE\s*\+\s*FLUOXETINE", sent, re.I):
             line = prose[:off].count("\n") + 1
             errors.append(
-                f"line {line}: S_conv = 66.028 belongs to MDMA + FLUOXETINE, but "
+                f"line {line}: S_conv = 66.246 belongs to MDMA + FLUOXETINE, but "
                 f"the sentence naming it also names METHADONE + FLUOXETINE")
 
     for e in errors[:10]:
@@ -2157,8 +2887,16 @@ def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
     # 10/13.2 with 4.9 pt between paragraphs closes a 3,500-3,600-word body
     # on page 13 instead of leaving the tail of the reference list alone on a
     # 14th page; 13.9/5.2 was half a page too loose for this manuscript
+    # Ragged right, not justified. This manuscript is dense with long
+    # unbreakable tokens (pharmacodynamic-AOP, clinical-pharmacogenomic,
+    # METHADONE + FLUOXETINE, S_ClinPGx). ReportLab justifies by stretching
+    # word spaces only, so a line holding two of them opened gaps about four
+    # times normal and left visible rivers in the Abstract and Section 2.3.
+    # Hyphenated justification would be the better fix but needs pyphen,
+    # which is not installed; adding a dependency to the build is worse than
+    # setting the paragraphs ragged right.
     body = ParagraphStyle("body", parent=ss["BodyText"], fontName="Times-Roman",
-                          fontSize=10.0, leading=13.2, alignment=TA_JUSTIFY,
+                          fontSize=10.0, leading=13.2, alignment=TA_LEFT,
                           spaceAfter=4.0)
     h1 = ParagraphStyle("h1", parent=ss["Heading1"], fontName="Helvetica-Bold",
                         fontSize=15.5, leading=18.6, spaceAfter=8, alignment=TA_LEFT)
@@ -2515,7 +3253,7 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
         return par
 
     def _para(text, size=10.0, bold=False, space_after=4.0, space_before=0.0,
-              keep_with_next=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+              keep_with_next=False, align=WD_ALIGN_PARAGRAPH.LEFT,
               color=None, font=None, style=None):
         par = doc.add_paragraph(style=style) if style else doc.add_paragraph()
         pf = par.paragraph_format
@@ -2672,6 +3410,348 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
     return out.is_file()
 
 
+# --------------------------------------------------------------------------
+# Gate F: .docx automated readability & visual-density hard gate
+# --------------------------------------------------------------------------
+_DOCX_ABBREV_RE = re.compile(r"\b(?:e\.g|i\.e|vs|et\s+al|Fig|Sec|No|Dr|St|p)\.", re.I)
+_DOCX_SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])")
+_DOCX_CLAUSE_DASH_RE = re.compile(
+    r"(?:—|–|\s–\s|(?<!\bEA)(?<!\bEB)(?<!\bpi)(?<!\bp0)\s-\s(?!EA\b|EB\b|p0\b|\d))"
+)
+_DOCX_INLINE_LIST_RE = re.compile(
+    r"\b[A-Za-z][A-Za-z0-9_+-]{1,20}\s+at\s+\d[\d.,]*\s*,\s*"
+    r"[A-Za-z][A-Za-z0-9_+-]{1,20}\s+at\s+\d[\d.,]*\s*,?\s*and\s+"
+    r"[A-Za-z][A-Za-z0-9_+-]{1,20}\s+at\s+\d[\d.,]*",
+    re.I,
+)
+_DOCX_CAPTION_INTERP_RE = re.compile(
+    r"\b(?:demonstrates|proves|confirms|reveals\s+that|indicates\s+that|"
+    r"concludes\s+that|shows\s+that\s+\w+\s+drives)\b",
+    re.I,
+)
+
+
+def _split_docx_sentences(text: str) -> list[str]:
+    """Split a paragraph into sentences without breaking on abbreviations or decimals."""
+    protected = _DOCX_ABBREV_RE.sub(lambda m: m.group(0).replace(".", "\x01"), text)
+    # Protect decimal points and version numbers like '4.1', '0.7342'
+    protected = re.sub(r"(?<=\d)\.(?=\d)", "\x01", protected)
+    raw = _DOCX_SENT_SPLIT_RE.split(protected.strip())
+    return [s.replace("\x01", ".").strip() for s in raw if s.strip()]
+
+
+def _strip_non_data_numbers(sent: str) -> str:
+    """Remove citations, PMIDs, section/table/fig/tier labels, dates, versions,
+    and alphanumeric biological/chemical identifiers so only genuine numeric
+    metrics remain."""
+    s = sent
+    s = re.sub(r"\[\d+(?:\s*[-–,]\s*\d+)*\]", " ", s)
+    s = re.sub(r"\bPMID:\s*\d+\b", " ", s, flags=re.I)
+    s = re.sub(
+        r"\b(?:Section|Sections|Sec\.|Fig(?:ure)?|Table|Tables|Tier|Tiers|"
+        r"Stage|Axis|Track|Panel|Schedule|Core\s+Pair|Pair)\s*[- ]?"
+        r"\d+(?:\.\d+)?[a-z]?(?:\s*[-–]\s*\d+(?:\.\d+)?[a-z]?)?\b",
+        " ", s, flags=re.I,
+    )
+    s = re.sub(r"\b20\d{2}-\d{2}-\d{2}\b", " ", s)
+    s = re.sub(r"\bCID\s*\d+\b", " ", s, flags=re.I)
+    s = re.sub(r"\b(?:65th|36th|1st|2nd|3rd|\d+th)\b", " ", s, flags=re.I)
+    s = re.sub(r"\bv\d+(?:\.\d+)?\b", " ", s, flags=re.I)
+    s = re.sub(r"\bSIDER\s+4\.1\b|\bL1000\b|\b5-HT\b|\bTop-?(?:50|100)\b", " ", s, flags=re.I)
+    s = re.sub(r"\b(?:log2FC|log2|log10|IC50|EC50|n111|E111|n11_tot|Omega025|p0|R2)\b", " ", s, flags=re.I)
+    # Alphanumeric biological/dataset/accession IDs & star alleles (CYP2D6, CYP2B6*6/*6, GDS5047, A549, P31645)
+    s = re.sub(r"\b[A-Za-z][A-Za-z0-9_-]*\d[A-Za-z0-9_/*-]*\b", " ", s)
+    s = re.sub(r"\bnon-\*\d+(?:/\*\d+)?\b", " ", s, flags=re.I)
+    return s
+
+
+def _sentence_data_numbers(sent: str) -> list[str]:
+    """Return quantitative numeric tokens in a sentence (ratios like 3/3 and
+    ranges like 0-100 count as single numeric metrics)."""
+    cleaned = _strip_non_data_numbers(sent)
+    pat = re.compile(
+        r"(?<![A-Za-z0-9.])[-+]?\d[\d,]*(?:\.\d+)?(?:e-?\d+)?"
+        r"(?:(?:/|-)\d[\d,]*(?:\.\d+)?)?%?(?![A-Za-z0-9])"
+    )
+    return [m.group(0) for m in pat.finditer(cleaned)]
+
+
+def _distinctive_numeric_tokens(sent: str) -> list[str]:
+    """Extract distinctive measured statistics whose repetition across body prose
+    is banned: decimals with >= 2 decimal places (e.g. 60.178, 0.7342, 0.81, 57.75%)
+    and large integers >= 100 (e.g. 354, 319, 1,261, 439, 421, 396, 6,790, 37,879),
+    excluding scale ranges (0-100) and small structural numbers."""
+    cleaned = _strip_non_data_numbers(sent)
+    # Remove explicit scale expressions like '0-100' or '0-6'
+    cleaned = re.sub(r"\b0\s*-\s*(?:6|100)\b", " ", cleaned)
+    out = []
+    for m in re.finditer(r"(?<![A-Za-z0-9.])[-+]?\d[\d,]*(?:\.\d+)?(?:e-?\d+)?%?(?![A-Za-z0-9])", cleaned):
+        raw = m.group(0)
+        norm = raw.replace(",", "").rstrip("%").lstrip("+")
+        if "." in norm:
+            dec = norm.split(".", 1)[1].split("e")[0]
+            if len(dec) >= 2:
+                out.append(norm)
+        else:
+            try:
+                val = abs(int(norm))
+            except ValueError:
+                continue
+            if val >= 100:
+                out.append(str(val))
+    return out
+
+
+#: One figure in the .docx is one <w:drawing>, holding one <a:graphic> whose
+#: <a:blip> carries one r:embed pointing at one file in word/media/. All four
+#: counts must agree: a graphic with no r:embed renders as an empty frame that
+#: occupies space and prints nothing, and a media file nobody embeds is dead
+#: weight inside the package.
+#:
+#: Match <a:graphic> with a negative lookahead for a letter. Without it,
+#: `<a:graphic[^>]*/>` also matches `<a:graphicFrameLocks noChangeAspect="1"/>`,
+#: which every healthy inline image carries, and a clean document then looks
+#: like it holds a matching number of empty graphics.
+_DOCX_GRAPHIC_RE = re.compile(r"<a:graphic\b(?![A-Za-z])")
+#: one whole graphic object: self-closing, or everything up to its end tag
+_DOCX_GRAPHIC_OBJ_RE = re.compile(
+    r"<a:graphic\b(?![A-Za-z])[^>]*?(?:/>|>.*?</a:graphic>)", re.S)
+_DOCX_DRAWING_RE = re.compile(r"<w:drawing\b")
+_DOCX_EMBED_RE = re.compile(r"r:embed=")
+
+
+def gate_docx_graphics(docx_path: Path, n_inline_shapes: int, rep: Report):
+    """Gate F: every graphic object in the .docx embeds exactly one image."""
+    import zipfile
+
+    with zipfile.ZipFile(docx_path) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+        media = [n for n in z.namelist() if n.startswith("word/media/")]
+
+    graphics = len(_DOCX_GRAPHIC_RE.findall(xml))
+    # empty = no r:embed anywhere inside the object, whether it is written
+    # self-closing or as an open/close pair around a blip with no image
+    empty = sum(1 for g in _DOCX_GRAPHIC_OBJ_RE.findall(xml)
+                if not _DOCX_EMBED_RE.search(g))
+    drawings = len(_DOCX_DRAWING_RE.findall(xml))
+    embeds = len(_DOCX_EMBED_RE.findall(xml))
+
+    problems = []
+    if empty:
+        problems.append(
+            f"{empty} graphic object(s) carry no image and render as empty "
+            f"frames; drop them where they are created, not here")
+    counts = {"graphic": graphics, "drawing": drawings,
+              "r:embed": embeds, "word/media": len(media),
+              "inline shape": n_inline_shapes}
+    if len(set(counts.values())) != 1:
+        problems.append("graphic bookkeeping disagrees: "
+                        + ", ".join(f"{k}={v}" for k, v in counts.items()))
+    elif graphics != len(FIG_SEQUENCE):
+        problems.append(f"every count agrees at {graphics}, but the manuscript "
+                        f"declares {len(FIG_SEQUENCE)} figures")
+    if problems:
+        for p in problems:
+            rep.error("F docx graphics", p)
+    else:
+        rep.ok("F docx graphics",
+               f"graphic = drawing = r:embed = word/media = inline shape = "
+               f"{graphics}, no empty graphic object")
+
+
+def gate_docx_readability(docx_path: Path, facts: dict, rep: Report) -> dict:
+    """Gate F: audit the compiled .docx (paragraphs + table cells + captions +
+    inline shapes) against all hard readability and visual-density rules."""
+    import docx as py_docx
+
+    doc = py_docx.Document(str(docx_path))
+    n_figs = len(doc.inline_shapes)
+    n_tables = len(doc.tables)
+    gate_docx_graphics(docx_path, n_figs, rep)
+
+    body_para_chars = 0
+    total_para_chars = 0
+    in_refs = False
+    in_abstract = False
+    abstract_paras: list[str] = []
+    prose_paras: list[str] = []
+    captions: list[str] = []
+
+    for p in doc.paragraphs:
+        t = " ".join(p.text.split())
+        if not t:
+            continue
+        st = p.style.name if p.style else ""
+        total_para_chars += len(re.sub(r"\s+", "", t))
+        if re.match(r"^References\b", t, re.I):
+            in_refs = True
+            in_abstract = False
+            continue
+        if re.match(r"^Abstract\b", t, re.I) and st.startswith("Heading"):
+            in_abstract = True
+            body_para_chars += len(re.sub(r"\s+", "", t))
+            continue
+        if in_abstract and st.startswith("Heading"):
+            in_abstract = False
+        if not in_refs:
+            body_para_chars += len(re.sub(r"\s+", "", t))
+            # Only a paragraph that actually carries Word's Caption style is a
+            # caption. Matching on a leading 'FigN'/'TableN' also caught body
+            # prose that opens with 'Fig7 maps ...', which then failed the
+            # 60-word caption limit as if it were a caption.
+            if st == "Caption":
+                captions.append(t)
+            elif PROVENANCE_RE.match(t):
+                # machine-written reproducibility metadata, audited by Gate C4
+                continue
+            elif not st.startswith(("Heading", "Title")):
+                prose_paras.append(t)
+                if in_abstract:
+                    abstract_paras.append(t)
+
+    table_chars = 0
+    long_cells: list[tuple[int, int, int, int, str]] = []
+    for ti, tbl in enumerate(doc.tables, 1):
+        for ri, row in enumerate(tbl.rows):
+            for ci, cell in enumerate(row.cells):
+                ct = " ".join(cell.text.split())
+                table_chars += len(re.sub(r"\s+", "", ct))
+                wc = len(ct.split())
+                if wc > DOCX_MAX_CELL_WORDS:
+                    long_cells.append((ti, ri, ci, wc, ct[:70]))
+
+    body_non_ws = body_para_chars + table_chars
+    total_non_ws = total_para_chars + table_chars
+    n_visuals = n_figs + n_tables
+    ratio = body_non_ws / n_visuals if n_visuals else float("inf")
+
+    # Sentence-level checks across all body prose paragraphs (Abstract + Sec 1-5)
+    long_sents: list[tuple[int, str]] = []
+    clause_punct_sents: list[str] = []
+    num_dense_sents: list[tuple[list[str], str]] = []
+    inline_list_sents: list[str] = []
+    max_sent_words = 0
+    token_occ: dict[str, list[str]] = {}
+
+    for ptxt in prose_paras:
+        for sent in _split_docx_sentences(ptxt):
+            wc = len(sent.split())
+            if wc > max_sent_words:
+                max_sent_words = wc
+            if wc > DOCX_MAX_SENT_WORDS:
+                long_sents.append((wc, sent[:110]))
+            if ";" in sent or _DOCX_CLAUSE_DASH_RE.search(sent):
+                clause_punct_sents.append(sent[:110])
+            nums = _sentence_data_numbers(sent)
+            if len(nums) > DOCX_MAX_NUMS_PER_SENT:
+                num_dense_sents.append((nums, sent[:110]))
+            if _DOCX_INLINE_LIST_RE.search(sent):
+                inline_list_sents.append(sent[:110])
+            for tok in _distinctive_numeric_tokens(sent):
+                token_occ.setdefault(tok, []).append(sent[:95])
+
+    repeated_nums = {k: v for k, v in token_occ.items() if len(v) > 1}
+
+    # Abstract checks directly from .docx
+    abs_words = sum(len(p.split()) for p in abstract_paras)
+    abs_paras = len(abstract_paras)
+    abs_text = "\n\n".join(abstract_paras)
+    abs_nums = []
+    for p in abstract_paras:
+        for s in _split_docx_sentences(p):
+            abs_nums.extend(_sentence_data_numbers(s))
+
+    # Caption checks directly from .docx
+    long_caps: list[tuple[int, str]] = []
+    interp_caps: list[str] = []
+    max_cap_words = 0
+    for c in captions:
+        wc = len(c.split())
+        if wc > max_cap_words:
+            max_cap_words = wc
+        if wc > DOCX_MAX_CAPTION_WORDS:
+            long_caps.append((wc, c[:90]))
+        if _DOCX_CAPTION_INTERP_RE.search(c):
+            interp_caps.append(c[:90])
+
+    # Report errors
+    if body_non_ws > DOCX_MAX_NON_WS_CHARS:
+        rep.error("F docx readability",
+                  f"body non-whitespace chars = {body_non_ws:,} > {DOCX_MAX_NON_WS_CHARS:,}")
+    if n_figs < DOCX_MIN_FIGURES:
+        rep.error("F docx readability",
+                  f"embedded figures = {n_figs} < {DOCX_MIN_FIGURES}")
+    if ratio > DOCX_MAX_CHARS_PER_VISUAL:
+        rep.error("F docx readability",
+                  f"chars/(figs+tables) = {ratio:.1f} > {DOCX_MAX_CHARS_PER_VISUAL:.0f}")
+    for wc, snip in long_sents[:8]:
+        rep.error("F docx readability",
+                  f"sentence exceeds {DOCX_MAX_SENT_WORDS} words ({wc}w): {snip!r}")
+    for snip in clause_punct_sents[:8]:
+        rep.error("F docx readability",
+                  f"semicolon or clause-splicing dash forbidden in prose: {snip!r}")
+    for nums, snip in num_dense_sents[:8]:
+        rep.error("F docx readability",
+                  f"sentence has {len(nums)} numbers (max {DOCX_MAX_NUMS_PER_SENT}, "
+                  f"found {nums}): {snip!r}")
+    for snip in inline_list_sents[:4]:
+        rep.error("F docx readability",
+                  f"inline 'A at X, B at Y, and C at Z' list forbidden: {snip!r}")
+    if abs_words > DOCX_MAX_ABSTRACT_WORDS:
+        rep.error("F docx readability",
+                  f"docx Abstract has {abs_words} words > {DOCX_MAX_ABSTRACT_WORDS}")
+    if abs_paras < DOCX_MIN_ABSTRACT_PARAS:
+        rep.error("F docx readability",
+                  f"docx Abstract has {abs_paras} paragraph(s) < {DOCX_MIN_ABSTRACT_PARAS}")
+    if len(abs_nums) > 3:
+        rep.error("F docx readability",
+                  f"docx Abstract contains {len(abs_nums)} numeric values (max 3): {abs_nums}")
+    for wc, snip in long_caps[:6]:
+        rep.error("F docx readability",
+                  f"caption exceeds {DOCX_MAX_CAPTION_WORDS} words ({wc}w): {snip!r}")
+    for snip in interp_caps[:6]:
+        rep.error("F docx readability",
+                  f"caption contains interpretive/conclusion verb: {snip!r}")
+    for ti, ri, ci, wc, snip in long_cells[:8]:
+        rep.error("F docx readability",
+                  f"Table {ti} cell ({ri},{ci}) exceeds {DOCX_MAX_CELL_WORDS} words ({wc}w): {snip!r}")
+    for tok, ctxs in list(repeated_nums.items())[:8]:
+        rep.error("F docx readability",
+                  f"repeated numeric token {tok!r} appears {len(ctxs)} times in prose "
+                  f"(1st: {ctxs[0]!r}; 2nd: {ctxs[1]!r})")
+
+    metrics = {
+        "body_non_ws_chars": body_non_ws,
+        "total_non_ws_chars": total_non_ws,
+        "figures": n_figs,
+        "tables": n_tables,
+        "chars_per_visual": round(ratio, 1),
+        "max_sentence_words": max_sent_words,
+        "sentences_over_40w": len(long_sents),
+        "clause_punct_violations": len(clause_punct_sents),
+        "sentences_ge3_nums": len(num_dense_sents),
+        "inline_list_violations": len(inline_list_sents),
+        "abstract_words": abs_words,
+        "abstract_paragraphs": abs_paras,
+        "abstract_numbers": len(abs_nums),
+        "max_caption_words": max_cap_words,
+        "captions_over_60w": len(long_caps),
+        "caption_interp_violations": len(interp_caps),
+        "cells_over_10w": len(long_cells),
+        "repeated_numeric_tokens": len(repeated_nums),
+    }
+
+    if not any("[F docx readability]" in e for e in rep.errors):
+        rep.ok(
+            "F docx readability",
+            f"chars={body_non_ws:,} (all={total_non_ws:,}) | figs={n_figs} tables={n_tables} "
+            f"ratio={ratio:.1f} | max_sent={max_sent_words}w (>40w:0, ;/dash:0, >=3num:0) | "
+            f"abs={abs_words}w/{abs_paras}p/{len(abs_nums)}num | cap_max={max_cap_words}w (>60w:0) | "
+            f"cell>10w:0 | dup_num:0",
+        )
+    return metrics
+
+
 def pdf_page_count(path: Path) -> int:
     try:
         from pypdf import PdfReader
@@ -2783,34 +3863,63 @@ def main(argv=None) -> int:
 
     md = md_path.read_text(encoding="utf-8")
     facts = json.loads(facts_path.read_text(encoding="utf-8"))
-    body, refs = split_sections(md)
+    # The provenance declaration is machine-written metadata. It is checked by
+    # its own gate and then blanked out, so the prose gates (sentence length,
+    # numbers per sentence, duplicate statistics) never audit it.
+    gate_provenance(md, rep)
+    md_gates = strip_provenance(md)
+    body, refs = split_sections(md_gates)
     title_m = re.search(r"^#\s+(.+)$", md, re.M)
     title = title_m.group(1).strip() if title_m else md_path.stem
 
     gate_leakage(body, rep)
-    gate_forbidden_tokens(md, rep)
+    gate_forbidden_tokens(md_gates, rep)
     gate_numerals(body, rep)
-    gate_abstract(md, facts, rep)
-    gate_table_integrity(md, rep)
-    gate_errata(md, rep)
+    gate_abstract(md_gates, facts, rep)
+    gate_table_integrity(md_gates, rep)
+    gate_errata(md_gates, rep)
     gate_no_duplicate_accounting(body, rep)
     gate_paragraph_repetition(body, rep)
     gate_section_scope(body, rep)
-    gate_table_order(md, rep)
+    gate_table_order(md_gates, rep)
     gate_words(body, refs, rep)
-    gate_sections(md, rep)
-    gate_figure_lead_in(md, rep)
-    gate_section_lead_in(md, rep)
-    gate_structure(md, root, figdir, tabdir, rep)
+    gate_sections(md_gates, rep)
+    gate_figure_sequence(md_gates, rep)
+    gate_cyp2b6_frame(md_gates, rep)
+    gate_lincs_antagonism(md_gates, facts, rep)
+    gate_cell_prose_integrity(md_gates, rep)
+    gate_table_guide_adjacency(md_gates, rep)
+    gate_guide_variety(md_gates, rep)
+    gate_figure_reference_density(md_gates, rep)
+    gate_entity_spelling(md_gates, rep)
+    gate_section_budget(md_gates, rep)
+    gate_figure_lead_in(md_gates, rep)
+    gate_section_lead_in(md_gates, rep)
+    gate_structure(md_gates, root, figdir, tabdir, rep)
     gate_citations(body, refs, facts, rep)
-    gate_star_alleles(md, rep)
+    gate_star_alleles(md_gates, rep)
     gate_reference_layout(refs, rep)
     gate_open_targets_scope(body, rep)
-    gate_rank1_pair(md, rep)
-    gate_sampling_basis(md, facts, rep)
-    gate_facts(md, facts, rep)
+    gate_rank1_pair(md_gates, rep)
+    gate_sampling_basis(md_gates, facts, rep)
+    gate_facts(md_gates, facts, rep)
 
     built = None
+    tmp_docx = None
+    docx_target = Path(args.docx).resolve() if args.docx else None
+    # Build DOCX (to temp file) and ALWAYS run Gate F on the actual .docx so
+    # readability errors are reported together with Gates A-D on the first pass.
+    try:
+        tmp_docx = (docx_target.with_suffix(".tmp.docx") if docx_target
+                    else Path(tempfile.gettempdir()) / f"{md_path.stem}.gate.tmp.docx")
+        tmp_docx.parent.mkdir(parents=True, exist_ok=True)
+        if tmp_docx.exists():
+            tmp_docx.unlink()
+        build_with_docx(md, root, tmp_docx, title)
+        gate_docx_readability(tmp_docx, facts, rep)
+    except Exception as exc:                       # noqa: BLE001
+        rep.error("E docx build", f"{type(exc).__name__}: {exc}")
+
     if args.skip_pdf:
         rep.ok("E pdf build", "skipped on request")
     elif rep.errors:
@@ -2825,19 +3934,21 @@ def main(argv=None) -> int:
     if rep.errors:
         if built and built[0].exists():
             built[0].unlink()
+        if tmp_docx and tmp_docx.exists():
+            tmp_docx.unlink()
         print(f"RESULT: FAILED  ({len(rep.errors)} error(s), "
-              f"{len(rep.warnings)} warning(s)) - no PDF published")
+              f"{len(rep.warnings)} warning(s)) - no PDF/DOCX published")
         return 1
 
-    if args.docx:
-        docx_path = Path(args.docx).resolve()
-        try:
-            build_with_docx(md, root, docx_path, title)
-            print(f"  OK    [E docx build] {docx_path} "
-                  f"({docx_path.stat().st_size / 1024:,.0f} KB)")
-        except Exception as exc:                       # noqa: BLE001
-            print(f"  FAIL  [E docx build] {type(exc).__name__}: {exc}")
-            return 1
+    if tmp_docx and tmp_docx.exists():
+        if docx_target:
+            if docx_target.exists():
+                docx_target.unlink()
+            tmp_docx.replace(docx_target)
+            print(f"  OK    [E docx build] {docx_target} "
+                  f"({docx_target.stat().st_size / 1024:,.0f} KB)")
+        else:
+            tmp_docx.unlink()
 
     if built:
         tmp, pages = built

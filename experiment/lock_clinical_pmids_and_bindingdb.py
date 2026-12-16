@@ -1,5 +1,5 @@
 """Fetch and verify clinical & pharmacogenomic literature PMIDs via NCBI PubMed E-utilities
-and synchronize BindingDB 21/21 recovery into experiment/verified_facts.json and table1_incb_database_provenance.md.
+and synchronize the BindingDB recovery into experiment/verified_facts.json and table1_incb_database_provenance.md.
 """
 from __future__ import annotations
 
@@ -254,7 +254,7 @@ def main() -> None:
     facts = json.loads(FACTS_PATH.read_text(encoding="utf-8"))
     prov = json.loads(PROV_PATH.read_text(encoding="utf-8"))
 
-    # 1. Verify & lock BindingDB 21/21 recovery from data_provenance.json
+    # 1. Verify & lock the BindingDB recovery from data_provenance.json
     bdb_prov = prov["databases"].get("BindingDB", {})
     bdb_ok = bdb_prov.get("status") == "ok" and int(bdb_prov.get("row_count", 0)) > 0
 
@@ -297,7 +297,7 @@ def main() -> None:
                 new_lims.append(
                     f"BindingDB legacy axis2 SOAP bridge returned HTTP 404 and was recovered via "
                     f"the official REST endpoint (/rest/getLigandsByUniprots, {bdb_rows:,} target-level "
-                    f"rows across 10 UniProt targets, 21/21 databases usable); compound-level scoring "
+                    f"rows across 10 UniProt targets, {dbf['n_databases_ok']}/{dbf['n_databases_total_attempted']} databases usable); compound-level scoring "
                     f"edges remain anchored to ChEMBL + PubChem BioAssay."
                 )
             else:

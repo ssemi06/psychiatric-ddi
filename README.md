@@ -1,29 +1,43 @@
-# 22-Database Integration and Convergence Scoring for Controlled-Substance × Psychiatric Co-Medication Adverse-Event Prevention
+# 22-Database Integration & Convergence Scoring for Controlled-Substance × Psychiatric Co-Medication Adverse-Event Prevention
 
-공개 데이터베이스 22종과 문헌을 통합해 **INCB 국제통제물질 전체(Yellow List 65th + Green List 36th)**와 **정신과 병용약물 14종**의 2-약물 조합 **1,261쌍**을 객관적으로 스크리닝하고, **핵심 3개 조합**의 기전·약물유전체(ClinPGx)·정신질환 임상시험 제외 공백·시판 후 이상사례(openFDA FAERS / TWOSIDES)·조직 발현(GTEx v8)을 검증한 데이터 마이닝 기말 프로젝트입니다.
+> 공개 데이터베이스 **22종**과 임상 문헌을 통합해 **INCB 국제통제물질 전체(Yellow List 65th + Green List 36th)**와 **정신과 병용약물 14종**의 2-약물 조합 **1,261쌍**을 객관적으로 스크리닝하고, **핵심 3개 조합**의 기전·약물유전체(ClinPGx)·정신질환 임상시험 제외 공백·시판 후 이상사례(openFDA FAERS / TWOSIDES)·조직 발현(GTEx v8)을 검증한 데이터 마이닝 기말 프로젝트입니다.
 
-- **최종 영문 보고서:** [`report/final_report.pdf`](report/final_report.pdf) · [`report/final_report.docx`](report/final_report.docx) · [`report/final_report.md`](report/final_report.md) (16쪽, 영문, 표 17개, 그림 6개, 참고문헌 32편)
-- **Solar Pro 4 생성·재현 증빙:** [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) (`solar-pro4-260806`, Upstage API) · [`report/solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) (**3/3 독립 실행 통과**) · [`report/solar_frozen_prompt.md`](report/solar_frozen_prompt.md)
+### 주요 산출물 바로가기
+
+| 구분 | 파일 | 핵심 요약 |
+|---|---|---|
+| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 15개, 그림 13개, 참고문헌 32편 |
+| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **채택 실행(run 1)은 2번째 시도에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
+
+### 한눈에 보는 핵심 지표
+
+| 단계 | 지표 | 수치 |
+|---|---|---|
+| **Stage 0 코호트 퍼널** | INCB 고유 항목 → 단일 PubChem CID → 통과 물질 | `354` (Yellow `178` + Green `176`, 제외 `35`) → `319` → `50` (Yellow `17` + Green `33`) |
+| **스크리닝 풀** | 전체 물질 수 · 후보 2-약물 조합 | **64개 물질** (INCB `50` + 정신과 병용약물 `14`: 항우울제 `10`, 항정신병약 `4`) · **1,261쌍** |
+| **다중 DB 통합** | 사용 가능 DB · 통합 행 수 | **22/22 DB** · **249,581행** (TWOSIDES 핵심 종점 **27행** 포함) |
+| **외부 벤치마크 & 감사** | TWOSIDES AUROC (`S_conv` vs `S_base`) · 차수 편향 잔차 | **0.7017 vs 0.6504** (DeLong `+0.0513`, *p* = `4.015×10⁻⁵`) · `R² = 57.75%` |
 
 ---
 
 ## 1. 연구 구조 및 핵심 결과 요약
 
-### Stage 0–1: 전체 INCB 코호트 스크리닝 (354 → 319 → 50 × 14 = 1,261쌍)
-- **대상 선정:** INCB Yellow List 65판(178 고유 항목) + Green List 36판(176 고유 항목) = **354건**에서 통계코드·식물 혼합물·구조 미확정 35건을 제외해 **319개 단일 PubChem CID**를 확정하고, 기전 DB ≥ 1건 & 임상 DB ≥ 1건 객관 컷오프를 통과한 **50개 INCB 물질(Yellow 17, Green 33)**과 **14개 정신과 병용약물(항우울제 10, 항정신병약 4)**을 조합해 **64개 물질 · 1,261개 후보쌍**을 구성했습니다.
-- **22/22 DB 통합:** 249,554개 통합 파이프라인 행(+ TWOSIDES 핵심 종점 27행)을 4개 사전 고정 축(`S_PK` 0.25, `S_PD_AOP` 0.30, `S_TX` 0.20, `S_ClinPGx` 0.25; FAERS는 누수 방지를 위해 Stage 1 점수에서 완전 제외)과 Evidence Tier 1–4 규칙으로 통합했습니다.
-- **순환성 제거 어블레이션 & 외부 벤치마크:** 단순 직접 표적 겹침(`S_base`)은 726/1,261쌍을 0점으로 동점 처리하나, 4축 점수(`S_conv`)는 TWOSIDES 외부 벤치마크에서 AUROC **0.7017 vs 0.6504** (DeLong +0.0513, *p* = 4.015×10⁻⁵)로 유의하게 개선되었으며 차수 편향 잔차 검증(`R² = 57.75%`)에서도 핵심 조합이 상위권을 유지했습니다.
+### Stage 0–1: 전체 INCB 코호트 스크리닝 (`354 → 319 → 50 × 14 = 1,261쌍`)
 
-### Stage 2: 선정된 핵심 3개 조합과 투명한 탈락 반례 3개
+- **객관적 대상 선정:** INCB Yellow List 65판(`178` 고유 항목) + Green List 36판(`176` 고유 항목) = **354건**에서 통계코드·식물 혼합물·구조 미확정 **35건**을 제외해 **319개 단일 PubChem CID**를 확정하고, 기전 DB ≥ 1건 & 임상 DB ≥ 1건 컷오프를 통과한 **50개 INCB 물질(Yellow 17, Green 33)**과 **14개 정신과 병용약물(항우울제 10, 항정신병약 4)**로 **64개 물질 · 1,261쌍**을 구성했습니다.
+- **22/22 DB 통합 및 4축 점수화:** **249,581개** 행(점수화에 쓰지 않는 TWOSIDES 핵심 종점 **27행** 포함)을 사전 고정 4축(`S_PK` `0.25`, `S_PD_AOP` `0.30`, `S_TX` `0.20`, `S_ClinPGx` `0.25`; 누수 방지를 위해 FAERS는 Stage 1에서 완전 제외)과 Evidence Tier 1–4 규칙으로 통합했습니다.
+- **순환성 제거 어블레이션 & 외부 벤치마크:** 단순 직접 표적 겹침(`S_base`)은 `726/1,261`쌍을 0점으로 동점 처리하나, 4축 수렴 점수(`S_conv`)는 TWOSIDES 외부 벤치마크에서 AUROC **0.7017 vs 0.6504** (DeLong `+0.0513`, *p* = `4.015×10⁻⁵`)로 유의하게 개선되었으며, 차수 편향 잔차 검증(`R² = 57.75%`)에서도 핵심 조합이 상위권을 유지했습니다.
+
+### Stage 2: 선정된 핵심 3개 조합 & 투명한 탈락 반례 3개
 
 | 구분 | 조합 | 순위 / 1,261 | `S_conv` | 핵심 기전 및 검증 요약 |
 |---|---|---:|---:|---|
-| **Core Pair 1** | `FENTANYL + BUPRENORPHINE` | 127 (Yellow×Green 1위) | 32.199 | 직접 표적 4개(OPRM1/OPRK1/OPRD1/KCNH2), Cross-MIE 1, 공통 KE 21, `S_PK = 0.0` (방향 비특정 수렴) |
-| **Core Pair 2** | `METHADONE + FLUOXETINE` | 3 | 60.178 | CYP2D6/2C19/3A4 3중 억제(`S_PK = 73.077`) + ABCB1 유출 + KCNH2/OPRK1 수렴 + CYP2B6\*6/\*6 QTc 임상 코호트 연계 |
-| **Core Pair 3** | `FENTANYL + LORAZEPAM` | 1,033 (PK-sparing 대조) | 4.598 | UGT2B15 글루쿠론산화로 CYP 증폭 제거(`S_PK = 0.0`), 단 수용체 수준 호흡억제 위험은 잔존(안전 대안 아님) |
-| Filtered #1 | `MDMA + FLUOXETINE` | 1 (제외) | 66.246 | 데이터상 1위이나 fluoxetine의 SERT 차단이 SERT 의존적 MDMA 신경독성과 상충(PK–PD 자기모순) |
-| Filtered #2 | `PHENTERMINE + FLUVOXAMINE` | 512 (반례) | 16.671 | CTD 원시 문헌 3건이 실험 필터링 후 0건으로 붕괴 |
-| Filtered #3 | `MIDAZOLAM + RISPERIDONE` | 434 (제외) | 18.514 | 비신경 암세포주(A549/VCAP) LINCS `-0.1667`에만 근거해 길항 대조군에서 제외 |
+| **Core Pair 1** | `FENTANYL + BUPRENORPHINE` | 127 *(Yellow×Green 1위)* | 32.199 | 직접 표적 4개(`OPRM1`/`OPRK1`/`OPRD1`/`KCNH2`), Cross-MIE 1, 공통 KE 21, `S_PK = 0.0` (방향 비특정 수렴) |
+| **Core Pair 2** | `METHADONE + FLUOXETINE` | 3 | 60.178 | `CYP2D6`/`2C19`/`3A4` 3중 억제(`S_PK = 73.077`) + `ABCB1` 유출 + `KCNH2`/`OPRK1` 수렴 + `CYP2B6*6/*6` QTc 임상 코호트 연계 |
+| **Core Pair 3** | `FENTANYL + LORAZEPAM` | 1,033 *(PK-sparing 대조)* | 4.598 | `UGT2B15` 글루쿠론산화로 CYP 증폭 제거(`S_PK = 0.0`), 단 수용체 수준 호흡억제 위험은 잔존(안전 대안 아님) |
+| Filtered #1 | `MDMA + FLUOXETINE` | 1 *(제외)* | 66.246 | 데이터상 1위이나 fluoxetine의 SERT 차단이 SERT 의존적 MDMA 신경독성과 상충(PK–PD 자기모순) |
+| Filtered #2 | `PHENTERMINE + FLUVOXAMINE` | 512 *(반례)* | 16.671 | CTD 원시 문헌 3건이 실험 필터링 후 0건으로 붕괴 |
+| Filtered #3 | `MIDAZOLAM + RISPERIDONE` | 434 *(제외)* | 18.514 | 비신경 암세포주(`A549`/`VCAP`) LINCS `-0.1667`에만 근거해 길항 대조군에서 제외 |
 
 ---
 
@@ -32,10 +46,10 @@
 | 항목 | 초기 관찰 / 문제 | 적용한 수정 및 결과 |
 |---|---|---|
 | **BindingDB 수집** | 구형 axis2 SOAP 엔드포인트 HTTP 404 실패 | 공식 REST(`getLigandsByUniprots`)로 10개 UniProt 표적 **78,738행 복구** (22/22 DB 정상 수집) |
-| **Open Targets 농축 편향** | 네트워크 유전자 46/57개가 사전 63-유전자 패널 출신이어서 전체 유전체 배경 Fisher 검정이 과대 농축 | 63-유전자 패널 배경으로 재적합(`0/10` 유의)해 순환성 제거; 정신질환 연계 주 근거를 DailyMed·CTD·ClinicalTrials.gov(695건 중 42.0% 병용 제외)로 전환 |
-| **FAERS 데이터 누수 방지** | Stage-1 Axis 4에 FAERS 항이 포함되면 Stage-2 FAERS 검증과 순환 | `S_ClinPGx`에서 FAERS 항 완전 제거(FAERS-free 재정규화), Class-restricted ROR + 보정 4-층 Noren $\Omega$ + `rash` 음성 대조(3/3 핵심 조합 통과)로 독립 검증 |
-| **INCB 식별자·명칭 함정** | 약어(DMA/DOC/PMA), CAS 오기(`PC 016` clonazolam), CTD 염 명칭(duloxetine MeSH `D000068736`), 미확정 이성질체(`PM 017`, `PT 002`) | 전체 화학명 조회·CAS 보정·MeSH 조회·35건 Stage-0 제외 규칙을 감사표(Table 1c)로 고정 |
-| **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 **3/3 독립 실행 통과** 달성 |
+| **Open Targets 농축 편향** | 네트워크 유전자 `46/57`개가 사전 63-유전자 패널 출신이어서 전체 유전체 배경 Fisher 검정이 과대 농축 | 63-유전자 패널 배경으로 재적합(`0/10` 유의)해 순환성 제거; 정신질환 연계 주 근거를 DailyMed·CTD·ClinicalTrials.gov(`695`건 중 `42.0%` 병용 제외)로 전환 |
+| **FAERS 데이터 누수 방지** | Stage-1 Axis 4에 FAERS 항이 포함되면 Stage-2 FAERS 검증과 순환 | `S_ClinPGx`에서 FAERS 항 완전 제거(FAERS-free 재정규화), Class-restricted ROR + 보정 4-층 Noren $\Omega$ + `rash` 음성 대조(`3/3` 핵심 조합 통과)로 독립 검증 |
+| **INCB 식별자·명칭 함정** | 약어(`DMA`/`DOC`/`PMA`), CAS 오기(`PC 016` clonazolam), CTD 염 명칭(duloxetine MeSH `D000068736`), 미확정 이성질체(`PM 017`, `PT 002`) | 전체 화학명 조회·CAS 보정·MeSH 조회·35건 Stage-0 제외 규칙을 감사표(Table 1c)로 고정 |
+| **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 채택 실행이 2번째 시도에서 전체 게이트 통과 |
 
 ---
 
@@ -54,13 +68,14 @@ newnew/
 │   ├── 02_endpoint_geo_ortholog.py                    # GEO DEG + MyGene.info 인간 오솔로그 매핑
 │   ├── 03_integrate_network_score.py                  # 4축 수렴 점수 및 순환성 제거 어블레이션
 │   ├── 04_pgx_psych_faers_audit.py                    # ClinPGx·Open Targets·ClinicalTrials·FAERS·GTEx 감사
-│   ├── 05_generate_figures.py                         # matplotlib 그림 6종 생성 (experiment/figures/)
+│   ├── 05_generate_figures.py                         # matplotlib 그림 13종 생성 (experiment/figures/)
 │   ├── 06_sensitivity_and_benchmark_analyses.py       # 민감도·가중치·TWOSIDES 벤치마크
 │   ├── 07_methadone_escitalopram_contrast.py          # Methadone + Escitalopram FAERS 대조
 │   ├── 08_leakage_degree_audit.py                     # 차수 편향 잔차 및 FAERS 누수 감사
 │   ├── lock_clinical_pmids_and_bindingdb.py           # 임상 문헌 PMID 및 BindingDB 복구 잠금
 │   ├── lock_cross_source_join.py                      # 교차 출처 조인 검증 잠금
 │   ├── lock_leakage_degree_audit_facts.py             # 누수·차수 감사 팩트 잠금
+│   ├── lock_provenance_totals.py                      # DB 수·행 수 합계를 원장 기준으로 동기화
 │   ├── lock_twosides_crosscheck.py                    # TWOSIDES 외부 교차검증 잠금
 │   ├── build_analysis_summary.py                      # 요약 리포트(screening_analysis_summary.md) 생성
 │   ├── verify_experiment_outputs.py                   # 실험 산출물·팩트·표 무결성 일괄 검증
@@ -69,19 +84,18 @@ newnew/
 │   ├── sensitivity_and_audit_analyses.json            # 민감도·차수·누수 감사 결과
 │   ├── screening_analysis_summary.md                  # 핵심 스크리닝 분석 요약
 │   ├── tables/                                        # 원천 근거표 6종 (table1_incb_database_provenance.md 등)
-│   └── figures/                                       # 최종 그림 6종 (fig1 ~ fig6 PNG)
+│   └── figures/                                       # 최종 그림 13종 (fig1 ~ fig13 PNG)
 ├── skill/
-│   ├── solar_report_instructions.md                   # Solar Pro 4 보고서 작성 핵심 지침
-│   ├── report_schema.md                               # 5개 절 구조·17개 표 매니페스트·인용 규칙
-│   ├── style_and_length_rules.md                      # 문체·길이·근거 등급 동사 규칙
-│   ├── report_tables.py                               # 17개 표 결정론적 주입 모듈
+│   ├── SKILL.md                                       # 단일 스킬 문서 (한국어 지침 + 영문 사양 부록 3종)
+│   ├── report_tables.py                               # 15개 표 결정론적 주입 모듈
 │   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출 및 3회 재현 실행기
 │   ├── validate_and_build.py                          # 자동 QA 게이트 + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
 ├── report/
-│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (16쪽, ≤20쪽 준수)
+│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (15쪽, ≤20쪽 준수)
 │   ├── solar_generation_receipt.json                  # Solar Pro 4 모델·응답 ID·4종 파일 SHA-256
-│   ├── solar_reproducibility_summary.json             # 3/3 독립 재현 통과 기록
+│   ├── solar_reproducibility_summary.json             # 채택 실행의 시도·수리 횟수 기록
+│   ├── final_report_gate_log.txt                      # 채택 실행의 QA 게이트 통과 로그
 │   └── solar_frozen_prompt.md                         # Solar Pro 4 프롬프트 스냅샷
 ├── requirements.txt
 └── README.md
@@ -91,30 +105,30 @@ newnew/
 
 ## 4. 재현 및 검증 실행 방법
 
-### 환경 설치
+### 0) 환경 설치
 ```powershell
 pip install -r requirements.txt
 ```
 
-### 1) 오프라인 데이터·팩트 무결성 및 프롬프트 조립 Dry-Run (API 키 불필요)
+### 1) 오프라인 데이터·팩트 무결성 및 프롬프트 조립 Dry-Run *(API 키 불필요)*
 ```powershell
 python experiment/verify_experiment_outputs.py
 python skill/run_solar_report.py --dump-prompt report/solar_frozen_prompt.md
 ```
 
-### 2) 오프라인 QA 게이트 검증 및 PDF/DOCX 재빌드 (API 키 불필요)
-저장된 최종 마크다운(`report/final_report.md`)과 잠긴 팩트(`experiment/verified_facts.json`)를 검증하고 PDF·DOCX를 다시 빌드합니다.
+### 2) 오프라인 QA 게이트 검증 및 PDF/DOCX 재빌드 *(API 키 불필요)*
+저장된 최종 마크다운(`report/final_report.md`)과 잠긴 팩트(`experiment/verified_facts.json`)를 검증하고 PDF·DOCX를 `report/runs/rebuild/`에 다시 빌드합니다. 제출본은 덮어쓰지 않습니다. 재빌드한 PDF·DOCX는 제출본과 바이트 해시가 다르므로, 영수증의 SHA-256은 제출된 파일과 대조하세요.
 ```powershell
 python skill/validate_and_build.py `
   --input report/final_report.md `
   --facts experiment/verified_facts.json `
-  --output report/final_report.pdf `
-  --docx report/final_report.docx `
+  --output report/runs/rebuild/final_report.pdf `
+  --docx report/runs/rebuild/final_report.docx `
   --figures experiment/figures `
   --tables experiment/tables
 ```
 
-### 3) Solar Pro 4 신규 보고서 재현 생성 (`UPSTAGE_API_KEY` 필요)
+### 3) Solar Pro 4 신규 보고서 재현 생성 *(`UPSTAGE_API_KEY` 필요)*
 ```powershell
 $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
 python skill/run_solar_report.py --runs 3 --until-pass
@@ -124,4 +138,6 @@ python skill/finalize_submission.py --run 1
 ---
 
 ## 5. 안전 범위 (Safety Scope)
-본 저장소의 모든 분석은 공개 데이터베이스와 문헌을 기반으로 한 **이상반응 예방 목적의 계산적 가설 생성(Evidence Tier 4)** 연구입니다. 통제물질의 구매·합성·투여나 독성 강화 조합 탐색을 다루지 않으며, 제시된 결과는 임상 처방 권고나 검증된 해독제가 아닙니다.
+
+> [!IMPORTANT]
+> 본 저장소의 모든 분석은 공개 데이터베이스와 문헌을 기반으로 한 **이상반응 예방 목적의 계산적 가설 생성(Evidence Tier 4)** 연구입니다. 통제물질의 구매·합성·투여나 독성 강화 조합 탐색을 다루지 않으며, 제시된 결과는 임상 처방 권고나 검증된 해독제가 아닙니다.

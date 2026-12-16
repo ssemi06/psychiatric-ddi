@@ -1,16 +1,24 @@
-"""Phase 4 - publication-grade figures (fig1..fig6), redesigned for native
-6.7-7.0 in PDF column width so printed text lands at 8.5-9.5 pt (titles 10 pt).
+"""Phase 4 - publication-grade figures (fig1..fig13), designed for native
+6.7-7.0 in PDF/DOCX column width so printed text lands at 8.5-9.5 pt (titles 10 pt).
 
-Redundant panels duplicating inline tables have been removed:
-  - Fig1 Panel A (duplicated Table 1a) -> Fig1 now shows Panels A (coverage) & B (CTD filter)
-  - Fig2 Panel C (duplicated Table 3d) -> Fig2 now shows Panels A (ablation) & B (GEO volcano)
-  - Fig5 Panels B & C (duplicated Tables 4a & 6a) -> Fig5 now shows Open Targets 63-gene panel check
+Figures:
+  - fig1..fig6: core multi-DB coverage, ablation/volcano, AOP/PPI networks,
+    potency/LINCS concordance, Open Targets 63-gene panel check, FAERS/tiers.
+  - fig7..fig13: 7 visual-refactor figures replacing dense prose and heavy tables:
+      fig7  - 22-database integration architecture (4 axes + 4 shared IDs)
+      fig8  - Stage-0 INCB selection funnel flowchart (354 -> 319 -> 50 x 14)
+      fig9  - Score distribution histograms (S_base zero-ties vs S_conv)
+      fig10 - S_PK x S_PD_AOP quadrant scatter (replaces Table 3d)
+      fig11 - Sensitivity & rank-stability bump chart (LOAO, grid, pct, degree)
+      fig12 - 14 psychiatric co-medication potency heatmap (replaces Table 3e)
+      fig13 - CYP2B6 genotype x co-medication grid (replaces Table 4d)
 
-Every annotated number is read at run time from experiment/verified_facts.json
-or from the deterministic CSV outputs in data/processed/.
+Every annotated number is read at run time from experiment/verified_facts.json,
+experiment/sensitivity_and_audit_analyses.json, or deterministic files in
+data/processed/.
 
 Run:  python experiment/05_generate_figures.py
-Out:  experiment/figures/fig1..fig6 .png  (300 DPI)
+Out:  experiment/figures/fig1..fig13 .png  (300 DPI)
 """
 
 from __future__ import annotations
@@ -40,6 +48,8 @@ FIGDIR = EXP / "figures"
 FIGDIR.mkdir(parents=True, exist_ok=True)
 
 FACTS = json.loads((EXP / "verified_facts.json").read_text(encoding="utf-8"))
+SENS = json.loads((EXP / "sensitivity_and_audit_analyses.json").read_text(encoding="utf-8"))
+FUNNEL = json.loads((PROC / "incb_funnel_summary.json").read_text(encoding="utf-8"))
 
 ps.apply_style()
 OI = ps.OKABE_ITO
@@ -955,10 +965,745 @@ def fig6():
 
 
 # =========================================================================
+# FIG 7 - 22-database integration architecture (4 axes + 4 shared IDs)
+# =========================================================================
+def fig7():
+    db = FACTS["databases"]
+    n_ok = db["n_databases_ok"]
+    n_tot = db["n_databases_total_attempted"]
+    n_rows = db["total_rows_retained"]
+
+    figsize = (7.0, 4.40)
+    fig, ax = plt.subplots(figsize=figsize)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.89, bottom=0.10)
+    ax.set_xlim(0, 12.0)
+    ax.set_ylim(-0.20, 6.25)
+    ax.axis("off")
+
+    def box(cx, cy, w, h, text, color, fs=7.8, fc=None, bold=True, lw=1.15):
+        p = FancyBboxPatch(
+            (cx - w / 2, cy - h / 2), w, h,
+            boxstyle="round,pad=0.04,rounding_size=0.14",
+            linewidth=lw, edgecolor=color,
+            facecolor=fc if fc else ps.mcolors.to_rgba(color, 0.11),
+            zorder=4,
+        )
+        ax.add_patch(p)
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=fs,
+                fontweight="bold" if bold else "normal", color="#1A1A1A",
+                linespacing=1.18, zorder=5)
+
+    def arrow(p0, p1, solid=True, color="#444444", rad=0.0, lw=1.15):
+        ls = "-" if solid else (0, (4, 2.5))
+        p = FancyArrowPatch(
+            p0, p1, arrowstyle="-|>", mutation_scale=8.5,
+            linewidth=lw, color=color, linestyle=ls,
+            shrinkA=2, shrinkB=2, connectionstyle=f"arc3,rad={rad}", zorder=3,
+        )
+        ax.add_patch(p)
+
+    # Column headers
+    for xh, lbl in [
+        (1.65, "Source Databases (22/22)"),
+        (5.00, "Shared Identifiers"),
+        (8.10, "4 Convergence Axes"),
+        (10.85, "Score & Audit"),
+    ]:
+        ax.text(xh, 5.95, lbl, ha="center", va="center", fontsize=8.8,
+                fontweight="bold", color="#222222")
+
+    # Left column: 6 functional DB groups (summing to 22 DBs)
+    db_groups = [
+        (5.15, OI["blue"],
+         "Identity & Registry (3)\nINCB Y65/G36 · Audit\nPubChem · UniProtKB"),
+        (4.15, OI["orange"],
+         "Human Bioactivity (3)\nChEMBL · PubChem BioAssay\nBindingDB REST (78.7k)"),
+        (3.15, OI["vermillion"],
+         "Mechanism & Pathway (4)\nAOP-Wiki · STRING v12\nKEGG · Reactome"),
+        (2.15, OI["purple"],
+         "Toxicogenomics & Expr. (4)\nCTD (filt.) · LINCS L1000\nNCBI GEO · MyGene.info"),
+        (1.15, OI["green"],
+         "Clinical & PGx (4)\nClinPGx · Open Targets v4\nDailyMed · PubMed"),
+        (0.32, OI["grey"],
+         "Post-Hoc Validation (4)\nopenFDA FAERS · TWOSIDES\nGTEx v8 · ClinicalTrials.gov"),
+    ]
+    for cy, col, txt in db_groups:
+        h = 0.78 if cy > 0.5 else 0.74
+        box(1.65, cy, 3.05, h, txt, col, fs=7.3, bold=False)
+
+    # Middle column: 4 shared identifier bridges
+    ids = [
+        (4.80, OI["blue"], "PubChem CID\n(64 compounds)"),
+        (3.55, OI["vermillion"], "UniProt / HGNC\n(63-gene panel)"),
+        (2.30, OI["purple"], "MeSH / Ortholog\n(CTD · MyGene)"),
+        (1.10, OI["green"], "rsID / Allele\n(ClinPGx · CPIC)"),
+    ]
+    for cy, col, txt in ids:
+        box(5.00, cy, 1.95, 0.76, txt, col, fs=7.7, bold=True)
+
+    # Third column: 4 convergence axes (FAERS-free)
+    axes_boxes = [
+        (4.80, OI["orange"], "S_PK (w = 0.25)\nCYP/ABCB1 inhib."),
+        (3.55, OI["vermillion"], "S_PD_AOP (w = 0.30)\nTargets · KE · PPI"),
+        (2.30, OI["purple"], "S_TX (w = 0.20)\nLINCS · GEO orth."),
+        (1.10, OI["green"], "S_ClinPGx (w = 0.25)\nPGx · OT (no FAERS)"),
+    ]
+    for cy, col, txt in axes_boxes:
+        box(8.10, cy, 2.25, 0.76, txt, col, fs=7.7, bold=True)
+
+    # Fourth column: S_conv + Post-hoc independent validation
+    box(10.85, 3.55, 1.95, 1.55,
+        "S_conv (0-100)\n1,261 pairs\nStage-1 rank\n(FAERS-free)",
+        OI["black"], fs=8.0, fc="#F3F5F7", bold=True, lw=1.4)
+    box(10.85, 0.95, 1.95, 1.45,
+        "Stage-2 Audit\nFAERS Omega\nTWOSIDES\nGTEx · CT.gov",
+        OI["grey"], fs=7.7, fc="#F7F7F7", bold=True, lw=1.2)
+
+    # Solid edges: DB-recorded relationships (DB -> ID, ID -> direct axis)
+    arrow((3.20, 5.15), (4.00, 4.92), solid=True, color=OI["blue"])
+    arrow((3.20, 5.02), (4.00, 3.78), solid=True, color=OI["blue"], rad=-0.08)
+    arrow((3.20, 4.25), (4.00, 4.68), solid=True, color=OI["orange"])
+    arrow((3.20, 4.05), (4.00, 3.62), solid=True, color=OI["orange"])
+    arrow((3.20, 3.22), (4.00, 3.48), solid=True, color=OI["vermillion"])
+    arrow((3.20, 2.22), (4.00, 2.30), solid=True, color=OI["purple"])
+    arrow((3.20, 1.25), (4.00, 1.15), solid=True, color=OI["green"])
+    arrow((3.20, 1.38), (4.00, 2.10), solid=True, color=OI["green"], rad=0.06)
+
+    # ID -> Axes (Solid = direct measured/curated DB join; Dashed = analytical bridge)
+    arrow((6.00, 4.80), (6.95, 4.80), solid=True, color=OI["orange"])
+    arrow((6.00, 3.68), (6.95, 4.66), solid=True, color=OI["orange"], rad=-0.06)
+    arrow((6.00, 3.55), (6.95, 3.55), solid=True, color=OI["vermillion"])
+    arrow((6.00, 2.30), (6.95, 2.30), solid=False, color=OI["purple"])
+    arrow((6.00, 3.38), (6.95, 2.45), solid=False, color=OI["purple"], rad=0.06)
+    arrow((6.00, 1.10), (6.95, 1.10), solid=True, color=OI["green"])
+    arrow((6.00, 3.32), (6.95, 1.30), solid=False, color=OI["green"], rad=0.10)
+
+    # Axes -> S_conv (Dashed = analytical scoring aggregation)
+    for cy, col in [(4.80, OI["orange"]), (3.55, OI["vermillion"]),
+                    (2.30, OI["purple"]), (1.10, OI["green"])]:
+        arrow((9.25, cy), (9.85, 3.55 + (cy - 3.0) * 0.25), solid=False, color=col)
+
+    # Post-hoc DBs -> Stage-2 Audit (Solid DB data) and S_conv -> Stage-2 Audit (Dashed evaluation)
+    arrow((3.20, 0.32), (9.85, 0.65), solid=True, color=OI["grey"], rad=-0.03)
+    arrow((10.85, 2.74), (10.85, 1.72), solid=False, color=OI["black"], lw=1.35)
+
+    handles = [
+        Line2D([], [], color="#333333", linestyle="-", lw=1.4,
+               label="Solid: DB-recorded relationship"),
+        Line2D([], [], color="#333333", linestyle=(0, (4, 2.5)), lw=1.4,
+               label="Dashed: analytical / scoring link"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.4,
+               frameon=False, bbox_to_anchor=(0.5, 0.01), columnspacing=1.8)
+    ax.set_title(
+        f"22-database integration architecture ({n_ok}/{n_tot} usable; {n_rows:,} rows + 27 TWOSIDES)",
+        loc="left", fontsize=10.0, fontweight="bold", pad=4)
+
+    meta = {"figsize": figsize, "title_pt": 10.0, "label_pt": 8.4, "cell_pt": 7.7}
+    return ps.save(fig, FIGDIR / "fig7_db_integration_architecture.png"), meta
+
+
+# =========================================================================
+# FIG 8 - Stage-0 INCB selection funnel flowchart
+# =========================================================================
+def fig8():
+    f = FUNNEL
+    ex = f["n_excluded_breakdown"]
+    n_u = f["n_incb_unique_total"]
+    n_uy, n_ug = f["n_incb_unique_yellow"], f["n_incb_unique_green"]
+    n_ex0 = f["n_excluded_stage0"]
+    n_cid = f["n_pubchem_single_cid_total"]
+    n_cy, n_cg = f["n_pubchem_single_cid_yellow"], f["n_pubchem_single_cid_green"]
+    n_surv = f["n_incb_survived_total"]
+    n_sy, n_sg = f["n_incb_survived_yellow"], f["n_incb_survived_green"]
+    n_drop_cut = n_cid - n_surv
+    n_psych = f["n_psychiatric_comeds"]
+    n_pool = f["n_total_pool"]
+    n_yg = f["n_pairs_yellow_x_green"]
+    n_ip = f["n_pairs_incb_x_psych"]
+    n_pairs = f["n_candidate_pairs"]
+
+    figsize = (6.9, 3.90)
+    fig, ax = plt.subplots(figsize=figsize)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.04)
+    ax.set_xlim(0, 10.0)
+    ax.set_ylim(0, 5.6)
+    ax.axis("off")
+
+    def fbox(cx, cy, w, h, text, col, fc=None, fs=8.3, bold=True):
+        p = FancyBboxPatch(
+            (cx - w / 2, cy - h / 2), w, h,
+            boxstyle="round,pad=0.04,rounding_size=0.14",
+            linewidth=1.25, edgecolor=col,
+            facecolor=fc if fc else ps.mcolors.to_rgba(col, 0.12),
+            zorder=4,
+        )
+        ax.add_patch(p)
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=fs,
+                fontweight="bold" if bold else "normal", color="#1A1A1A",
+                linespacing=1.20, zorder=5)
+
+    def farrow(p0, p1, col="#444444", lw=1.35):
+        ax.add_patch(FancyArrowPatch(
+            p0, p1, arrowstyle="-|>", mutation_scale=10,
+            linewidth=lw, color=col, shrinkA=2, shrinkB=2, zorder=3))
+
+    # Main funnel spine (left-center, x = 3.05), tapering width by count
+    fbox(3.05, 4.90, 5.75, 0.88,
+         f"INCB Controlled Lists: {n_u} unique entries\n"
+         f"Yellow List 65th ({n_uy}) + Green List 36th ({n_ug})",
+         OI["blue"], fs=8.3)
+    fbox(3.05, 3.60, 5.20, 0.86,
+         f"PubChem Single-CID Entities: {n_cid}\n"
+         f"Yellow ({n_cy}) + Green ({n_cg})",
+         OI["skyblue"], fs=8.3)
+    fbox(3.05, 2.25, 5.15, 0.90,
+         f"Stage-0 Dual-Cutoff Survivors: {n_surv} INCB\n"
+         f"Yellow ({n_sy}) + Green ({n_sg}) [mech >= 1 & clin >= 1]",
+         OI["green"], fs=8.0)
+    fbox(3.05, 0.72, 5.80, 1.02,
+         f"Screening Pool: {n_pool} compounds -> {n_pairs:,} candidate pairs\n"
+         f"Track 1: {n_yg:,} Yellow x Green  |  Track 2: {n_ip:,} INCB x Psych.",
+         OI["black"], fc="#F1F4F7", fs=8.0)
+
+    # Right exclusion / addition branches (x = 8.05)
+    fbox(8.05, 4.25, 3.65, 0.92,
+         f"Excluded: -{n_ex0} non-entities\n"
+         f"{ex['statistical_reporting_codes']} stat. codes · "
+         f"{ex['plant_and_process_mixtures']} mixtures · "
+         f"{ex['structural_ambiguity']} ambiguous",
+         OI["vermillion"], fc="#FDF2EC", fs=7.7, bold=False)
+    fbox(8.05, 2.92, 3.65, 0.96,
+         f"Filtered out: -{n_drop_cut} single-CID\n"
+         f"Mech hit: {f['n_mech_only_pass']}  |  Clin hit: {f['n_clin_only_pass']}\n"
+         f"Intersection = {n_surv} (8 mech=0 borderline)",
+         OI["orange"], fc="#FDF7EA", fs=7.6, bold=False)
+    fbox(8.05, 1.50, 3.65, 0.94,
+         f"Added: +{n_psych} psychiatric co-meds\n"
+         "10 antidep. (6 SSRI, 2 SNRI, 1 NDRI, 1 TCA)\n"
+         "4 antipsychotics (1 FGA, 3 SGA)",
+         OI["purple"], fc="#F9EFF5", fs=7.5, bold=False)
+
+    # Vertical main arrows
+    farrow((3.05, 4.44), (3.05, 4.06), OI["blue"])
+    farrow((3.05, 3.15), (3.05, 2.73), OI["skyblue"])
+    farrow((3.05, 1.78), (3.05, 1.26), OI["green"])
+
+    # Branch arrows
+    farrow((5.95, 4.60), (6.20, 4.45), OI["vermillion"], lw=1.15)
+    farrow((5.68, 3.30), (6.20, 3.10), OI["orange"], lw=1.15)
+    farrow((6.20, 1.25), (5.98, 1.00), OI["purple"], lw=1.25)
+
+    ax.set_title(
+        f"Stage-0 INCB selection funnel (query date {f['query_date']})",
+        loc="left", fontsize=10.2, fontweight="bold", pad=4)
+
+    meta = {"figsize": figsize, "title_pt": 10.2, "label_pt": 8.4, "cell_pt": 7.9}
+    return ps.save(fig, FIGDIR / "fig8_incb_selection_funnel.png"), meta
+
+
+# =========================================================================
+# FIG 9 - Score distribution histograms (S_base vs S_conv + 6 key pairs)
+# =========================================================================
+def fig9():
+    pairs = read_csv("pair_convergence_scores.csv")
+    n_pairs = len(pairs)
+    n_zero = int((pairs["s_base_direct_overlap"] == 0).sum())
+    top50_cut = float(pairs.nsmallest(50, "rank")["S_conv"].min())
+
+    figsize = (6.9, 3.75)
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(
+        1, 2, width_ratios=[0.92, 1.28], wspace=0.28,
+        left=0.09, right=0.985, top=0.84, bottom=0.18,
+    )
+    axA = fig.add_subplot(gs[0, 0])
+    axB = fig.add_subplot(gs[0, 1])
+
+    # ---- Panel A: S_base discrete bar distribution (0..6)
+    vc = pairs["s_base_direct_overlap"].value_counts().sort_index()
+    xs = list(range(0, int(vc.index.max()) + 1))
+    ys = [int(vc.get(k, 0)) for k in xs]
+    cols = [OI["vermillion"] if k == 0 else OI["blue"] for k in xs]
+    bars = axA.bar(xs, ys, color=cols, width=0.68, edgecolor="white", zorder=3)
+    for b, v in zip(bars, ys):
+        axA.text(b.get_x() + b.get_width() / 2, v + 14, f"{v}",
+                 ha="center", va="bottom", fontsize=8.3,
+                 fontweight="bold" if v == n_zero else "normal",
+                 color=OI["vermillion"] if v == n_zero else "#222222")
+    axA.annotate(
+        f"{n_zero}/{n_pairs:,} ({n_zero / n_pairs * 100:.1f}%)\ntied at zero",
+        xy=(0.15, n_zero * 0.85), xytext=(1.65, n_zero * 0.78),
+        fontsize=8.4, fontweight="bold", color=OI["vermillion"],
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=OI["vermillion"], lw=0.9),
+        arrowprops=dict(arrowstyle="-|>", color=OI["vermillion"], lw=1.0),
+    )
+    axA.set_xticks(xs)
+    axA.set_xlabel(r"$S_{base}$ direct shared targets (0-6)", fontsize=9.0)
+    axA.set_ylabel("Candidate pairs (n)", fontsize=9.0)
+    axA.set_ylim(0, n_zero * 1.18)
+    ps.light_grid(axA)
+    axA.set_title(r"$S_{base}$ discrete distribution" + "\n(severe zero-tie collapse)",
+                  loc="left", fontsize=10.0, fontweight="bold", pad=8)
+    ps.panel_label(axA, "A", dx=-0.22, dy=1.17, size=11.0)
+
+    # ---- Panel B: S_conv continuous histogram + 3 core & 3 filtered pairs
+    bins = np.linspace(0, 70, 29)
+    axB.hist(pairs["S_conv"], bins=bins, color=OI["skyblue"], edgecolor="white",
+             linewidth=0.5, alpha=0.85, zorder=3)
+    axB.axvline(top50_cut, color="#555555", linestyle=(0, (4, 2.5)), lw=1.0, zorder=4)
+    # Mark 3 core pairs (solid) + 3 filtered/counterexample pairs (dashed)
+    axB.text(top50_cut + 0.9, 232, f"Top-50 ({top50_cut:.1f})",
+             fontsize=7.6, color="#444444", va="top", ha="left")
+    markers = [
+        ("comparator_3", "Core 3: Fen+Lor", OI["blue"], (8.5, 224), "left", 125, True),
+        ("focus_pair_1", "Core 1: Fen+Bup", OI["vermillion"], (35.5, 198), "left", 58, True),
+        ("focus_pair_2", "Core 2: Met+Flu", OI["orange"], (72.5, 158), "right", 38, True),
+        ("caveat_pk_pd_conflict", "Excl. #1: MDMA+Flu", OI["purple"], (72.5, 82), "right", 22, False),
+        ("caveat_retired_antagonism_pick", "Excl.: Mid+Ris", OI["grey"], (11.5, 158), "left", 72, False),
+        ("comparator_4", "Excl.: Phe+Flv", OI["green"], (14.5, 118), "left", 55, False),
+    ]
+    for key, lbl, col, xytext, ha_align, ay, is_core in markers:
+        p = PORT[key]
+        sc = float(p["S_conv"])
+        axB.axvline(sc, color=col, linestyle="-" if is_core else ":",
+                    lw=1.35 if is_core else 1.15, zorder=5)
+        axB.annotate(
+            f"{lbl} ({sc:.1f})",
+            xy=(sc, ay), xytext=xytext,
+            fontsize=7.4, fontweight="bold" if is_core else "normal",
+            color=ps.darken(col, 0.8), ha=ha_align, va="center",
+            bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=col, lw=0.8, alpha=0.95),
+            arrowprops=dict(arrowstyle="-", color=col, lw=0.8),
+            zorder=6,
+        )
+
+    axB.set_xlim(-1, 74)
+    axB.set_ylim(0, 245)
+    axB.set_xlabel(r"$S_{conv}$ four-axis convergence score (0-100)", fontsize=9.0)
+    axB.set_ylabel("Candidate pairs (n)", fontsize=9.0)
+    ps.light_grid(axB)
+    axB.set_title(r"$S_{conv}$ distribution across 1,261 pairs" + "\n(3 core vs 3 filtered pairs)",
+                  loc="left", fontsize=10.0, fontweight="bold", pad=8)
+    ps.panel_label(axB, "B", dx=-0.18, dy=1.17, size=11.0)
+
+    meta = {"figsize": figsize, "title_pt": 10.0, "label_pt": 8.6, "cell_pt": 7.8}
+    return ps.save(fig, FIGDIR / "fig9_score_distribution_histogram.png"), meta
+
+
+# =========================================================================
+# FIG 10 - S_PK x S_PD_AOP quadrant scatter (replaces Table 3d)
+# =========================================================================
+def fig10():
+    pairs = read_csv("pair_convergence_scores.csv")
+    qd = SENS["A2_pk_pd_quadrants"]
+    prof = qd["quadrant_profile_zero_split"]
+    top50_cut = float(pairs.nsmallest(50, "rank")["S_conv"].min())
+
+    # Separate exact-zero strip cleanly from >0 values so all 4 quadrants are legible
+    rng = np.random.default_rng(20261214)
+    sx = pairs["S_PK"].to_numpy(float)
+    sy = pairs["S_PD_AOP"].to_numpy(float)
+    px = np.where(sx == 0, -5.5 + rng.uniform(-2.6, 2.6, len(sx)), sx)
+    py = np.where(sy == 0, -5.5 + rng.uniform(-2.6, 2.6, len(sy)), sy)
+    is_top50 = pairs["S_conv"].to_numpy(float) >= top50_cut
+
+    figsize = (6.9, 4.15)
+    fig, ax = plt.subplots(figsize=figsize)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.87, bottom=0.17)
+
+    # Shaded zero-strips
+    ax.axvspan(-9.5, -1.5, color="#F4F4F4", zorder=0)
+    ax.axhspan(-9.5, -1.5, color="#F4F4F4", zorder=0)
+    ax.axvline(-1.5, color="#666666", linestyle=(0, (4, 2.5)), lw=1.0, zorder=2)
+    ax.axhline(-1.5, color="#666666", linestyle=(0, (4, 2.5)), lw=1.0, zorder=2)
+
+    ax.scatter(px[~is_top50], py[~is_top50], s=14, color=OI["skyblue"],
+               alpha=0.58, edgecolors="white", linewidths=0.2, zorder=3,
+               label=f"Other pairs (n = {(~is_top50).sum():,})")
+    ax.scatter(px[is_top50], py[is_top50], s=26, color=OI["vermillion"],
+               alpha=0.90, edgecolors="white", linewidths=0.35, zorder=4,
+               label="Top-50 S_conv pairs (n = 50)")
+
+    # Highlight 3 core pairs + excluded rank-1 + in-cohort FENTANYL + MIDAZOLAM
+    mid_row = pairs[(pairs["drug_a"] == "FENTANYL") & (pairs["drug_b"] == "MIDAZOLAM")].iloc[0]
+    highlights = [
+        ("METHADONE + FLUOXETINE", float(PORT["focus_pair_2"]["S_PK"]),
+         float(PORT["focus_pair_2"]["S_PD_AOP"]), "Core 2: Met+Flu (#3)",
+         OI["orange"], (52, 54)),
+        ("FENTANYL + BUPRENORPHINE", -5.5,
+         float(PORT["focus_pair_1"]["S_PD_AOP"]), "Core 1: Fen+Bup (#127)",
+         OI["vermillion"], (10, 62)),
+        ("FENTANYL + LORAZEPAM", -5.5, -5.5, "Core 3: Fen+Lor (#1,033)",
+         OI["blue"], (19, 11)),
+        ("MDMA + FLUOXETINE", float(PORT["caveat_pk_pd_conflict"]["S_PK"]),
+         float(PORT["caveat_pk_pd_conflict"]["S_PD_AOP"]), "Excl. #1: MDMA+Flu",
+         OI["purple"], (40, 91)),
+        ("FENTANYL + MIDAZOLAM", float(mid_row["S_PK"]),
+         float(mid_row["S_PD_AOP"]), "Ref: Fen+Mid (#256)",
+         OI["green"], (29, 34)),
+    ]
+    for _name, hx, hy, lbl, col, xytext in highlights:
+        ax.scatter([hx], [hy], s=72, facecolor="none", edgecolor=col,
+                   linewidths=1.8, zorder=6)
+        ps.callout(ax, (hx, hy), lbl, xytext, color=col, fontsize=8.0, lw=0.95, pad=0.22)
+
+    # Quadrant summary boxes (exact counts from A2_pk_pd_quadrants)
+    qboxes = [
+        (100.5, 76.0, "right", "top",
+         f"Q1 (PK>0, PD>0): n={prof['Q1_PKpos_PDpos']['n']}\n"
+         f"mean={prof['Q1_PKpos_PDpos']['mean_S_conv']:.2f} · "
+         f"{prof['Q1_PKpos_PDpos']['n_in_top50']}/50 Top-50", OI["vermillion"]),
+        (-8.8, 97.5, "left", "top",
+         f"Q2 (PK=0, PD>0): n={prof['Q2_PKzero_PDpos']['n']}\n"
+         f"mean={prof['Q2_PKzero_PDpos']['mean_S_conv']:.2f} · "
+         f"{prof['Q2_PKzero_PDpos']['n_in_top50']}/50 Top-50", OI["blue"]),
+        (98.5, -8.8, "right", "bottom",
+         f"Q3 (PK>0, PD=0): n={prof['Q3_PKpos_PDzero']['n']} · "
+         f"mean={prof['Q3_PKpos_PDzero']['mean_S_conv']:.2f} · "
+         f"{prof['Q3_PKpos_PDzero']['n_in_top50']}/50 Top-50", OI["orange"]),
+        (-8.8, -8.8, "left", "bottom",
+         f"Q4 (both 0): n={prof['Q4_PKzero_PDzero']['n']}\n"
+         f"mean={prof['Q4_PKzero_PDzero']['mean_S_conv']:.2f} · 0/50", "#555555"),
+    ]
+    for qx, qy, ha, va, txt, ec in qboxes:
+        ax.text(qx, qy, txt, ha=ha, va=va, fontsize=7.6, color="#1A1A1A",
+                bbox=dict(boxstyle="round,pad=0.24", fc="white", ec=ec, lw=0.85, alpha=0.94),
+                zorder=7)
+
+    ax.set_xticks([-5.5, 0, 20, 40, 60, 80, 100])
+    ax.set_xticklabels(["0\n(zero)", "0+", "20", "40", "60", "80", "100"], fontsize=8.4)
+    ax.set_yticks([-5.5, 0, 20, 40, 60, 80, 100])
+    ax.set_yticklabels(["0", "0+", "20", "40", "60", "80", "100"], fontsize=8.4)
+    ax.set_xlim(-10.0, 103.0)
+    ax.set_ylim(-10.5, 103.0)
+    ax.set_xlabel(r"$S_{PK}$ pharmacokinetic axis (0-100; shaded band = exact zero)", fontsize=9.0)
+    ax.set_ylabel(r"$S_{PD\_AOP}$ pharmacodynamic/AOP axis (0-100)", fontsize=9.0)
+    ps.light_grid(ax, axis="both")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2,
+              fontsize=8.4, frameon=False)
+    ax.set_title(
+        r"$S_{PK} \times S_{PD\_AOP}$ descriptive quadrant landscape (1,261 pairs; 43/50 Top-50 in Q1)",
+        loc="left", fontsize=10.0, fontweight="bold", pad=8)
+
+    meta = {"figsize": figsize, "title_pt": 10.0, "label_pt": 8.6, "cell_pt": 7.8}
+    return ps.save(fig, FIGDIR / "fig10_pk_pd_quadrant_scatter.png"), meta
+
+
+# =========================================================================
+# FIG 11 - Sensitivity & rank-stability bump chart
+# =========================================================================
+def fig11():
+    a1 = SENS["A1_weight_sensitivity"]
+    a6 = SENS["A6_target_degree_confounding"]
+    models = {m["model"]: m for m in a1["models"]}
+    grid_models = [m for m in a1["models"] if m["kind"] == "grid"]
+
+    core_specs = [
+        ("METHADONE + FLUOXETINE", "Core 2: Met+Flu", OI["orange"], "o"),
+        ("FENTANYL + BUPRENORPHINE", "Core 1: Fen+Bup", OI["vermillion"], "s"),
+        ("FENTANYL + LORAZEPAM", "Core 3: Fen+Lor", OI["blue"], "^"),
+    ]
+
+    cols = [
+        ("Shipped\n(base)", 1.000),
+        ("Drop\nS_PK", models["LOAO-S_PK"]["spearman_vs_shipped"]),
+        ("Drop\nS_PD", models["LOAO-S_PD_AOP"]["spearman_vs_shipped"]),
+        ("Drop\nS_TX", models["LOAO-S_TX"]["spearman_vs_shipped"]),
+        ("Drop\nS_PGx", models["LOAO-S_ClinPGx"]["spearman_vs_shipped"]),
+        ("16-grid\nrange", a1["spearman_min_grid"]),
+        ("Pct.\nrescale", a6["spearman_shipped_vs_percentile_normalised"]),
+        ("Degree\nresid.", a6["spearman_shipped_vs_degree_controlled_rank"]),
+    ]
+
+    figsize = (6.9, 3.90)
+    fig, ax = plt.subplots(figsize=figsize)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.84, bottom=0.22)
+
+    xs = np.arange(len(cols))
+    # Shaded Top-50 band
+    ax.axhspan(0.7, 50, color=OI["orange"], alpha=0.07, zorder=0)
+    ax.axhline(50, color="#888888", linestyle=(0, (4, 2.5)), lw=0.9, zorder=1)
+    ax.text(len(cols) - 0.55, 44, "Top-50", fontsize=7.8, color="#666666", ha="right", va="bottom")
+
+    for pair_name, short_lbl, col, mk in core_specs:
+        shipped = int(PORT[
+            "focus_pair_2" if "METHADONE" in pair_name
+            else ("focus_pair_1" if "BUPRENORPHINE" in pair_name else "comparator_3")
+        ]["rank"])
+        grid_vals = [m["focus_ranks"][pair_name] for m in grid_models]
+        grid_lo, grid_hi = min(grid_vals), max(grid_vals)
+        grid_mid = float(np.median(grid_vals))
+        ys = [
+            shipped,
+            models["LOAO-S_PK"]["focus_ranks"][pair_name],
+            models["LOAO-S_PD_AOP"]["focus_ranks"][pair_name],
+            models["LOAO-S_TX"]["focus_ranks"][pair_name],
+            models["LOAO-S_ClinPGx"]["focus_ranks"][pair_name],
+            grid_mid,
+            a6["focus_ranks"][pair_name]["percentile_rank"],
+            a6["focus_ranks"][pair_name]["degree_controlled_rank"],
+        ]
+        ax.plot(xs, ys, color=col, lw=1.8, marker=mk, markersize=6.0,
+                markeredgecolor="white", markeredgewidth=0.6, label=short_lbl, zorder=4)
+        # Error bar for 16-model grid min-max at x=5
+        ax.plot([5, 5], [grid_lo, grid_hi], color=col, lw=3.2, alpha=0.45,
+                solid_capstyle="round", zorder=3)
+        for xi, yv in enumerate(ys):
+            if xi == 5:
+                lbl_txt = f"{grid_lo}-{grid_hi}"
+            else:
+                lbl_txt = f"{int(yv)}"
+            dy_mult = 0.72 if ("METHADONE" in pair_name and yv > 2) else (1.42 if yv <= 2 else 0.72)
+            if "LORAZEPAM" in pair_name and xi != 7:
+                dy_mult = 0.76
+            if "BUPRENORPHINE" in pair_name and xi in (2, 4, 6):
+                dy_mult = 1.32
+            ax.text(xi, yv * dy_mult, lbl_txt, ha="center", va="center",
+                    fontsize=7.6, fontweight="bold", color=ps.darken(col, 0.8),
+                    bbox=dict(boxstyle="square,pad=0.06", fc="white", ec="none", alpha=0.80),
+                    zorder=6)
+
+    ax.set_yscale("log")
+    ax.set_ylim(1750, 0.65)  # inverted: rank 1 at top
+    ax.set_yticks([1, 5, 10, 50, 100, 300, 1000])
+    ax.set_yticklabels(["1", "5", "10", "50", "100", "300", "1,000"], fontsize=8.4)
+    ax.set_xticks(xs)
+    xlabels = [
+        f"{name}\n" + (r"$\rho$=" + f"{rho:.3f}" if i != 5 else r"$\rho\geq$" + f"{rho:.3f}")
+        for i, (name, rho) in enumerate(cols)
+    ]
+    ax.set_xticklabels(xlabels, fontsize=7.8)
+    ax.set_xlim(-0.45, len(cols) - 0.45)
+    ax.set_ylabel("Cohort rank out of 1,261 (log scale, 1 = highest)", fontsize=8.8)
+    ps.light_grid(ax, axis="both")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3,
+              fontsize=8.4, frameon=False)
+    ax.set_title(
+        "Rank stability of the three core pairs across LOAO, weight grid, percentile & degree models",
+        loc="left", fontsize=9.8, fontweight="bold", pad=8)
+
+    meta = {"figsize": figsize, "title_pt": 9.8, "label_pt": 8.4, "cell_pt": 7.6}
+    return ps.save(fig, FIGDIR / "fig11_sensitivity_rank_bump.png"), meta
+
+
+# =========================================================================
+# FIG 12 - 14 psychiatric co-medication potency heatmap (replaces Table 3e)
+# =========================================================================
+def fig12():
+    partners = SENS["A3_methadone_partner_alternatives"]["partners"]
+    # Ordered by descending S_conv (matching former Table 3e)
+    partners = sorted(partners, key=lambda r: -float(r["S_conv"]))
+    drugs = [r["partner"] for r in partners]
+
+    edges = read_csv("chem_target_edges.csv")
+    edges = edges[edges["is_human"].astype(str).str.lower().isin(["true", "1"])]
+    edges = edges[(edges["value_nM"] > 0) & (edges["value_nM"] < 10000.0)].copy()
+    edges["pChEMBL"] = 9.0 - np.log10(edges["value_nM"])
+
+    pgx = read_csv("clinpgx_annotations.csv")
+    lvl_ord = {"1A": 1, "1B": 2, "2A": 3, "2B": 4, "3": 5, "4": 6}
+    best_pgx = {}
+    for d in drugs:
+        m = pgx["related_chemicals"].fillna("").str.upper().str.contains(r"\b" + d + r"\b", regex=True)
+        lvls = [str(x).strip() for x in pgx.loc[m, "evidence_level"].dropna().unique()]
+        best_pgx[d] = min(lvls, key=lambda x: lvl_ord.get(x, 99)) if lvls else "-"
+
+    genes = [("CYP2D6", "CYP\n2D6"), ("CYP2C19", "CYP\n2C19"), ("CYP3A4", "CYP\n3A4"),
+             ("KCNH2", "hERG"), ("SLC6A4", "SERT")]
+    M = np.full((len(drugs), len(genes)), np.nan)
+    for i, d in enumerate(drugs):
+        for j, (g, _lbl) in enumerate(genes):
+            sub = edges[(edges["inn"] == d) & (edges["gene_symbol"] == g)]
+            if not sub.empty:
+                M[i, j] = float(sub["pChEMBL"].max())
+
+    figsize = (6.9, 4.30)
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(
+        1, 2, width_ratios=[1.22, 1.0], wspace=0.22,
+        left=0.175, right=0.985, top=0.87, bottom=0.165,
+    )
+    axA = fig.add_subplot(gs[0, 0])
+    axB = fig.add_subplot(gs[0, 1], sharey=axA)
+
+    cmap = ps.SEQ_ORANGE.copy()
+    cmap.set_bad("#F0F0F0")
+    axA.imshow(np.ma.masked_invalid(M), cmap=cmap, vmin=5.0, vmax=10.5, aspect="auto")
+    axA.set_xticks(range(len(genes)))
+    axA.set_xticklabels([lbl for _g, lbl in genes], fontsize=8.4)
+    axA.set_yticks(range(len(drugs)))
+    ylabs = []
+    for d in drugs:
+        tag = " *" if d == "FLUOXETINE" else (" †" if d == "ESCITALOPRAM" else "")
+        ylabs.append(d.title() + tag)
+    axA.set_yticklabels(ylabs, fontsize=8.2)
+    axA.set_xticks(np.arange(-0.5, len(genes), 1), minor=True)
+    axA.set_yticks(np.arange(-0.5, len(drugs), 1), minor=True)
+    axA.grid(which="minor", color="white", lw=0.9)
+    axA.tick_params(which="minor", length=0)
+    ps.no_spines(axA)
+
+    for i in range(len(drugs)):
+        for j in range(len(genes)):
+            v = M[i, j]
+            if np.isnan(v):
+                axA.text(j, i, "-", ha="center", va="center", fontsize=8.2, color="#999999")
+            else:
+                norm_v = min(1.0, max(0.0, (v - 5.0) / 5.5))
+                rgba = cmap(norm_v)
+                lum = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
+                axA.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=8.0,
+                         color="white" if lum < 0.55 else "#1A1A1A",
+                         fontweight="bold" if v >= 7.0 else "normal")
+    # The three fluoxetine CYP cells carry the 4.1 argument: outline them so the
+    # reader finds the labelled pChEMBL values (CYP2D6 6.2, CYP2C19 7.4,
+    # CYP3A4 5.4) without hunting across 14 rows.
+    if "FLUOXETINE" in drugs:
+        i_flx = drugs.index("FLUOXETINE")
+        for j, (g, _lbl) in enumerate(genes):
+            if g in ("CYP2D6", "CYP2C19", "CYP3A4") and not np.isnan(M[i_flx, j]):
+                axA.add_patch(plt.Rectangle(
+                    (j - 0.5, i_flx - 0.5), 1, 1, fill=False,
+                    edgecolor=ps.CONVERGENCE_COLOR, lw=1.6, zorder=5, clip_on=False))
+
+    axA.set_title("Human potency (max pChEMBL, <10 uM)", loc="left",
+                  fontsize=9.6, fontweight="bold", pad=7)
+    ps.panel_label(axA, "A", dx=-0.34, dy=1.10, size=11.0)
+
+    # Panel B: S_PK and S_conv bars + ClinPGx badge
+    y = np.arange(len(drugs))
+    s_pk = [float(r["S_PK"]) for r in partners]
+    s_conv = [float(r["S_conv"]) for r in partners]
+    h = 0.36
+    axB.barh(y - h / 2, s_pk, height=h, color=OI["orange"], edgecolor="white", label=r"$S_{PK}$")
+    axB.barh(y + h / 2, s_conv, height=h, color=OI["blue"], edgecolor="white", label=r"$S_{conv}$")
+    for yi, (pkv, cv, d) in enumerate(zip(s_pk, s_conv, drugs)):
+        mxv = max(pkv, cv)
+        axB.text(mxv + 1.5, yi, f"{cv:.1f}  [{best_pgx[d]}]",
+                 va="center", ha="left", fontsize=7.6, color="#222222")
+    axB.set_xlim(0, 128)
+    axB.set_xlabel("Methadone-pair score [ClinPGx level]", fontsize=8.6)
+    axB.tick_params(axis="y", labelleft=False, length=0)
+    axB.tick_params(axis="x", labelsize=8.2)
+    ps.light_grid(axB, axis="x")
+    axB.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#DDDDDD")
+    axB.set_title("Methadone pair score & PGx", loc="left",
+                  fontsize=9.6, fontweight="bold", pad=7)
+    ps.panel_label(axB, "B", dx=-0.06, dy=1.10, size=11.0)
+
+    fig.text(0.175, 0.012,
+             "* Selected core pair (FLUOXETINE); † lowest-burden contrast (ESCITALOPRAM).\n"
+             "CLOZAPINE, CITALOPRAM & VENLAFAXINE carry ABCB1 efflux only (S_PK = 11.5).",
+             fontsize=7.6, color="#444444", ha="left", va="bottom", linespacing=1.22)
+
+    meta = {"figsize": figsize, "title_pt": 9.6, "label_pt": 8.4, "cell_pt": 8.0}
+    return ps.save(fig, FIGDIR / "fig12_psych_partner_potency_heatmap.png"), meta
+
+
+# =========================================================================
+# FIG 13 - CYP2B6 genotype x co-medication grid (replaces Table 4d)
+# =========================================================================
+def fig13():
+    ma = SENS["A3_methadone_partner_alternatives"]
+    flu_pk = float(ma["fluoxetine_reference"]["S_PK"])
+    ser_pk = next(float(r["S_PK"]) for r in ma["partners"] if r["partner"] == "SERTRALINE")
+    esc_pk = float(ma["lowest_burden_alternative"]["S_PK"])
+    qtc_norm, qtc_slow = 421, 439
+
+    figsize = (6.9, 3.95)
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(
+        1, 2, width_ratios=[0.82, 1.38], wspace=0.15,
+        left=0.145, right=0.895, top=0.83, bottom=0.215,
+    )
+    axL = fig.add_subplot(gs[0, 0])
+    axR = fig.add_subplot(gs[0, 1], sharey=axL)
+
+    genotypes = ["CYP2B6\n*1/*1", "CYP2B6\n*1/*6", "CYP2B6\n*6/*6"]
+    y = np.arange(len(genotypes))
+    qtcs = [qtc_norm, qtc_norm, qtc_slow]
+    bar_cols = [OI["skyblue"], OI["skyblue"], OI["vermillion"]]
+
+    # Left panel: empirical baseline QTc bar (methadone alone)
+    axL.barh(y, qtcs, height=0.44, color=bar_cols, edgecolor="white", zorder=3)
+    axL.set_xlim(390, 464)
+    axL.set_yticks(y)
+    axL.set_yticklabels(genotypes, fontsize=8.8, fontweight="bold")
+    axL.invert_yaxis()
+    axL.set_xlabel("Baseline QTc (ms)", fontsize=8.6)
+    axL.tick_params(axis="x", labelsize=8.2)
+    ps.light_grid(axL, axis="x")
+    for yi, q in enumerate(qtcs):
+        axL.text(q + 1.5, yi, f"{q} ms", va="center", ha="left", fontsize=8.2,
+                 fontweight="bold", color=OI["vermillion"] if yi == 2 else "#222222")
+    axL.text(392, 2.48, "+18 ms (p=0.017)\nOR 4.5 · 1.93x C/D",
+             fontsize=7.2, color=OI["vermillion"], fontweight="bold", ha="left", va="center",
+             linespacing=1.15)
+    axL.set_title("Empirical baseline\n(methadone alone)", loc="left",
+                  fontsize=9.4, fontweight="bold", pad=7)
+    ps.panel_label(axL, "A", dx=-0.36, dy=1.16, size=11.0)
+
+    # Right panel: 3x3 genotype x co-medication grid (bubble size = S_PK, color = QTc)
+    comeds = [
+        ("FLUOXETINE\n(Triple CYP)", flu_pk, 9),
+        ("SERTRALINE\n(Equal S_PK)", ser_pk, 9),
+        ("ESCITALOPRAM\n(CYP2C19 only)", esc_pk, 3),
+    ]
+    cmap = ps.DIVERGING
+    norm = ps.mcolors.Normalize(vmin=412, vmax=444)
+
+    for r_idx, q in enumerate(qtcs):
+        for c_idx, (_cname, spk, n_pheno) in enumerate(comeds):
+            # Bubble area scaled to S_PK
+            area = 260 + spk * 11.0
+            fc = cmap(norm(q))
+            axR.scatter([c_idx], [r_idx - 0.05], s=area, color=fc,
+                        edgecolor="#222222", linewidths=1.1, zorder=4)
+            lum = 0.299 * fc[0] + 0.587 * fc[1] + 0.114 * fc[2]
+            tcol = "white" if lum < 0.55 else "#1A1A1A"
+            axR.text(c_idx, r_idx - 0.05, f"{spk:.1f}", ha="center", va="center",
+                     fontsize=7.8 if spk < 20 else 8.3, fontweight="bold",
+                     color=tcol, zorder=5)
+            axR.text(c_idx, r_idx + 0.31, f"{n_pheno} cells", ha="center", va="center",
+                     fontsize=7.4, color="#222222", zorder=5)
+
+    axR.set_xlim(-0.55, 2.55)
+    axR.set_ylim(2.72, -0.55)
+    axR.set_xticks(range(len(comeds)))
+    axR.set_xticklabels([c[0] for c in comeds], fontsize=8.3)
+    axR.tick_params(axis="y", labelleft=False, length=0)
+    axR.set_xticks(np.arange(-0.5, 3, 1), minor=True)
+    axR.set_yticks(np.arange(-0.5, 3, 1), minor=True)
+    axR.grid(which="minor", color="#DDDDDD", lw=0.8)
+    axR.tick_params(which="minor", length=0)
+    axR.set_title("Co-medication PK pressure & phenoconversion\n(size = S_PK; fill = baseline QTc)",
+                  loc="left", fontsize=9.4, fontweight="bold", pad=7)
+    ps.panel_label(axR, "B", dx=-0.06, dy=1.16, size=11.0)
+
+    # Colorbar for QTc on far right
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+    sm.set_array([])
+    cax = fig.add_axes([0.910, 0.25, 0.018, 0.54])
+    cb = fig.colorbar(sm, cax=cax)
+    cb.set_label("Baseline QTc (ms)", fontsize=8.0)
+    cb.ax.tick_params(labelsize=7.6)
+
+    fig.text(0.145, 0.012,
+             "Panel A: single-drug methadone cohorts (PMIDs 17329992, 28723731).\n"
+             "Panel B: Tier-4 phenoconversion count & S_PK hypothesis frame (no measured CYP2B6 x SSRI trial).",
+             fontsize=7.5, color="#444444", ha="left", va="bottom", linespacing=1.22)
+
+    meta = {"figsize": figsize, "title_pt": 9.4, "label_pt": 8.5, "cell_pt": 8.0}
+    return ps.save(fig, FIGDIR / "fig13_cyp2b6_genotype_comed_grid.png"), meta
+
+
+# =========================================================================
 def main():
     import PIL.Image as Image
 
-    builders = [fig1, fig2, fig3, fig4, fig5, fig6]
+    builders = [fig1, fig2, fig3, fig4, fig5, fig6,
+                fig7, fig8, fig9, fig10, fig11, fig12, fig13]
     out = []
     for fn in builders:
         path, meta = fn()

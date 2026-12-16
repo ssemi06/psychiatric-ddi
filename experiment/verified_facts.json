@@ -10,7 +10,7 @@
     "n_databases_ok": 22,
     "n_databases_unavailable": 0,
     "unavailable": {},
-    "total_rows_retained": 249554,
+    "total_rows_retained": 249581,
     "bindingdb_substitution": "BindingDB recovered via official REST endpoint (https://bindingdb.org/rest/getLigandsByUniprots, cutoff <= 10,000 nM) across all 10 target UniProt accessions (78,738 target-level ligand affinity rows retained; 22/22 databases usable (including TWOSIDES)) after the legacy axis2 SOAP bridge returned HTTP 404. Compound-level pChEMBL scoring edges in pair_convergence_scores.csv remain anchored to ChEMBL REST (5,407 rows) + PubChem BioAssay (64 rows), while BindingDB REST provides independent target-level affinity coverage.",
     "provenance": {
       "PubChem (PUG REST) + INCB Yellow/Green List": {
@@ -210,7 +210,7 @@
         "endpoint_url": "https://gtexportal.org/api/v2/expression/medianGeneExpression",
         "version": "GTEx v8 (gencode v26, GRCh38)",
         "query_date": "2026-12-14",
-        "filter_rule": "median TPM for Liver + 6 CNS regions",
+        "filter_rule": "median TPM for Liver, Heart_Left_Ventricle, and 6 CNS regions",
         "row_count": 441,
         "relative_path": "data/processed/gtex_tissue_tpm.csv",
         "status": "ok",

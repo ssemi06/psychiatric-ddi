@@ -11,3 +11,6 @@ report/runs/
 report/runs_loop*.log
 ~$*.docx
 *.bak
+
+# Session handoff notes - working document, not part of the submission
+HANDOFF.md

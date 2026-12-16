@@ -2,8 +2,11 @@
 """Assemble the Solar Pro 4 prompt from skill/ + experiment/ and run one or more
 independent report generations.
 
-The manuscript is written entirely by Solar Pro 4; this script only assembles
-the prompt, invokes the model, and stores the raw markdown it returns.
+Solar Pro 4 writes the argument: every paragraph, the title and the references.
+This script places what is fixed: the 13 captioned figures (figure_manifest
+appendix of skill/SKILL.md) and the 15 tables with their one-line reading
+guides (report_tables.py). It also removes figure lines, table markup, table
+guides and repeated "(FigN)" labels from the reply; it never rewrites a sentence.
 
 Usage (PowerShell):
     python skill/run_solar_report.py --runs 3 --gap 90
@@ -34,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import report_tables as RT  # noqa: E402  (same-directory module)
+from validate_and_build import GUIDE_VERBS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill"
@@ -132,767 +136,210 @@ TABLE_FILES = {
 }
 
 
+#: skill/SKILL.md is the single skill document. The English specifications the
+#: model reads used to be three sibling files (solar_report_instructions.md,
+#: report_schema.md, style_and_length_rules.md); they now live in SKILL.md as
+#: marked appendices so there is one file to edit and one file to cite in the
+#: provenance line.
+SPEC_MARKER = "<!-- SPEC:{id} {edge} -->"
+
+
+def spec_section(spec_id: str) -> str:
+    """Return one marked appendix of skill/SKILL.md, markers excluded."""
+    doc = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    start = SPEC_MARKER.format(id=spec_id, edge="START")
+    end = SPEC_MARKER.format(id=spec_id, edge="END")
+    i, j = doc.find(start), doc.find(end)
+    if i < 0 or j < 0 or j < i:
+        raise RuntimeError(
+            f"skill/SKILL.md is missing the {spec_id!r} appendix markers "
+            f"({start} ... {end}). The marker lines are load-bearing: "
+            f"build_prompt() slices the model's specification out of them.")
+    body = doc[i + len(start): j].strip()
+    if len(body) < 500:
+        raise RuntimeError(f"the {spec_id!r} appendix of skill/SKILL.md is "
+                           f"only {len(body)} characters; it looks truncated")
+    return body
+
+
 def build_prompt() -> str:
-    skill_md = (SKILL / "solar_report_instructions.md").read_text(encoding="utf-8")
-    schema_md = (SKILL / "report_schema.md").read_text(encoding="utf-8")
-    style_md = (SKILL / "style_and_length_rules.md").read_text(encoding="utf-8")
+    skill_md = spec_section("solar_report_instructions")
+    schema_md = spec_section("report_schema")
+    style_md = spec_section("style_and_length_rules")
     facts = json.loads((EXP / "verified_facts.json").read_text(encoding="utf-8"))
     tables = {n: (EXP / "tables" / TABLE_FILES[n]).read_text(encoding="utf-8")
               for n in range(1, 7)}
 
     parts = [
-        "You are an expert scientific writer. Write ONE complete English research "
-        "manuscript in GitHub-flavored Markdown, obeying every rule in the three "
-        "specification documents below.\n\n"
+        "You are an expert scientific writer. Write ONE complete, concise English "
+        "research manuscript in GitHub-flavored Markdown obeying every rule in the "
+        "three specification documents below.\n\n"
         "OUTPUT CONTRACT (absolute):\n"
-        "- Return ONLY the manuscript Markdown. No preamble, no commentary, no code "
-        "fence around the whole document, no explanation of what you did.\n"
-        "- Line 1 must be the H1 title, starting with '# '.\n"
-        "- Do not call any tool and do not write any file; put the manuscript in your "
-        "text reply.\n"
+        "- Return ONLY the manuscript Markdown. Line 1 starts with '# ' (no spelled-out numbers).\n"
+        "- No preamble, no commentary, no code fence around the document, nothing after References.\n"
         "- Every number must come from the SOURCE DATA below. Invent nothing.\n"
-        "- Run the Pre-Flight Self-Audit in solar_report_instructions.md section 4 against your own draft "
-        "before you answer, and fix every violation silently.\n"
-        "- TWO RULES BREAK MORE DRAFTS THAN ALL THE OTHERS, so they are stated "
-        "here as well as in the numbered checklist below:\n"
-        "  (i) ONE SENTENCE MAY NEVER HOLD BOTH '66.246' AND 'METHADONE + "
-        "FLUOXETINE'. 66.246 is the score of the EXCLUDED rank-1 pair MDMA + "
-        "FLUOXETINE. Close that sentence with a full stop before naming any "
-        "retained pair. This applies in the Abstract above all (see rule 19).\n"
-        "  (ii) THE BODY IS 115-125 SENTENCES, none longer than 26 words. Not "
-        "150, not 170. Count them (see rule 4).\n"
-        "  (iii) A HEADING IS NEVER FOLLOWED DIRECTLY BY AN IMAGE LINE OR BY A "
-        "PLACEHOLDER. Every '![FigN: ...]' line and every '<<TABLE_...>>' line "
-        "has at least one paragraph of its own (sub)section above it (see rule "
-        "21).\n"
-        "  (iv) THE H1 TITLE CARRIES NO SPELLED-OUT NUMBER. 'Twenty-Two "
-        "Databases' is a build failure; write '22 Databases' or leave the count "
-        "out of the title (see rule 8).\n"
-        "\nRULE 0 - YOU DO NOT WRITE ANY TABLE. YOU WRITE PLACEHOLDERS.\n"
-        "Every Markdown table, its bold caption and its footnote are injected "
-        "automatically after you answer. Write NO pipe character, NO '**Table "
-        "...**' caption and NO table footnote anywhere. Instead, at the exact "
-        "place each table belongs, put its placeholder ALONE ON ITS OWN LINE, "
-        "with a blank line above and below it:\n"
+        "- Write PROSE ONLY. The build inserts all 13 figures with their captions and all "
+        "15 tables with their one-line introductions. So write NO image lines, NO Markdown "
+        "tables, NO pipe characters '|', NO table or figure captions, NO table markers, and "
+        "NO sentence whose only job is to say what a table holds.\n"
+        "- Refer to visuals inside your argument: '(Fig4)', '(Table 3c)'. Cite each figure "
+        "in its own section, once per paragraph at most:\n"
+        "  2.1: Fig1 INCB funnel, Fig2 database integration map, Fig3 record coverage\n"
+        "  3:   Fig4 score distributions, Fig5 ablation and GEO volcano, Fig6 rank "
+        "sensitivity, Fig7 S_PK versus S_PD_AOP map\n"
+        "  4.1: Fig8 target-pathway diagrams, Fig9 partner potency heatmap\n"
+        "  4.2: Fig10 potency distributions and concordance metrics\n"
+        "  4.3: Fig11 Open Targets panel check, Fig12 CYP2B6 genotype grid\n"
+        "  4.4: Fig13 FAERS stress test and evidence tiers\n"
+        "- Tables 3d and 3e do not exist. Never cite them.\n"
+        "- Do NOT write a 'Report generated by ...' line or any other provenance/metadata line.\n"
+        "  The build inserts the reproducibility declaration under the title after generation.\n"
         "\n"
-        "    ### 2.1 Registry, identity audit and database integration\n"
-        "\n"
-        "    The Stage-0 cutoff retains 50 INCB substances ... queried on 2026-12-14 "
-        "(Table 1a).\n"
-        "\n"
-        "    <<TABLE_1a>>\n"
-        "\n"
-        "    The registry metadata of the substances carried forward is given in "
-        "Table 1b.\n"
-        "\n"
-        "    <<TABLE_1b>>\n"
-        "\n"
-        "(The four-space indent marks the example only; your output is not "
-        "indented.)\n"
-        "The 17 placeholders are written EXACTLY ONCE EACH, in this order and in "
-        "these sections, each directly beneath the paragraph that reports its "
-        "result:\n"
-        "  Section 2.1: <<TABLE_1a>> <<TABLE_1b>> <<TABLE_1c>>\n"
-        "  Section 2.2: <<TABLE_2a>> <<TABLE_2b>>\n"
-        "  Section 3:   <<TABLE_3a>> <<TABLE_3b>> <<TABLE_3c>> <<TABLE_3d>>\n"
-        "  Section 4.1: <<TABLE_3e>>\n"
-        "  Section 4.3: <<TABLE_4a>> <<TABLE_4b>> <<TABLE_4c>> <<TABLE_4d>>\n"
-        "  Section 4.4: <<TABLE_5a>> <<TABLE_6a>>\n"
-        "  Section 5:   <<TABLE_6b>>\n"
-        "The evidence-tier ladder is the fourth column of Table 2a, so Section 5 "
-        "carries Table 6b alone. Table 3e is the new "
-        "14-partner METHADONE mitigation matrix in Section 4.1.\n"
-        "A placeholder is not a sentence. The prose around it still states the "
-        "finding and cites the table by name ('(Table 3a)'), exactly as it would "
-        "if the table were printed there. Never describe a table's columns, never "
-        "say that a table is inserted or generated, and never write the word "
-        "'placeholder'.\n"
-        "Before answering, count your placeholder lines: there must be exactly 17, "
-        "all different, none after '## References'.\n"
-        "\nRULE 1 - ARABIC NUMERALS, INCLUDING AT THE START OF A SENTENCE (the "
-        "second most frequently failed rule):\n"
-        "Every number that reports data is written in digits, everywhere: Abstract, "
-        "prose, captions, footnotes, table cells. English prose convention says to "
-        "spell a sentence-initial number; HERE THAT CONVENTION IS OVERRIDDEN. If a "
-        "sentence would begin with a number, either write the digits anyway or "
-        "recast the sentence so the number is not first:\n"
-        "    WRONG: Twenty-two databases were attempted and 22 are usable.\n"
-        "    RIGHT: 22 databases were attempted and 22 are usable.\n"
-        "    ALSO RIGHT: All 22 attempted databases returned usable payloads.\n"
-        "    WRONG: Thirty-two of the 50 highest-scoring pairs fall outside ...\n"
-        "    RIGHT: 32 of the 50 highest-scoring pairs fall outside ...\n"
-        "    WRONG: Thirteen of fifty-one PD genes are not CNS-enriched.\n"
-        "    RIGHT: 17 of 51 PD genes are not CNS-enriched.\n"
-        "Before you answer, search your draft for every one of these words and "
-        "delete each hit by rewriting it in digits: thirteen, fourteen, fifteen, "
-        "sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-four, "
-        "thirty, thirty-eight, forty, forty-two, forty-eight, fifty, fifty-one, "
-        "sixty, seventy, eighty, ninety, hundred, thousand, million, 'point five'. "
-        "A single hit fails the build.\n"
-        "THE RULE HOLDS AT THE START OF A SENTENCE TOO. Never spell a figure "
-        "out just because it opens the sentence; recast the sentence instead "
-        "if an opening digit reads badly. The database count in the Abstract "
-        "is the usual casualty:\n"
-        "    WRONG: Twenty-two of 22 databases returned usable payloads "
-        "retaining 249,554 rows.\n"
-        "    RIGHT: Integration of 22/22 usable databases (including TWOSIDES) "
-        "retained 249,554 integrated pipeline rows.\n"
-        "    WRONG: Forty-six INCB substances survived the Stage-0 cutoff.\n"
-        "    RIGHT: The Stage-0 cutoff retained 50 INCB substances.\n",
-        "\n\n===== SPECIFICATION 1/3: solar_report_instructions.md =====\n" + skill_md,
-        "\n\n===== SPECIFICATION 2/3: report_schema.md =====\n" + schema_md,
-        "\n\n===== SPECIFICATION 3/3: style_and_length_rules.md =====\n" + style_md,
+        "PROSE BUDGET PER SECTION (prose words only, captions and table rows excluded):\n"
+        "  Abstract 75-100 | Section 1 90-120 | Section 2 380-440 | Section 3 265-295\n"
+        "  Section 4 720-800 | Section 5 100-120\n"
+        "- Section 2 (registry, integration, filtering) must stay under 30% of the\n"
+        "  Sections 2-5 prose, and Section 4 must hold at least 44% of it. Do not spend the\n"
+        "  manuscript on collection and filtering.\n"
+        "- The 13 figures and 15 tables already print every count, score and interval. Prose\n"
+        "  carries interpretation, contrast, caveats and the links between sections. Never\n"
+        "  walk a reader through values a table already shows.\n\n"
+        "NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build):\n"
+        "1. ABSTRACT (<= 150 words, >= 3 short paragraphs):\n"
+        "   - Paragraph 1: Research question only (0 numbers).\n"
+        "   - Paragraph 2: Core findings ONLY, at most 3 numbers total (<= 2 numbers per sentence).\n"
+        "   - Paragraph 3: What is NOT claimed (Tier-4 hypothesis scope, 0 numbers).\n"
+        "   - Paragraph 2 names the four axes ONCE, inside its first sentence, as a plain\n"
+        "     list: pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and\n"
+        "     clinical-pharmacogenomic. The words 'transcriptomic' and 'pharmacogenomic'\n"
+        "     must both appear there. Having named them, NEVER restate the axis list later\n"
+        "     in the Abstract and never write a summarising apposition such as 'the three\n"
+        "     scoring roles, the X axis, the Y axis, and the Z axis, drive the ranks'.\n"
+        "     The rest of paragraph 2 reports the retained pairs and the benchmark result.\n"
+        "   - ZERO pipeline scale in Abstract: NO '249,581', '78,738', '22/22', '354', '319', "
+        "'50', '34,623', '1,177', '96.6%', '1,261', '64', or '14' in the Abstract.\n"
+        "2. SENTENCE LENGTH & SYNTAX (ZERO violations allowed):\n"
+        "   - EVERY prose sentence must be <= 40 words (target 14-24 words).\n"
+        "   - NEVER use a semicolon ';' or a clause-joining dash (' - ', '—', '–') in prose. "
+        "End the sentence with a period and start a new sentence.\n"
+        "3. NUMERIC DENSITY PER SENTENCE (ZERO violations allowed):\n"
+        "   - MAXIMUM 2 numeric values per prose sentence. NEVER put 3+ numbers in one sentence.\n"
+        "   - NEVER write 'A at X, B at Y, and C at Z' enumerations. Put arrays in tables/figures "
+        "or split across separate short sentences.\n"
+        "4. ZERO REPEATED NUMERIC TOKENS & NO TABLE RESTATEMENT:\n"
+        "   - NEVER restate numbers that already appear in a table cell (e.g., 60.178, 32.199, "
+        "4.598, 66.246, 34,623, 1,177, 96.6%, 0.5861, 726, 0.7017, 0.8672, 0.9782, 0.9985, "
+        "57.75%, 0.4829, 0.9624, 14.346, 1.379, -0.679, 26.58, 0.13, 42.0%, 249,581, 78,738).\n"
+        "   - NEVER print any distinctive measured number (decimal or cohort count) more than ONCE "
+        "across all body prose paragraphs (Abstract + Sections 1-5).\n"
+        "5. CONSOLIDATED LIMITATIONS:\n"
+        "   - Section 5 states the three automated-mining failure modes (with ZERO repeated statistics), "
+        "cites Table 6b, and closes with the Tier-4 safety scope. "
+        "Never repeat Table 6b's rows in prose.\n"
+        "6. SCIENTIFIC & NOTATION LOCKS:\n"
+        "   - Arabic numerals for all data values >= 13 and all decimals/percentages.\n"
+        "   - Potency is 'pChEMBL = X' (never 'p = X'). LINCS 0.000 is 'null/zero' (never 'negative'), which covers the three core\n     pairs. The dropped MIDAZOLAM + RISPERIDONE measured -0.1667: write that.\n"
+        "   - Star alleles escape asterisks: CYP2B6\\*6/\\*6, non-\\*6/\\*6, UGT2B15\\*2/\\*2.\n"
+        "   - Multiplication uses spaced asterisks: 0.25 * S_PK, EA + EB - EA * EB.\n"
+        "   - S_base is a 0-6 integer scale. S_TX is the transcriptomic axis. S_PD_AOP has the "
+        "largest weight (0.30). S_ClinPGx has NO FAERS term.\n"
+        "   - INCB sources are 'Yellow List' and 'Green List' (never 'Ladder'). Phenotypes are "
+        "uppercase (IM/NM, PM, UM). Never claim fentanyl CYP3A4 converts under midazolam.\n"
+        "   - MDMA + FLUOXETINE is the excluded rank-1 pair; never place '66.246' in the same "
+        "sentence as METHADONE + FLUOXETINE.\n"
+        "   - Open Targets is a 63-gene panel consistency check only (no retired ORs 32.122, 162.969, 19,500).\n"
+        "   - Include >= 15 inline bracketed citations ([1], [2, 3], [23, 24]) and >= 5 verified "
+        "clinical PMIDs (from [23]-[30]), plus the 32 verbatim References separated by blank lines.\n",
+        "\n\n===== SPECIFICATION 1/3: SKILL.md appendix - report instructions =====\n" + skill_md,
+        "\n\n===== SPECIFICATION 2/3: SKILL.md appendix - report schema =====\n" + schema_md,
+        "\n\n===== SPECIFICATION 3/3: SKILL.md appendix - style and length rules =====\n" + style_md,
         "\n\n===== SOURCE DATA A: verified fact digest =====\n```json\n"
         + sanitize(json.dumps(facts_digest(facts), ensure_ascii=False, indent=1))
         + "\n```\n",
-
     ]
-    # Tables 1, 2, 3 and 6 are fully covered by the literal templates in
-    # report_schema.md 1.3 plus the fact digest; supplying their raw layout as
-    # well biases the model into reprinting them as an appendix. Only the two
-    # tables whose numbers are not in the digest are passed through.
-    # Table 4a is a literal template in the schema, so only 4b/4c are needed
     t4 = tables[4]
     if "## 4b." in t4:
         tables[4] = t4[t4.index("## 4b."):]
     for n in (4, 5):
         parts.append(f"\n\n===== SOURCE DATA C{n}: experiment/tables/{TABLE_FILES[n]} "
-                     f"(numeric reference only - do NOT copy this layout; compress "
-                     f"to the template in report_schema.md 1.3) =====\n"
+                     f"(numeric reference only - do NOT copy tables) =====\n"
                      + tables[n])
-    parts.append(
-        "\n\n===== REJECTION CHECKLIST (verify each line against your draft; "
-        "if anything above conflicts with it, this checklist wins) =====\n"
-        "1. First two characters of the reply are '# '. Nothing precedes the "
-        "title, and the title itself contains no spelled-out number: "
-        "'Twenty-Two Databases' fails, '22 Databases' passes, and leaving the "
-        "count out of the title passes too.\n"
-        "2. Exactly 6 lines begin with '![' and end with '.png)': fig1 in Section "
-        "2.1, fig2 in Section 3, fig3 in Section 4.1, fig4 in Section 4.2, fig5 in "
-        "Section 4.3, fig6 in Section 4.4 - each AFTER that (sub)section's first "
-        "paragraph, never directly under its heading. Section 3 has no "
-        "subsections and is where this is failed most often: write '## 3. ...', "
-        "then the opening paragraph, then the fig2 image line.\n"
-        "   WRONG: **Fig1: Per-compound database record coverage ...**\n"
-        "   RIGHT: ![Fig1: Per-compound database record coverage ...]"
-        "(experiment/figures/fig1_pipeline_coverage.png)\n"
-        "   Table captions are bold; figure captions are never bold, and the image "
-        "line is never wrapped in '**'. It stands alone and its first character is "
-        "'!'. Search your draft for 'Fig1:' through 'Fig6:' and confirm each sits "
-        "inside a standalone '![...](...)' line.\n"
-        "   fig5 and fig6 are the two most often dropped. Write these two lines "
-        "literally, each on its own line, inside Sections 4.3 and 4.4:\n"
-        "   ![Fig5: <caption>](experiment/figures/fig5_psych_clinpgx_gtex.png)\n"
-        "   ![Fig6: <caption>](experiment/figures/fig6_faers_stress_evidence_tiers.png)\n"
-        "   EVERY IMAGE LINE HAS PROSE OF ITS OWN SUBSECTION ABOVE IT. A "
-        "heading followed straight by a figure is a build failure.\n"
-        "   WRONG: ### 4.1 High-risk psychiatric co-medication: METHADONE + "
-        "FLUOXETINE   then immediately   ![Fig3: ...](...)\n"
-        "   RIGHT: ### 4.1 ...   then the first paragraph of 4.1   then "
-        "![Fig3: ...](...)\n"
-        "   The finished draft carries exactly 6 image lines before "
-        "'## References' - one per figure, each in the single section named "
-        "above - so check the count as you close the body. Section 5 is prose "
-        "only, and every figure has already appeared by then.\n"
-        "3. Exactly 17 placeholder lines, one per table, each written once, in "
-        "the section Rule 0 assigns it, directly under the paragraph that "
-        "discusses it. Your reply contains no pipe character '|' at all, no bold "
-        "'**Table ...**' caption and no table footnote: captions, tables and "
-        "footnotes are injected for you. No placeholder after '## References'.\n"
-        "4. LENGTH IS COUNTED IN SENTENCES, BECAUSE THAT IS WHAT YOU CAN "
-        "VERIFY. The body is **103-113 sentences**, and **no sentence exceeds "
-        "26 words**. That arithmetic keeps your prose inside 2,540-2,740 words; "
-        "the 17 injected captions and footnotes add 810 more, giving a "
-        "compiled body of 3,350-3,550 words. Anything outside 3,300-3,600 "
-        "words is a build warning and does not ship, and the PDF must be "
-        "<= 14 A4 pages. No paragraph of yours runs past 88 words: the "
-        "longest paragraph in the last rejected draft was 328 words, which is "
-        "four paragraphs' worth of budget spent in one.\n"
-        "   COUNT THE SENTENCES OF EACH SECTION BEFORE YOU ANSWER. This is the "
-        "whole budget, and a draft that respects it cannot overshoot:\n"
-        "     Abstract             1 paragraph  x 8 sentences  =   8\n"
-        "     1. Introduction      3 paragraphs x 3 sentences  =   9\n"
-        "     2.1 / 2.2 / 2.3      2 paragraphs x 3-4 sentences = 21\n"
-        "     3.                   7 paragraphs x 3 sentences  =  21\n"
-        "     4.1 4 x 3, 4.2 3 x 3, 4.3 3 x 4 + 1 x 3, 4.4 2 x 3 = 42\n"
-        "     5.                   3 paragraphs x 3 sentences  =   9\n"
-        "                                                   total 110\n"
-        "   Equivalent prose-word ceilings, injected captions and footnotes "
-        "excluded, and NOT ONE OF THEM IS A SUGGESTION: Abstract 200, "
-        "Introduction 230, Section 2 (all three subsections) 490, Section 3 "
-        "490, Section 4 1,070, Section 5 335 - 2,815 words in all. The 17 "
-        "injected captions and 12 footnotes measure 810 words, so 2,655 of "
-        "your words compile to a body of about 3,465 and a PDF of 13-14 "
-        "pages. Drafts of this manuscript come in at 3,900 prose words, "
-        "which compiles to 4,700 and does not ship.\n"
-        "   Drafts of this manuscript overrun every one of these, most often "
-        "Section 4 by about 260 words, Section 2 by about 150 and the Abstract "
-        "by about 60. When a section is over, delete qualifying clauses, merge "
-        "two sentences into one, and cut every sentence that repeats a value "
-        "already in a table of that section; never delete a required "
-        "placeholder, figure, anchor value, PMID or citation to buy room.\n"
-        "   IF YOUR DRAFT RUNS PAST 3,550 COMPILED WORDS, CUT IN THIS ORDER, "
-        "and stop as soon as you are inside: (1) every clause that repeats a "
-        "rank, score, ROR, Omega, TPM or cell count that a table of the same "
-        "section already prints; (2) the second half of any sentence that "
-        "restates what the first half said; (3) qualifying clauses such as "
-        "'which is to say', 'it should be noted that', 'taken together'. Never "
-        "cut a placeholder, a figure line, an anchor value, a PMID or a "
-        "citation.\n"
-        "   THE CHEAPEST 250 WORDS TO CUT: a value printed in a table of the "
-        "same section is NOT restated in prose. Name the finding and cite the "
-        "table. Sections 4.3 and 4.4 are where this is violated worst - every "
-        "ROR, Omega, n111, E111, TPM, odds ratio, per-axis score and "
-        "phenoconversion-cell count is already a cell of Table 4a, 4b, 4d, 5a "
-        "or 6a.\n"
-        "   WRONG: FENTANYL + BUPRENORPHINE respiratory depression reaches ROR = "
-        "1.379 (95% CI 0.966-1.969), Omega = -0.079 and Omega025 = -0.679 with "
-        "n111 = 31 against E111 = 32.78, while FENTANYL + LORAZEPAM reaches "
-        "ROR = 0.795, Omega = -0.888 and Omega025 = -1.477 with n111 = 32 "
-        "against E111 = 59.63.\n"
-        "   RIGHT: FENTANYL + BUPRENORPHINE respiratory depression is not "
-        "super-additive (Omega025 = -0.679), and the PK-sparing contrast sits "
-        "clearly below expectation too (Table 5a).\n"
-        "   CHECK THE LONGEST SENTENCE OF EVERY PARAGRAPH. The last drafts "
-        "respected the sentence COUNT and then wrote them at 31-37 words each, "
-        "which is how a 117-sentence body reached 3,640 words. Any sentence of "
-        "27 words or more must be split in two or shortened; a paragraph of 4 "
-        "sentences is at most 100 words, never 130.\n"
-        "   A LONG SENTENCE IS REPLACED BY ITS SHORTER VERSION, NEVER FOLLOWED BY "
-        "IT. The last draft wrote the Table 3d paragraph of Section 3 in full and "
-        "then closed it by giving the same pair counts and means a second time. "
-        "Within one paragraph each count, mean and share appears once; the "
-        "Table 3d paragraph ends on why the two fentanyl pairs sit at S_PK = 0.\n"
-        "   THE ABSTRACT IS 8 SENTENCES AND AT MOST 205 WORDS. It carries many "
-        "required figures, so write it as 8 dense sentences of 22-26 words, "
-        "not as 10-12 explanatory ones. If it runs past 205 words, cut "
-        "connective and interpretive phrasing and keep every numeral.\n"
-        "   WRONG (abstract sentence, 41 words): Across the integrated "
-        "resource, which combined 22 of 22 usable databases into a single "
-        "harmonised evidence layer retaining 249,554 rows in total, we then "
-        "proceeded to score each of the 1,261 candidate pairs on four "
-        "complementary convergence axes.\n"
-        "   RIGHT (abstract sentence, 24 words): Integration of 22/22 usable "
-        "databases (including TWOSIDES) retained 249,554 integrated pipeline "
-        "rows, and all 1,261 candidate pairs were scored on four convergence axes.\n"
-        "   WRONG: Taken together, these observations indicate that the "
-        "convergence score, as it has been constructed here, is able to "
-        "recover pairs whose pharmacokinetic and pharmacodynamic evidence is "
-        "mutually reinforcing, and that it does so in a manner which is "
-        "relatively robust to the particular choice of axis weights.\n"
-        "   RIGHT: The score recovers pairs whose PK and PD evidence is "
-        "mutually reinforcing, and is robust to the choice of axis weights.\n"
-        "Write at most "
-        "6 footnotes of at most 25 words each (Tables 1b, 3c, 3d, 4a, 5a, 6a); "
-        "Tables 4b and 4c carry none.\n"
-        "5. INLINE NUMBERED CITATIONS AND 32 REFERENCES: cite databases, methods "
-        "and clinical/PGx studies inline using bracketed numbers ('[1]', '[2, 3]', "
-        "'[23, 24]', '[31, 32]') at least 15 times across the body prose, and cite "
-        "at least 5 PubMed-verified PMIDs from clinical_literature ('PMID: "
-        "10950475', 'PMID: 24306340', 'PMID: 2122773', 'PMID: 35224799', 'PMID: "
-        "15961980', 'PMID: 6106621', 'PMID: 17329992', 'PMID: 28723731'). "
-        "Reproduce all 32 bracket-numbered reference entries ('[1]' to '[32]') "
-        "from report_schema.md verbatim (with volumes, issues, pages, DOIs and "
-        "official URLs) as the LAST thing in the reply. Do not append a "
-        "self-audit, checklist, compliance note or anything else after them.\n"
-        "6. No internal keys, no 'nan', no non-Latin character, no '||'; potency is "
-        "'pChEMBL = X'; LINCS 0.000 is 'null/zero', never 'negative'.\n"
-        "7. No sentence about the manuscript's own construction.\n"
-        "8. ARABIC NUMERALS for every data figure, in the H1 TITLE, the Abstract "
-        "and the body, "
-        "including at the start of a sentence: '354 unique INCB entries', '319 "
-        "single-CID entities', '50 INCB substances', '14 psychiatric "
-        "co-medications', '64 compounds', '1,261 pairs', '22/22 databases', "
-        "'249,554 rows', '78,738 rows', '34,623 -> 1,177', '96.6%', '42.0%', "
-        "'0-6 scale', '0-100 scale'.\n"
-        "   WRONG: Forty-six INCB substances ... one thousand one hundred nine pairs ... "
-        "ninety-six point six two percent ... a zero-to-one-hundred scale\n"
-        "   RIGHT: The Stage-0 cutoff retains 50 INCB substances ... 1,261 pairs ... 96.6% "
-        "... a 0-100 scale\n"
-        "   Search your draft for 'thirteen', 'fourteen', 'eighteen', 'twenty', "
-        "'twenty-four', 'forty', 'forty-six', 'forty-eight', 'fifty', 'sixty', 'sixty-four', 'hundred', 'thousand', 'point five': "
-        "every hit is a build failure. Words for 1-12 are allowed only where they "
-        "are structural ('two-stage design', 'three core pairs'), never where they "
-        "report data.\n"
-        "9. THE ABSTRACT IS FACT- AND LOGIC-LOCKED. It must state the objective "
-        "Stage-0 funnel of 354 unique INCB entries (178 Yellow List 65th edition, "
-        "176 Green List 36th edition) -> 319 single PubChem CIDs -> 50 surviving "
-        "INCB substances (17 Yellow, 33 Green) paired with 14 psychiatric "
-        "co-medications, giving a 64-compound pool and 1,261 candidate pairs "
-        "across 22/22 usable databases (including TWOSIDES, retaining 249,554 "
-        "integrated pipeline rows with BindingDB recovered via official REST). "
-        "Stale '24 INCB', '38 compounds', '480 pairs', '46 INCB', and '48 INCB' "
-        "are factually wrong and rejected. Its ablation sentence must "
-        "run in this direction: of the 215 S_base = 0 cross-MIE pairs, 0/215 "
-        "enter the S_indirect Top-50 and 5/215 the Top-100, so cross-MIE "
-        "convergence alone cannot reach the upper ranks, which PK inhibition and "
-        "ClinPGx evidence drive. No double negative such as 'zero baseline pairs "
-        "did not enter the indirect top fifty'.\n"
-        "10. NO PIPE CHARACTER ANYWHERE IN YOUR REPLY. Because the tables are "
-        "injected, a '|' in your text can only come from a table you drew by "
-        "hand or from the notation '|log2FC|', and both are rejected. Write "
-        "'abs(log2FC) >= 1.0' and 'FLUOXETINE inhibits CYP2D6 (pChEMBL = 6.2)' "
-        "in prose as well. Search your draft for '|' before answering; the "
-        "count must be zero.\n"
-        "10b. SECTION 3 ALWAYS CARRIES THE LEAKAGE-ABLATION AND DEGREE-CONTROL "
-        "PARAGRAPH (the paragraph the map calls 3b). It is a required result, "
-        "not an optional robustness aside, and it is the paragraph most often "
-        "dropped when a draft runs long. If Section 3 is over its ceiling, "
-        "shorten other paragraphs; never delete this one. It must state all "
-        "ten of these figures: S_ClinPGx carries NO FAERS term, the term it "
-        "would have carried is non-zero on only 12 of 1,261 pairs, restoring it "
-        "leaves Spearman = 0.9985 with 49 of the Top-50 retained, and "
-        "FENTANYL + MIDAZOLAM would move from 256 to 117; "
-        "S_conv correlates with the raw target-degree product at Spearman = "
-        "0.7342, an OLS explains 57.75% of its variance, and re-ranking on "
-        "its residuals leaves METHADONE + FLUOXETINE at rank 5 and FENTANYL + "
-        "BUPRENORPHINE at 85 (whole-cohort Spearman = 0.4829, 30 of the Top-50 "
-        "retained) while FENTANYL + LORAZEPAM moves from 1,035 to 335.\n"
-        "   WRONG (the paragraph omitted, or reduced to a claim): Further "
-        "robustness checks confirmed that the ranking is not driven by "
-        "pharmacovigilance leakage or by how well studied each drug is.\n"
-        "   RIGHT: S_ClinPGx carries no FAERS term, so the Section 4.4 check "
-        "is independent of the ranking; the excluded term would have been "
-        "non-zero on only 12 of 1,261 pairs, and restoring it leaves the "
-        "ordering intact (Spearman = 0.9985, 49 of the Top-50 retained) while "
-        "moving FENTANYL + MIDAZOLAM from 256 to 117. Target degree "
-        "is a real confounder: S_conv tracks the raw degree product at "
-        "Spearman = 0.7342 and an OLS on it explains 57.75% of the variance. "
-        "Re-ranking on that model's residuals holds METHADONE + FLUOXETINE at "
-        "rank 5 and lifts FENTANYL + BUPRENORPHINE to 85 (whole-cohort Spearman = "
-        "0.4829, 30 of the Top-50 retained), while FENTANYL + LORAZEPAM moves "
-        "from 1,035 to 335.\n"
-        "11. THE THREE FRAMES of report_schema.md section 3.0 appear once each, "
-        "exactly where that section assigns them: the double blind spot in 4.3 "
-        "paragraph 2, the two-compartment sequence in 4.1 paragraphs 1-2, the three "
-        "failure modes of automated interaction mining in Section 5 paragraph 1, "
-        "each set up by the Introduction sentence named there.\n"
-        "   'Frame A', 'Frame B' and 'Frame C' are labels internal to the "
-        "specification: NEVER write them in the manuscript, and never write a "
-        "sentence about how a finding is being presented ('reported as an audit "
-        "protocol rather than suppressed', 'rather than as three apologies'). "
-        "WRONG: Frame A names the coincidence that matters here: the trial gap and "
-        "the matrix are two independent gaps.\n"
-        "   RIGHT: The trial-exclusion gap and the phenoconversion matrix are two "
-        "independent gaps that fall on the same co-exposed patients.\n"
-        "   Every prohibition listed with them holds - in particular no ABCB1 "
-        "phenoconversion and no blood-brain-barrier or brain-concentration claim. "
-        "Table 3d's quadrant map is a DESCRIPTIVE landscape of this 1,261-pair "
-        "cohort: never write the token '2 x 2', never call a quadrant "
-        "antagonistic, protective or mitigating, and read FENTANYL + LORAZEPAM's "
-        "both-zero position as lorazepam's 0 Tier-2 affinity edges (missing "
-        "evidence), not as absent pharmacodynamic liability. The Section 4.1 "
-        "partner-substitution result (0 of 14 METHADONE partners PK-free, "
-        "ESCITALOPRAM the only one lower on PK, PD and ClinPGx at once) is a "
-        "within-cohort database comparison and never prescribing advice. Write that "
-        "result as '0 of the 14 METHADONE partners are free of a PK edge (11 "
-        "carry CYP inhibition and 3 carry ABCB1 efflux only)': CLOZAPINE, "
-        "CITALOPRAM and VENLAFAXINE carry an ABCB1 efflux edge and no CYP "
-        "inhibition at all, so '0 are free of a CYP inhibition edge' is false "
-        "and is a build failure.\n"
-        "   SECTION 2.1 SAYS IN ONE SENTENCE WHY THESE 14 CO-MEDICATIONS. Directly "
-        "after the sentence that pairs the 50 surviving INCB substances with the "
-        "14 psychiatric co-medications, write exactly one more sentence giving "
-        "the composition of that set, and no second sentence about it anywhere: "
-        "the 14 comprise 10 major monoaminergic antidepressants (6 SSRI, 2 SNRI, "
-        "1 NDRI, 1 TCA) and 4 representative antipsychotics (1 FGA, 3 SGA), "
-        "selected as the first-line clinical co-medication classes that map "
-        "directly onto the 63-gene CNS/PK panel and onto the CYP-inhibition, "
-        "receptor and ion-channel axes (full 14-drug panel in Table 3e). Never "
-        "expose raw local paths such as 'experiment/tables/table1_incb_database_provenance.md' in prose. "
-        "This single sentence is the one place in the manuscript allowed to "
-        "exceed 26 words - up to 45 - because it is a compressed enumeration. "
-        "Name no individual drug of the 14 inside it.\n"
-        "   RIGHT: These 14 comprise 10 monoaminergic antidepressants (6 SSRI, "
-        "2 SNRI, 1 NDRI, 1 TCA) and 4 representative antipsychotics (1 FGA, "
-        "3 SGA), the first-line clinical co-medication classes mapping directly "
-        "onto the 63-gene CNS/PK panel and its CYP-inhibition, receptor and "
-        "ion-channel axes (full 14-drug panel in Table 3e).\n"
-        "   WRONG: The 14 psychiatric co-medications are commonly co-prescribed "
-        "drugs, among them fluoxetine, sertraline and haloperidol.\n"
-        "   RETIRED PANELS (DO NOT CITE): in Section 2.1 cite Fig1 with no panel "
-        "letter, and keep the CTD figures out of 2.1:\n"
-        "   WRONG: Fig1 Panel A carries the 22/22 database provenance and Fig1 "
-        "Panel B the 34,623 -> 1,177 CTD reduction.\n"
-        "   RIGHT: Per-compound record coverage across databases is plotted in "
-        "Fig1, and database provenance by functional group is given in Table 1a.\n"
-        "   Fig2 has ONLY Panels A "
-        "(ablation) and B (GEO volcano) - cite Table 3d for the quadrant landscape "
-        "(never 'Fig2 Panel C'); Fig5 is a SINGLE panel (Open Targets 63-gene "
-        "panel check) - cite Table 4a for ClinPGx and Table 6a for GTEx (never "
-        "'Fig5 Panel B' or 'Fig5 Panel C').\n"
-        "   Section 4.1 paragraph 4 is the compressed METHADONE partner-mitigation "
-        "contrast, directly followed by <<TABLE_3e>>: of 14 partners, 0 are free "
-        "of a PK edge (11 CYP inhibition, 3 ABCB1 efflux only), only ESCITALOPRAM "
-        "(rank 168/1,261, S_conv 29.934, S_PK 15.385, single CYP2C19 edge at "
-        "pChEMBL = 5.5) is lower on PK, PD and ClinPGx at once, while SERTRALINE "
-        "carries identical S_PK = 73.077 and higher S_ClinPGx = 97.199 (Table 3e); "
-        "the 2026-12-14 FAERS check for METHADONE + ESCITALOPRAM is sparse "
-        "(396 all-reports co-exposures, 2 serotonin-syndrome reports; 1 of 19 "
-        "class-restricted; Omega025 < 0 in both); write it as 'too sparse to "
-        "evaluate, not evidence of safety'. Never write 'safer'.\n"
-        "12. THE TWO RESIDUAL ERRATA OF THE PREVIOUS VERSION. (a) The INCB sources "
-        "are the 'Yellow List' (65th edition) and the 'Green List' (36th edition), "
-        "and the two tracks are 'Yellow List x Green List' (561 pairs) and 'INCB x "
-        "psychiatric' (700 pairs). The word 'Ladder' must not appear: "
-        "'Yellow-Ladder' and 'Green-Ladder' are build failures. (b) Metaboliser "
-        "phenotypes are UPPER CASE everywhere, prose included: 'IM/NM', 'PM', "
-        "'UM', and the shifts as 'IM/NM -> PM' and 'UM -> IM'. "
-        "WRONG: each shifting an im/nm to pm and um to im. "
-        "RIGHT: each shifting IM/NM -> PM and UM -> IM. "
-        "(c) The paragraph that introduces Table 4a is mechanistic prose: it "
-        "names which substrate is converted by which inhibitor and what that "
-        "means for the patient, and it carries no cell, gene or row tallies at "
-        "all - that arithmetic belongs to the table's injected footnote, which "
-        "is written for you. "
-        "Write it like this: the converting cells are METHADONE CYP2D6, "
-        "CYP2C19 and CYP3A4 under fluoxetine, each shifting IM/NM -> PM and "
-        "UM -> IM, so a genotypic normal or intermediate metaboliser becomes a "
-        "functional poor metaboliser by co-medication alone. Every converting "
-        "cell of Table 4a is a METHADONE row under fluoxetine; keep fentanyl "
-        "out of the phenoconversion sentence entirely and let Table 4a speak "
-        "for the matrix.\n"
-        "13. THE THREE RESIDUAL ERRATA OF THE LAST VERSION, each an instant "
-        "build failure. (a) No drafting instruction may appear as manuscript "
-        "text: in Section 4.3, name the enriched disorders themselves and never "
-        "describe how many of them the prose is allowed to name - the word "
-        "'illustrative' is rejected anywhere in the document. (b) The database "
-        "is the CTD "
-        "(Comparative Toxicogenomics Database); the transposition 'CDT' is "
-        "rejected. (c) In the Noren estimator the co-exposed stratum size is "
-        "n11_tot and its event count is n111; the token 'n111_tot' is rejected.\n"
-        "14. THE FOUR RESIDUAL ERRATA OF THE LAST VERSION, each an instant "
-        "build failure.\n"
-        "   (0) THE MANUSCRIPT NEVER REFERS TO ITS OWN PROSE, and never says "
-        "how many items it is naming. In Section 4.3, state the enrichment as "
-        "a finding about the disorders. "
-        "WRONG: all 6 psychiatric disorders are enriched, of which the prose "
-        "names MDD (19/57, OR 32.122) and opioid use disorder. "
-        "RIGHT: all 6 psychiatric disorders are enriched at BH-FDR < 0.05 in "
-        "the 57-gene network, most strongly MDD (19/57, OR 32.122) and opioid "
-        "use disorder (4/57, OR 162.969). The strings 'the prose names', 'of "
-        "which the prose' and 'no more than three of them' are rejected.\n"
-        "   (a) S_TX IS THE TRANSCRIPTOMIC AXIS. The Abstract must name the "
-        "four axes as pharmacokinetic, pharmacodynamic-AOP, transcriptomic and "
-        "clinical-pharmacogenomic. "
-        "WRONG: the four-axis convergence score combines PK, PD-AOP, toxicity "
-        "and ClinPGx terms. "
-        "RIGHT: the four-axis convergence score combines pharmacokinetic, "
-        "pharmacodynamic-AOP, transcriptomic and clinical-pharmacogenomic "
-        "terms. Toxicity is the endpoint the whole score predicts, never one "
-        "of its four terms, and the word 'transcriptomic' must appear in the "
-        "Abstract.\n"
-        "   (b) THE HEAVIEST WEIGHT IS ON S_PD_AOP, NOT S_PK. "
-        "S_conv = 0.25 * S_PK + 0.30 * S_PD_AOP + 0.20 * S_TX + 0.25 * S_ClinPGx, so "
-        "0.30 on the pharmacodynamic/AOP axis is the largest single weight. "
-        "WRONG: S_conv = 0.25 * S_PK + 0.30 * S_PD_AOP + 0.20 * S_TX + "
-        "0.25 * S_ClinPGx weights pharmacokinetic amplification most heavily. "
-        "RIGHT: the four weights were fixed before scoring, with the "
-        "pharmacodynamic and AOP axis carrying the largest single weight at "
-        "0.30. Do not give the heaviest, largest or dominant weight to PK or "
-        "to exposure anywhere in the document.\n"
-        "   (c) SECTION 2.1 HOLDS TABLES 1a, 1b AND 1c AND NOTHING ELSE. "
-        "Tables 2a and 2b are printed under Section 2.2, and 2.1 carries no "
-        "sentence about CTD filtering, the GEO cuts, orthologs or GDS5047: "
-        "'34,623', '1,177', '96.6%', 'abs(log2FC)', 'ortholog', 'sensitivity "
-        "cut' and 'GDS5047' must not appear anywhere in 2.1. That whole "
-        "accounting belongs to 2.2 alone.\n"
-        "   (d) NO PARENTHETICAL ABOUT HOW A ROW OR A TABLE CAME TO EXIST. The "
-        "phrase 'merged row' or 'merged rows' is rejected anywhere, and so is "
-        "any sentence about a table having been compressed, merged, injected or "
-        "assigned a budget.\n"
-        "15. S_BASE RUNS 0-6, NOT 0-5. The observed range of the direct "
-        "shared-target count in the 1,261-pair table is 0 to 6, so Section 2.3 "
-        "writes 'an integer 0-6 scale'. The strings '0-5 scale' and '0-5 "
-        "integer' are rejected wherever they appear.\n"
-        "16. THE TWO NEW AUDITS OF SECTION 3 PARAGRAPH 3b (3 sentences, no "
-        "table, no figure; every figure below is locked and must be printed "
-        "exactly).\n"
-        "   (a) FAERS is NOT in the Stage-1 score. S_ClinPGx is "
-        "(0.40/0.75) * norm(shared_pgx_genes_unique) + "
-        "(0.35/0.75) * norm(psych_mean_score * psych_network_genes), with no "
-        "FAERS term, so the Section 4.4 post-marketing check is independent "
-        "of the ranking that chose the pairs - say that in one clause. The "
-        "sensitivity analysis gives the cost of that exclusion: the term "
-        "would have been non-zero on only 12 of 1,261 pairs, and restoring it "
-        "under the earlier 0.40/0.35/0.25 weighting gives Spearman = 0.9985 "
-        "against the shipped ordering with 49 of the Top-50 retained. "
-        "METHADONE + FLUOXETINE never carried the term and holds rank 3 of "
-        "1,261 either way; FENTANYL + MIDAZOLAM did carry it, sits at 256 "
-        "under the shipped score and would sit at 117 with the term restored, "
-        "which is why it is no longer a portfolio pair.\n"
-        "   (b) BECAUSE OF (a), state Core Pair 1's selection basis as "
-        "pharmacology and cross-MIE evidence: FENTANYL + BUPRENORPHINE is the "
-        "top-ranked Yellow x Green pair under the direction-agnostic Track-1 "
-        "rule, converging on 4 shared direct targets (OPRM1, OPRK1, OPRD1, "
-        "KCNH2), 1 cross-MIE link and 21 shared key events, with S_PK = 0.0 "
-        "because no CYP or transporter edge between the two is measured. Say "
-        "in the same sentence that the convergence is bidirectional - a full "
-        "OPRM1 agonist with a partial agonist/antagonist can deepen the shared "
-        "respiratory and KCNH2 liability or blunt analgesia - and that Track 1 "
-        "admits potentiating and opposing pairs alike. The PK-isolating "
-        "LORAZEPAM substitution is stated against FENTANYL + MIDAZOLAM "
-        "(rank 256, S_PK = 23.077), never against Core Pair 1, which carries "
-        "S_PK = 0.0 itself. Say what the pair IS and move on - never write a "
-        "sentence about the manuscript's own sentences.\n"
-        "   (c) Target-degree confounding control: S_conv correlates with the "
-        "raw target-degree product at Spearman = 0.7342 and an OLS on "
-        "log1p(n_targets_a), log1p(n_targets_b) and their interaction explains "
-        "57.75% of its variance. Re-ranking all 1,261 pairs on that model's "
-        "residuals leaves METHADONE + FLUOXETINE at rank 5 and FENTANYL + "
-        "BUPRENORPHINE at 85 (whole-cohort Spearman = 0.4829, 30 of the Top-50 "
-        "retained); FENTANYL + LORAZEPAM moves from 1,035 to 335, "
-        "which separates lorazepam's 0 Tier-2 target edges as missing evidence "
-        "from genuine absence of convergence.\n"
-        "   Never call either audit a validation of the score, never write "
-        "that the leakage-free or degree-controlled ranking is the correct "
-        "one, and never use the degree control to upgrade FENTANYL + "
-        "LORAZEPAM, whose role stays the pre-declared PK-sparing contrast at "
-        "its shipped rank of 1,033.\n"
-        "17. SECTION 4.3 OPEN TARGETS AND EMPIRICAL PGX COHORTS: (a) Do NOT "
-        "claim MDD OR = 32.122 against 19,500 genes only to retract it; introduce "
-        "Open Targets concisely from the start as a 63-gene panel-background "
-        "consistency check (46 of 57 network genes belong to the pre-declared "
-        "63-gene CNS/PK panel; 0 of 10 nervous-system terms reach p < 0.05; "
-        "Table 4b, Fig5 [16]), and shift the main axis of psychiatric linkage to "
-        "DailyMed FDA indications/warnings [20], CTD therapeutic literature [8], "
-        "and ClinicalTrials.gov (292/695 = 42.0% co-use exclusion, 262 "
-        "suicidality exclusion; Table 4c [17]). (b) Section 4.3 opens on the "
-        "ClinPGx paragraph, so its four tables print in manifest order "
-        "4a, 4b, 4c, 4d. In that first paragraph, connect the ClinPGx "
-        "phenoconversion shifts (IM/NM -> PM, UM -> IM; Table 4a [14, 15]) "
-        "to the PubMed-verified "
-        "patient cohort measurements: CYP2B6\\*6/\\*6 methadone patients showing "
-        "longer QTc (439 vs 421 ms, +18 ms, p = 0.017; OR = 4.5, 95% CI 1.2-17.7, "
-        "n = 179; PMID: 17329992 [29]) and 1.93-fold higher steady-state C/D "
-        "ratio (17.8 vs 9.2 nmol/L/mg, p < 0.001, n = 62 / 155 samples; "
-        "PMID: 28723731 [30]).\n"
-        "18. THE FOUR RESIDUAL ERRATA OF VERSION 8, each an instant build failure.\n"
-    "   (a) STAR ALLELES CARRY ESCAPED ASTERISKS. A bare '*' opens Markdown "
-    "emphasis, so the allele is deleted from the compiled PDF and DOCX. Write "
-    "CYP2B6\\*6/\\*6, non-\\*6/\\*6 and UGT2B15\\*2/\\*2, in the Abstract and "
-    "everywhere else. (A post-processing pass escapes any allele asterisk you "
-    "miss, so this can no longer fail the build, but write it correctly.)\n"
-    "   (b) ONE BLANK LINE BETWEEN EVERY REFERENCE ENTRY, so [1] to [32] render "
-    "as 32 separate entries instead of one run-on paragraph. Consecutive "
-    "'[N] ...' lines with no blank line between them fail the build.\n"
-    "   (c) SECTION 4.3 CARRIES THE 63-GENE PANEL-BACKGROUND REFIT ONLY. The "
-    "genome-wide gene-universe background is retired, and so is every odds "
-    "ratio and BH-FDR enrichment claim computed against it: '32.122', "
-    "'162.969', '19,500' and any sentence reporting a psychiatric disorder as "
-    "enriched are rejected.\n"
-    "   WRONG: Open Targets serves only as a panel-background consistency check "
-    "in which 0 of 10 terms reach p < 0.05. All 10 nervous-system terms are "
-    "enriched at BH-FDR < 0.05 in the 57-gene network, most strongly MDD "
-    "(19/57, OR 32.122) and opioid use disorder (4/57, OR 162.969).\n"
-    "   RIGHT: Because 46 of the 57 network genes originate from the "
-    "pre-declared 63-gene CNS/PK panel, Open Targets serves only as a "
-    "panel-background consistency check in which 0 of 10 nervous-system terms "
-    "reach p < 0.05 (Table 4b, Fig5 [16]). The primary clinical axis of "
-    "psychiatric disease linkage rests on DailyMed [20], CTD [8] and the "
-    "ClinicalTrials.gov exclusion audit (292 of 695, 42.0%, 262 suicidality; "
-    "Table 4c [17]).\n"
-    "   (d) A PARAGRAPH ENDS ON ITS LAST PIECE OF EVIDENCE, never on a "
-    "sentence stating what the paragraph is allowed to say.\n"
-    "   WRONG: This is a within-cohort database comparison and never "
-    "prescribing guidance, no claim may be made about any drug outside the "
-    "cohort, the sparse FAERS cell may never be read as evidence of safety, and "
-    "the word safer may not be used of any pair, the permitted framing being a "
-    "relatively lower-burden contrast within this cohort.\n"
-    "   RIGHT: In both tracks the lower-burden partner is the one that removes "
-    "pharmacokinetic edges, and in both tracks the receptor-level liability is "
-    "untouched.\n"
-        "19. THE EXCLUDED DATA-DRIVEN RANK-1 PAIR IS MDMA + FLUOXETINE, in "
-    "Section 3 and again in the Section 5 direction-blindness item. S_conv = "
-    "66.246 and S_base = 5 are its scores. METHADONE + FLUOXETINE is core "
-    "pair 2 at rank 3 with S_conv = 60.178: it was selected for the deep "
-    "dive, never excluded and never self-contradictory.\n"
-    "   WRONG: The data-driven rank-1 pair METHADONE + FLUOXETINE (S_conv = "
-    "66.246, S_base = 5) is excluded because fluoxetine's SLC6A4 blockade "
-    "counteracts the SERT-dependent MDMA neurotoxicity its CYP inhibition "
-    "would amplify.\n"
-    "   RIGHT: The data-driven rank-1 pair MDMA + FLUOXETINE (S_conv = "
-    "66.246, S_base = 5) is excluded because fluoxetine's SLC6A4 blockade "
-    "counteracts the SERT-dependent MDMA neurotoxicity its CYP inhibition "
-    "would amplify.\n"
-    "   WRONG: Direction blindness: the data-driven rank-1 pair METHADONE + "
-    "FLUOXETINE scores highest because convergence counts shared mechanism "
-    "without a sign.\n"
-    "   RIGHT: Direction blindness: the data-driven rank-1 pair MDMA + "
-    "FLUOXETINE scores highest because convergence counts shared mechanism "
-    "without a sign.\n"
-    "   Search the finished draft for '66.246' and for 'rank-1': every hit "
-    "must name MDMA + FLUOXETINE.\n"
-    "   THE SENTENCE CARRYING 66.246 MUST END BEFORE METHADONE + FLUOXETINE IS "
-    "NAMED. Even when the attribution is correct, one sentence may never hold "
-    "both 66.246 and METHADONE + FLUOXETINE: close the exclusion sentence with "
-    "a full stop, then open a new sentence for the retained pairs. This applies "
-    "in the Abstract, in Section 3 and anywhere else the two are discussed "
-    "together, and it is the single most frequent build failure of this task.\n"
-    "   WRONG: Stage 1 filtered the data-driven rank-1 pair MDMA + FLUOXETINE "
-    "(S_conv = 66.246) for a PK-PD self-contradiction and retained three core "
-    "combinations: METHADONE + FLUOXETINE (S_conv = 60.178), FENTANYL + "
-    "BUPRENORPHINE (S_conv = 32.199) and FENTANYL + LORAZEPAM.\n"
-    "   RIGHT: Stage 1 filtered the data-driven rank-1 pair MDMA + FLUOXETINE "
-    "(S_conv = 66.246) for a PK-PD self-contradiction. The three retained core "
-    "combinations are METHADONE + FLUOXETINE (S_conv = 60.178), FENTANYL + "
-    "BUPRENORPHINE (S_conv = 32.199) and FENTANYL + LORAZEPAM.\n"
-    "   WRONG: Excluding MDMA + FLUOXETINE (66.246), the highest-scoring "
-    "retained pair is METHADONE + FLUOXETINE at rank 3.\n"
-    "   RIGHT: The data-driven rank-1 pair MDMA + FLUOXETINE (66.246) is "
-    "excluded. The highest-scoring retained pair is METHADONE + FLUOXETINE at "
-    "rank 3.\n"
-    "   Section 5 also carries no sentence about how its own limitations are "
-    "distributed across the document.\n"
-    "   WRONG: The six declared limitation classes are consolidated here and "
-    "none is re-argued in Sections 2-4.\n"
-    "   RIGHT: The six declared limitation classes are consolidated here.\n"
-        "20. STAGE-0 OBJECTIVE FUNNEL (replaces the retired 24-compound purposive "
-    "sample), stated in Section 2.1's first paragraph, and what the Stage-0 "
-    "cutoff excludes, stated in Table 6b's third row. Starting from all 354 "
-    "unique entries in the INCB Yellow List 65th edition (178) and Green List "
-    "36th edition (176), 35 non-entity entries (28 statistical codes, 5 "
-    "mixtures, 2 structural ambiguities) are excluded to give 319 PubChem "
-    "single-CID entities (145 Yellow, 174 Green); applying the Option 2 "
-    "(openfda.generic_name) cutoff requiring >= 1 mechanistic DB hit (ChEMBL / "
-    "BioAssay / BindingDB) AND >= 1 clinical DB hit (DailyMed / ClinPGx / "
-    "FAERS generic_name) retains 50 INCB substances (17 Yellow, 33 Green), "
-    "which paired with 14 psychiatric co-medications form the 64-compound, "
-    "1,261-pair cohort (561 Yellow x Green + 700 INCB x psychiatric). Never "
-    "write 'purposive clinical-core sample', '24 INCB', '38 compounds' or "
-    "'480 pairs'.\n"
-    "   Table 6b's third row additionally declares that the Stage-0 cutoff "
-    "objectively excludes hallucinogens, emerging NPS and non-clinical "
-    "controlled entries lacking mechanistic or clinical generic-name records, "
-    "and that ranks are internal to this 64-compound, 1,261-pair cohort. "
-    "Table 6b also carries two cohort-boundary rows: the clinical arm of "
-    "the cutoff is keyed to US FDA labelling, so benzodiazepines licensed "
-    "only in Europe or Japan (flunitrazepam, etizolam, nitrazepam, "
-    "lormetazepam) are absent by jurisdiction rather than pharmacology; "
-    "and for the 8 borderline substances that failed only the mechanistic "
-    "arm (remifentanil, pentobarbital, difenoxin, heroin, dihydrocodeine, "
-    "butalbital, clorazepate, phendimetrazine), mech = 0 records the "
-    "absence of a human-sample potency measurement below 10 uM, never the "
-    "absence of a mechanism. "
-    "The document carries exactly 17 tables and 121 pipe rows.\n")
     parts.append(_layout_rules(facts))
     parts.append(
-        "\nOutput the Markdown manuscript only. The first two characters of your "
-        "reply are '#' and a space. Begin now:\n\n# ")
+        "\nOutput ONLY the Markdown manuscript. Line 1 starts with '# '. Begin now:\n\n# ")
     return "".join(parts)
 
 
 def _layout_rules(facts: dict) -> str:
-    """Rules 21-23: page layout, the new stratification table and the
-    record-level cross-source join sentence (built from the locked facts so the
-    numbers in the prompt can never drift from verified_facts.json)."""
+    """Required prose-only facts not held by the 14 injected tables, formatted so
+    every sentence stays <= 2 numbers and zero numbers repeat."""
     cj = facts.get("cross_source_join", {}).get("example", {})
     join = ""
     if cj:
-        val = cj["value_nM_chembl"]
-        val = f"{val:g}"
+        val = f"{cj['value_nM_chembl']:g}"
         join = (
-            "23. SECTION 2.1 NAMES ONE RECORD-LEVEL CROSS-SOURCE AGREEMENT, in "
-            "a single sentence, as the concrete evidence that the integration "
-            "joins records and not only compound names. Write it with these "
-            "verified values and nothing more: on the UniProt target "
-            f"{cj['target_uniprot']} ({cj['gene_symbol']}), ChEMBL and the "
-            f"BindingDB REST recovery return {cj['compound']} from the same "
-            f"primary publication (PMID: {cj['shared_pmid']}) with the same "
-            f"measured {cj['assay_type']} of {val} nM. Do not generalise the "
-            "example, do not report how many such agreements exist, and do not "
-            "give it a paragraph of its own: one sentence inside the existing "
-            "integration paragraph.\n")
+            "- Section 2.1 record-level cross-source agreement (1 sentence): on UniProt target "
+            f"{cj['target_uniprot']} ({cj['gene_symbol']}), ChEMBL and BindingDB REST return "
+            f"{cj['compound']} from primary source PMID: {cj['shared_pmid']} at identical "
+            f"{cj['assay_type']} = {val} nM (attach no bracketed citation to this PMID).\n"
+        )
     return (
-        "21. EVERY FIGURE LINE IS PRECEDED BY PROSE FROM ITS OWN SECTION. A "
-        "heading is never followed directly by an image line: write the "
-        "section's opening paragraph first, then the image line. The same "
-        "holds for the placeholders - a (sub)section never opens with "
-        "'<<TABLE_...>>'. Sections 2.2 and 5 are the two that most often open "
-        "straight onto a table; give each of them one or two sentences of "
-        "introduction before its first placeholder.\n"
-        "   WRONG: ### 2.2 Evidence tiers and edge filtering\\n\\n<<TABLE_2a>>\n"
-        "   RIGHT: ### 2.2 Evidence tiers and edge filtering\\n\\nEdges enter "
-        "the network under four pre-declared evidence tiers, and each tier "
-        "fixes what the edge may be used for.\\n\\n<<TABLE_2a>>\n"
-        "22. TABLE 4d BELONGS TO SECTION 4.3, after Table 4c. It crosses the "
-        "CYP2B6 genotype of the methadone patient with the SSRI co-medication "
-        "and includes stereoselective/active-metabolite context ((R)- vs "
-        "(S)-methadone, persistent norfluoxetine, and buprenorphine's ABCB1 "
-        "substrate norbuprenorphine). The paragraph introducing Table 4d states "
-        "that the same pharmacokinetic pressure lands on a genotype stratum "
-        "whose untreated QTc and clearance already differ, notes the "
-        "stereoselective/metabolite layer, and cites '(Table 4d)'.\n"
-        "23. MANDATORY INTEGRITY AND NEW ENHANCEMENT RULES:\n"
-        "   (a) Section 2.1 cites the provenance table as '(Table 1a [2-22, 31])', "
-        "never '[1-22]': reference [1] is the Omega method paper (Section 4.4). "
-        "State 22/22 usable databases (including TWOSIDES) consistently across "
-        "Abstract, Section 2.1 and Table 1a, and note that 249,554 rows sum "
-        "heterogeneous record units across the 21 integrated pipeline sources "
-        "while scoring runs on normalized 0-100 axis units.\n"
-        "   (b) 'PMID: 9871604' in Section 2.1 is the primary-publication "
-        "identifier stored inside the ChEMBL and BindingDB records, not a "
-        "reference of this manuscript. Never attach a bracketed number to it.\n"
-        "   (c) The Stage-0 funnel sentence in Section 2.1 carries this "
-        "parenthetical after '50 INCB substances survive (17 Yellow, 33 Green': "
-        "'deduplicated from 197 Yellow and 176 Green rows across Schedule I/IV "
-        "overlaps; 152 mechanistic-hit and 58 clinical-hit entities intersecting "
-        "at 50)'.\n"
-        "   (d) GDS5047 is a human Tier-2 GEO dataset carrying 4 of the 18 "
-        "primary probes (EGR1, HSPA6, CCL2, CDKN1A), separated by evidence tier "
-        "from the rodent Tier-3 sources GDS1608 and GDS2815.\n"
-        "   (e) PRINT TABLES IN EXACT MANIFEST ORDER: 1a, 1b, 1c (Sec 2.1), "
-        "2a, 2b (Sec 2.2), 3a, 3b, 3c, 3d (Sec 3), 3e (Sec 4.1), 4a, 4b, 4c, 4d "
-        "(Sec 4.3), 5a, 6a (Sec 4.4), 6b (Sec 5).\n"
-        "   (f) The degree-control paragraph of Section 3 closes on the "
-        "normalisation check: re-scoring the four axes as within-cohort "
-        "percentiles instead of min-max reproduces the shipped ordering at "
-        "Spearman = 0.9624, with METHADONE + FLUOXETINE at rank 3 and "
-        "FENTANYL + BUPRENORPHINE at rank 294.\n"
-        "   (g) Section 4.4 closes the FAERS paragraph with two concise sentences "
-        "of TWOSIDES [31] cross-check (PRRs 11.333, 10.000, 5.926; direction "
-        "and rank concordance only, not a replication or override of "
-        "class-restricted Omega) PLUS one concise Independent Action sentence: "
-        "formal synergy/antagonism requires shared-cohort absolute risks "
-        "(p0, pA, pB, pAB), excess risk Ei = (pi - p0)/(1 - p0), and expected "
-        "joint effect EA + EB - EA * EB against a prespecified margin delta, so "
-        "spontaneous reports (FAERS [18], TWOSIDES [31]) and single-drug label "
-        "bands (SIDER 4.1 [32]) leave formal interaction status indeterminate "
-        "(Table 6b).\n"
-        "   (h) Section 4.4's GTEx v8 paragraph (Table 6a) explicitly connects "
-        "Heart_Left_Ventricle expression of KCNH2 (26.58 TPM vs 0.13 TPM liver) "
-        "to why non-neural, non-cardiac LINCS cancer lines (A549, VCAP, MCF7) "
-        "produce the 0.000 concordance.\n"
-        "   (i) In Section 4.2 lorazepam's clearance route is written "
-        "'UGT-glucuronidated' with no parenthetical about its spelling. Never print raw local file paths like "
-        "'experiment/tables/...' or 'experiment/sensitivity_and_audit_analyses.json' in prose.\n"
-        "   (j) Never write 'in the same paragraph'.\n"
-        "   (k) SECTION 4.3 CARRIES A SINGLE-PATIENT CONVERGENCE BRIDGE of 2-3 "
-        "sentences (50-70 words) immediately after the paragraph that "
-        "introduces Table 4d, linking Table 4a to Table 4d. Write it from the "
-        "viewpoint of ONE patient who is at once a CYP2B6\\*6/\\*6 homozygote "
-        "and a CYP2D6 reduced-function or phenoconverted metaboliser: under "
-        "fluoxetine, the slower clearance of (S)-methadone, the enantiomer "
-        "carrying the stronger hERG block and the longer QTc, and the "
-        "simultaneous inhibition of the CYP2D6, CYP2C19 and CYP3A4 routes that "
-        "clear both (R)- and (S)-methadone, fall on the same individual, so the "
-        "two pharmacogenes are not independent at the patient level (Table 4a, "
-        "Table 4d). Keep it qualitative: restate no QTc value, C/D ratio, "
-        "S_PK score or cell count that Table 4a or Table 4d already prints, and "
-        "make no claim about event rates or patient numbers.\n"
-        "   (l) SECTION 5 CARRIES ONE EXCLUDED-CLASS SCOPE-CONTROL PARAGRAPH of "
-        "80-100 words, after the Table 6b placeholder and before the closing "
-        "safety-scope paragraph. State that the psychiatric arm omits the mood "
-        "stabilisers and anticonvulsants (lithium, valproate, carbamazepine, "
-        "lamotrigine), that the CYP-inducing members of that class "
-        "(carbamazepine above all) would move S_PK in the opposite direction "
-        "from the inhibitors analysed here - lowering substrate exposure, or "
-        "raising the formation of active metabolites - and that the network "
-        "score admits inhibition edges only, so induction is excluded "
-        "structurally rather than incidentally, as a declared control on the "
-        "analysed scope (Table 6b). Give the direction qualitatively; invent no "
-        "induction magnitude, fold-change or clearance value, and name no "
-        "induced substrate concentration.\n" + join)
+        "\n===== FINAL PROSE-ONLY FACT CHECKLIST (each stated ONCE, <= 2 numbers/sentence) =====\n"
+        "- Abstract: <= 150 words, 3 paragraphs (Question / Core results with <= 3 numbers / Not claimed), "
+        "ZERO pipeline scale counts.\n"
+        "- Section 2.1: Stage-0 funnel 354 unique INCB entries -> 319 single PubChem CID -> 50 surviving "
+        "INCB substances under the openfda.generic_name dual cutoff. The Yellow/Green split is a "
+        "SEPARATE sentence: 'Survivors split into 17 Yellow List and 33 Green List substances.' "
+        "NEVER write 50, 17 and 33 in one sentence. Then add 14 psychiatric "
+        "co-medications (SSRI, SNRI, NDRI, TCA, FGA, SGA) giving 64 compounds and 1,261 pairs (Fig1). "
+        "Keep every sentence <= 2 numbers! Cite Table 1a as '(Table 1a [2-22, 31])'. Keep all CTD/GEO/GDS5047 "
+        "details strictly out of Section 2.1.\n"
+        + join
+        + "- Section 2.2: GDS5047 is a human Tier-2 dataset separated from rodent Tier-3 datasets "
+        "(GDS1608, GDS2815). Do not repeat Table 2b's numeric cells in prose.\n"
+        "- Section 2.3: S_base is a 0-6 integer scale while S_conv uses 0-100 cohort normalization. "
+        "Split the axis weights across two short sentences (<= 2 numbers each): S_PD_AOP carries the "
+        "largest weight (0.30) and S_TX carries 0.20; then S_PK and S_ClinPGx each carry 0.25 (Fig2), "
+        "and attach NO bracketed reference to the weights: they are this study's own "
+        "pre-declared design, not a result taken from any source in the reference list, "
+        "with S_ClinPGx containing no FAERS term.\n"
+        "- Section 3: State 43/50 Top-50 pairs sit in the dual-positive quadrant (Fig7, a descriptive map only). "
+        "Never write the phrase '2 x 2' or '2 by 2', and never restate the 1,261 pair count in Section 3. State excluding FAERS moves FENTANYL + MIDAZOLAM from rank 117 to 256 (Table 3c). "
+        "State target-degree product correlates with S_conv at Spearman = 0.7342 (Table 3c, Fig6). "
+        "Name MDMA + FLUOXETINE as the excluded rank-1 pair and explain why METHADONE + FLUOXETINE is selected "
+        "over FENTANYL + FLUOXETINE. Do not restate numeric cells of Tables 3a, 3b, or 3c.\n"
+        "- Section 4.1: Cite clinical PMID: 10950475 [23] and PMID: 24306340 [24]. Distinguish ABCB1 efflux "
+        "(pChEMBL = 5.1) from metabolic phenoconversion. Split partner counts across <= 2 numbers/sentence: "
+        "none of methadone's psychiatric partners is free of a PK edge (0 PK-free partners), with 11 carrying CYP "
+        "inhibition and 3 carrying ABCB1 efflux only (Fig9). State ESCITALOPRAM is the sole partner lower "
+        "across PK, PD, and ClinPGx at rank 168 (write 'rank 168', not '168/1,261' so 1,261 is not repeated). "
+        "State its score drops to 29.934 with S_PK = 15.385 (Fig9), and in the next sentence state its 396 "
+        "all-reports FAERS co-exposures remain too sparse to evaluate safety.\n"
+        "- Section 4.2: Describe FENTANYL + BUPRENORPHINE bidirectional convergence (S_PK = 0.0, undetermined "
+        "direction). Cite PMID: 2122773 [25] and PMID: 35224799 [26] (HR = 6.98). Contrast FENTANYL + MIDAZOLAM "
+        "(CYP3A4 pChEMBL = 7.3) with UGT-glucuronidated LORAZEPAM (UGT2B15\\*2/\\*2 0.58-fold clearance, "
+        "PMID: 15961980 [27], cimetidine-spared via PMID: 6106621 [28]). Note null LINCS concordance (Fig10).\n"
+        "- Section 4.3: Connect Table 4a phenoconversion (METHADONE rows only, IM/NM -> PM, UM -> IM) to "
+        "empirical CYP2B6\\*6/\\*6 cohorts using 3 short sentences (<= 2 numbers each): (1) 179 patients with "
+        "OR = 4.5 for QTc prolongation (PMID: 17329992 [29]); (2) mean QTc 439 ms vs 421 ms (Fig12); "
+        "(3) 1.93-fold higher C/D ratio (PMID: 28723731 [30]). Frame Open Targets as a 63-gene panel consistency "
+        "check only (Fig11, Table 4b). Link ClinicalTrials.gov exclusions (Table 4c) and phenoconversion as two "
+        "coinciding blind spots, and end that paragraph there. Fig12, the Tier 4 co-medication frame and population prevalence belong to the LAST paragraph of 4.3 and appear EXACTLY ONCE, there: never mention any of the three in the Open Targets paragraph. In that last paragraph introduce Fig12 and state VERBATIM that the co-medication columns and "
+        "cells hold Tier 4 phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI "
+        "interaction. NEVER write 'In one patient', 'the patient who is both' or 'converge on the same "
+        "individual': the CYP2B6\\*6/\\*6 plus CYP2D6 phenoconversion bridge is a modelled genotype stratum, "
+        "never an observed case. Close Section 4.3 by noting that these variants are common rather than "
+        "rare (Table 4d).\n"
+        "- Section 4.4: State FAERS is excluded from Stage-1 scoring. Report rash negative control passing on "
+        "3/3 estimable core pairs class-restricted and 4/4 all-reports rows. Write the token '3/3' "
+        "literally, exactly once in body prose (PHENTERMINE + FLUVOXAMINE not "
+        "estimable, Fig13, Table 5a). Note TWOSIDES PRR rank concordance and the Independent Action boundary "
+        "(EA + EB - EA * EB, SIDER 4.1 [32], Table 6b). Note GTEx v8 Heart_Left_Ventricle KCNH2 expression "
+        "explaining null LINCS concordance (Table 6a) without restating Table 6a numeric cells.\n"
+        "- Section 5: Present the three automated-mining failure modes (direction blindness naming MDMA + FLUOXETINE, "
+        "assay-context mismatch, base-rate/channelling illusion) with ZERO repeated statistics, cite "
+        "Table 6b, and close with the non-clinical Tier-4 safety scope.\n"
+    )
 
 
 def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
@@ -1012,55 +459,107 @@ def space_multiplication(text: str) -> str:
                    for p in re.split(r"(`[^`]*`)", text))
 
 
-#: a caption the model wrote itself, in breach of rule 0
-MODEL_CAPTION_RE = re.compile(
-    r"^[ \t]*\*{0,2}Table\s+(\d[a-e])\.[^\n]*$", re.M | re.I)
+#: the figure manifest: [(label, section, image line)] in display order
+def figure_manifest() -> list[tuple[str, str, str]]:
+    """The 13 captioned image lines, read from the SKILL.md appendix."""
+    out, sec = [], ""
+    for line in spec_section("figure_manifest").splitlines():
+        if m := re.match(r"^### Section (\d(?:\.\d)?)", line):
+            sec = m.group(1)
+        elif m := re.match(r"^!\[(Fig\d+):", line):
+            out.append((m.group(1), sec, line.strip()))
+    if [f[0] for f in out] != [f"Fig{n}" for n in range(1, 14)]:
+        raise RuntimeError("figure_manifest must list Fig1..Fig13 in order")
+    return out
 
 
-def strip_model_tables(md: str) -> tuple[str, list[str]]:
-    """Remove any table the model wrote itself, keeping its position.
+_CAPTION_LINE_RE = re.compile(r"^[ \t]*\*{0,2}Table\s+\d[a-e]\.[^\n]*$", re.M | re.I)
+_MARKER_RE = re.compile(r"`?<<TABLE_\w+>>`?")
+_IMAGE_RE = re.compile(r"`?!\[[^\]]*\]\([^)\s]*\)`?")
+_GUIDE_SENT_RE = re.compile(
+    r"^Table\s+\d[a-e]\s+(?:" + "|".join(GUIDE_VERBS) + r")\b", re.I)
 
-    Rule 0 says the model writes placeholders and no pipe character at all, so
-    a line beginning with `|` in the pre-injection prose is always a breach and
-    never prose; it is deleted. A caption the model wrote is deleted too,
-    because the injected block carries its own - except when that table has no
-    placeholder anywhere, in which case the caption line becomes the
-    placeholder, which keeps the table where the model meant it to go.
+
+def prose_only(md: str) -> str:
+    """Remove the layout a reply should not contain, and nothing else.
+
+    Deleted: image lines, table markers, captions, pipe rows, a sentence that
+    only introduces a table, and a bare "(FigN)" that repeats a label its
+    paragraph already carries. A guide-shaped sentence holding a citation, a
+    decimal or an equality is a finding, so it stays and Gate C8 judges it.
     """
-    present = set(RT.PLACEHOLDER_RE.findall(md))
-    recovered = []
+    head, sep, refs = md.partition("\n## References")
+    head = _IMAGE_RE.sub("", _MARKER_RE.sub("", _CAPTION_LINE_RE.sub("", head)))
+    out = []
+    for line in head.splitlines():
+        t = line.strip()
+        if t.startswith("|") or t in ("```", "```markdown"):
+            continue
+        if t and not t.startswith("#"):
+            kept = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t)
+                    if not (_GUIDE_SENT_RE.match(s)
+                            and not re.search(r"\[\d|=|\d\.\d|PMID", s))]
+            t = " ".join(kept)
+            seen: set[str] = set()
 
-    def caption(m):
-        tid = m.group(1).lower()
-        if tid in RT.TABLE_IDS and tid not in present:
-            present.add(tid)
-            recovered.append(tid)
-            return f"<<TABLE_{tid}>>"
-        return ""
+            def label(m):
+                name = m.group(2) or m.group(3)
+                if m.group(2) and name in seen:
+                    return ""
+                seen.add(name)
+                return m.group(0)
 
-    md = MODEL_CAPTION_RE.sub(caption, md)
-    md = "\n".join(l for l in md.splitlines() if not l.lstrip().startswith("|"))
-    return md, recovered
+            t = re.sub(r"(\s*\((Fig\d+)\))|\b(Fig\d+)\b", label, t)
+            line = t
+        out.append(line.rstrip())
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).rstrip()
+    return body + ("\n" + sep + refs if sep else "\n")
 
 
-def postprocess(md: str) -> tuple[str, list[str], list[str]]:
-    """Escape star alleles, drop any table the model wrote, then substitute the
-    verified table blocks for the 16 placeholders."""
-    md = escape_star_alleles(md)
-    md = space_multiplication(md)
-    md, recovered = strip_model_tables(md)
-    md, placed = RT.place_missing(md)
-    md, missing, unknown = RT.inject(md)
-    # collapse the blank-line run a removed placeholder or table leaves behind
-    md = re.sub(r"\n{3,}", "\n\n", md)
-    return md.rstrip() + "\n", missing, unknown + [f"recovered:{t}" for t in recovered] + [f"placed:{t}" for t in placed]
+#: the rule file the prose is generated from; named in the provenance line
+PROVENANCE_RULES_FILE = "skill/SKILL.md"
+
+#: any provenance-looking line the model invented on its own is replaced
+_PROVENANCE_ANY_RE = re.compile(r"^Report generated by\b.*$", re.M)
+
+
+def stamp_provenance(md: str, model: str = MODEL, when: datetime | None = None) -> str:
+    """Insert the reproducibility declaration directly under the H1 title.
+
+    The line is written by this script, never by the model: the generating
+    model name and the generation instant are facts the generator holds, and a
+    model asked to state its own timestamp invents one. Gate C4 in
+    validate_and_build.py re-checks the exact form.
+    """
+    ts = (when or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    line = (f"Report generated by {model} on {ts} from rules in "
+            f"{PROVENANCE_RULES_FILE}. No prose sentence was edited by hand.")
+    body = _PROVENANCE_ANY_RE.sub("", md)
+    lines = body.split("\n")
+    if not lines or not lines[0].startswith("# "):
+        # no H1 to anchor to; leave the draft alone so Gate C1 reports it
+        return md
+    rest = lines[1:]
+    while rest and not rest[0].strip():
+        rest.pop(0)
+    return "\n".join([lines[0], "", line, "", *rest])
+
+
+def postprocess(md: str) -> tuple[str, list[str]]:
+    """Escape star alleles, then place the figures, table guides and tables.
+
+    Returns (manuscript, what could not be placed).
+    """
+    md = prose_only(space_multiplication(escape_star_alleles(md)))
+    md, unplaced = RT.assemble(md, figure_manifest())
+    return md.rstrip() + "\n", unplaced
 
 
 #: a complete manuscript with the 17 tables injected runs about 43,000
 #: characters; anything far outside this band is a truncated or degenerate
 #: reply and is retried rather than scored
-MIN_PLAUSIBLE_CHARS = 25_000
-MAX_PLAUSIBLE_CHARS = 90_000
+MIN_PLAUSIBLE_CHARS = 15_000
+MAX_PLAUSIBLE_CHARS = 80_000
 
 
 def run_once(prompt: str, run_id: int, timeout: int, attempts: int = 3,
@@ -1147,22 +646,18 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
     if not md.startswith("# "):
         print(f"[run{run_id}] WARNING: reply does not start with an H1 title",
               file=sys.stderr)
-    # every draft opens at least one section on its figure instead of on
-    # prose; the line is moved down here rather than sent back to the model
-    md, moved = fix_lead_ins(md)
-    if moved:
-        print(f"[run{run_id}] moved {moved} line(s) below the first paragraph "
-              f"of their section (C12/C13)", flush=True)
-    # the pre-injection prose is what a repair call is allowed to revise: it
-    # still carries the 16 placeholders, so the tables stay out of reach
+    # prose.md is what a repair call is allowed to revise: prose and headings
+    # only, so no revision can drop a figure or reorder a table
+    md = prose_only(md)
     (RUNS / f"run{run_id}.prose.md").write_text(md, encoding="utf-8")
-    md, missing, unknown = postprocess(md)
-    if missing:
-        print(f"[run{run_id}] WARNING: {len(missing)} table placeholder(s) never "
-              f"written by the model: {', '.join(missing)}", file=sys.stderr)
-    if unknown:
-        print(f"[run{run_id}] WARNING: unknown table placeholder(s) dropped: "
-              f"{', '.join(sorted(set(unknown)))}", file=sys.stderr)
+    md, unplaced = postprocess(md)
+    # reproducibility declaration: written here from the generator's own model
+    # name and clock, after the tables are in place, so no later step can
+    # shift it away from line 2 (Gate C4)
+    md = stamp_provenance(md)
+    if unplaced:
+        print(f"[run{run_id}] WARNING: no section to hold "
+              f"{', '.join(unplaced)}", file=sys.stderr)
     out = RUNS / f"run{run_id}.md"
     out.write_text(md, encoding="utf-8")
     elapsed = time.time() - started
@@ -1200,12 +695,12 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
 #: ceilings sum to 2,655 and land the compiled body near 3,465, inside the
 #: shipped 3,300-3,600 band.
 SECTION_CEILINGS = {
-    "Abstract": 200,
+    "Abstract": 145,
     "1": 230,
-    "2": 490,
-    "3": 490,
-    "4": 1070,
-    "5": 335,
+    "2": 480,
+    "3": 450,
+    "4": 980,
+    "5": 210,
 }
 
 H2_RE = re.compile(r"^##\s+(.*)$")
@@ -1290,6 +785,15 @@ def build_compress_prompt(section: str, target: int, current: int) -> str:
         "already prints - cite the table instead. Delete framing clauses. Do "
         "not shorten by deleting findings: every finding in the section has "
         "to still be there, stated more briefly.",
+        "",
+        "Shorten by removing duplicated information or by splitting one long "
+        "sentence into two short ones. Never shorten a passage by folding its "
+        "content into qualifying clauses: a sentence that grows subordinate "
+        "clauses to carry the same load fails the 40-word and 2-number limits "
+        "even when the section total drops. What the figures and tables "
+        "already show is not prose work. Keep interpretation, contrast, "
+        "caveats and the links between sections, and let the visuals carry "
+        "the counts.",
         "",
         "## What must survive exactly",
         "",
@@ -1622,72 +1126,17 @@ def shorten_long_sentences(prose: str, run_id: int,
     return prose, done, saved
 
 
-def fix_lead_ins(prose: str) -> tuple[str, int]:
-    """Move an image or placeholder line that sits directly under a heading.
-
-    Gates C12 and C13 require every (sub)section to open on prose. The model
-    breaks this on most drafts, and it is the one structural fault that can be
-    repaired without asking anything of anyone: the offending line is the
-    model's own, it keeps its text exactly, and it moves down past the first
-    paragraph of the section it is already in. Asking the model to do the same
-    move cost a call and came back with a figure deleted.
-    """
-    def is_head(l: str) -> bool:
-        return l.strip().startswith("#")
-
-    def is_struct(l: str) -> bool:
-        t = l.strip()
-        return t.startswith("![") or t.startswith("<<")
-
-    lines = prose.splitlines()
-    # block boundaries: every heading starts a new block
-    starts = [i for i, l in enumerate(lines) if is_head(l)] + [len(lines)]
-    out: list[str] = list(lines[:starts[0]]) if starts and starts[0] else []
-    moves = 0
-    for a, b in zip(starts, starts[1:]):
-        blk = lines[a:b]
-        body = blk[1:]
-        held: list[str] = []
-        rest: list[str] = []
-        seen_prose = False
-        for l in body:
-            if not seen_prose and is_struct(l):
-                held.append(l)
-                continue
-            if l.strip() and not is_struct(l):
-                seen_prose = True
-            rest.append(l)
-        if held and seen_prose:
-            # drop in after the first prose paragraph of this block
-            cut = 0
-            started = False
-            for i, l in enumerate(rest):
-                if l.strip() and not is_struct(l):
-                    started = True
-                elif started and not l.strip():
-                    cut = i
-                    break
-            else:
-                cut = len(rest)
-            rest = rest[:cut] + ["", *held, ""] + rest[cut:]
-            moves += len(held)
-        elif held:
-            rest = held + rest          # no prose at all: leave it alone
-        out.extend([blk[0], *rest])
-    text = "\n".join(out)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.rstrip() + "\n", moves
-
-
 def publish_prose(prose: str, run_id: int) -> Path:
     """Re-inject the tables and rewrite run<N>.md from edited prose."""
-    prose, _moved = fix_lead_ins(prose)
+    prose = prose_only(prose)
     (RUNS / f"run{run_id}.prose.md").write_text(prose, encoding="utf-8")
-    md, missing, unknown = postprocess(prose)
-    if missing:
-        print(f"[run{run_id}] WARNING: {len(missing)} table placeholder(s) "
-              f"missing after compression: {', '.join(missing)}",
-              file=sys.stderr)
+    md, unplaced = postprocess(prose)
+    # same declaration _invoke() writes; without it every compressed draft
+    # failed Gate C4 and was rolled back
+    md = stamp_provenance(md)
+    if unplaced:
+        print(f"[run{run_id}] WARNING: no section to hold "
+              f"{', '.join(unplaced)}", file=sys.stderr)
     out = RUNS / f"run{run_id}.md"
     out.write_text(md, encoding="utf-8")
     return out
@@ -1730,47 +1179,45 @@ BODY_WORDS_RE = re.compile(r"body (?:is )?([\d,]+) words")
 #: the table order and dropped the Section 5 item - so a draft with a
 #: structural fault is re-rolled instead. Length never comes here either; it
 #: goes to the paragraph compressor, which cannot touch structure at all.
+#: a gate the whole-document revision pass can actually fix by moving or
+#: deleting text. C12/C13/C14 are pure layout - a placeholder or image line in
+#: the wrong place - which is exactly what that pass is allowed to do, so a
+#: draft failing only on table order is revised instead of thrown away.
+#: Gates a targeted revision can actually clear. The fix loop engages only
+#: when EVERY current failure is on this list, so a gate missing from here
+#: silently disables repair for the whole attempt and forces a re-roll. Any
+#: new gate must be added here (or deliberately left off with a reason).
 REPAIRABLE_GATES = ("A6 errata", "A7 duplication", "A8 section scope",
-                    "A3 numerals", "A zero-leakage",
-                    "A12 paragraph repetition")
+                    "A3 numerals", "A zero-leakage", "A4 abstract",
+                    "A12 paragraph repetition", "F docx readability",
+                    "D fact sync", "A11 sampling basis",
+                    # C3, C12, C13 and C14 are absent on purpose: the build
+                    # places every figure and table, so they fail only when a
+                    # section is missing, which calls for a new draft
+                    # added with the sequential-figure, provenance and
+                    # cell/prose gates: each names a local defect that a
+                    # move-and-delete revision can fix
+                    "B2 section budget",
+                    "C5 CYP2B6 frame", "C6 cell/prose integrity",
+                    "C7 entity spelling", "C structure",
+                    "C8 table guide", "C15 guide variety",
+                    "C16 figure density",
+                    # C17 names one wrong number and the correct one, which is
+                    # the single case where the reviser may change a value
+                    "C17 lincs value")
 
-#: the compiled body the repair call aims at: the midpoint of the shipped
-#: 3,300-3,600 band (13-14 A4 pages).
-REPAIR_TARGET_WORDS = 3450
-
-#: how many revision passes one attempt may take before the draft is thrown
-#: away and a fresh manuscript is rolled. A full draft costs a 240 s call on a
-#: 269,000-character prompt; a revision costs 70-180 s on a 40,000-character
-#: one, so iterating the trim is far cheaper than re-rolling. Measured cuts
-#: per pass on this model are 90-250 words when the brief asks in words, which
-#: is why the brief below asks in whole sentences with a per-section quota.
+REPAIR_TARGET_WORDS = 2400
 REPAIR_MAX_REVISIONS = 6
-
-#: compression and revision steps one attempt may take, in any mix
 FIX_STEPS = 7
 
-#: a draft longer than this is not worth fixing. Measured over ~20 calls, the
-#: compressor returns 5-15% of a section and the revision pass returns almost
-#: nothing, so a 4,700-word draft cannot reach the 3,600 ceiling: the fix
-#: budget is spent and the attempt fails anyway. Drafts vary from 3,800 to
-#: 4,700 words on the same prompt, so rolling again is both cheaper and more
-#: likely to succeed than trimming this one.
-# Version 16: the hard word ceiling is 5,200, so a draft only a few dozen
-# words over is a 1-2% trim the compressor reaches in one step. Re-rolling
-# is reserved for an overshoot larger than the compressor's measured reach.
-REROLL_ABOVE_WORDS = 5200
-
-#: the model deletes roughly a fifth of what a word-denominated brief asks
-#: for, so asking for exactly the overshoot converges far too slowly. The ask
-#: is scaled, then floored so the implied target never drops under the hard
-#: minimum even if the model complies in full.
+#: How many times one attempt may undo a revision that made the draft worse
+#: and try the reviser again from the saved state. One is enough in practice:
+#: the reviser is stochastic, so a second pass over the same near-passing
+#: draft usually lands, and a larger budget just spends calls.
+MAX_REPAIR_ROLLBACKS = 1
+REROLL_ABOVE_WORDS = 4200
 REPAIR_OVERASK = 1.25
-REPAIR_FLOOR_WORDS = 3050
-
-#: the most sentences one pass may be asked for. A brief that asks for 68 of
-#: the manuscript's ~115 sentences is not a trim, and the model answered an
-#: ask that size by deleting 90 words. Asking for a credible slice and running
-#: the pass again converges; asking for an impossible one does not.
+REPAIR_FLOOR_WORDS = 1650
 REPAIR_MAX_SENTENCES = 26
 
 
@@ -1804,8 +1251,8 @@ def build_repair_prompt(prose: str, fails: list[str],
     required value and then runs 200-600 words long. Re-rolling the whole
     manuscript to fix that discards a draft that was otherwise correct, so the
     model is asked instead to revise its own prose. It revises the
-    pre-injection text, which still holds the 17 `<<TABLE_xx>>` placeholders,
-    so the verified tables cannot be touched; and the brief permits deletion
+    prose alone, before figures and tables are placed, so neither can be
+    touched; and the brief permits deletion
     and reordering only, never new claims, so no number can drift.
     """
     cut, n_sent, quota = _repair_quota(body_words or 0)
@@ -1823,25 +1270,17 @@ def build_repair_prompt(prose: str, fails: list[str],
         "## What you may change",
         "",
         "You may DELETE words, clauses and whole sentences. You may SHORTEN a "
-        "sentence, or SPLIT one into two. You may MOVE an image line, a "
-        "placeholder line or a whole sentence to another position, including "
-        "into the section the gate report says it belongs to. You may rephrase "
+        "sentence, or SPLIT one into two. You may MOVE a whole sentence to "
+        "another paragraph. You may rephrase "
         "a sentence, provided every number, name and citation inside it "
         "survives unchanged. That is the complete list.",
         "",
         "## What you may not change",
         "",
         "- Do not delete, rename or reorder any heading.",
-        "- These lines are copied through character for character. Do not "
-        "delete one, do not reword one, and above all do not invent a file "
-        "name: an earlier revision wrote "
-        "`experiment/figures/fig3_methadone_fluoxetine` and the build failed "
-        "because no such file exists. You may move a line to another "
-        "position; you may not change what it says.",
-        *[f"    {l}" for l in _structure(prose.splitlines())[1]],
-        *[f"    {l}" for l in _structure(prose.splitlines())[2]],
-        "- Do not write a pipe character `|` anywhere. You write no tables; "
-        "they are injected into the placeholders after you reply.",
+        "- Do not write an image line, a table, a caption or a table marker. "
+        "The build adds all figures and tables after you reply.",
+        "- Do not write a pipe character `|` anywhere.",
         "- Do not delete or alter any number, unit, percentage, gene symbol, "
         "allele, drug name, PMID, database name or bracketed citation such as "
         "`[7]` that survives in a sentence you keep. Delete whole clauses, "
@@ -1851,8 +1290,7 @@ def build_repair_prompt(prose: str, fails: list[str],
         "- Do not add a sentence about what you changed, and do not count words "
         "out loud.",
         "- Do not empty a paragraph: every paragraph keeps at least two "
-        "sentences, and every section keeps at least one paragraph above its "
-        "first image line and above its first placeholder line.",
+        "sentences.",
         "- Section 5 keeps its item naming `MDMA + FLUOXETINE` and its "
         "direction-blindness statement. The Abstract keeps every number it has "
         "now. One revision of an earlier draft deleted that Section 5 item and "
@@ -1891,22 +1329,30 @@ def build_repair_prompt(prose: str, fails: list[str],
         "Sections 2, 3 and 4. Deleting adjectives and framing phrases does "
         "not count towards the quota and does not shorten the draft enough.",
         "",
-        "If the report lists 'C12 figure lead-in' or 'C13 section lead-in', "
-        "move that image line or placeholder down so it comes after the first "
-        "full paragraph of its own (sub)section. A heading is never followed "
-        "directly by an image line or by a <<TABLE_xx>> line.",
+        "If the report lists 'C17 lincs value', that one sentence has the "
+        "wrong LINCS concordance for the dropped candidate. The gate names the "
+        "value that belongs there. Put that value in, exactly as the gate "
+        "spells it, and change nothing else in the sentence. This is the only "
+        "number in the draft you may alter.",
         "",
-        "If the report lists 'C14 table order', move the offending "
-        "<<TABLE_xx>> lines - and, where the prose must follow them, the whole "
-        "paragraph that reports each table - so that Section 2.1 prints 1a, "
-        "1b, 1c in that order, Section 3 prints 3a, 3b, 3c, 3d, and Section "
-        "4.3 prints 4a, 4b, 4c, 4d. Move text; never write new text.",
+        "If the report lists 'C8 table guide', delete the sentence that only "
+        "says what that table holds. If it lists 'C16 figure density', keep the "
+        "first mention of that figure in the paragraph and drop the others.",
+        "",
+        "If the report lists 'F docx readability' or 'A4 abstract', fix EVERY "
+        "flagged line directly: (a) split any >40-word sentence into two short "
+        "sentences; (b) replace any semicolon ';' or clause-joining dash (' - ', "
+        "'—') with a period and a new sentence; (c) split any sentence with >=3 "
+        "numbers so every sentence has <=2 numbers; (d) remove duplicate "
+        "occurrences of any repeated distinctive statistic (keep it once, or "
+        "omit it if a table already prints it); (e) keep the Abstract <=150 words "
+        "across 3 paragraphs with ZERO pipeline-scale counts.\n",
         "",
         "If the report lists 'A zero-leakage' on the phrase 'in the same "
         "paragraph', delete that phrase and join the sentences with a natural "
         "connective such as 'Empirically,'.",
         "",
-        "Never cut: a placeholder, an image line, a heading, a citation, a "
+        "Never cut: a heading, a citation, a "
         "PMID, the Abstract's required values, or the Section 5 item that "
         "names MDMA + FLUOXETINE.",
         "",
@@ -1942,6 +1388,28 @@ def _gate_failures(report: str) -> list[str]:
     return [l.strip() for l in report.splitlines() if GATE_WARN_RE.match(l)]
 
 
+#: Name of the archived gate log beside the shipped report. The log is the
+#: evidence that the submitted manuscript cleared every gate: without it, the
+#: only record of the passing run was stdout in whatever terminal happened to
+#: run it, and that is gone the moment the window closes.
+SHIPPED_GATE_LOG = "final_report_gate_log.txt"
+
+
+def write_gate_log(run_id: int, attempt: int, fix_steps: int, out: str) -> Path:
+    """Save the gate report of a passing draft next to that draft."""
+    RUNS.mkdir(parents=True, exist_ok=True)
+    path = RUNS / f"run{run_id}.gate_log.txt"
+    head = (
+        f"# QA gate log - run {run_id}\n"
+        f"# generator      : {MODEL}\n"
+        f"# recorded       : {datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}\n"
+        f"# passing attempt: {attempt} ({fix_steps} fix step(s))\n"
+        f"# command        : validate_and_build.py --input report/runs/run{run_id}.md\n"
+        f"# {'-' * 68}\n")
+    write_lf(path, head + out.rstrip() + "\n")
+    return path
+
+
 def validate(run_id: int, allow_warnings: bool = False) -> tuple[bool, str]:
     """Run the QA gate on one draft; return (passed, stdout).
 
@@ -1952,7 +1420,8 @@ def validate(run_id: int, allow_warnings: bool = False) -> tuple[bool, str]:
         [sys.executable, str(SKILL / "validate_and_build.py"),
          "--input", str(RUNS / f"run{run_id}.md"),
          "--facts", str(EXP / "verified_facts.json"),
-         "--output", str(RUNS / f"run{run_id}.pdf")],
+         "--output", str(RUNS / f"run{run_id}.pdf"),
+         "--docx", str(RUNS / f"run{run_id}.docx")],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
         cwd=str(ROOT))
     ok = proc.returncode == 0
@@ -1981,6 +1450,7 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
         if passed:
             record["passed"] = True
             record["report"] = out
+            record["gate_log"] = str(write_gate_log(run_id, attempt, 0, out))
             print(f"[run{run_id}] PASSED on attempt {attempt}", flush=True)
             return record
         fails = _gate_failures(out)
@@ -2000,6 +1470,7 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
         # the whole-document revision, which only moves and deletes. Both
         # leave every sentence Solar Pro 4's, and the draft is revalidated
         # from scratch after each.
+        rollbacks = 0          # budget is per attempt, not per run
         for step in range(1, FIX_STEPS + 1):
             if not fails:
                 break
@@ -2055,12 +1526,14 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
                     if passed:
                         record["passed"] = True
                         record["report"] = out
+                        record["gate_log"] = str(
+                            write_gate_log(run_id, attempt, step, out))
                         print(f"[run{run_id}] PASSED on attempt {attempt} "
                               f"after {step} fix step(s)", flush=True)
                         return record
                     continue
 
-            if len(fails) > 5 or not all(
+            if len(fails) > 12 or not all(
                     any(g in f for g in REPAIRABLE_GATES) for f in fails):
                 break
             print(f"[run{run_id}] attempt {attempt} step {step}: "
@@ -2069,6 +1542,16 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
             before_prose = prose_p.read_text(encoding="utf-8")
             before_sig = hashlib.sha256(before_prose.encode("utf-8")).hexdigest()
             before_n = len(fails)
+            # Snapshot the draft before handing it to the reviser. A revision
+            # that makes things worse used to end the attempt and throw the
+            # draft away, and the drafts it threw away were the good ones: a
+            # manuscript one error from passing is exactly what the reviser
+            # most often breaks. Keeping the snapshot lets the next step try
+            # again from the good state instead of from a fresh roll.
+            snap_md = RUNS / f"run{run_id}.attempt{attempt}.before{step}.md"
+            snap_prose = RUNS / f"run{run_id}.attempt{attempt}.before{step}.prose.md"
+            shutil.copyfile(RUNS / f"run{run_id}.md", snap_md)
+            shutil.copyfile(prose_p, snap_prose)
             _invoke(build_repair_prompt(before_prose, fails, body_words),
                     run_id, timeout, attempt, kind=f"repair{step}")
             record["repairs"] = record.get("repairs", 0) + 1
@@ -2092,15 +1575,39 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
                         record.get("stalled_repairs", 0) + 1)
                     break
                 if len(fails) >= before_n:
-                    print(f"[run{run_id}]   revision did not reduce the error "
-                          f"count ({before_n} -> {len(fails)}); abandoning "
-                          f"this attempt", flush=True)
                     record["stalled_repairs"] = (
                         record.get("stalled_repairs", 0) + 1)
+                    if rollbacks < MAX_REPAIR_ROLLBACKS:
+                        rollbacks += 1
+                        record["rollbacks"] = record.get("rollbacks", 0) + 1
+                        print(f"[run{run_id}]   revision did not reduce the "
+                              f"error count ({before_n} -> {len(fails)}); "
+                              f"restoring the pre-revision draft and trying "
+                              f"once more", flush=True)
+                        shutil.copyfile(snap_md, RUNS / f"run{run_id}.md")
+                        shutil.copyfile(snap_prose, prose_p)
+                        passed, out = validate(run_id)
+                        fails = _gate_failures(out)
+                        if passed:
+                            record["passed"] = True
+                            record["report"] = out
+                            record["gate_log"] = str(
+                                write_gate_log(run_id, attempt, step, out))
+                            return record
+                        continue
+                    print(f"[run{run_id}]   revision did not reduce the error "
+                          f"count ({before_n} -> {len(fails)}) and the "
+                          f"rollback budget is spent; abandoning this attempt",
+                          flush=True)
+                    shutil.copyfile(snap_md, RUNS / f"run{run_id}.md")
+                    shutil.copyfile(snap_prose, prose_p)
+                    passed, out = validate(run_id)
+                    fails = _gate_failures(out)
                     break
             if passed:
                 record["passed"] = True
                 record["report"] = out
+                record["gate_log"] = str(write_gate_log(run_id, attempt, step, out))
                 print(f"[run{run_id}] PASSED on attempt {attempt} after "
                       f"{step} fix step(s)", flush=True)
                 return record
@@ -2179,6 +1686,19 @@ def ship(run_id: int) -> int:
         "both reproduce under Get-FileHash -Algorithm SHA256")
     write_lf(report_dir / "solar_generation_receipt.json",
              json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
+
+    # Archive the gate log of the run being shipped. It is the evidence that
+    # this exact manuscript cleared every gate, and it belongs beside the
+    # manuscript rather than in a terminal scrollback.
+    log_src = RUNS / f"run{run_id}.gate_log.txt"
+    log_dst = report_dir / SHIPPED_GATE_LOG
+    if log_src.is_file():
+        write_lf(log_dst, log_src.read_text(encoding="utf-8"))
+        print(f"  {log_dst}")
+    else:
+        print(f"ship: warning - no gate log for run{run_id}; "
+              f"re-run validate_and_build.py and keep its output as {log_dst}",
+              file=sys.stderr)
 
     print(f"shipped run{run_id}")
     print(f"  {md_path}  {md_bytes:,} bytes  sha256={md_sha}")

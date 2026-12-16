@@ -2,9 +2,9 @@
 
 ## 1a. Databases queried
 
-Databases attempted: **21** | returned usable data: **21** | unavailable: **0** (none) | total rows retained: **249554**
+Databases attempted: **22** | returned usable data: **22** | unavailable: **0** (none) | total rows retained: **249581**
 
-> BindingDB recovered via official REST endpoint (https://bindingdb.org/rest/getLigandsByUniprots, cutoff <= 10,000 nM) across all 10 target UniProt accessions (78,738 target-level ligand affinity rows retained; 21/21 databases usable) after the legacy axis2 SOAP bridge returned HTTP 404. Compound-level pChEMBL scoring edges in pair_convergence_scores.csv remain anchored to ChEMBL REST (5,407 rows) + PubChem BioAssay (64 rows), while BindingDB REST provides independent target-level affinity coverage.
+> BindingDB recovered via official REST endpoint (https://bindingdb.org/rest/getLigandsByUniprots, cutoff <= 10,000 nM) across all 10 target UniProt accessions (78,738 target-level ligand affinity rows retained; 22/22 databases usable) after the legacy axis2 SOAP bridge returned HTTP 404. Compound-level pChEMBL scoring edges in pair_convergence_scores.csv remain anchored to ChEMBL REST (5,407 rows) + PubChem BioAssay (64 rows), while BindingDB REST provides independent target-level affinity coverage.
 
 | database | endpoint_url | version | query_date | row_count | relative_path | status |
 |---|---|---|---|---|---|---|

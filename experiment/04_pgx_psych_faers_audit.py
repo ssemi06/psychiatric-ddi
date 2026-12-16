@@ -647,7 +647,7 @@ def main():
             "experimental testing, not clinical guidance.",
             "BindingDB legacy axis2 SOAP bridge returned HTTP 404 and was recovered "
             "via the official REST endpoint (/rest/getLigandsByUniprots, 78,738 "
-            "target-level rows across 10 UniProt targets, 21/21 databases usable); "
+            "target-level rows across 10 UniProt targets, 22/22 databases usable); "
             "compound-level scoring edges remain anchored to ChEMBL + PubChem "
             "BioAssay.",
             "Two portfolio roles are declared overrides rather than pure argmax picks "
