@@ -1,47 +1,140 @@
 # 22-Database Integration & Convergence Scoring for Controlled-Substance × Psychiatric Co-Medication Adverse-Event Prevention
 
-> 공개 데이터베이스 **22종**과 임상 문헌을 통합해 **INCB 국제통제물질 전체(Yellow List 65th + Green List 36th)**와 **정신과 병용약물 14종**의 2-약물 조합 **1,261쌍**을 객관적으로 스크리닝하고, **핵심 3개 조합**의 기전·약물유전체(ClinPGx)·정신질환 임상시험 제외 공백·시판 후 이상사례(openFDA FAERS / TWOSIDES)·조직 발현(GTEx v8)을 검증한 데이터 마이닝 기말 프로젝트입니다.
+> 공개 데이터 소스 22종을 통합해 INCB 국제통제물질 50종과 정신과 병용약물 14종의 조합 1,261쌍을 스크리닝하고, 핵심 3개 조합을 임상·약물유전체·시판 후 감시 자료로 검증한 **이상반응 예방 목적**의 데이터 마이닝 기말 프로젝트입니다.
 
-### 주요 산출물 바로가기
+**검증한 조합:** 메타돈 + 플루옥세틴, 펜타닐 + 부프레노르핀, 펜타닐 + 로라제팜(기전 대조군이며 안전한 대안이 아님). 선정·제외 근거는 보고서 Table 3a에 있습니다.
 
-| 구분 | 파일 | 핵심 요약 |
+**최종 보고서(영문, 15쪽):** [PDF](report/final_report.pdf) · [DOCX](report/final_report.docx) · [Markdown](report/final_report.md) — 그림까지 보려면 PDF를 권장합니다.
+
+## 채점 항목별 안내
+
+| 채점 항목 (각 20점) | 핵심 내용 | 확인할 곳 |
 |---|---|---|
-| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 15개, 그림 13개, 참고문헌 32편 |
-| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **채택 실행(run 1)은 2번째 시도에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
+| [1. 데이터베이스 활용 다양성](#1-데이터베이스-활용-다양성) | 22/22 사용 가능, 249,581행 | [`data_provenance.json`](data/data_provenance.json), 보고서 Table 1a |
+| [2. 추출 정보 간 연결](#2-데이터베이스-추출-정보-간-연결) | 공유 식별자 4종, 교차검증, 순환성 배제 | 보고서 Fig2, Table 2a·3b·3c |
+| [3. 시각화 및 가독성](#3-분석-정보-시각화-및-가독성) | 그림 13개, 표 15개, 가독성 게이트 통과 | [`experiment/figures/`](experiment/figures), [게이트 로그](report/final_report_gate_log.txt) |
+| [4. Skill 활용 재현성](#4-skill-활용-보고서-재현성) | Solar Pro 4 생성, 본문 무수정, 해시 대조 | [`SKILL.md`](skill/SKILL.md), [영수증](report/solar_generation_receipt.json) |
+| [5. 심화 분석 및 분량 통제](#5-추가-심화-분석-및-분량-통제) | 정신질환 연계, 개인별 차이, 15쪽 | 보고서 4.3절, Table 4a–4d |
 
-### 한눈에 보는 핵심 지표
+**API 키 없이 바로 검증하기**
 
-| 단계 | 지표 | 수치 |
-|---|---|---|
-| **Stage 0 코호트 퍼널** | INCB 고유 항목 → 단일 PubChem CID → 통과 물질 | `354` (Yellow `178` + Green `176`, 제외 `35`) → `319` → `50` (Yellow `17` + Green `33`) |
-| **스크리닝 풀** | 전체 물질 수 · 후보 2-약물 조합 | **64개 물질** (INCB `50` + 정신과 병용약물 `14`: 항우울제 `10`, 항정신병약 `4`) · **1,261쌍** |
-| **다중 DB 통합** | 사용 가능 DB · 통합 행 수 | **22/22 DB** · **249,581행** (TWOSIDES 핵심 종점 **27행** 포함) |
-| **외부 벤치마크 & 감사** | TWOSIDES AUROC (`S_conv` vs `S_base`) · 차수 편향 잔차 | **0.7017 vs 0.6504** (DeLong `+0.0513`, *p* = `4.015×10⁻⁵`) · `R² = 57.75%` |
+```powershell
+pip install -r requirements.txt
+python -I experiment/verify_experiment_outputs.py
+python -I skill/validate_and_build.py --input report/final_report.md --facts experiment/verified_facts.json --output report/runs/rebuild/final_report.pdf --docx report/runs/rebuild/final_report.docx
+```
+
+첫 번째 검증은 `ALL CHECKS PASSED`, 두 번째는 `RESULT: PASSED (0 warning(s))`와 15쪽이 나오면 정상입니다. 제출본은 덮어쓰지 않습니다.
 
 ---
 
-## 1. 연구 구조 및 핵심 결과 요약
+## 1. 데이터베이스 활용 다양성
 
-### Stage 0–1: 전체 INCB 코호트 스크리닝 (`354 → 319 → 50 × 14 = 1,261쌍`)
+모든 소스의 조회일은 2026-12-14입니다. 소스별 URL, 버전, 필터 규칙, 행 수는 [`data/data_provenance.json`](data/data_provenance.json)에 있습니다.
 
-- **객관적 대상 선정:** INCB Yellow List 65판(`178` 고유 항목) + Green List 36판(`176` 고유 항목) = **354건**에서 통계코드·식물 혼합물·구조 미확정 **35건**을 제외해 **319개 단일 PubChem CID**를 확정하고, 기전 DB ≥ 1건 & 임상 DB ≥ 1건 컷오프를 통과한 **50개 INCB 물질(Yellow 17, Green 33)**과 **14개 정신과 병용약물(항우울제 10, 항정신병약 4)**로 **64개 물질 · 1,261쌍**을 구성했습니다.
-- **22/22 DB 통합 및 4축 점수화:** **249,581개** 행(점수화에 쓰지 않는 TWOSIDES 핵심 종점 **27행** 포함)을 사전 고정 4축(`S_PK` `0.25`, `S_PD_AOP` `0.30`, `S_TX` `0.20`, `S_ClinPGx` `0.25`; 누수 방지를 위해 FAERS는 Stage 1에서 완전 제외)과 Evidence Tier 1–4 규칙으로 통합했습니다.
-- **순환성 제거 어블레이션 & 외부 벤치마크:** 단순 직접 표적 겹침(`S_base`)은 `726/1,261`쌍을 0점으로 동점 처리하나, 4축 수렴 점수(`S_conv`)는 TWOSIDES 외부 벤치마크에서 AUROC **0.7017 vs 0.6504** (DeLong `+0.0513`, *p* = `4.015×10⁻⁵`)로 유의하게 개선되었으며, 차수 편향 잔차 검증(`R² = 57.75%`)에서도 핵심 조합이 상위권을 유지했습니다.
+| 기능군 | 수 | 출처 (행 수) | 합계 |
+|---|---:|---|---:|
+| 식별·등록 | 3 | PubChem + INCB Yellow/Green List (64), INCB 제외·식별자 감사 (14), UniProt (63) | 141 |
+| 인간 생체활성 | 2 | ChEMBL (5,407), PubChem BioAssay (64) | 5,471 |
+| 독성유전체·기전 | 3 | CTD (34,623), AOP-Wiki (10,389), LINCS L1000 (116) | 45,128 |
+| 상호작용·경로 | 3 | STRING (198), KEGG (754), Reactome (307) | 1,259 |
+| 임상·약물유전체·발현·감시 | 10 | ClinPGx (1,007), Open Targets (11,931), ClinicalTrials.gov (695), openFDA FAERS (98), GTEx v8 (441), DailyMed (64), PubMed (9,038), GEO (95,184), MyGene.info (359), TWOSIDES (27) | 118,844 |
+| BindingDB (REST 복구) | 1 | BindingDB (78,738) | 78,738 |
+| **합계** | **22** | **22/22 사용 가능** | **249,581** |
 
-### Stage 2: 선정된 핵심 3개 조합 & 투명한 탈락 반례 3개
+- **BindingDB 복구:** 구형 SOAP 엔드포인트가 HTTP 404를 반환해 공식 REST(`getLigandsByUniprots`)로 바꿔 10개 UniProt 표적의 78,738행을 확보했습니다. 화합물 단위 점수는 ChEMBL과 PubChem BioAssay만 쓰고, BindingDB는 표적 단위 교차 확인에 씁니다.
+- **집계 기준:** 22개에는 INCB 원문을 정리한 로컬 감사표 1개가 포함됩니다. 행 수는 소스마다 단위가 다른 레코드의 합계입니다.
 
-| 구분 | 조합 | 순위 / 1,261 | `S_conv` | 핵심 기전 및 검증 요약 |
-|---|---|---:|---:|---|
-| **Core Pair 1** | `FENTANYL + BUPRENORPHINE` | 127 *(Yellow×Green 1위)* | 32.199 | 직접 표적 4개(`OPRM1`/`OPRK1`/`OPRD1`/`KCNH2`), Cross-MIE 1, 공통 KE 21, `S_PK = 0.0` (방향 비특정 수렴) |
-| **Core Pair 2** | `METHADONE + FLUOXETINE` | 3 | 60.178 | `CYP2D6`/`2C19`/`3A4` 3중 억제(`S_PK = 73.077`) + `ABCB1` 유출 + `KCNH2`/`OPRK1` 수렴 + `CYP2B6*6/*6` QTc 임상 코호트 연계 |
-| **Core Pair 3** | `FENTANYL + LORAZEPAM` | 1,033 *(PK-sparing 대조)* | 4.598 | `UGT2B15` 글루쿠론산화로 CYP 증폭 제거(`S_PK = 0.0`), 단 수용체 수준 호흡억제 위험은 잔존(안전 대안 아님) |
-| Filtered #1 | `MDMA + FLUOXETINE` | 1 *(제외)* | 66.246 | 데이터상 1위이나 fluoxetine의 SERT 차단이 SERT 의존적 MDMA 신경독성과 상충(PK–PD 자기모순) |
-| Filtered #2 | `PHENTERMINE + FLUVOXAMINE` | 512 *(반례)* | 16.671 | CTD 원시 문헌 3건이 실험 필터링 후 0건으로 붕괴 |
-| Filtered #3 | `MIDAZOLAM + RISPERIDONE` | 434 *(제외)* | 18.514 | 비신경 암세포주(`A549`/`VCAP`) LINCS `-0.1667`에만 근거해 길항 대조군에서 제외 |
+## 2. 데이터베이스 추출 정보 간 연결
+
+- **공유 식별자 4종:** PubChem CID(화합물), UniProt(표적), MeSH(의학 용어), rsID(변이)로 소스를 연결합니다.
+- **근거 구분:** 통합 지도(보고서 Fig2)에서 실선은 데이터베이스에 기록된 연결, 점선은 분석으로 만든 연결입니다. 근거 강도는 Tier 1(임상)부터 Tier 4(계산 가설)까지 나눕니다(Table 2a).
+- **레코드 단위 교차검증:** ChEMBL과 BindingDB를 표적, PMID, 측정 유형, 수치로 조인해 709건의 일치를 확인했습니다([`lock_cross_source_join.py`](experiment/lock_cross_source_join.py)).
+- **순환성 배제:** FAERS는 1단계 점수에서 완전히 빼고 사후 검증에만 씁니다. 직접 표적 겹침을 제거한 점수(`S_indirect`)도 따로 계산해 비교합니다(Table 3b).
+- **외부 벤치마크:** TWOSIDES 기준 AUROC는 통합 점수 0.7017, 단순 표적 겹침 0.6504입니다(차이 +0.0513, DeLong *p* = 4.015×10⁻⁵).
+- **민감도:** 축 제거, 가중치 격자, 표적 수 편향 보정에 따른 순위 변화를 Table 3c에 공개합니다.
+
+## 3. 분석 정보 시각화 및 가독성
+
+그림 13개는 모두 [`05_generate_figures.py`](experiment/05_generate_figures.py)가 matplotlib으로 만듭니다. 파일 번호는 제작 순서라서 보고서 번호와 다릅니다.
+
+| 보고서 | 파일 | 내용 |
+|---|---|---|
+| Fig1 | [fig8](experiment/figures/fig8_incb_selection_funnel.png) | 대상 물질 선정 퍼널 |
+| Fig2 | [fig7](experiment/figures/fig7_db_integration_architecture.png) | 22개 소스 통합 지도 |
+| Fig3 | [fig1](experiment/figures/fig1_pipeline_coverage.png) | 소스별 수집 범위 |
+| Fig4 | [fig9](experiment/figures/fig9_score_distribution_histogram.png) | 점수 분포 |
+| Fig5 | [fig2](experiment/figures/fig2_discovery_ablation_volcano.png) | 절제 비교와 GEO 볼케이노 |
+| Fig6 | [fig11](experiment/figures/fig11_sensitivity_rank_bump.png) | 민감도별 순위 변화 |
+| Fig7 | [fig10](experiment/figures/fig10_pk_pd_quadrant_scatter.png) | PK·PD 축 산점도 |
+| Fig8 | [fig3](experiment/figures/fig3_integrated_aop_ppi_network.png) | 통합 네트워크 |
+| Fig9 | [fig12](experiment/figures/fig12_psych_partner_potency_heatmap.png) | 정신과 병용약물 비교 |
+| Fig10 | [fig4](experiment/figures/fig4_assays_lincs_concordance.png) | 측정값 분포와 LINCS 비교 |
+| Fig11 | [fig5](experiment/figures/fig5_psych_clinpgx_gtex.png) | Open Targets 패널 배경 검정 |
+| Fig12 | [fig13](experiment/figures/fig13_cyp2b6_genotype_comed_grid.png) | 유전형별 임상 측정과 가설 격자 |
+| Fig13 | [fig6](experiment/figures/fig6_faers_stress_evidence_tiers.png) | FAERS 검증과 근거 등급 |
+
+| 가독성 게이트 | 기준 | 제출본 |
+|---|---:|---:|
+| 본문 글자 수 | ≤ 35,000 | 21,998 |
+| 글자 수 / (그림 + 표) | ≤ 1,400 | 785.6 |
+| 40단어 초과 문장 | 0 | 0 (최장 35단어) |
+| 숫자 3개 이상인 문장 | 0 | 0 |
+| 60단어 초과 캡션 | 0 | 0 (최장 48단어) |
+| 10단어 초과 표 셀 | 0 | 0 |
+
+## 4. Skill 활용 보고서 재현성
+
+- **생성 모델:** Solar Pro 4입니다. API 요청명은 `solar-pro4`, 응답 모델은 `solar-pro4-260806`입니다.
+- **역할 분담:** 모델은 [`SKILL.md`](skill/SKILL.md)와 `experiment/`의 잠긴 수치를 받아 본문을 씁니다. 표, 표 안내 문장, 그림 배치는 코드가 넣습니다.
+- **무수정 원칙:** 본문을 사람이 고치지 않습니다. 문제가 있으면 Skill이나 코드를 고치고 다시 생성합니다.
+- **통과 기록:** 제출본은 2번째 시도에서 전체 게이트를 통과했습니다([게이트 로그](report/final_report_gate_log.txt), [시도 기록](report/solar_reproducibility_summary.json)).
+
+**해시 대조** — 제출본 4개 파일이 영수증과 같으면 모두 `True`가 나옵니다.
+
+```powershell
+$r = Get-Content report/solar_generation_receipt.json -Raw -Encoding UTF8 | ConvertFrom-Json
+(Get-FileHash report/final_report.md).Hash -eq $r.markdown_sha256
+(Get-FileHash report/solar_frozen_prompt.md).Hash -eq $r.prompt_sha256
+(Get-FileHash report/final_report.pdf).Hash -eq $r.pdf_sha256
+(Get-FileHash report/final_report.docx).Hash -eq $r.docx_sha256
+```
+
+**새 보고서 생성** (`UPSTAGE_API_KEY` 필요, 유료 호출)
+
+```powershell
+$env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
+python skill/run_solar_report.py --run-id 1 --until-pass
+```
+
+결과는 `report/runs/run1.md`와 `.pdf`, `.docx`, `.gate_log.txt`로 저장되고, `report/solar_reproducibility_summary.json`은 새 기록으로 바뀝니다. 새 결과를 제출본으로 교체할 때만 `python skill/finalize_submission.py --run 1`을 실행하세요.
+
+**재현의 범위:** 조립된 프롬프트는 해시까지 같습니다. 생성 문장은 실행마다 달라질 수 있어 수치, 구조, 가독성 게이트 통과로 재현을 판정합니다. 다시 빌드한 PDF와 DOCX도 바이트 해시는 달라집니다.
+
+## 5. 추가 심화 분석 및 분량 통제
+
+**정신질환 연계**
+- 주 근거는 DailyMed 라벨, CTD, ClinicalTrials.gov입니다. 임상시험 695건 중 292건(42.0%)이 오피오이드·벤조디아제핀 병용자를 제외해, 실제 병용 환자에 관한 근거가 부족합니다(Table 4c).
+- Open Targets는 63개 유전자 패널을 배경으로 다시 검정했고 10개 용어 모두 유의하지 않았습니다(Table 4b). 그래서 연계 근거가 아닌 일관성 점검으로만 씁니다.
+
+**개인별 부작용 차이**
+- 메타돈 환자 179명 연구에서 `CYP2B6*6/*6` 동형접합자의 평균 QTc는 439 ms, 그 외 유전형은 421 ms였습니다(PMID: 17329992).
+- 관련 변이의 인구집단 빈도는 다음과 같습니다(Table 4d, CPIC·NCBI ALFA).
+
+| 변이 | 최고 집단 | 최저 집단 |
+|---|---|---|
+| `CYP2B6*6` | 사하라 이남 아프리카 37.49% | 동아시아 17.45% |
+| `UGT2B15*2` | 유럽 52.53% | 동아시아 46.76% |
+| `CYP2D6*10` | 동아시아 42.84% | 유럽 1.57% |
+| `CYP2C19` PM+IM | 동아시아 59.03% | 유럽 28.63% |
+
+- 유전형과 SSRI 병용이 겹칠 때의 영향은 **Tier 4 가설**입니다. 이를 직접 측정한 임상 자료는 없습니다.
+
+**분량 통제:** 보고서는 최대 20쪽 기준에서 15쪽입니다. 본문은 5개 절로 압축하고 한계는 Table 6b 하나에 모았습니다.
 
 ---
 
-## 2. 시도·실수·개선 이력 (Audit Summary)
+## 부록 A. 시도·실수·개선 이력 (Audit Summary)
 
 | 항목 | 초기 관찰 / 문제 | 적용한 수정 및 결과 |
 |---|---|---|
@@ -51,9 +144,7 @@
 | **INCB 식별자·명칭 함정** | 약어(`DMA`/`DOC`/`PMA`), CAS 오기(`PC 016` clonazolam), CTD 염 명칭(duloxetine MeSH `D000068736`), 미확정 이성질체(`PM 017`, `PT 002`) | 전체 화학명 조회·CAS 보정·MeSH 조회·35건 Stage-0 제외 규칙을 감사표(Table 1c)로 고정 |
 | **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 채택 실행이 2번째 시도에서 전체 게이트 통과 |
 
----
-
-## 3. 저장소 구성
+## 부록 B. 저장소 구성
 
 ```text
 newnew/
@@ -101,43 +192,7 @@ newnew/
 └── README.md
 ```
 
----
-
-## 4. 재현 및 검증 실행 방법
-
-### 0) 환경 설치
-```powershell
-pip install -r requirements.txt
-```
-
-### 1) 오프라인 데이터·팩트 무결성 및 프롬프트 조립 Dry-Run *(API 키 불필요)*
-```powershell
-python experiment/verify_experiment_outputs.py
-python skill/run_solar_report.py --dump-prompt report/solar_frozen_prompt.md
-```
-
-### 2) 오프라인 QA 게이트 검증 및 PDF/DOCX 재빌드 *(API 키 불필요)*
-저장된 최종 마크다운(`report/final_report.md`)과 잠긴 팩트(`experiment/verified_facts.json`)를 검증하고 PDF·DOCX를 `report/runs/rebuild/`에 다시 빌드합니다. 제출본은 덮어쓰지 않습니다. 재빌드한 PDF·DOCX는 제출본과 바이트 해시가 다르므로, 영수증의 SHA-256은 제출된 파일과 대조하세요.
-```powershell
-python skill/validate_and_build.py `
-  --input report/final_report.md `
-  --facts experiment/verified_facts.json `
-  --output report/runs/rebuild/final_report.pdf `
-  --docx report/runs/rebuild/final_report.docx `
-  --figures experiment/figures `
-  --tables experiment/tables
-```
-
-### 3) Solar Pro 4 신규 보고서 재현 생성 *(`UPSTAGE_API_KEY` 필요)*
-```powershell
-$env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
-python skill/run_solar_report.py --runs 3 --until-pass
-python skill/finalize_submission.py --run 1
-```
-
----
-
-## 5. 안전 범위 (Safety Scope)
+## 안전 범위 (Safety Scope)
 
 > [!IMPORTANT]
 > 본 저장소의 모든 분석은 공개 데이터베이스와 문헌을 기반으로 한 **이상반응 예방 목적의 계산적 가설 생성(Evidence Tier 4)** 연구입니다. 통제물질의 구매·합성·투여나 독성 강화 조합 탐색을 다루지 않으며, 제시된 결과는 임상 처방 권고나 검증된 해독제가 아닙니다.
