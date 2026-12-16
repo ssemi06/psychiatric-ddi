@@ -3,8 +3,8 @@
 independent report generations.
 
 Solar Pro 4 writes the argument: every paragraph, the title and the references.
-This script places what is fixed: the 13 captioned figures (figure_manifest
-appendix of skill/SKILL.md) and the 15 tables with their one-line reading
+This script places what is fixed: the 14 captioned figures (figure_manifest
+appendix of skill/SKILL.md) and the 13 tables with their one-line reading
 guides (report_tables.py). It also removes figure lines, table markup, table
 guides and repeated "(FigN)" labels from the reply; it never rewrites a sentence.
 
@@ -37,7 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import report_tables as RT  # noqa: E402  (same-directory module)
-from validate_and_build import GUIDE_VERBS  # noqa: E402
+from validate_and_build import FIG_SEQUENCE, GUIDE_VERBS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill"
@@ -52,7 +52,17 @@ MODEL = "solar-pro4"
 #: (`id`), and those are what the receipt records.
 API_URL = "https://api.upstage.ai/v1/chat/completions"
 API_KEY_ENV = "UPSTAGE_API_KEY"
-MAX_OUTPUT_TOKENS = 16000
+
+#: Adopted after checking the provider's published envelope for solar-pro4 and
+#: solar-mini-4-5: 512K context, 128K maximum output. The frozen prompt is
+#: about 67.4K tokens, roughly 13% of the context, so the deep structural
+#: analysis this manuscript needs fits with room to spare. Reasoning is pinned
+#: at the highest setting on that basis.
+REASONING_EFFORT = "max"
+#: Headroom inside the 128K output ceiling. At 16000 the reasoning tokens of a
+#: 'max' call could eat the whole allowance and return an empty content field,
+#: which is the failure the empty-reply guard in call_solar() catches.
+MAX_OUTPUT_TOKENS = 96000
 
 # arrays inside verified_facts.json that the six source tables already carry in
 # compressed form; dropping them keeps the prompt inside a comfortable context
@@ -139,8 +149,7 @@ TABLE_FILES = {
 #: skill/SKILL.md is the single skill document. The English specifications the
 #: model reads used to be three sibling files (solar_report_instructions.md,
 #: report_schema.md, style_and_length_rules.md); they now live in SKILL.md as
-#: marked appendices so there is one file to edit and one file to cite in the
-#: provenance line.
+#: marked appendices so there is one file to edit.
 SPEC_MARKER = "<!-- SPEC:{id} {edge} -->"
 
 
@@ -178,32 +187,54 @@ def build_prompt() -> str:
         "- Return ONLY the manuscript Markdown. Line 1 starts with '# ' (no spelled-out numbers).\n"
         "- No preamble, no commentary, no code fence around the document, nothing after References.\n"
         "- Every number must come from the SOURCE DATA below. Invent nothing.\n"
-        "- Write PROSE ONLY. The build inserts all 13 figures with their captions and all "
-        "15 tables with their one-line introductions. So write NO image lines, NO Markdown "
+        "- THE THREE SPECIFICATIONS ARE INSTRUCTIONS TO YOU, NOT TEXT TO COPY. Their section\n"
+        "  blueprints are written as imperatives: 'Contrast ...', 'Explain ...', 'State that\n"
+        "  ...', 'State why ...', 'Present FigN as ...', 'Reconcile ...', 'Note ...', 'Open by\n"
+        "  ...', 'Close with ...', 'Cite Table 3a', 'Cite Fig10 ONCE in this paragraph'. DO the\n"
+        "  thing each line asks and write the finished scientific sentence it asks for. NEVER\n"
+        "  begin a manuscript sentence with one of those verbs, and never write a sentence that\n"
+        "  tells anyone what to write, cite, place or count. A reader of the report must not be\n"
+        "  able to tell that a blueprint existed.\n"
+        "- Write no filler sentence whose only content is that a result matters or that the\n"
+        "  method worked ('This supports the hypothesis', 'The ablation confirms the design\n"
+        "  works', 'This convergence creates a hub'). If a section is short, it stays short.\n"
+        "- Write PROSE ONLY. The build inserts all 14 figures with their captions and all "
+        "13 tables with their one-line introductions. So write NO image lines, NO Markdown "
         "tables, NO pipe characters '|', NO table or figure captions, NO table markers, and "
         "NO sentence whose only job is to say what a table holds.\n"
         "- Refer to visuals inside your argument: '(Fig4)', '(Table 3c)'. Cite each figure "
         "in its own section, once per paragraph at most:\n"
         "  2.1: Fig1 INCB funnel, Fig2 database integration map, Fig3 record coverage\n"
         "  3:   Fig4 score distributions, Fig5 ablation and GEO volcano, Fig6 rank "
-        "sensitivity, Fig7 S_PK versus S_PD_AOP map\n"
-        "  4.1: Fig8 target-pathway diagrams, Fig9 partner potency heatmap\n"
-        "  4.2: Fig10 potency distributions and concordance metrics\n"
-        "  4.3: Fig11 Open Targets panel check, Fig12 CYP2B6 genotype grid\n"
-        "  4.4: Fig13 FAERS stress test and evidence tiers\n"
-        "- Tables 3d and 3e do not exist. Never cite them.\n"
-        "- Do NOT write a 'Report generated by ...' line or any other provenance/metadata line.\n"
-        "  The build inserts the reproducibility declaration under the title after generation.\n"
+        "sensitivity, Fig7 annotation-bias OLS control, Fig8 S_PK versus S_PD_AOP map\n"
+        "  4.1: Fig9 four-layer drug-PK-PD/AOP-outcome node-edge network, Fig10 partner potency heatmap\n"
+        "  4.2: Fig11 potency distributions and concordance metrics\n"
+        "  4.3: Fig12 Open Targets panel check, Fig13 CYP2B6 genotype grid\n"
+        "  4.4: Fig14 FAERS stress test and evidence tiers\n"
+        "- Tables 3d, 3e, 4c, and 4d do not exist. Section 4.3 ships exactly two tables, "
+        "Table 4a (ClinicalTrials.gov exclusion audit) and Table 4b (population prevalence), "
+        "so table numbers run 1a to 6b with no gap. Never cite a retired table.\n"
+        "- Do NOT write a 'Report generated by ...' line, a generation timestamp, a "
+        "'no sentence was edited by hand' notice, or any other provenance/metadata line. "
+        "Line 2 of the manuscript is the '## Abstract' heading.\n"
+        "- You are running with reasoning enabled at the highest setting. Reason as long as "
+        "you need to, then hold the OUTPUT prose to the per-section word budgets below and "
+        "to at most 2 numbers per sentence. Long reasoning is never an excuse for long prose.\n"
         "\n"
         "PROSE BUDGET PER SECTION (prose words only, captions and table rows excluded):\n"
-        "  Abstract 75-100 | Section 1 90-120 | Section 2 380-440 | Section 3 265-295\n"
-        "  Section 4 720-800 | Section 5 100-120\n"
+        "  Abstract 90-115 | Section 1 90-120 | Section 2 380-440 | Section 3 265-295\n"
+        "  Section 4 820-900 | Section 5 100-120\n"
         "- Section 2 (registry, integration, filtering) must stay under 30% of the\n"
         "  Sections 2-5 prose, and Section 4 must hold at least 44% of it. Do not spend the\n"
         "  manuscript on collection and filtering.\n"
-        "- The 13 figures and 15 tables already print every count, score and interval. Prose\n"
+        "- The 14 figures and 13 tables already print every count, score and interval. Prose\n"
         "  carries interpretation, contrast, caveats and the links between sections. Never\n"
-        "  walk a reader through values a table already shows.\n\n"
+        "  walk a reader through values a table already shows.\n"
+        "- Never write a sentence about the manuscript's own layout. Sentences such as\n"
+        "  'the outlined cells of FigN carry the evidence for this subsection, and their\n"
+        "  values are not restated' or 'the figure holds the numbers, so prose does not\n"
+        "  repeat them' are forbidden everywhere. State the mechanism, cite the figure\n"
+        "  inside that sentence, and say nothing about what prose repeats.\n\n"
         "NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build):\n"
         "1. ABSTRACT (<= 150 words, >= 3 short paragraphs):\n"
         "   - Paragraph 1: Research question only (0 numbers).\n"
@@ -216,6 +247,10 @@ def build_prompt() -> str:
         "     in the Abstract and never write a summarising apposition such as 'the three\n"
         "     scoring roles, the X axis, the Y axis, and the Z axis, drive the ranks'.\n"
         "     The rest of paragraph 2 reports the retained pairs and the benchmark result.\n"
+        "   - Paragraph 2 states the ablation result as '0/215' baseline-zero cross-MIE pairs "
+        "reaching the Top-50 '(0.0%)' UNDER THE CIRCULARITY-FREE S_indirect ABLATION, never "
+        "under S_conv or 'the four-axis score', and never with any other count. Close that "
+        "sentence with a period, then say that PK inhibition and ClinPGx carry the upper ranks.\n"
         "   - ZERO pipeline scale in Abstract: NO '249,581', '78,738', '22/22', '354', '319', "
         "'50', '34,623', '1,177', '96.6%', '1,261', '64', or '14' in the Abstract.\n"
         "2. SENTENCE LENGTH & SYNTAX (ZERO violations allowed):\n"
@@ -232,6 +267,9 @@ def build_prompt() -> str:
         "57.75%, 0.4829, 0.9624, 14.346, 1.379, -0.679, 26.58, 0.13, 42.0%, 249,581, 78,738).\n"
         "   - NEVER print any distinctive measured number (decimal or cohort count) more than ONCE "
         "across all body prose paragraphs (Abstract + Sections 1-5).\n"
+        "   - EXCEPTION, required by the schema: Section 4.4 must state the comparator-dependent "
+        "QT values 'Omega025 = -2.954', 'Omega025 = +1.337' and 'Omega025 = +0.266', and the "
+        "TWOSIDES QT 'PRR = 20.0' and torsade 'PRR = 100.0'. Write each exactly once.\n"
         "5. CONSOLIDATED LIMITATIONS:\n"
         "   - Section 5 states the three automated-mining failure modes (with ZERO repeated statistics), "
         "cites Table 6b, and closes with the Tier-4 safety scope. "
@@ -249,7 +287,12 @@ def build_prompt() -> str:
         "sentence as METHADONE + FLUOXETINE.\n"
         "   - Open Targets is a 63-gene panel consistency check only (no retired ORs 32.122, 162.969, 19,500).\n"
         "   - Include >= 15 inline bracketed citations ([1], [2, 3], [23, 24]) and >= 5 verified "
-        "clinical PMIDs (from [23]-[30]), plus the 32 verbatim References separated by blank lines.\n",
+        "clinical PMIDs (from [23]-[30]), plus the 32 verbatim References separated by blank lines.\n"
+        "   - Keep EVERY bracketed citation the section blueprint places on a claim. At least 25\n"
+        "     inline citations are required, and EVERY reference [1] to [32] must be cited at\n"
+        "     least once in the body: [1] for Noren Omega, [32] for SIDER, [10] for L1000.\n"
+        "   - Write the cross-track operator as a plain 'x' ('Yellow List x Green List'). Never\n"
+        "     use the Unicode multiplication sign.\n",
         "\n\n===== SPECIFICATION 1/3: SKILL.md appendix - report instructions =====\n" + skill_md,
         "\n\n===== SPECIFICATION 2/3: SKILL.md appendix - report schema =====\n" + schema_md,
         "\n\n===== SPECIFICATION 3/3: SKILL.md appendix - style and length rules =====\n" + style_md,
@@ -302,38 +345,57 @@ def _layout_rules(facts: dict) -> str:
         "largest weight (0.30) and S_TX carries 0.20; then S_PK and S_ClinPGx each carry 0.25 (Fig2), "
         "and attach NO bracketed reference to the weights: they are this study's own "
         "pre-declared design, not a result taken from any source in the reference list, "
-        "with S_ClinPGx containing no FAERS term.\n"
-        "- Section 3: State 43/50 Top-50 pairs sit in the dual-positive quadrant (Fig7, a descriptive map only). "
+        "with S_ClinPGx containing no FAERS term. Note in one short sentence that annotation and "
+        "target-degree bias is controlled by OLS residuals, annotation-stratified percentiles, "
+        "and degree-preserving null permutations.\n"
+        "- Section 3: State 43/50 Top-50 pairs sit in the dual-positive quadrant (Fig8, a descriptive map only). "
         "Never write the phrase '2 x 2' or '2 by 2', and never restate the 1,261 pair count in Section 3. State excluding FAERS moves FENTANYL + MIDAZOLAM from rank 117 to 256 (Table 3c). "
         "State target-degree product correlates with S_conv at Spearman = 0.7342 (Table 3c, Fig6). "
-        "Name MDMA + FLUOXETINE as the excluded rank-1 pair and explain why METHADONE + FLUOXETINE is selected "
-        "over FENTANYL + FLUOXETINE. Do not restate numeric cells of Tables 3a, 3b, or 3c.\n"
+        "In that same audit paragraph cite Fig7 once to interpret excess convergence above target-degree and "
+        "total-annotation expectation, degree-preserving null tests (Table 3c), and the separation of "
+        "FENTANYL + LORAZEPAM Tier-2 GABRA missingness (zero mapped human targets across 355 zero-target pairs) "
+        "from true UGT PK-sparing. Keep every sentence <= 2 numbers and do NOT restate numeric cells of Tables 3a, 3b, or 3c "
+        "(including 0.5557, 31.762, 10.096, 0.0137, 0.0170). "
+        "Name MDMA + FLUOXETINE as the excluded rank-1 pair. Give the selection rationale in this academic frame: "
+        "METHADONE + FLUOXETINE was selected over FENTANYL + FLUOXETINE to avoid over-representing fentanyl among the "
+        "core pairs, while linking triple-CYP inhibition to established clinical QT-prolongation and serotonin-toxicity "
+        "cohorts. Never phrase it as spending, using up or wasting slots.\n"
         "- Section 4.1: Cite clinical PMID: 10950475 [23] and PMID: 24306340 [24]. Distinguish ABCB1 efflux "
         "(pChEMBL = 5.1) from metabolic phenoconversion. Split partner counts across <= 2 numbers/sentence: "
         "none of methadone's psychiatric partners is free of a PK edge (0 PK-free partners), with 11 carrying CYP "
-        "inhibition and 3 carrying ABCB1 efflux only (Fig9). State ESCITALOPRAM is the sole partner lower "
+        "inhibition and 3 carrying ABCB1 efflux only (Fig10). State ESCITALOPRAM is the sole partner lower "
         "across PK, PD, and ClinPGx at rank 168 (write 'rank 168', not '168/1,261' so 1,261 is not repeated). "
-        "State its score drops to 29.934 with S_PK = 15.385 (Fig9), and in the next sentence state its 396 "
+        "State its score drops to 29.934 with S_PK = 15.385 (Fig10), and in the next sentence state its 396 "
         "all-reports FAERS co-exposures remain too sparse to evaluate safety.\n"
         "- Section 4.2: Describe FENTANYL + BUPRENORPHINE bidirectional convergence (S_PK = 0.0, undetermined "
-        "direction). Cite PMID: 2122773 [25] and PMID: 35224799 [26] (HR = 6.98). Contrast FENTANYL + MIDAZOLAM "
-        "(CYP3A4 pChEMBL = 7.3) with UGT-glucuronidated LORAZEPAM (UGT2B15\\*2/\\*2 0.58-fold clearance, "
-        "PMID: 15961980 [27], cimetidine-spared via PMID: 6106621 [28]). Note null LINCS concordance (Fig10).\n"
-        "- Section 4.3: Connect Table 4a phenoconversion (METHADONE rows only, IM/NM -> PM, UM -> IM) to "
+        "direction). Cite PMID: 2122773 [25] and PMID: 35224799 [26] (HR = 6.98). Write the midazolam versus "
+        "lorazepam paragraph as these four sentences, in order, each under 40 words with <= 2 numbers and no dash: "
+        "(1) Among fentanyl's benzodiazepine partners, FENTANYL + MIDAZOLAM involves CYP3A4 inhibition "
+        "(pChEMBL = 7.3 [6]). (2) By contrast, lorazepam undergoes UGT2B15-mediated glucuronidation, where "
+        "UGT2B15\\*2/\\*2 reduces clearance 0.58-fold [27], and is spared from CYP-mediated interaction by "
+        "cimetidine [28], forming a PK-sparing link in Fig9. (3) Substituting lorazepam for midazolam eliminates "
+        "CYP-driven PK amplification, whereas Core Pair 1 (FENTANYL + BUPRENORPHINE) lacks any PK interaction term "
+        "to begin with. (4) Meanwhile, lorazepam's link to GABRA1 remains a Tier-4 CTD-only edge due to the absence "
+        "of measured Tier-2 human binding assays. Never name a line style (dashed, dotted, solid) as a mechanism. "
+        "Note null LINCS concordance (Fig11).\n"
+        "- Section 4.3: the only tables are Table 4a and Table 4b (never write Table 4c or Table 4d). Connect Fig13 Panel B phenoconversion "
+        "(METHADONE rows only, IM/NM -> PM, UM -> IM, across 6 unique pharmacogenes and 216 allele-annotation rows; "
+        "ClinPGx Level 3 for CYP2D6 and CYP3A4, Level 4 for CYP2C19, split across short sentences <= 2 numbers each) to "
         "empirical CYP2B6\\*6/\\*6 cohorts using 3 short sentences (<= 2 numbers each): (1) 179 patients with "
-        "OR = 4.5 for QTc prolongation (PMID: 17329992 [29]); (2) mean QTc 439 ms vs 421 ms (Fig12); "
+        "OR = 4.5 for QTc prolongation (PMID: 17329992 [29]); (2) mean QTc 439 ms vs 421 ms (Panel A); "
         "(3) 1.93-fold higher C/D ratio (PMID: 28723731 [30]). Frame Open Targets as a 63-gene panel consistency "
-        "check only (Fig11, Table 4b). Link ClinicalTrials.gov exclusions (Table 4c) and phenoconversion as two "
-        "coinciding blind spots, and end that paragraph there. Fig12, the Tier 4 co-medication frame and population prevalence belong to the LAST paragraph of 4.3 and appear EXACTLY ONCE, there: never mention any of the three in the Open Targets paragraph. In that last paragraph introduce Fig12 and state VERBATIM that the co-medication columns and "
+        "check only (Fig12, with no table of its own), noting finite panel odds ratios stay between 0.275 and 1.467 with "
+        "opioid use disorder and respiratory depression undefined (n.d.). Link ClinicalTrials.gov exclusions (Table 4a) and phenoconversion as two "
+        "coinciding blind spots, and end that paragraph there. The Tier 4 co-medication frame and population prevalence belong to the LAST paragraph of 4.3 and appear EXACTLY ONCE, there: never mention Tier 4 or prevalence in Para 1 or Para 2. In that last paragraph introduce Fig13 and state VERBATIM that the co-medication columns and "
         "cells hold Tier 4 phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI "
         "interaction. NEVER write 'In one patient', 'the patient who is both' or 'converge on the same "
         "individual': the CYP2B6\\*6/\\*6 plus CYP2D6 phenoconversion bridge is a modelled genotype stratum, "
         "never an observed case. Close Section 4.3 by noting that these variants are common rather than "
-        "rare (Table 4d).\n"
+        "rare (Table 4b).\n"
         "- Section 4.4: State FAERS is excluded from Stage-1 scoring. Report rash negative control passing on "
         "3/3 estimable core pairs class-restricted and 4/4 all-reports rows. Write the token '3/3' "
         "literally, exactly once in body prose (PHENTERMINE + FLUVOXAMINE not "
-        "estimable, Fig13, Table 5a). Note TWOSIDES PRR rank concordance and the Independent Action boundary "
+        "estimable, Fig14, Table 5a). Note TWOSIDES PRR rank concordance and the Independent Action boundary "
         "(EA + EB - EA * EB, SIDER 4.1 [32], Table 6b). Note GTEx v8 Heart_Left_Ventricle KCNH2 expression "
         "explaining null LINCS concordance (Table 6a) without restating Table 6a numeric cells.\n"
         "- Section 5: Present the three automated-mining failure modes (direction blindness naming MDMA + FLUOXETINE, "
@@ -369,6 +431,10 @@ def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
         "response_created": resp.get("created"),
         "system_fingerprint": resp.get("system_fingerprint"),
         "api_endpoint": API_URL,
+        # the generation parameters this run was made with: the receipt is the
+        # only record of them once the process exits
+        "request_params": {"reasoning_effort": REASONING_EFFORT,
+                           "max_tokens": MAX_OUTPUT_TOKENS},
         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         "response_sha256": hashlib.sha256(raw_body.encode("utf-8")).hexdigest(),
         "markdown_sha256": hashlib.sha256(md.encode("utf-8")).hexdigest(),
@@ -461,15 +527,16 @@ def space_multiplication(text: str) -> str:
 
 #: the figure manifest: [(label, section, image line)] in display order
 def figure_manifest() -> list[tuple[str, str, str]]:
-    """The 13 captioned image lines, read from the SKILL.md appendix."""
+    """The 14 captioned image lines, read from the SKILL.md appendix."""
     out, sec = [], ""
     for line in spec_section("figure_manifest").splitlines():
         if m := re.match(r"^### Section (\d(?:\.\d)?)", line):
             sec = m.group(1)
         elif m := re.match(r"^!\[(Fig\d+):", line):
             out.append((m.group(1), sec, line.strip()))
-    if [f[0] for f in out] != [f"Fig{n}" for n in range(1, 14)]:
-        raise RuntimeError("figure_manifest must list Fig1..Fig13 in order")
+    want = [label for label, _, _ in FIG_SEQUENCE]
+    if [f[0] for f in out] != want:
+        raise RuntimeError(f"figure_manifest must list {want} in order; got {[f[0] for f in out]}")
     return out
 
 
@@ -516,33 +583,19 @@ def prose_only(md: str) -> str:
     return body + ("\n" + sep + refs if sep else "\n")
 
 
-#: the rule file the prose is generated from; named in the provenance line
-PROVENANCE_RULES_FILE = "skill/SKILL.md"
+#: Any "Report generated by ..." line a model invents is deleted. The
+#: manuscript carries no generation timestamp and no no-hand-editing notice:
+#: that evidence belongs to report/final_report_gate_log.txt, which records the
+#: generating model, the recording instant, the passing attempt and the
+#: reproduction command. Printing it on page 1 of a scientific report told the
+#: reader nothing about the science.
+_PROVENANCE_ANY_RE = re.compile(r"^Report generated by\b.*$\n?", re.M)
 
-#: any provenance-looking line the model invented on its own is replaced
-_PROVENANCE_ANY_RE = re.compile(r"^Report generated by\b.*$", re.M)
 
-
-def stamp_provenance(md: str, model: str = MODEL, when: datetime | None = None) -> str:
-    """Insert the reproducibility declaration directly under the H1 title.
-
-    The line is written by this script, never by the model: the generating
-    model name and the generation instant are facts the generator holds, and a
-    model asked to state its own timestamp invents one. Gate C4 in
-    validate_and_build.py re-checks the exact form.
-    """
-    ts = (when or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    line = (f"Report generated by {model} on {ts} from rules in "
-            f"{PROVENANCE_RULES_FILE}. No prose sentence was edited by hand.")
+def strip_generated_by(md: str) -> str:
+    """Delete any provenance or 'generated by' line from a draft."""
     body = _PROVENANCE_ANY_RE.sub("", md)
-    lines = body.split("\n")
-    if not lines or not lines[0].startswith("# "):
-        # no H1 to anchor to; leave the draft alone so Gate C1 reports it
-        return md
-    rest = lines[1:]
-    while rest and not rest[0].strip():
-        rest.pop(0)
-    return "\n".join([lines[0], "", line, "", *rest])
+    return re.sub(r"\n{3,}", "\n\n", body)
 
 
 def postprocess(md: str) -> tuple[str, list[str]]:
@@ -550,12 +603,12 @@ def postprocess(md: str) -> tuple[str, list[str]]:
 
     Returns (manuscript, what could not be placed).
     """
-    md = prose_only(space_multiplication(escape_star_alleles(md)))
+    md = prose_only(space_multiplication(escape_star_alleles(strip_generated_by(md))))
     md, unplaced = RT.assemble(md, figure_manifest())
     return md.rstrip() + "\n", unplaced
 
 
-#: a complete manuscript with the 17 tables injected runs about 43,000
+#: a complete manuscript with the 13 tables injected runs about 37,000
 #: characters; anything far outside this band is a truncated or degenerate
 #: reply and is retried rather than scored
 MIN_PLAUSIBLE_CHARS = 15_000
@@ -592,8 +645,11 @@ def call_solar(prompt: str, timeout: int) -> str:
     """One chat completion from Solar Pro 4; returns the raw response body.
 
     Transient transport failures - a connection reset, a socket timeout, a
-    provider 5xx or 429 - are retried with a linear backoff. An authentication
-    or request error is raised at once, because retrying it cannot help.
+    provider 5xx or 429 - are retried with a linear backoff. So is a reply
+    whose content field is empty or whitespace only, which is how a
+    reasoning_effort='max' call reports that reasoning tokens consumed the
+    output allowance. An authentication or request error is raised at once,
+    because retrying it cannot help.
 
     The key is read from the environment and never written to a log, a receipt
     or a run artefact.
@@ -605,6 +661,7 @@ def call_solar(prompt: str, timeout: int) -> str:
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": MAX_OUTPUT_TOKENS,
+        "reasoning_effort": REASONING_EFFORT,
     }).encode("utf-8")
     last: Exception | None = None
     for attempt in range(1, NETWORK_RETRIES + 1):
@@ -614,7 +671,20 @@ def call_solar(prompt: str, timeout: int) -> str:
                      "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read().decode("utf-8")
+                raw = resp.read().decode("utf-8")
+            # An empty or whitespace-only content field is what a reasoning
+            # call returns when the reasoning tokens consumed the output
+            # allowance. It is not a draft, so it never reaches the parser or
+            # the repair loop: the call is simply made again.
+            if extract_text(raw).strip():
+                return raw
+            last = RuntimeError("provider returned an empty content field "
+                                "(reasoning tokens exhausted the reply)")
+            print(f"    empty reply from {MODEL}; calling again "
+                  f"({attempt}/{NETWORK_RETRIES})", flush=True)
+            if attempt < NETWORK_RETRIES:
+                time.sleep(NETWORK_BACKOFF)
+            continue
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 429, 500, 502, 503, 504):
                 raise
@@ -651,10 +721,6 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
     md = prose_only(md)
     (RUNS / f"run{run_id}.prose.md").write_text(md, encoding="utf-8")
     md, unplaced = postprocess(md)
-    # reproducibility declaration: written here from the generator's own model
-    # name and clock, after the tables are in place, so no later step can
-    # shift it away from line 2 (Gate C4)
-    md = stamp_provenance(md)
     if unplaced:
         print(f"[run{run_id}] WARNING: no section to hold "
               f"{', '.join(unplaced)}", file=sys.stderr)
@@ -689,16 +755,20 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
 # section had.
 # --------------------------------------------------------------------------
 
-#: prose-word ceiling per section, injected captions and footnotes excluded.
-#: Measured on a full draft, the 17 captions and 12 footnotes add 810 words to
-#: the body the gate counts - not the 480 the older notes claimed - so these
-#: ceilings sum to 2,655 and land the compiled body near 3,465, inside the
-#: shipped 3,300-3,600 band.
+#: Prose-word ceiling per section, injected captions and guides excluded.
+#: Each ceiling must stay at or below the matching ceiling of
+#: SECTION_PROSE_BAND in skill/validate_and_build.py (Gate B2): a ceiling
+#: above the gate's leaves a section the compressor never touches and the
+#: gate then fails, which is exactly what a 450-word Section 3 did.
+#: Measured on a full draft, the 15 table captions and their 15 reading
+#: guides add about 370 words to the body the gate counts (figure captions
+#: are excluded from that count), so these ceilings sum to 2,485 and land the
+#: compiled body near 2,855, inside the recommended 1,550-3,600 band.
 SECTION_CEILINGS = {
     "Abstract": 145,
     "1": 230,
     "2": 480,
-    "3": 450,
+    "3": 440,
     "4": 980,
     "5": 210,
 }
@@ -1131,9 +1201,6 @@ def publish_prose(prose: str, run_id: int) -> Path:
     prose = prose_only(prose)
     (RUNS / f"run{run_id}.prose.md").write_text(prose, encoding="utf-8")
     md, unplaced = postprocess(prose)
-    # same declaration _invoke() writes; without it every compressed draft
-    # failed Gate C4 and was rolled back
-    md = stamp_provenance(md)
     if unplaced:
         print(f"[run{run_id}] WARNING: no section to hold "
               f"{', '.join(unplaced)}", file=sys.stderr)
@@ -1191,17 +1258,25 @@ REPAIRABLE_GATES = ("A6 errata", "A7 duplication", "A8 section scope",
                     "A3 numerals", "A zero-leakage", "A4 abstract",
                     "A12 paragraph repetition", "F docx readability",
                     "D fact sync", "A11 sampling basis",
-                    # C3, C12, C13 and C14 are absent on purpose: the build
-                    # places every figure and table, so they fail only when a
-                    # section is missing, which calls for a new draft
+                    # C3, C12, C13, C14 and C18 are absent on purpose: the
+                    # build places every figure and table, so they fail only
+                    # when a section is missing, which calls for a new draft.
+                    # C18 in particular is never the model's to repair - a
+                    # stale caption means the manifest moved under a shipped
+                    # report, and the only fix is to regenerate from the
+                    # current SKILL.md, which is what the failure asks for
                     # added with the sequential-figure, provenance and
                     # cell/prose gates: each names a local defect that a
                     # move-and-delete revision can fix
                     "B2 section budget",
                     "C5 CYP2B6 frame", "C6 cell/prose integrity",
                     "C7 entity spelling", "C structure",
-                    "C8 table guide", "C15 guide variety",
+                    "C8 table guide", "C8 phenotype shift", "C15 guide variety",
                     "C16 figure density",
+                    # adding or restoring a bracketed citation is a local edit
+                    # this reviser makes well; before version 19 a thin
+                    # citation apparatus forced a whole new draft instead
+                    "C9 citations",
                     # C17 names one wrong number and the correct one, which is
                     # the single case where the reviser may change a value
                     "C17 lincs value")
@@ -1299,10 +1374,11 @@ def build_repair_prompt(prose: str, fails: list[str],
         "## The arithmetic",
         "",
         (f"The compiled body of this draft is {body_words:,} words. The "
-         f"shipping band is 3,300-3,600 words and a draft outside it does not "
-         f"ship. The 17 injected captions and footnotes contribute about 480 "
-         f"of those words and you cannot touch them, so the whole cut comes "
-         f"out of your own sentences.\n"
+         f"shipping band is 1,550-3,600 words and this pipeline aims at "
+         f"{REPAIR_TARGET_WORDS:,}. The 15 injected table captions and their "
+         f"15 reading guides contribute about 370 of those words and you "
+         f"cannot touch them, so the whole cut comes out of your own "
+         f"sentences.\n"
          f"\nDELETE {n_sent} WHOLE SENTENCES, about {cut:,} words. Counting "
          f"sentences is the only part of this you can verify, so do that "
          f"rather than estimating words. Take them from:\n"
@@ -1414,7 +1490,7 @@ def validate(run_id: int, allow_warnings: bool = False) -> tuple[bool, str]:
     """Run the QA gate on one draft; return (passed, stdout).
 
     The shipped build must be warning-free, so a draft that only raises
-    warnings (in practice the 3,300-3,600 word recommendation) is treated as a
+    warnings (in practice the 1,550-3,600 word recommendation) is treated as a
     failure unless `allow_warnings` is set."""
     proc = subprocess.run(
         [sys.executable, str(SKILL / "validate_and_build.py"),
@@ -1676,6 +1752,11 @@ def ship(run_id: int) -> int:
 
     receipt = json.loads(rcp.read_text(encoding="utf-8"))
     receipt["shipped_from_run"] = run_id
+    # restated here as well as in the per-attempt receipt, so the published
+    # receipt always names the adopted generation parameters
+    receipt.setdefault("request_params",
+                       {"reasoning_effort": REASONING_EFFORT,
+                        "max_tokens": MAX_OUTPUT_TOKENS})
     receipt["markdown_sha256"] = md_sha
     receipt["markdown_chars"] = md_bytes
     receipt["prompt_sha256"] = pr_sha

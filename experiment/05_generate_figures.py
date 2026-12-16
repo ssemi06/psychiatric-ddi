@@ -1,10 +1,10 @@
-"""Phase 4 - publication-grade figures (fig1..fig13), designed for native
+"""Phase 4 - publication-grade figures (fig1..fig14), designed for native
 6.7-7.0 in PDF/DOCX column width so printed text lands at 8.5-9.5 pt (titles 10 pt).
 
 Figures:
-  - fig1..fig6: core multi-DB coverage, ablation/volcano, AOP/PPI networks,
+  - fig1..fig6: core multi-DB coverage, ablation/volcano, networkx AOP/PPI network,
     potency/LINCS concordance, Open Targets 63-gene panel check, FAERS/tiers.
-  - fig7..fig13: 7 visual-refactor figures replacing dense prose and heavy tables:
+  - fig7..fig14: visual-refactor & audit figures replacing dense prose and heavy tables:
       fig7  - 22-database integration architecture (4 axes + 4 shared IDs)
       fig8  - Stage-0 INCB selection funnel flowchart (354 -> 319 -> 50 x 14)
       fig9  - Score distribution histograms (S_base zero-ties vs S_conv)
@@ -12,13 +12,14 @@ Figures:
       fig11 - Sensitivity & rank-stability bump chart (LOAO, grid, pct, degree)
       fig12 - 14 psychiatric co-medication potency heatmap (replaces Table 3e)
       fig13 - CYP2B6 genotype x co-medication grid (replaces Table 4d)
+      fig14 - Annotation/degree bias control (OLS + 95% CI + residual excess)
 
 Every annotated number is read at run time from experiment/verified_facts.json,
 experiment/sensitivity_and_audit_analyses.json, or deterministic files in
 data/processed/.
 
 Run:  python experiment/05_generate_figures.py
-Out:  experiment/figures/fig1..fig13 .png  (300 DPI)
+Out:  experiment/figures/fig1..fig14 .png  (300 DPI)
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import os
 import sys
 from pathlib import Path
 
+import networkx as nx
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -37,6 +39,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+import matplotlib.patheffects as pe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plot_style as ps  # noqa: E402
@@ -340,10 +343,13 @@ def fig2():
                 label=f"Orthologs ({geo['mapped_human_orthologs']})")
 
     for c in (prim_cut, -prim_cut):
-        axB.axvline(c, color=OI["vermillion"], linestyle=(0, (4, 2.5)), linewidth=0.9, zorder=1)
+        axB.axvline(c, color="#6B7280", linestyle=(0, (4, 2.5)), linewidth=0.85,
+                    alpha=0.85, zorder=1)
     for c in (sens_cut, -sens_cut):
-        axB.axvline(c, color=OI["skyblue"], linestyle=(0, (1, 2)), linewidth=1.0, zorder=1)
-    axB.axhline(p_cut, color="#666666", linestyle=(0, (4, 2.5)), linewidth=0.9, zorder=1)
+        axB.axvline(c, color="#9CA3AF", linestyle=(0, (1.5, 2.2)), linewidth=0.85,
+                    alpha=0.85, zorder=1)
+    axB.axhline(p_cut, color="#6B7280", linestyle=(0, (4, 2.5)), linewidth=0.85,
+                alpha=0.85, zorder=1)
 
     axB.set_xlabel(r"$\log_2$ fold change (drug vs ctrl)", fontsize=9.2)
     axB.set_ylabel(r"$-\log_{10}(p)$", fontsize=9.2)
@@ -378,20 +384,34 @@ def fig2():
         else:
             tx = max(tx, -xmax + 0.10)
             ha = "left"
+        gene_col = "#1F2937"
+        gene_halo = [pe.withStroke(linewidth=2.4, foreground="white")]
         if abs(ty - r.neg_log10_p) > 0.4:
             axB.annotate(
                 r.human_symbol, xy=(r.log2FC, r.neg_log10_p), xytext=(tx, ty),
-                fontsize=8.8, fontweight="bold", color=ps.darken(OI["vermillion"], 0.85),
-                ha=ha, va="center", zorder=6,
-                arrowprops=dict(arrowstyle="-", color=ps.darken(OI["vermillion"], 0.85),
-                                lw=0.7, shrinkA=1, shrinkB=3),
+                fontsize=8.8, fontweight="bold", color=gene_col,
+                ha=ha, va="center", zorder=6, path_effects=gene_halo,
+                arrowprops=dict(arrowstyle="-", color=gene_col,
+                                lw=0.85, shrinkA=1, shrinkB=3),
             )
         else:
             axB.text(tx, ty, r.human_symbol, fontsize=8.8, va="center", ha=ha,
-                     color=ps.darken(OI["vermillion"], 0.85), fontweight="bold", zorder=6)
+                     color=gene_col, fontweight="bold", zorder=6,
+                     path_effects=gene_halo)
 
-    axB.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
-               fontsize=8.8, frameon=False, handletextpad=0.3, columnspacing=0.6)
+    axB.legend(handles=[
+        Line2D([], [], marker="o", linestyle="None", markersize=5.2,
+               markerfacecolor="#B5B5B5", markeredgecolor="none",
+               label=f"All ({geo['total_probes']//1000}k)"),
+        Line2D([], [], marker="o", linestyle="None", markersize=5.2,
+               markerfacecolor=OI["skyblue"], markeredgecolor="none", alpha=0.85,
+               label=f"|FC|>={sens_cut} ({geo['sensitivity_probes']})"),
+        Line2D([], [], marker="o", linestyle="None", markersize=5.6,
+               markerfacecolor=OI["vermillion"], markeredgecolor="white",
+               markeredgewidth=0.5,
+               label=f"Orthologs ({geo['mapped_human_orthologs']})"),
+    ], loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
+       fontsize=8.8, frameon=False, handletextpad=0.3, columnspacing=0.6)
     ps.panel_label(axB, "B", dx=-0.22, dy=1.17, size=11.0)
 
     meta = {"figsize": figsize, "title_pt": 10.2, "label_pt": 8.8, "cell_pt": 8.8}
@@ -417,6 +437,8 @@ def _node(ax, xy, text, color, w=1.75, h=0.68, fontsize=8.8, fc=None, bold=True)
 
 
 def _edge(ax, p0, p1, tier="Tier 1-2", color="#555555", rad=0.0, lw=1.35):
+    if tier == "Tier 4":
+        return _dotted_edge(ax, p0, p1, color, lw)
     patch = FancyArrowPatch(
         p0, p1, arrowstyle="-|>", mutation_scale=10,
         linewidth=lw, color=color, linestyle=ps.TIER_LINESTYLE[tier],
@@ -425,6 +447,34 @@ def _edge(ax, p0, p1, tier="Tier 1-2", color="#555555", rad=0.0, lw=1.35):
     )
     ax.add_patch(patch)
     return patch
+
+
+def _dotted_edge(ax, p0, p1, color, lw, head_pt=5.0, gap_pt=2.0):
+    """Straight dotted arrow with a solid head.
+
+    FancyArrowPatch applies its linestyle to the head outline as well, which
+    breaks a dotted arrow's head into fragments, so shaft and head are drawn
+    as two patches. Axes limits must be set before this is called.
+    """
+    (x0, y0), (x1, y1) = ax.transData.transform([p0, p1])
+    length_pt = math.hypot(x1 - x0, y1 - y0) * 72.0 / ax.figure.dpi
+    common = dict(linewidth=lw, color=color, zorder=3, mutation_scale=10)
+    # Stretch the Tier-4 pattern so a whole number of evenly spaced dots fits
+    # and the last one stays clear of the head.
+    dot, space = ps.TIER_LINESTYLE["Tier 4"][1]
+    shaft_end = gap_pt + head_pt + 2.4 * lw
+    run = (length_pt - shaft_end) / lw - dot
+    n_gaps = max(1, round(run / (dot + space)))
+    dots = (0, (dot, run / n_gaps - dot))
+    ax.add_patch(FancyArrowPatch(
+        p0, p1, arrowstyle="-", linestyle=dots,
+        shrinkA=0, shrinkB=shaft_end, capstyle="round", **common))
+    head = FancyArrowPatch(
+        p0, p1, arrowstyle="-|>", linestyle="-",
+        shrinkA=length_pt - gap_pt - head_pt, shrinkB=gap_pt,
+        capstyle="butt", **common)
+    ax.add_patch(head)
+    return head
 
 
 # Target families used to label the two MIE nodes of Fig. 3A from the pair's
@@ -506,123 +556,366 @@ def _endpoint_label(targets: list[str]) -> str:
 
 
 def fig3():
-    f1 = PORT["focus_pair_1"]
-    f2 = PORT["focus_pair_2"]
-    inhib = FACTS["clinpgx"]["inhibitor_map_measured"]
+    """Actual networkx + matplotlib multi-layer node-edge pharmacology network
+    integrating the 5 core drugs, 5 PK enzymes/transporters, 7 PD/AOP targets,
+    and 3 convergent adverse outcomes.
 
-    # Stacked 2x1 horizontal flow: full 6.9 in width per network -> huge readable nodes!
-    figsize = (6.9, 4.35)
-    fig, (axA, axB) = plt.subplots(2, 1, figsize=figsize)
-    fig.subplots_adjust(left=0.02, right=0.985, top=0.925, bottom=0.155, hspace=0.32)
+    Every Tier 1-2 direct measured edge width is scaled strictly to pChEMBL
+    read from data/processed/chem_target_edges.csv; STRING PPI edges are read
+    from data/processed/string_ppi_edges.csv (combined_score >= 700).
+    """
+    edges_df = read_csv("chem_target_edges.csv")
+    act = edges_df[
+        edges_df["passes_10uM"].astype(str).str.lower().isin(["true", "1"])
+        & edges_df["is_human"].astype(str).str.lower().isin(["true", "1"])
+        & (edges_df["value_nM"] > 0)
+    ].copy()
+    act["pchembl"] = 9.0 - np.log10(act["value_nM"].astype(float))
+    p_map = act.groupby(["inn", "gene_symbol"])["pchembl"].max().to_dict()
 
-    for ax in (axA, axB):
-        ax.set_xlim(0, 10.0)
-        ax.set_ylim(0, 3.4)
-        ax.axis("off")
+    st_df = read_csv("string_ppi_edges.csv")
+    st_pairs = set()
+    if len(st_df):
+        st_hi = st_df[st_df["combined_score"] >= 700]
+        for r in st_hi.itertuples():
+            st_pairs.add((r.protein_a, r.protein_b))
+            st_pairs.add((r.protein_b, r.protein_a))
 
-    n_pairs = FACTS["screening_pool"]["n_candidate_pairs"]
-    # ---- Panel A: Interaction Track 1 (data-driven focus pair)
-    # Every label below is read off the scored row, so the panel follows
-    # whichever pair the direction-agnostic Track-1 rule selects.
-    f1_pd = [t for t in str(f1.get("shared_pd_targets", "")).split("|") if t]
-    mie1, mie2, pk_label, pk_colour = _mie_nodes(f1, f1_pd, inhib)
-    axA.set_title(
-        f"A   {pair_label(f1)}  (rank {f1['rank']}/{n_pairs:,}, $S_{{conv}}$={f1['S_conv']:.2f}, "
-        f"$S_{{PK}}$={f1['S_PK']:.1f}, $S_{{PD\\_AOP}}$={f1['S_PD_AOP']:.1f})",
-        loc="left", fontsize=10.2, fontweight="bold", pad=5)
+    # Build directed networkx graph
+    G = nx.DiGraph()
 
-    _node(axA, (1.15, 2.55), f"{f1['drug_a']}\n({f1['n_targets_a']} targets)",
-          OI["vermillion"], w=2.05, h=0.92, fontsize=9.0)
-    _node(axA, (1.15, 0.85), f"{f1['drug_b']}\n({f1['n_targets_b']} targets)",
-          OI["blue"], w=2.05, h=0.92, fontsize=9.0)
+    drug_nodes = ["LORAZEPAM", "FENTANYL", "BUPRENORPHINE", "METHADONE", "FLUOXETINE"]
+    pk_nodes = ["UGT2B15", "CYP3A4", "ABCB1", "CYP2D6", "CYP2C19"]
+    pd_nodes = ["GABRA1", "OPRM1", "OPRD1", "OPRK1", "KCNH2", "HTR2A", "SLC6A4"]
+    out_nodes = ["RespDep", "QTProl", "SerTox"]
 
-    _node(axA, (3.75, 2.72), mie1, OI["vermillion"], w=2.25, h=0.74, fontsize=8.0)
-    _node(axA, (3.75, 1.70), mie2, OI["blue"], w=2.25, h=0.68, fontsize=8.0)
-    _node(axA, (3.75, 0.65), pk_label, OI[pk_colour], w=2.25, h=0.78, fontsize=8.0)
+    for n in drug_nodes:
+        G.add_node(n, ntype="drug")
+    for n in pk_nodes:
+        G.add_node(n, ntype="pk")
+    for n in pd_nodes:
+        G.add_node(n, ntype="pd")
+    for n in out_nodes:
+        G.add_node(n, ntype="outcome")
 
-    _node(axA, (6.45, 2.30),
-          f"Shared KEs ({f1['shared_ke']})\nPathways ({f1['shared_pathways']})",
-          OI["purple"], w=2.20, h=0.95, fontsize=9.0)
-    # narrowed and pulled left so its right edge clears the endpoint box;
-    # at w=2.80 the two boxes met at x = 8.02 and read as one shape
-    _node(axA, (6.42, 0.85),
-          "PD: " + f1["shared_pd_targets"].replace("|", "/")
-          + "\nPGx: " + f1["shared_pgx_gene_list"].replace("|", "/"),
-          OI["green"], w=2.70, h=0.90, fontsize=5.9)
+    # 1. Tier 1-2 measured direct binding / inhibition edges (solid, width ~ pChEMBL)
+    direct_pk_edges = []
+    direct_pd_edges = []
+    for d in drug_nodes:
+        for g in pk_nodes:
+            p = p_map.get((d, g))
+            if p is not None and np.isfinite(p):
+                G.add_edge(d, g, etype="pk_direct", tier="Tier 1-2", pchembl=float(p))
+                direct_pk_edges.append((d, g, float(p)))
+        for g in pd_nodes:
+            p = p_map.get((d, g))
+            if p is not None and np.isfinite(p):
+                G.add_edge(d, g, etype="pd_direct", tier="Tier 1-2", pchembl=float(p))
+                direct_pd_edges.append((d, g, float(p)))
 
-    _node(axA, (9.02, 1.70), _endpoint_label(f1_pd),
-          OI["black"], w=1.70, h=1.55, fontsize=9.2)
-
-    _edge(axA, (2.22, 2.65), (2.63, 2.72), "Tier 1-2", OI["vermillion"])
-    _edge(axA, (2.22, 1.05), (2.63, 1.65), "Tier 1-2", OI["blue"])
-    _edge(axA, (2.22, 0.72), (2.63, 0.65), "Tier 1-2", OI["orange"])
-    _edge(axA, (4.87, 2.70), (5.30, 2.45), "Tier 4", ps.CONVERGENCE_COLOR, lw=1.6)
-    _edge(axA, (4.87, 1.72), (5.30, 2.15), "Tier 4", ps.CONVERGENCE_COLOR, lw=1.6)
-    _edge(axA, (4.86, 0.70), (5.19, 0.80), "Tier 1-2", OI["orange"], lw=1.4)
-    _edge(axA, (7.60, 2.25), (8.14, 1.95), "Tier 4", ps.CONVERGENCE_COLOR, lw=1.7)
-    _edge(axA, (7.84, 0.90), (8.22, 1.42), "Tier 1-2", ps.CONVERGENCE_COLOR, lw=1.6)
-
-    # ---- Panel B: Core pair 2 (METHADONE + FLUOXETINE)
-    abcb1 = inhib.get(f2["drug_a"], {}).get("ABCB1")
-    c2d6 = inhib.get(f2["drug_b"], {}).get("CYP2D6")
-    c2c19 = inhib.get(f2["drug_b"], {}).get("CYP2C19")
-    c3a4 = inhib.get(f2["drug_b"], {}).get("CYP3A4")
-    axB.set_title(
-        f"B   {pair_label(f2)}  (rank {f2['rank']}/{n_pairs:,}, $S_{{conv}}$={f2['S_conv']:.2f}, "
-        f"$S_{{PK}}$={f2['S_PK']:.1f}, $S_{{ClinPGx}}$={f2['S_ClinPGx']:.1f})",
-        loc="left", fontsize=10.2, fontweight="bold", pad=5)
-
-    _node(axB, (1.15, 2.55), f"{f2['drug_a']}\n({f2['n_targets_a']} targets)",
-          OI["vermillion"], w=2.05, h=0.92, fontsize=9.0)
-    _node(axB, (1.15, 0.85), f"{f2['drug_b']}\n({f2['n_targets_b']} targets)",
-          OI["blue"], w=2.05, h=0.92, fontsize=9.0)
-
-    _node(axB, (3.75, 2.55), f"ABCB1 efflux\n(pChEMBL={abcb1:.1f})",
-          OI["green"], w=2.25, h=0.88, fontsize=9.0)
-    _node(axB, (3.75, 0.95),
-          f"Triple CYP inhib.\n2D6 {c2d6:.1f} · 2C19 {c2c19:.1f}\n3A4 {c3a4:.1f}",
-          OI["orange"], w=2.25, h=1.22, fontsize=9.0)
-
-    _node(axB, (6.45, 2.48),
-          f"STRING ({f2['ppi_pairs']}) · PGx ({f2['shared_pgx_genes_unique']})\n"
-          f"GEO orth. ({f2['geo_ortholog_overlap']})",
-          OI["skyblue"], w=2.25, h=0.95, fontsize=9.0)
-    _node(axB, (6.45, 0.92),
-          f"KEs ({f2['shared_ke']}) · Path ({f2['shared_pathways']})\n"
-          f"PD: {f2['shared_pd_targets'].replace('|', '/')}",
-          OI["purple"], w=2.25, h=0.95, fontsize=9.0)
-
-    _node(axB, (9.02, 1.70), "5-HT synd.\n& QT\nprolong.",
-          OI["black"], w=1.70, h=1.55, fontsize=9.2)
-
-    _edge(axB, (2.22, 2.55), (2.58, 2.55), "Tier 1-2", OI["green"])
-    _edge(axB, (2.22, 0.90), (2.58, 0.95), "Tier 1-2", OI["orange"], lw=1.5)
-    _edge(axB, (4.92, 2.52), (5.28, 2.50), "Tier 1-2", OI["green"])
-    _edge(axB, (4.92, 1.20), (5.28, 2.18), "Tier 1-2", OI["orange"], lw=1.4)
-    # the AOP / pathway edge is drawn in the same dotted Tier-4 red as every
-    # other AOP arrow in this figure, so the legend's two colour entries
-    # (orange = PK, red = convergence) cover every arrow drawn
-    _edge(axB, (4.92, 0.92), (5.28, 0.92), "Tier 4", ps.CONVERGENCE_COLOR, lw=1.5)
-    _edge(axB, (7.62, 2.38), (8.14, 1.98), "Tier 3", ps.CONVERGENCE_COLOR, lw=1.6)
-    _edge(axB, (7.62, 1.00), (8.14, 1.42), "Tier 4", ps.CONVERGENCE_COLOR, lw=1.7)
-
-    handles = [
-        Line2D([], [], color="#444444", linestyle=ps.TIER_LINESTYLE["Tier 1-2"], lw=1.5,
-               label="Solid: human direct (Tier 1-2)"),
-        Line2D([], [], color="#444444", linestyle=ps.TIER_LINESTYLE["Tier 3"], lw=1.5,
-               label="Dashed: rodent ortholog (Tier 3)"),
-        Line2D([], [], color="#444444", linestyle=ps.TIER_LINESTYLE["Tier 4"], lw=1.5,
-               dash_capstyle="round", label="Dotted: pathway/AOP (Tier 4)"),
-        Line2D([], [], color=OI["orange"], lw=2.2,
-               label="Orange: pharmacokinetic (CYP) edge"),
-        Line2D([], [], color=ps.CONVERGENCE_COLOR, lw=2.2,
-               label="Red: convergent amplification"),
+    # 2. Tier 3-4 PK substrate / clearance / PK-sparing edges (dashed)
+    pk_sub_edges = [
+        ("CYP3A4", "FENTANYL", "pk_sub"),
+        ("CYP3A4", "METHADONE", "pk_sub"),
+        ("CYP2D6", "METHADONE", "pk_sub"),
+        ("CYP2C19", "METHADONE", "pk_sub"),
+        ("ABCB1", "FLUOXETINE", "pk_sub"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.5,
-               frameon=False, bbox_to_anchor=(0.5, 0.002), columnspacing=1.0,
-               handlelength=2.2, handletextpad=0.45)
+    for u, v, et in pk_sub_edges:
+        G.add_edge(u, v, etype=et, tier="Tier 3-4")
 
-    meta = {"figsize": figsize, "title_pt": 10.2, "label_pt": 9.0, "cell_pt": 9.0}
+    # PK-sparing clearance path (LORAZEPAM -> UGT2B15; bypasses CYP3A4)
+    G.add_edge("LORAZEPAM", "UGT2B15", etype="pk_sparing", tier="Tier 3-4")
+
+    # Tier 3-4 PD/CTD/PGx indirect edges (e.g., LORAZEPAM CTD-only GABRA1; METHADONE PGx SLC6A4)
+    pd_indirect_edges = [
+        ("LORAZEPAM", "GABRA1", "pd_missing"),
+        ("METHADONE", "SLC6A4", "pd_indirect"),
+    ]
+    for u, v, et in pd_indirect_edges:
+        G.add_edge(u, v, etype=et, tier="Tier 3-4")
+
+    # 3. Tier 3-4 AOP / pathway links: PD targets -> convergent phenotypes
+    aop_edges = [
+        ("GABRA1", "RespDep"),
+        ("OPRM1", "RespDep"),
+        ("OPRD1", "RespDep"),
+        ("OPRK1", "RespDep"),
+        ("KCNH2", "QTProl"),
+        ("HTR2A", "SerTox"),
+        ("SLC6A4", "SerTox"),
+    ]
+    for u, v in aop_edges:
+        G.add_edge(u, v, etype="aop", tier="Tier 3-4")
+
+    # 4. Tier 3-4 STRING PPI edges (combined_score >= 700) among displayed targets/enzymes
+    ppi_candidates = [
+        ("CYP3A4", "ABCB1"), ("CYP3A4", "CYP2D6"), ("CYP2D6", "CYP2C19"),
+        ("CYP3A4", "CYP2C19"), ("OPRM1", "OPRD1"), ("SLC6A4", "HTR2A"),
+    ]
+    ppi_edges = [(u, v) for (u, v) in ppi_candidates if (u, v) in st_pairs]
+    for u, v in ppi_edges:
+        G.add_edge(u, v, etype="ppi", tier="Tier 3-4")
+
+    # Carefully tuned 4-column layered coordinates (PK <-> Drugs -> PD/AOP -> Outcomes)
+    pos = {
+        # Column 1: PK enzymes & transporters (left wing)
+        "UGT2B15": (-2.95, 4.35),
+        "CYP3A4":  (-2.95, 3.25),
+        "ABCB1":   (-2.95, 2.15),
+        "CYP2D6":  (-2.95, 1.05),
+        "CYP2C19": (-2.95, -0.05),
+        # Column 2: 5 core drugs (center spine)
+        "LORAZEPAM":     (0.00, 4.35),
+        "FENTANYL":      (0.00, 3.25),
+        "BUPRENORPHINE": (0.00, 2.15),
+        "METHADONE":     (0.00, 1.05),
+        "FLUOXETINE":    (0.00, -0.05),
+        # Column 3: PD / AOP core targets (right wing)
+        "GABRA1": (3.00, 4.42),
+        "OPRM1":  (3.00, 3.62),
+        "OPRD1":  (3.00, 2.82),
+        "OPRK1":  (3.00, 2.02),
+        "KCNH2":  (3.00, 1.18),
+        "HTR2A":  (3.00, 0.42),
+        "SLC6A4": (3.00, -0.32),
+        # Column 4: Convergent adverse outcomes (far right)
+        "RespDep": (5.25, 3.25),
+        "QTProl":  (5.25, 1.22),
+        "SerTox":  (5.25, 0.05),
+    }
+
+    figsize = (6.9, 4.35)
+    fig, ax = plt.subplots(figsize=figsize)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.915, bottom=0.175)
+
+    # Subtle vertical zone shading behind each layer (headers well above top nodes)
+    zones = [
+        (-4.52, -2.18, "#FFF9EE", "PK Enzymes /\nTransporters"),
+        (-1.12,  1.12, "#F2F8FC", "Core Drugs\n(5 INCB / Psych)"),
+        ( 2.16,  3.84, "#F0FAF6", "PD / AOP\nTargets"),
+        ( 4.62,  7.30, "#FDF3EE", "Convergent\nOutcomes"),
+    ]
+    for x0, x1, fc, header in zones:
+        ax.add_patch(FancyBboxPatch(
+            (x0, -0.82), x1 - x0, 6.72,
+            boxstyle="round,pad=0.04,rounding_size=0.18",
+            facecolor=fc, edgecolor="#E2E2E2", linewidth=0.7, zorder=0,
+        ))
+        ax.text((x0 + x1) / 2, 5.56, header, ha="center", va="center",
+                fontsize=7.9, fontweight="bold", color="#333333", linespacing=1.14, zorder=2)
+
+    # Helper to map measured pChEMBL (5.0..10.4) -> crisp line width (0.9..2.9 pt)
+    def _p_lw(p: float) -> float:
+        return float(np.clip(0.85 + (p - 4.8) * 0.36, 0.85, 2.95))
+
+    # Draw Tier 3-4 STRING PPI arcs (grey dotted/dashed, subtle, FancyArrowPatch arrowstyle='-')
+    for u, v in ppi_edges:
+        rad = 0.34 if u in pk_nodes else -0.34
+        if (u, v) == ("CYP3A4", "CYP2C19"):
+            rad = 0.44
+        nx.draw_networkx_edges(
+            G, pos, edgelist=[(u, v)], ax=ax,
+            edge_color="#888888", width=0.95, style=(0, (2.2, 2.0)),
+            arrows=True, arrowstyle="-", connectionstyle=f"arc3,rad={rad}",
+            min_source_margin=9, min_target_margin=9, alpha=0.80,
+        )
+
+    # Draw Tier 3-4 PK substrate edges (dashed orange)
+    for u, v, _ in pk_sub_edges:
+        rad = 0.14 if abs(pos[u][1] - pos[v][1]) > 0.2 else 0.18
+        nx.draw_networkx_edges(
+            G, pos, edgelist=[(u, v)], ax=ax,
+            edge_color=OI["orange"], width=1.15, style=(0, (4.5, 2.2)),
+            arrows=True, arrowstyle="-|>", arrowsize=8.5,
+            connectionstyle=f"arc3,rad={rad}",
+            min_source_margin=10, min_target_margin=11, alpha=0.85,
+        )
+
+    # Draw PK-sparing edge (LORAZEPAM -> UGT2B15, dashed blue)
+    nx.draw_networkx_edges(
+        G, pos, edgelist=[("LORAZEPAM", "UGT2B15")], ax=ax,
+        edge_color=OI["blue"], width=1.55, style=(0, (4.5, 2.2)),
+        arrows=True, arrowstyle="-|>", arrowsize=9.5,
+        connectionstyle="arc3,rad=0.0",
+        min_source_margin=11, min_target_margin=10, alpha=0.92,
+    )
+    ax.text(-1.55, 4.50, "UGT sparing ($S_{PK}$=0)", ha="center", va="bottom",
+            fontsize=6.5, fontweight="bold", color=OI["blue"],
+            path_effects=[pe.withStroke(linewidth=2.2, foreground="white")], zorder=7)
+
+    # Draw Tier 1-2 direct PK inhibition edges (solid orange, width = pChEMBL)
+    for u, v, p in direct_pk_edges:
+        rad = -0.14 if (u, v) in (("FENTANYL", "ABCB1"), ("FLUOXETINE", "CYP3A4")) else -0.08
+        nx.draw_networkx_edges(
+            G, pos, edgelist=[(u, v)], ax=ax,
+            edge_color=ps.darken(OI["orange"], 0.88), width=_p_lw(p), style="-",
+            arrows=True, arrowstyle="-|>", arrowsize=9.5,
+            connectionstyle=f"arc3,rad={rad}",
+            min_source_margin=11, min_target_margin=10, alpha=0.92,
+        )
+
+    # Compact pChEMBL labels on key PK inhibition edges (non-overlapping)
+    pk_lbls = [
+        ("FLUOXETINE", "CYP2C19", -1.52, -0.22, f"p={p_map[('FLUOXETINE', 'CYP2C19')]:.1f}"),
+        ("FLUOXETINE", "CYP2D6",  -1.68,  0.42, f"p={p_map[('FLUOXETINE', 'CYP2D6')]:.1f}"),
+        ("METHADONE",  "ABCB1",   -1.80,  1.72, f"p={p_map[('METHADONE', 'ABCB1')]:.1f}"),
+    ]
+    for _u, _v, lx, ly, txt in pk_lbls:
+        ax.text(lx, ly, txt, ha="center", va="center", fontsize=6.4,
+                fontweight="bold", color=ps.darken(OI["orange"], 0.72),
+                bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.86),
+                zorder=7)
+
+    # Draw Tier 1-2 direct PD binding edges (solid vermillion, width = pChEMBL)
+    for u, v, p in direct_pd_edges:
+        dy = pos[v][1] - pos[u][1]
+        rad = 0.05 if abs(dy) < 0.8 else (0.09 if dy > 0 else -0.09)
+        nx.draw_networkx_edges(
+            G, pos, edgelist=[(u, v)], ax=ax,
+            edge_color=OI["vermillion"], width=_p_lw(p), style="-",
+            arrows=True, arrowstyle="-|>", arrowsize=8.5,
+            connectionstyle=f"arc3,rad={rad}",
+            min_source_margin=11, min_target_margin=10, alpha=0.72,
+        )
+
+    # Draw Tier 3-4 indirect PD / CTD-only edges (dashed)
+    nx.draw_networkx_edges(
+        G, pos, edgelist=[("LORAZEPAM", "GABRA1")], ax=ax,
+        edge_color=OI["blue"], width=1.25, style=(0, (4.0, 2.2)),
+        arrows=True, arrowstyle="-|>", arrowsize=8.5,
+        min_source_margin=11, min_target_margin=10, alpha=0.88,
+    )
+    ax.text(1.56, 4.53, "CTD only (Tier-2 $deg$=0)", ha="center", va="bottom",
+            fontsize=6.3, fontweight="bold", color=OI["blue"],
+            path_effects=[pe.withStroke(linewidth=2.2, foreground="white")], zorder=7)
+
+    nx.draw_networkx_edges(
+        G, pos, edgelist=[("METHADONE", "SLC6A4")], ax=ax,
+        edge_color=OI["purple"], width=1.15, style=(0, (4.0, 2.2)),
+        arrows=True, arrowstyle="-|>", arrowsize=8.5,
+        connectionstyle="arc3,rad=-0.12",
+        min_source_margin=11, min_target_margin=10, alpha=0.85,
+    )
+    ax.text(1.28, 0.71, "CTD", ha="center", va="bottom",
+            fontsize=6.5, fontweight="bold", color=ps.darken(OI["purple"], 0.84),
+            path_effects=[pe.withStroke(linewidth=2.2, foreground="white")], zorder=7)
+
+    # Draw Tier 3-4 AOP -> Convergent Phenotype edges (dashed vermillion)
+    for u, v in aop_edges:
+        nx.draw_networkx_edges(
+            G, pos, edgelist=[(u, v)], ax=ax,
+            edge_color=ps.darken(OI["vermillion"], 0.88), width=1.35,
+            style=(0, (4.5, 2.2)), arrows=True, arrowstyle="-|>", arrowsize=9.5,
+            min_source_margin=10, min_target_margin=12, alpha=0.90,
+        )
+
+    # Draw the 4 distinct node types with networkx (distinct shape & color)
+    nx.draw_networkx_nodes(
+        G, pos, nodelist=pk_nodes, ax=ax, node_shape="D", node_size=240,
+        node_color="#FDF0D5", edgecolors=ps.darken(OI["orange"], 0.85), linewidths=1.5,
+    )
+    # Distinguish UGT2B15 border in blue to highlight PK-sparing role
+    nx.draw_networkx_nodes(
+        G, pos, nodelist=["UGT2B15"], ax=ax, node_shape="D", node_size=240,
+        node_color="#E4F2FA", edgecolors=OI["blue"], linewidths=1.6,
+    )
+    nx.draw_networkx_nodes(
+        G, pos, nodelist=drug_nodes, ax=ax, node_shape="s", node_size=290,
+        node_color="#D6EAF8", edgecolors=OI["blue"], linewidths=1.6,
+    )
+    nx.draw_networkx_nodes(
+        G, pos, nodelist=pd_nodes, ax=ax, node_shape="o", node_size=230,
+        node_color="#D5F2EA", edgecolors=ps.darken(OI["green"], 0.82), linewidths=1.5,
+    )
+    nx.draw_networkx_nodes(
+        G, pos, nodelist=out_nodes, ax=ax, node_shape="H", node_size=370,
+        node_color="#FADFD2", edgecolors=ps.darken(OI["vermillion"], 0.85), linewidths=1.7,
+    )
+
+    halo = [pe.withStroke(linewidth=2.6, foreground="white")]
+
+    # Non-overlapping node labels positioned per layer
+    for n in pk_nodes:
+        x, y = pos[n]
+        col = OI["blue"] if n == "UGT2B15" else "#222222"
+        ax.text(x - 0.27, y, n, ha="right", va="center", fontsize=7.6,
+                fontweight="bold", color=col, path_effects=halo, zorder=8)
+
+    for n in drug_nodes:
+        x, y = pos[n]
+        dy_off = -0.34 if n == "FLUOXETINE" else 0.34
+        va_lbl = "top" if n == "FLUOXETINE" else "bottom"
+        ax.text(x, y + dy_off, n, ha="center", va=va_lbl, fontsize=7.2,
+                fontweight="bold", color=ps.darken(OI["blue"], 0.72),
+                path_effects=halo, zorder=8)
+
+    for n in pd_nodes:
+        x, y = pos[n]
+        if n == "SLC6A4":
+            ax.text(x, y - 0.30, n, ha="center", va="top", fontsize=7.5,
+                    fontweight="bold", color=ps.darken(OI["green"], 0.65),
+                    path_effects=halo, zorder=8)
+        else:
+            ax.text(x, y + 0.24, n, ha="center", va="bottom", fontsize=7.4,
+                    fontweight="bold", color=ps.darken(OI["green"], 0.65),
+                    path_effects=halo, zorder=8)
+
+    out_labels = {
+        "RespDep": "Respiratory\nDepression",
+        "QTProl":  "QT\nProlongation",
+        "SerTox":  "Serotonin\nToxicity",
+    }
+    for n in out_nodes:
+        x, y = pos[n]
+        ax.text(x + 0.31, y, out_labels[n], ha="left", va="center", fontsize=7.8,
+                fontweight="bold", color=ps.darken(OI["vermillion"], 0.75),
+                linespacing=1.12, path_effects=halo, zorder=8)
+
+    ax.set_xlim(-4.60, 7.38)
+    ax.set_ylim(-0.90, 6.02)
+    ax.axis("off")
+
+    ax.set_title(
+        "Integrated Drug–PK–PD/AOP–Outcome Network (5 core drugs; Tier 1–2 pChEMBL & Tier 3–4 PPI/AOP)",
+        loc="left", fontsize=8.8, fontweight="bold", pad=5,
+    )
+
+    # Compact two-row legend sized cleanly inside 6.9 in column width
+    node_handles = [
+        Line2D([], [], marker="s", linestyle="None", markersize=6.4,
+               markerfacecolor="#D6EAF8", markeredgecolor=OI["blue"], markeredgewidth=1.3,
+               label="Core Drug (n=5)"),
+        Line2D([], [], marker="D", linestyle="None", markersize=6.0,
+               markerfacecolor="#FDF0D5", markeredgecolor=OI["orange"], markeredgewidth=1.3,
+               label="PK Enzyme/Transp."),
+        Line2D([], [], marker="o", linestyle="None", markersize=6.3,
+               markerfacecolor="#D5F2EA", markeredgecolor=OI["green"], markeredgewidth=1.3,
+               label="PD/AOP Target (n=7)"),
+        Line2D([], [], marker="H", linestyle="None", markersize=7.0,
+               markerfacecolor="#FADFD2", markeredgecolor=OI["vermillion"], markeredgewidth=1.3,
+               label="Adverse Outcome (n=3)"),
+    ]
+    edge_handles = [
+        Line2D([], [], color=ps.darken(OI["orange"], 0.88), linestyle="-", lw=2.0,
+               label="Tier 1–2 PK (lw=pChEMBL)"),
+        Line2D([], [], color=OI["vermillion"], linestyle="-", lw=2.0,
+               label="Tier 1–2 PD (lw=pChEMBL)"),
+        Line2D([], [], color=OI["vermillion"], linestyle=(0, (3.2, 1.8)), lw=1.35,
+               label="Tier 3–4 AOP / PK-sub"),
+        Line2D([], [], color="#888888", linestyle=(0, (2.0, 1.8)), lw=1.15,
+               label="STRING PPI"),
+        Line2D([], [], color=OI["blue"], linestyle=(0, (3.2, 1.8)), lw=1.45,
+               label="UGT2B15 sparing"),
+    ]
+    fig.legend(handles=node_handles, loc="lower center", ncol=4,
+               fontsize=7.0, frameon=False, bbox_to_anchor=(0.5, 0.062),
+               columnspacing=0.95, handlelength=1.4, handletextpad=0.30)
+    fig.legend(handles=edge_handles, loc="lower center", ncol=5,
+               fontsize=6.4, frameon=False, bbox_to_anchor=(0.5, 0.008),
+               columnspacing=0.50, handlelength=2.05, handletextpad=0.25)
+
+    meta = {"figsize": figsize, "title_pt": 8.8, "label_pt": 7.6, "cell_pt": 7.2}
     return ps.save(fig, FIGDIR / "fig3_integrated_aop_ppi_network.png"), meta
 
 
@@ -640,7 +933,7 @@ def fig4():
     fig = plt.figure(figsize=figsize)
     gs = fig.add_gridspec(
         1, 2, width_ratios=[1.05, 1.08], wspace=0.42,
-        left=0.135, right=0.985, top=0.855, bottom=0.22,
+        left=0.130, right=0.905, top=0.855, bottom=0.22,
     )
     axA = fig.add_subplot(gs[0, 0])
     axB = fig.add_subplot(gs[0, 1])
@@ -714,16 +1007,20 @@ def fig4():
         ("lincs_concordance", "LINCS", 3),
     ]
     M = np.array([[float(PORT[k][m]) for m, _l, _d in metrics] for k, _s in ROLES])
-    Mn = np.zeros_like(M)
-    for j, (m, _l, _d) in enumerate(metrics):
-        col = M[:, j]
-        if m == "lincs_concordance":
-            Mn[:, j] = 0.5 + col / 2.0
-        else:
-            mx = col.max()
-            Mn[:, j] = col / mx if mx > 0 else 0.0
+    # Shared log1p(x) sequential Blue scale across the 5 count columns so
+    # larger counts are strictly darker; LINCS (<=0) maps to the same 0 floor.
+    max_count = float(M[:, :5].max())
+    vmax_log = math.log1p(max_count) if max_count > 0 else 1.0
+    Mlog = np.zeros_like(M)
+    Mlog[:, :5] = np.log1p(np.maximum(M[:, :5], 0.0))
+    Mlog[:, 5] = np.log1p(np.maximum(M[:, 5], 0.0))
 
-    axB.imshow(Mn, cmap=ps.DIVERGING, vmin=0, vmax=1, aspect="auto")
+    # Unified sequential Blue palette (matching Fig1/Fig3) with pale-grey floor at 0
+    _cmapB = ps.LinearSegmentedColormap.from_list(
+        "oi_seq_blue_floor",
+        ["#F4F6F8", "#C9E3F2", "#7FC2E3", "#2E8FC0", OI["blue"]],
+    )
+    imB = axB.imshow(Mlog, cmap=_cmapB, vmin=0.0, vmax=vmax_log, aspect="auto")
     axB.set_xticks(range(len(metrics)))
     axB.set_xticklabels([l for _m, l, _d in metrics], fontsize=8.8)
     ylabs = [f"{s}\n{short_pair(PORT[k])}" for k, s in ROLES]
@@ -734,14 +1031,27 @@ def fig4():
     axB.grid(which="minor", color="white", linewidth=1.0)
     axB.tick_params(which="minor", length=0)
     ps.no_spines(axB)
+    # Thin vertical rule separating count columns (cols 0-4) from unitless LINCS (col 5)
+    axB.axvline(4.5, color="#4B5563", linewidth=1.15, linestyle="-", zorder=4)
     for i in range(M.shape[0]):
         for j, (m, _l, dec) in enumerate(metrics):
             v = M[i, j]
-            rgba = ps.DIVERGING(Mn[i, j])
+            norm_v = float(np.clip(Mlog[i, j] / vmax_log, 0.0, 1.0))
+            rgba = _cmapB(norm_v)
             lum = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
             txt = f"{v:.3f}" if dec == 3 else f"{v:.0f}"
-            axB.text(j, i, txt, ha="center", va="center", fontsize=8.8,
-                     color="white" if lum < 0.52 else "#1A1A1A")
+            axB.text(j, i, txt, ha="center", va="center", fontsize=8.6,
+                     color="white" if lum < 0.58 else "#1A1A1A")
+    posB = axB.get_position()
+    cax = fig.add_axes([posB.x1 + 0.014, posB.y0, 0.015, posB.height])
+    cbar = fig.colorbar(imB, cax=cax)
+    tick_counts = [0, 1, 5, 20, int(round(max_count))]
+    cbar.set_ticks([math.log1p(t) for t in tick_counts])
+    cbar.set_ticklabels([str(t) for t in tick_counts])
+    cbar.ax.tick_params(labelsize=7.8, length=2.5, pad=2)
+    cbar.set_label("Evidence count (log scale)", fontsize=8.0, labelpad=3)
+    cbar.outline.set_linewidth(0.6)
+    cbar.outline.set_edgecolor("#CCCCCC")
     axB.set_title("Top-down AOP/PPI vs\nbottom-up LINCS L1000",
                   loc="left", fontsize=10.2, fontweight="bold", pad=8)
     axB.text(
@@ -927,25 +1237,25 @@ def fig6():
         counts[key] = [t1, t2, t3, t4]
 
     x = np.arange(len(ROLES))
-    w = 0.21
+    w = 0.215
     _mx = max(max(v) for v in counts.values())
     # neighbouring tiers of similar height (Tier 2 = 25 beside Tier 3 = 21)
-    # used to have their horizontal labels stacked clear of each other, which
-    # floated the lower one 15 units above its own bar. Set upright, each
-    # label is narrower than the bar pitch and sits on the bar it describes.
-    # rotation_mode="anchor" rotated the text about its anchor point rather
-    # than its own centre, which shifted every rotated label half a line to
-    # the left and dropped the Tier-3 "21" on top of the Tier-2 "25". Without
-    # it, matplotlib aligns the rotated bounding box, so each label stays
-    # centred over the bar it belongs to.
+    # are cleanly separated via narrower bars, slightly smaller upright font,
+    # and subtle symmetric horizontal nudging when both Tier 2 & Tier 3 are
+    # labelled in the same pair group.
+    role_keys = [k for k, _s in ROLES]
     for i, t in enumerate(tiers):
-        vals = [counts[k][i] for k, _s in ROLES]
-        bars = axB.bar(x + (i - 1.5) * w, vals, width=w * 0.88,
-                       color=ps.TIER_COLORS[t], edgecolor="white", label=t)
-        for b, v in zip(bars, vals):
+        vals = [counts[k][i] for k in role_keys]
+        bars = axB.bar(x + (i - 1.5) * w, vals, width=w * 0.78,
+                       color=ps.TIER_COLORS[t], edgecolor="white", linewidth=0.6,
+                       label=t)
+        for k, b, v in zip(role_keys, bars, vals):
             if v >= 10:
-                axB.text(b.get_x() + b.get_width() / 2, v + _mx * 0.02,
-                         f"{v:g}", ha="center", va="bottom", fontsize=8.0,
+                both_23 = counts[k][1] >= 10 and counts[k][2] >= 10
+                dx = (-0.032 if i == 1 else (0.032 if i == 2 else 0.0)) if both_23 else 0.0
+                dy_frac = 0.028 if (both_23 and i == 1) else 0.018
+                axB.text(b.get_x() + b.get_width() / 2 + dx, v + _mx * dy_frac,
+                         f"{v:g}", ha="center", va="bottom", fontsize=7.2,
                          rotation=90,
                          color=ps.darken(ps.TIER_COLORS[t], 0.85))
     axB.set_xticks(x)
@@ -972,12 +1282,17 @@ def fig7():
     n_ok = db["n_databases_ok"]
     n_tot = db["n_databases_total_attempted"]
     n_rows = db["total_rows_retained"]
+    # TWOSIDES is one of the 22 ledgers, so its 27 endpoint rows are already
+    # inside total_rows_retained: the title names them separately and must
+    # subtract them, or the same 27 rows are counted twice.
+    n_twosides = FACTS["twosides_crosscheck"]["rows_on_the_three_endpoints"]
+    n_rows_excl_twosides = n_rows - n_twosides
 
     figsize = (7.0, 4.40)
     fig, ax = plt.subplots(figsize=figsize)
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.89, bottom=0.10)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.89, bottom=0.095)
     ax.set_xlim(0, 12.0)
-    ax.set_ylim(-0.20, 6.25)
+    ax.set_ylim(-0.84, 6.38)
     ax.axis("off")
 
     def box(cx, cy, w, h, text, color, fs=7.8, fc=None, bold=True, lw=1.15):
@@ -1009,27 +1324,27 @@ def fig7():
         (8.10, "4 Convergence Axes"),
         (10.85, "Score & Audit"),
     ]:
-        ax.text(xh, 5.95, lbl, ha="center", va="center", fontsize=8.8,
+        ax.text(xh, 6.08, lbl, ha="center", va="center", fontsize=8.8,
                 fontweight="bold", color="#222222")
 
-    # Left column: 6 functional DB groups (summing to 22 DBs)
+    # Left column: 6 functional DB groups (summing to 22 DBs) with generous
+    # breathing room above and below Post-Hoc Validation (4)
     db_groups = [
-        (5.15, OI["blue"],
+        (5.26, OI["blue"],
          "Identity & Registry (3)\nINCB Y65/G36 · Audit\nPubChem · UniProtKB"),
-        (4.15, OI["orange"],
+        (4.26, OI["orange"],
          "Human Bioactivity (3)\nChEMBL · PubChem BioAssay\nBindingDB REST (78.7k)"),
-        (3.15, OI["vermillion"],
+        (3.26, OI["vermillion"],
          "Mechanism & Pathway (4)\nAOP-Wiki · STRING v12\nKEGG · Reactome"),
-        (2.15, OI["purple"],
+        (2.26, OI["purple"],
          "Toxicogenomics & Expr. (4)\nCTD (filt.) · LINCS L1000\nNCBI GEO · MyGene.info"),
-        (1.15, OI["green"],
+        (1.26, OI["green"],
          "Clinical & PGx (4)\nClinPGx · Open Targets v4\nDailyMed · PubMed"),
-        (0.32, OI["grey"],
+        (0.16, OI["grey"],
          "Post-Hoc Validation (4)\nopenFDA FAERS · TWOSIDES\nGTEx v8 · ClinicalTrials.gov"),
     ]
     for cy, col, txt in db_groups:
-        h = 0.78 if cy > 0.5 else 0.74
-        box(1.65, cy, 3.05, h, txt, col, fs=7.3, bold=False)
+        box(1.65, cy, 3.05, 0.74, txt, col, fs=7.3, bold=False)
 
     # Middle column: 4 shared identifier bridges
     ids = [
@@ -1060,14 +1375,14 @@ def fig7():
         OI["grey"], fs=7.7, fc="#F7F7F7", bold=True, lw=1.2)
 
     # Solid edges: DB-recorded relationships (DB -> ID, ID -> direct axis)
-    arrow((3.20, 5.15), (4.00, 4.92), solid=True, color=OI["blue"])
-    arrow((3.20, 5.02), (4.00, 3.78), solid=True, color=OI["blue"], rad=-0.08)
-    arrow((3.20, 4.25), (4.00, 4.68), solid=True, color=OI["orange"])
-    arrow((3.20, 4.05), (4.00, 3.62), solid=True, color=OI["orange"])
-    arrow((3.20, 3.22), (4.00, 3.48), solid=True, color=OI["vermillion"])
-    arrow((3.20, 2.22), (4.00, 2.30), solid=True, color=OI["purple"])
-    arrow((3.20, 1.25), (4.00, 1.15), solid=True, color=OI["green"])
-    arrow((3.20, 1.38), (4.00, 2.10), solid=True, color=OI["green"], rad=0.06)
+    arrow((3.20, 5.26), (4.00, 4.92), solid=True, color=OI["blue"])
+    arrow((3.20, 5.13), (4.00, 3.78), solid=True, color=OI["blue"], rad=-0.08)
+    arrow((3.20, 4.36), (4.00, 4.68), solid=True, color=OI["orange"])
+    arrow((3.20, 4.16), (4.00, 3.62), solid=True, color=OI["orange"])
+    arrow((3.20, 3.33), (4.00, 3.48), solid=True, color=OI["vermillion"])
+    arrow((3.20, 2.33), (4.00, 2.30), solid=True, color=OI["purple"])
+    arrow((3.20, 1.36), (4.00, 1.15), solid=True, color=OI["green"])
+    arrow((3.20, 1.49), (4.00, 2.10), solid=True, color=OI["green"], rad=0.06)
 
     # ID -> Axes (Solid = direct measured/curated DB join; Dashed = analytical bridge)
     arrow((6.00, 4.80), (6.95, 4.80), solid=True, color=OI["orange"])
@@ -1083,8 +1398,37 @@ def fig7():
                     (2.30, OI["purple"]), (1.10, OI["green"])]:
         arrow((9.25, cy), (9.85, 3.55 + (cy - 3.0) * 0.25), solid=False, color=col)
 
-    # Post-hoc DBs -> Stage-2 Audit (Solid DB data) and S_conv -> Stage-2 Audit (Dashed evaluation)
-    arrow((3.20, 0.32), (9.85, 0.65), solid=True, color=OI["grey"], rad=-0.03)
+    # Post-hoc DBs -> Stage-2 Audit via lower detour channel (clear of middle boxes/edges)
+    from matplotlib.path import Path as _MplPath
+    y_bus = -0.62
+    r_c = 0.14
+    detour_path = _MplPath(
+        [
+            (1.65, -0.25),
+            (1.65, y_bus + r_c),
+            (1.65, y_bus),
+            (1.65 + r_c, y_bus),
+            (10.85 - r_c, y_bus),
+            (10.85, y_bus),
+            (10.85, y_bus + r_c),
+            (10.85, 0.18),
+        ],
+        [
+            _MplPath.MOVETO,
+            _MplPath.LINETO,
+            _MplPath.CURVE3,
+            _MplPath.CURVE3,
+            _MplPath.LINETO,
+            _MplPath.CURVE3,
+            _MplPath.CURVE3,
+            _MplPath.LINETO,
+        ],
+    )
+    ax.add_patch(FancyArrowPatch(
+        path=detour_path, arrowstyle="-|>", mutation_scale=8.5,
+        linewidth=1.25, color=OI["grey"], linestyle="-",
+        shrinkA=2, shrinkB=2, zorder=3,
+    ))
     arrow((10.85, 2.74), (10.85, 1.72), solid=False, color=OI["black"], lw=1.35)
 
     handles = [
@@ -1096,7 +1440,8 @@ def fig7():
     fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.4,
                frameon=False, bbox_to_anchor=(0.5, 0.01), columnspacing=1.8)
     ax.set_title(
-        f"22-database integration architecture ({n_ok}/{n_tot} usable; {n_rows:,} rows + 27 TWOSIDES)",
+        f"22-database integration architecture ({n_ok}/{n_tot} usable; "
+        f"{n_rows_excl_twosides:,} rows + {n_twosides} TWOSIDES)",
         loc="left", fontsize=10.0, fontweight="bold", pad=4)
 
     meta = {"figsize": figsize, "title_pt": 10.0, "label_pt": 8.4, "cell_pt": 7.7}
@@ -1195,7 +1540,7 @@ def fig8():
     farrow((6.20, 1.25), (5.98, 1.00), OI["purple"], lw=1.25)
 
     ax.set_title(
-        f"Stage-0 INCB selection funnel (query date {f['query_date']})",
+        "Stage-0 INCB selection funnel",
         loc="left", fontsize=10.2, fontweight="bold", pad=4)
 
     meta = {"figsize": figsize, "title_pt": 10.2, "label_pt": 8.4, "cell_pt": 7.9}
@@ -1602,23 +1947,19 @@ def fig12():
 
 
 # =========================================================================
-# FIG 13 - CYP2B6 genotype x co-medication grid (replaces Table 4d)
+# FIG 13 - CYP2B6 measured QTc beside the modelled phenotype-shift arrows
 # =========================================================================
 def fig13():
-    ma = SENS["A3_methadone_partner_alternatives"]
-    flu_pk = float(ma["fluoxetine_reference"]["S_PK"])
-    ser_pk = next(float(r["S_PK"]) for r in ma["partners"] if r["partner"] == "SERTRALINE")
-    esc_pk = float(ma["lowest_burden_alternative"]["S_PK"])
     qtc_norm, qtc_slow = 421, 439
 
     figsize = (6.9, 3.95)
     fig = plt.figure(figsize=figsize)
     gs = fig.add_gridspec(
-        1, 2, width_ratios=[0.82, 1.38], wspace=0.15,
-        left=0.145, right=0.895, top=0.83, bottom=0.215,
+        1, 2, width_ratios=[0.92, 1.28], wspace=0.30,
+        left=0.145, right=0.975, top=0.83, bottom=0.215,
     )
     axL = fig.add_subplot(gs[0, 0])
-    axR = fig.add_subplot(gs[0, 1], sharey=axL)
+    axR = fig.add_subplot(gs[0, 1])
 
     genotypes = ["CYP2B6\n*1/*1", "CYP2B6\n*1/*6", "CYP2B6\n*6/*6"]
     y = np.arange(len(genotypes))
@@ -1631,6 +1972,10 @@ def fig13():
     axL.set_yticks(y)
     axL.set_yticklabels(genotypes, fontsize=8.8, fontweight="bold")
     axL.invert_yaxis()
+    # held explicitly: the panel used to inherit this range from the right-hand
+    # axis through sharey, and the +18 ms callout below the last bar needs it.
+    # Must follow invert_yaxis(), which would otherwise flip the pair back.
+    axL.set_ylim(2.72, -0.55)
     axL.set_xlabel("Baseline QTc (ms)", fontsize=8.6)
     axL.tick_params(axis="x", labelsize=8.2)
     ps.light_grid(axL, axis="x")
@@ -1644,54 +1989,50 @@ def fig13():
                   fontsize=9.4, fontweight="bold", pad=7)
     ps.panel_label(axL, "A", dx=-0.36, dy=1.16, size=11.0)
 
-    # Right panel: 3x3 genotype x co-medication grid (bubble size = S_PK, color = QTc)
-    comeds = [
-        ("FLUOXETINE\n(Triple CYP)", flu_pk, 9),
-        ("SERTRALINE\n(Equal S_PK)", ser_pk, 9),
-        ("ESCITALOPRAM\n(CYP2C19 only)", esc_pk, 3),
-    ]
-    cmap = ps.DIVERGING
-    norm = ps.mcolors.Normalize(vmin=412, vmax=444)
+    # Right panel: modelled phenotype-shift arrows, one lane per inhibited CYP.
+    # An earlier version drew a 3x3 genotype x co-medication grid, but the
+    # genotype axis carried no co-medication-specific value: each column
+    # repeated one S_PK and one cell count down all three rows, so nine bubbles
+    # encoded three numbers and the y axis only restated Panel A's fill colour.
+    # Panel B shows what is actually modelled - which metaboliser phenotypes
+    # move, on which enzyme - and leaves S_PK to the partner panel of Fig9.
+    genes = [("CYP2D6", 4), ("CYP2C19", 1), ("CYP3A4", 5)]
+    levels = ["UM", "NM", "IM", "PM"]
+    ylev = {name: i for i, name in enumerate(levels)}
+    shifts = [("UM", "IM", -0.20), ("NM", "PM", 0.0), ("IM", "PM", 0.20)]
 
-    for r_idx, q in enumerate(qtcs):
-        for c_idx, (_cname, spk, n_pheno) in enumerate(comeds):
-            # Bubble area scaled to S_PK
-            area = 260 + spk * 11.0
-            fc = cmap(norm(q))
-            axR.scatter([c_idx], [r_idx - 0.05], s=area, color=fc,
-                        edgecolor="#222222", linewidths=1.1, zorder=4)
-            lum = 0.299 * fc[0] + 0.587 * fc[1] + 0.114 * fc[2]
-            tcol = "white" if lum < 0.55 else "#1A1A1A"
-            axR.text(c_idx, r_idx - 0.05, f"{spk:.1f}", ha="center", va="center",
-                     fontsize=7.8 if spk < 20 else 8.3, fontweight="bold",
-                     color=tcol, zorder=5)
-            axR.text(c_idx, r_idx + 0.31, f"{n_pheno} cells", ha="center", va="center",
-                     fontsize=7.4, color="#222222", zorder=5)
+    for c_idx, (gene, n_rows) in enumerate(genes):
+        for yv in ylev.values():
+            axR.plot([c_idx - 0.34, c_idx + 0.34], [yv, yv],
+                     color="#D9D9D9", lw=1.5, solid_capstyle="round", zorder=2)
+        for src, dst, dx in shifts:
+            axR.annotate(
+                "", xy=(c_idx + dx, ylev[dst]), xytext=(c_idx + dx, ylev[src]),
+                arrowprops=dict(arrowstyle="-|>", color=OI["vermillion"], lw=1.45,
+                                shrinkA=2.0, shrinkB=2.0, mutation_scale=9.0),
+                zorder=4)
+        axR.text(c_idx, 3.56, f"{n_rows} row" + ("s" if n_rows != 1 else ""),
+                 ha="center", va="center", fontsize=7.4, color="#222222", zorder=5)
 
     axR.set_xlim(-0.55, 2.55)
-    axR.set_ylim(2.72, -0.55)
-    axR.set_xticks(range(len(comeds)))
-    axR.set_xticklabels([c[0] for c in comeds], fontsize=8.3)
-    axR.tick_params(axis="y", labelleft=False, length=0)
-    axR.set_xticks(np.arange(-0.5, 3, 1), minor=True)
-    axR.set_yticks(np.arange(-0.5, 3, 1), minor=True)
-    axR.grid(which="minor", color="#DDDDDD", lw=0.8)
-    axR.tick_params(which="minor", length=0)
-    axR.set_title("Co-medication PK pressure & phenoconversion\n(size = S_PK; fill = baseline QTc)",
+    axR.set_ylim(3.95, -0.62)
+    axR.set_xticks(range(len(genes)))
+    axR.set_xticklabels([g[0] for g in genes], fontsize=8.3, fontweight="bold")
+    axR.set_yticks(list(ylev.values()))
+    axR.set_yticklabels(levels, fontsize=8.4, fontweight="bold")
+    axR.tick_params(axis="both", length=0)
+    for side in ("top", "right", "bottom", "left"):
+        axR.spines[side].set_visible(False)
+    axR.set_title("Modelled phenotype shift\n(fluoxetine inhibits all three)",
                   loc="left", fontsize=9.4, fontweight="bold", pad=7)
-    ps.panel_label(axR, "B", dx=-0.06, dy=1.16, size=11.0)
-
-    # Colorbar for QTc on far right
-    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
-    sm.set_array([])
-    cax = fig.add_axes([0.910, 0.25, 0.018, 0.54])
-    cb = fig.colorbar(sm, cax=cax)
-    cb.set_label("Baseline QTc (ms)", fontsize=8.0)
-    cb.ax.tick_params(labelsize=7.6)
+    axR.text(1.0, -0.50, "9 of 56 matrix cells convert", ha="center", va="center",
+             fontsize=7.6, fontweight="bold", color=OI["vermillion"])
+    ps.panel_label(axR, "B", dx=-0.12, dy=1.16, size=11.0)
 
     fig.text(0.145, 0.012,
-             "Panel A: single-drug methadone cohorts (PMIDs 17329992, 28723731).\n"
-             "Panel B: Tier-4 phenoconversion count & S_PK hypothesis frame (no measured CYP2B6 x SSRI trial).",
+             "Panel A: measured, single-drug methadone cohorts (PMIDs 17329992, 28723731).\n"
+             "Panel B: modelled Tier-4 phenoconversion only (no measured CYP2B6 x SSRI trial);\n"
+             "row counts are the ClinPGx allele annotations behind each enzyme.",
              fontsize=7.5, color="#444444", ha="left", va="bottom", linespacing=1.22)
 
     meta = {"figsize": figsize, "title_pt": 9.4, "label_pt": 8.5, "cell_pt": 8.0}
@@ -1699,11 +2040,170 @@ def fig13():
 
 
 # =========================================================================
+# FIG 14 - Annotation / target-degree bias control (OLS + 95% CI + residuals)
+# =========================================================================
+def fig14():
+    abc = FACTS["robustness"]["annotation_bias_control"]
+    df = read_csv("annotation_bias_control_scores.csv")
+    kp = abc["key_pairs"]
+    ols_deg = abc["ols_models"]["target_degree_product"]
+    ols_ann = abc["ols_models"]["total_annotation_density"]
+    corrs = abc["correlations"]
+
+    figsize = (6.9, 4.15)
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(
+        1, 2, width_ratios=[1.12, 1.0], wspace=0.14,
+        left=0.085, right=0.985, top=0.84, bottom=0.205,
+    )
+    axA = fig.add_subplot(gs[0, 0])
+    axB = fig.add_subplot(gs[0, 1])
+
+    is_zero = (df["n_targets_a"] == 0) | (df["n_targets_b"] == 0)
+    is_top50 = df["rank"] <= 50
+    m_zero_non50 = is_zero & (~is_top50)
+    m_act_non50 = (~is_zero) & (~is_top50)
+
+    def _draw_ols_with_ci(ax, x_col, ols_dict):
+        b0 = ols_dict["coefficients"][0]["beta"]
+        b1 = ols_dict["coefficients"][1]["beta"]
+        n = ols_dict["n_pairs"]
+        mse = ols_dict["mse"]
+        xm = ols_dict["x_mean"]
+        sxx = ols_dict["sxx"]
+        tcrit = ols_dict["t_crit_95"]
+
+        xg = np.linspace(float(df[x_col].min()), float(df[x_col].max()), 200)
+        yg = b0 + b1 * xg
+        se_mean = np.sqrt(mse * (1.0 / n + ((xg - xm) ** 2) / sxx))
+        sd_res = ols_dict["residual_sd"]
+
+        # Light +/-1 SD residual envelope + dark 95% CI of OLS mean
+        ax.fill_between(xg, yg - sd_res, yg + sd_res, color="#BDBDBD", alpha=0.14,
+                        zorder=1, label=r"$\pm$1 SD residual band")
+        ax.fill_between(xg, yg - tcrit * se_mean, yg + tcrit * se_mean,
+                        color="#444444", alpha=0.34, zorder=2, label="OLS 95% CI (mean)")
+        ax.plot(xg, yg, color="#222222", lw=1.45, linestyle="-", zorder=4,
+                label="OLS expectation")
+        return b0, b1
+
+    # ---- Panel A: Target-degree product vs S_conv
+    axA.scatter(df.loc[m_zero_non50, "log10_deg_prod_p1"], df.loc[m_zero_non50, "S_conv"],
+                s=11, color="#B8B8B8", alpha=0.58, edgecolors="white", linewidths=0.18,
+                zorder=2, label=f"Zero-target (non-Top-50, n={int(m_zero_non50.sum())})")
+    axA.scatter(df.loc[m_act_non50, "log10_deg_prod_p1"], df.loc[m_act_non50, "S_conv"],
+                s=12, color=OI["skyblue"], alpha=0.55, edgecolors="white", linewidths=0.18,
+                zorder=3, label=f"Active pairs (n={int(m_act_non50.sum())})")
+    axA.scatter(df.loc[is_top50, "log10_deg_prod_p1"], df.loc[is_top50, "S_conv"],
+                s=22, color=OI["vermillion"], alpha=0.88, edgecolors="white", linewidths=0.3,
+                zorder=4, label=f"Top-50 $S_{{conv}}$ (n={int(is_top50.sum())})")
+
+    b0_a, b1_a = _draw_ols_with_ci(axA, "log10_deg_prod_p1", ols_deg)
+
+    specs_A = [
+        ("MDMA + FLUOXETINE", "Excl.#1 MDMA+Flu\n(+37.8; PK-PD conflict)",
+         OI["purple"], (0.04, 65.5)),
+        ("METHADONE + FLUOXETINE",
+         f"Core 2 Met+Flu\n({kp['METHADONE + FLUOXETINE']['S_conv_residual_deg']:+.1f}, "
+         f"$p$={kp['METHADONE + FLUOXETINE']['perm_stratum_p']:.3f})",
+         OI["orange"], (0.04, 51.8)),
+        ("FENTANYL + BUPRENORPHINE",
+         f"Core 1 Fen+Bup\n({kp['FENTANYL + BUPRENORPHINE']['S_conv_residual_deg']:+.1f}, "
+         f"$p_{{trk}}$={kp['FENTANYL + BUPRENORPHINE']['perm_track_stratum_p']:.3f})",
+         OI["vermillion"], (0.04, 37.2)),
+        ("FENTANYL + MIDAZOLAM",
+         f"Ref Fen+Mid ({kp['FENTANYL + MIDAZOLAM']['S_conv_residual_deg']:+.1f})",
+         OI["green"], (1.16, 13.5)),
+        ("FENTANYL + LORAZEPAM",
+         "Core 3 Fen+Lor\n(deg 8x0, missing)",
+         OI["blue"], (1.16, 2.2)),
+    ]
+    for pname, lbl, col, xytext in specs_A:
+        row = kp[pname]
+        px = row["log10_deg_prod_p1"]
+        py = row["S_conv"]
+        yhat = b0_a + b1_a * px
+        axA.plot([px, px], [yhat, py], color=col, lw=1.7, linestyle="-", zorder=5)
+        axA.scatter([px], [yhat], s=18, color=col, marker="_", linewidths=1.6, zorder=6)
+        axA.scatter([px], [py], s=58, facecolor="none", edgecolor=col, linewidths=1.7, zorder=7)
+        ps.callout(axA, (px, py), lbl, xytext, color=col, fontsize=6.7, lw=0.85, pad=0.18)
+
+    axA.set_xlim(-0.08, 2.34)
+    axA.set_ylim(-5.5, 74.5)
+    axA.set_xlabel(r"Target degree $\log_{10}[(\mathrm{deg}_A+1)(\mathrm{deg}_B+1)]$", fontsize=8.3)
+    axA.set_ylabel(r"$S_{conv}$ convergence score (0–100)", fontsize=8.7)
+    ps.light_grid(axA, axis="both")
+    axA.set_title(
+        f"Target-degree OLS ($R^2$={ols_deg['r_squared']:.3f}, "
+        f"$\\rho$={corrs['spearman_S_conv_vs_log10_deg_prod_p1']:.3f})\n"
+        f"Excess residuals above expectation",
+        loc="left", fontsize=8.8, fontweight="bold", pad=7,
+    )
+    ps.panel_label(axA, "A", dx=-0.16, dy=1.16, size=11.0)
+
+    # ---- Panel B: Total multi-DB annotation density vs S_conv
+    axB.scatter(df.loc[m_zero_non50, "log10_ann_density"], df.loc[m_zero_non50, "S_conv"],
+                s=11, color="#B8B8B8", alpha=0.58, edgecolors="white", linewidths=0.18, zorder=2)
+    axB.scatter(df.loc[m_act_non50, "log10_ann_density"], df.loc[m_act_non50, "S_conv"],
+                s=12, color=OI["skyblue"], alpha=0.55, edgecolors="white", linewidths=0.18, zorder=3)
+    axB.scatter(df.loc[is_top50, "log10_ann_density"], df.loc[is_top50, "S_conv"],
+                s=22, color=OI["vermillion"], alpha=0.88, edgecolors="white", linewidths=0.3, zorder=4)
+
+    b0_b, b1_b = _draw_ols_with_ci(axB, "log10_ann_density", ols_ann)
+
+    specs_B = [
+        ("MDMA + FLUOXETINE", "Excl.#1 MDMA+Flu", OI["purple"], (2.35, 67.5)),
+        ("METHADONE + FLUOXETINE",
+         f"Core 2 Met+Flu\n(A4: {kp['METHADONE + FLUOXETINE']['ann_stratum_pct']:.1f}%ile)",
+         OI["orange"], (2.35, 55.5)),
+        ("FENTANYL + BUPRENORPHINE",
+         f"Core 1 Fen+Bup\n(A2: {kp['FENTANYL + BUPRENORPHINE']['ann_stratum_pct']:.1f}%ile)",
+         OI["vermillion"], (2.35, 41.0)),
+        ("PHENTERMINE + FLUVOXAMINE",
+         "Excl.C4 Phe+Fluv", OI["purple"], (2.35, 25.0)),
+        ("FENTANYL + LORAZEPAM",
+         "Core 3 Fen+Lor\n(A3 ann, deg 8x0)",
+         OI["blue"], (2.35, 6.2)),
+    ]
+    for pname, lbl, col, xytext in specs_B:
+        row = kp[pname]
+        px = row["log10_ann_density"]
+        py = row["S_conv"]
+        yhat = b0_b + b1_b * px
+        axB.plot([px, px], [yhat, py], color=col, lw=1.6, linestyle="-", zorder=5)
+        axB.scatter([px], [yhat], s=16, color=col, marker="_", linewidths=1.5, zorder=6)
+        axB.scatter([px], [py], s=56, facecolor="none", edgecolor=col, linewidths=1.6, zorder=7)
+        ps.callout(axB, (px, py), lbl, xytext, color=col, fontsize=6.6, lw=0.85, pad=0.17)
+
+    axB.set_xlim(2.15, 7.65)
+    axB.set_ylim(-5.5, 74.5)
+    axB.set_xlabel(r"Annotation density $\log_{10}[(\mathrm{ann}_A+1)(\mathrm{ann}_B+1)]$", fontsize=8.2)
+    axB.tick_params(axis="y", labelleft=False)
+    ps.light_grid(axB, axis="both")
+    axB.set_title(
+        f"Total annotation OLS ($R^2$={ols_ann['r_squared']:.3f}, "
+        f"$\\rho$={corrs['spearman_S_conv_vs_log10_ann_density']:.3f})\n"
+        f"Stratified pct. & missingness check",
+        loc="left", fontsize=8.8, fontweight="bold", pad=7,
+    )
+    ps.panel_label(axB, "B", dx=-0.06, dy=1.16, size=11.0)
+
+    # Unified legend across bottom
+    handles, labels = axA.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=7.5,
+               frameon=False, bbox_to_anchor=(0.5, 0.004),
+               columnspacing=1.0, handletextpad=0.35)
+
+    meta = {"figsize": figsize, "title_pt": 8.8, "label_pt": 8.3, "cell_pt": 6.7}
+    return ps.save(fig, FIGDIR / "fig14_annotation_bias_control.png"), meta
+
+
+# =========================================================================
 def main():
     import PIL.Image as Image
 
     builders = [fig1, fig2, fig3, fig4, fig5, fig6,
-                fig7, fig8, fig9, fig10, fig11, fig12, fig13]
+                fig7, fig8, fig9, fig10, fig11, fig12, fig13, fig14]
     out = []
     for fn in builders:
         path, meta = fn()

@@ -6,8 +6,8 @@
 
 | 구분 | 파일 | 핵심 요약 |
 |---|---|---|
-| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 15개, 그림 13개, 참고문헌 32편 |
-| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **채택 실행(run 1)은 2번째 시도에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
+| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 13개, 그림 14개, 참고문헌 32편 |
+| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **채택 실행(run 1)은 1번째 시도에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
 
 ### 한눈에 보는 핵심 지표
 
@@ -45,11 +45,12 @@
 
 | 항목 | 초기 관찰 / 문제 | 적용한 수정 및 결과 |
 |---|---|---|
-| **BindingDB 수집** | 구형 axis2 SOAP 엔드포인트 HTTP 404 실패 | 공식 REST(`getLigandsByUniprots`)로 10개 UniProt 표적 **78,738행 복구** (22/22 DB 정상 수집) |
 | **Open Targets 농축 편향** | 네트워크 유전자 `46/57`개가 사전 63-유전자 패널 출신이어서 전체 유전체 배경 Fisher 검정이 과대 농축 | 63-유전자 패널 배경으로 재적합(`0/10` 유의)해 순환성 제거; 정신질환 연계 주 근거를 DailyMed·CTD·ClinicalTrials.gov(`695`건 중 `42.0%` 병용 제외)로 전환 |
 | **FAERS 데이터 누수 방지** | Stage-1 Axis 4에 FAERS 항이 포함되면 Stage-2 FAERS 검증과 순환 | `S_ClinPGx`에서 FAERS 항 완전 제거(FAERS-free 재정규화), Class-restricted ROR + 보정 4-층 Noren $\Omega$ + `rash` 음성 대조(`3/3` 핵심 조합 통과)로 독립 검증 |
 | **INCB 식별자·명칭 함정** | 약어(`DMA`/`DOC`/`PMA`), CAS 오기(`PC 016` clonazolam), CTD 염 명칭(duloxetine MeSH `D000068736`), 미확정 이성질체(`PM 017`, `PT 002`) | 전체 화학명 조회·CAS 보정·MeSH 조회·35건 Stage-0 제외 규칙을 감사표(Table 1c)로 고정 |
-| **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 채택 실행이 2번째 시도에서 전체 게이트 통과 |
+| **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 채택 실행이 1번째 시도에서 전체 게이트 통과 |
+| **캡션 동기화 사각지대** | `Fig13`를 다시 그리고 매니페스트 캡션만 고쳤는데 기존 게이트 `54`개가 전부 통과. 발행본이 존재하지 않는 그림을 설명한 채 남았다. `C3`는 라벨·파일명만, `C5`는 Tier 4 문구만 검사하기 때문 | 게이트 `C18` 신설: 보고서에 박힌 그림 줄 `14`개를 `SPEC:figure_manifest`와 문자 단위로 대조. 도입 시 `Fig13` 하나만 적발하고 나머지 `13`개는 통과해 오탐 없음을 확인. 캡션은 `assemble()`이 넣으므로 모델이 고칠 수 없어 `REPAIRABLE_GATES`에서 제외(사유 주석 병기) |
+| **새 명칭과 금지어 충돌** | `Fig13` Panel B 재설계 후 이름을 `ladder`로 지정하자 `A6` 게이트의 INCB 금지어 `\bLadder\b`에 걸려 **`6`회 시도 전부 실패**(통과율 `0%`). 모델 변동성이 아니라 지시문이 만든 충돌 | 명칭을 `phenotype-shift arrows`로 변경해 재생성, attempt `1`에서 통과(수리 `1`단계). 교훈: 새 용어를 스킬에 넣기 전 `ERRATA_PATTERNS` 전체와 먼저 대조한다. 금지어를 '쓰지 말라'고 프롬프트에 적는 것 자체가 유출 경로이므로 긍정형으로만 지시한다 |
 
 ---
 
@@ -64,15 +65,15 @@ newnew/
 ├── experiment/
 │   ├── 00_audit_incb_full_funnel.py                   # INCB 354→319→50 전체 퍼널 감사
 │   ├── 00_build_compound_registry.py                  # 64개 물질 식별자(INCB·PubChem·UniProt) 구축
-│   ├── 01_collect_databases.py                        # 22개 DB 수집 및 BindingDB REST 복구
+│   ├── 01_collect_databases.py                        # 22개 DB 수집 및 BindingDB REST 수집
 │   ├── 02_endpoint_geo_ortholog.py                    # GEO DEG + MyGene.info 인간 오솔로그 매핑
 │   ├── 03_integrate_network_score.py                  # 4축 수렴 점수 및 순환성 제거 어블레이션
 │   ├── 04_pgx_psych_faers_audit.py                    # ClinPGx·Open Targets·ClinicalTrials·FAERS·GTEx 감사
-│   ├── 05_generate_figures.py                         # matplotlib 그림 13종 생성 (experiment/figures/)
+│   ├── 05_generate_figures.py                         # matplotlib 그림 14종 생성 (experiment/figures/)
 │   ├── 06_sensitivity_and_benchmark_analyses.py       # 민감도·가중치·TWOSIDES 벤치마크
 │   ├── 07_methadone_escitalopram_contrast.py          # Methadone + Escitalopram FAERS 대조
 │   ├── 08_leakage_degree_audit.py                     # 차수 편향 잔차 및 FAERS 누수 감사
-│   ├── lock_clinical_pmids_and_bindingdb.py           # 임상 문헌 PMID 및 BindingDB 복구 잠금
+│   ├── lock_clinical_pmids_and_bindingdb.py           # 임상 문헌 PMID 및 BindingDB REST 결과 잠금
 │   ├── lock_cross_source_join.py                      # 교차 출처 조인 검증 잠금
 │   ├── lock_leakage_degree_audit_facts.py             # 누수·차수 감사 팩트 잠금
 │   ├── lock_provenance_totals.py                      # DB 수·행 수 합계를 원장 기준으로 동기화
@@ -84,10 +85,10 @@ newnew/
 │   ├── sensitivity_and_audit_analyses.json            # 민감도·차수·누수 감사 결과
 │   ├── screening_analysis_summary.md                  # 핵심 스크리닝 분석 요약
 │   ├── tables/                                        # 원천 근거표 6종 (table1_incb_database_provenance.md 등)
-│   └── figures/                                       # 최종 그림 13종 (fig1 ~ fig13 PNG)
+│   └── figures/                                       # 최종 그림 14종 (fig1 ~ fig14 PNG)
 ├── skill/
-│   ├── SKILL.md                                       # 단일 스킬 문서 (한국어 지침 + 영문 사양 부록 3종)
-│   ├── report_tables.py                               # 15개 표 결정론적 주입 모듈
+│   ├── SKILL.md                                       # 단일 스킬 문서 (한국어 지침 + 영문 사양 부록 4종)
+│   ├── report_tables.py                               # 13개 표 결정론적 주입 모듈
 │   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출 및 3회 재현 실행기
 │   ├── validate_and_build.py                          # 자동 QA 게이트 + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
@@ -113,8 +114,11 @@ pip install -r requirements.txt
 ### 1) 오프라인 데이터·팩트 무결성 및 프롬프트 조립 Dry-Run *(API 키 불필요)*
 ```powershell
 python experiment/verify_experiment_outputs.py
-python skill/run_solar_report.py --dump-prompt report/solar_frozen_prompt.md
+python skill/run_solar_report.py --dump-prompt report/runs/dryrun_prompt.md
 ```
+
+> [!NOTE]
+> Dry-Run 출력은 `report/runs/dryrun_prompt.md`(Git 미추적)로 보냅니다. 제출본 `report/solar_frozen_prompt.md`는 SHA-256 검증 대상이므로 덮어쓰지 마세요. 두 파일을 비교하면 `skill/`이 제출 당시 프롬프트를 그대로 재생성하는지 확인할 수 있습니다.
 
 ### 2) 오프라인 QA 게이트 검증 및 PDF/DOCX 재빌드 *(API 키 불필요)*
 저장된 최종 마크다운(`report/final_report.md`)과 잠긴 팩트(`experiment/verified_facts.json`)를 검증하고 PDF·DOCX를 `report/runs/rebuild/`에 다시 빌드합니다. 제출본은 덮어쓰지 않습니다. 재빌드한 PDF·DOCX는 제출본과 바이트 해시가 다르므로, 영수증의 SHA-256은 제출된 파일과 대조하세요.

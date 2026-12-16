@@ -357,6 +357,70 @@ check("BH-FDR is monotone in the p-value ordering",
           for a, b in zip(sorted(enr, key=lambda r: r["p_value"]),
                           sorted(enr, key=lambda r: r["p_value"])[1:])))
 
+# --- annotation / degree bias control (A8) ------------------------------ #
+abc = F.get("robustness", {}).get("annotation_bias_control", {})
+check("verified_facts.robustness.annotation_bias_control present",
+      bool(abc) and all(k in abc for k in (
+          "ols_models", "correlations", "deg_strata_summary",
+          "ann_strata_summary", "key_pairs", "missingness_audit")),
+      f"R2_deg={abc.get('ols_models', {}).get('target_degree_product', {}).get('r_squared')}")
+abc_csv = PROC / "annotation_bias_control_scores.csv"
+check("annotation_bias_control_scores.csv exists with all 1,261 pairs",
+      abc_csv.exists() and len(pd.read_csv(abc_csv)) == 1261)
+kp = abc.get("key_pairs", {})
+check("annotation bias control locks Core 3 pairs + key residual/stratified/perm stats",
+      all(p in kp and all(k in kp[p] for k in (
+          "S_conv_residual_deg", "deg_stratum_pct", "ann_stratum_pct",
+          "perm_stratum_p", "perm_track_stratum_p", "perm_bipartite_pd_p"))
+          for p in ("METHADONE + FLUOXETINE", "FENTANYL + BUPRENORPHINE",
+                    "FENTANYL + LORAZEPAM")))
+ma = abc.get("missingness_audit", {})
+check("FENTANYL + LORAZEPAM missingness audit documents deg_B=0 vs UGT PK-sparing",
+      ma.get("pair") == "FENTANYL + LORAZEPAM"
+      and ma.get("lorazepam_active_human_tier2_targets") == 0
+      and ma.get("lorazepam_ctd_experimental_rows") == 0
+      and ma.get("n_cohort_zero_target_pairs") == 355)
+
+# --- publication figures (fig1..fig14, incl. networkx fig3 & new fig14) -- #
+FIGDIR = EXP / "figures"
+EXPECTED_FIGS = [
+    "fig1_pipeline_coverage.png",
+    "fig2_discovery_ablation_volcano.png",
+    "fig3_integrated_aop_ppi_network.png",
+    "fig4_assays_lincs_concordance.png",
+    "fig5_psych_clinpgx_gtex.png",
+    "fig6_faers_stress_evidence_tiers.png",
+    "fig7_db_integration_architecture.png",
+    "fig8_incb_selection_funnel.png",
+    "fig9_score_distribution_histogram.png",
+    "fig10_pk_pd_quadrant_scatter.png",
+    "fig11_sensitivity_rank_bump.png",
+    "fig12_psych_partner_potency_heatmap.png",
+    "fig13_cyp2b6_genotype_comed_grid.png",
+    "fig14_annotation_bias_control.png",
+]
+missing_figs = [f for f in EXPECTED_FIGS if not (FIGDIR / f).exists()]
+check("all 14 declared figures (fig1..fig14) present", not missing_figs,
+      f"missing: {missing_figs}" if missing_figs else "14/14 present")
+
+from PIL import Image as _PILImage  # noqa: E402
+for fname in ("fig3_integrated_aop_ppi_network.png", "fig14_annotation_bias_control.png"):
+    fpath = FIGDIR / fname
+    ok_img = False
+    detail = "missing"
+    if fpath.exists():
+        sz_kb = fpath.stat().st_size / 1024.0
+        with _PILImage.open(fpath) as _im:
+            w_px, h_px = _im.size
+        ok_img = sz_kb >= 100.0 and w_px >= 1500 and h_px >= 900
+        detail = f"{w_px}x{h_px}px, {sz_kb:.0f} KB"
+    check(f"figure integrity ({fname})", ok_img, detail)
+
+fig_src = (EXP / "05_generate_figures.py").read_text(encoding="utf-8")
+check("fig3 is built with networkx node-edge graph primitives",
+      "nx.DiGraph()" in fig_src and "nx.draw_networkx_nodes" in fig_src
+      and "nx.draw_networkx_edges" in fig_src)
+
 print("-" * 70)
 if fails:
     print(f"FAILED {len(fails)} check(s):")

@@ -27,6 +27,7 @@ def main() -> None:
     a5 = extra["A5_faers_leakage_ablation"]
     a6 = extra["A6_target_degree_confounding"]
     a7 = extra["A7_ot_background_sensitivity"]
+    a8 = extra["A8_annotation_bias_control"]
 
     df = pd.read_csv(PAIRS, encoding="utf-8-sig")
     s_base_max = int(df.s_base_direct_overlap.max())
@@ -80,6 +81,29 @@ def main() -> None:
         "focus_ranks": a6["focus_ranks"],
         "reading": a6["reading"],
     }
+    rob["annotation_bias_control"] = {
+        "source": a8["source"],
+        "motivation": (
+            "Quantitatively verify that top-ranked drug combinations achieve excess "
+            "convergence above database annotation/target-degree expectation (OLS residuals, "
+            "annotation-stratified percentiles, and degree-preserving null permutations), "
+            "and formally separate Tier-2 missingness (FENTANYL + LORAZEPAM deg_B=0) from "
+            "true pharmacological non-interaction."
+        ),
+        "rng_seed": a8["rng_seed"],
+        "n_pairs": a8["n_pairs"],
+        "n_nonzero_target_pairs": a8["n_nonzero_target_pairs"],
+        "n_permutations_stratum": a8["n_permutations_stratum"],
+        "n_permutations_bipartite_rewiring": a8["n_permutations_bipartite_rewiring"],
+        "bipartite_reproduction_max_abs_diff": a8["bipartite_reproduction_max_abs_diff"],
+        "correlations": a8["correlations"],
+        "ols_models": a8["ols_models"],
+        "deg_strata_summary": a8["deg_strata_summary"],
+        "ann_strata_summary": a8["ann_strata_summary"],
+        "key_pairs": a8["key_pairs"],
+        "missingness_audit": a8["missingness_audit"],
+        "reading": a8["reading"],
+    }
 
     facts["psych_enrichment"]["background_sensitivity"] = {
         "source": ("experiment/08_leakage_degree_audit.py; refit of the shipped "
@@ -111,6 +135,7 @@ def main() -> None:
                      encoding="utf-8")
     print(f"locked: robustness.faers_leakage_ablation, "
           f"robustness.target_degree_confounding, "
+          f"robustness.annotation_bias_control, "
           f"psych_enrichment.background_sensitivity, thresholds.s_base_scale")
     print(f"  S_base scale {s_base_min}-{s_base_max} "
           f"(max row: "

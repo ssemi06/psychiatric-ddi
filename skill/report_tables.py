@@ -1,9 +1,11 @@
 #!/usr/bin/env python
 """Canonical, pre-validated Markdown for every table of `report/final_report.md`.
 
-Visual-refactor edition (15 compact tables; Tables 3d and 3e retired and
-replaced by Fig7 and Fig9. Table 4d is restored as the population-prevalence
-table that Fig12 Panel B encodes visually):
+Visual-refactor edition (13 compact tables; the retired ClinPGx phenoconversion
+and Open Targets tables of Section 4.3 are replaced by Fig13 Panel B and Fig12,
+as Tables 3d and 3e are by Fig8 and Fig10; the two surviving Section 4.3 tables
+are numbered Table 4a and Table 4b, and Table 4b carries the population-
+prevalence matrix that Fig13 Panel B does not encode):
   - Every table cell is strictly <= 10 words (values, labels, or compact phrases;
     no full sentences).
   - Every table caption is strictly descriptive and <= 60 words.
@@ -12,8 +14,10 @@ table that Fig12 Panel B encodes visually):
   - Table 6b consolidates all limitations into a 3-column matrix:
     `Limitation | Impact on interpretation | Resolution`.
 
-Row budget (15 tables):
-    77 data rows + 15 header rows + 15 delimiter rows = 107 pipe rows.
+Row budget (13 tables):
+    72 data rows + 13 header rows + 13 delimiter rows = 98 pipe rows.
+    `stats()` recomputes this from `_SPEC`, so it is the figure to trust
+    after any row is added or removed.
 """
 from __future__ import annotations
 
@@ -27,6 +31,7 @@ from pathlib import Path
 #: and when TWOSIDES was added as the 22nd database the table kept the old
 #: total and annotated the gap as "(+27)", which told a reader nothing.
 _PROV_PATH = Path(__file__).resolve().parent.parent / "data" / "data_provenance.json"
+_FACTS_PATH = Path(__file__).resolve().parent.parent / "experiment" / "verified_facts.json"
 
 #: Table 1a groups the 22 databases into 6 functional rows. Every database in
 #: the ledger must appear in exactly one group, and _provenance_rows() fails
@@ -48,9 +53,15 @@ _DB_GROUPS: list[tuple[str, str, list[str]]] = [
       "TWOSIDES (nSIDES)", "GTEx v8", "GEO (NCBI Gene Expression Omnibus)",
       "DailyMed", "ClinicalTrials.gov", "MyGene.info",
       "PubMed (NCBI E-utilities)"]),
-    ("BindingDB (REST recovery)", "10 UniProt targets (<= 10,000 nM)",
+    ("Quantitative binding affinity", "BindingDB REST getLigandsByUniprot, 10 targets",
      ["BindingDB"]),
 ]
+
+#: TWOSIDES is the one database whose rows are post-hoc validation endpoints
+#: rather than integrated scoring input. Table 1a and the Fig2 caption both
+#: state the split the same way, so a reader never has to reconcile two
+#: different totals.
+_TWOSIDES_KEY = "TWOSIDES (nSIDES)"
 
 
 def _provenance_rows() -> tuple[list[list[str]], int, int]:
@@ -72,12 +83,45 @@ def _provenance_rows() -> tuple[list[list[str]], int, int]:
                      "ok" if all(dbs[k]["status"] == "ok" for k in names)
                      else "partial"])
     n_ok = sum(1 for v in dbs.values() if v["status"] == "ok")
+    tw = int(dbs[_TWOSIDES_KEY]["row_count"])
     rows.append([f"Total ({n_ok}/{len(dbs)} usable)", str(len(dbs)),
-                 "Queried 2026-12-14 (scoring 0-100)", f"{total:,}", "ok"])
+                 "All functional groups (scoring 0-100)",
+                 f"{total - tw:,} integrated + {tw} TWOSIDES ({total:,} total)",
+                 "ok"])
     return rows, n_ok, len(dbs)
 
 
 _T1A_ROWS, _T1A_OK, _T1A_N = _provenance_rows()
+
+
+def _annotation_bias_rows() -> list[list[str]]:
+    """Build the two annotation-bias control rows of Table 3c from verified_facts.json."""
+    facts = json.loads(_FACTS_PATH.read_text(encoding="utf-8"))
+    abc = facts["robustness"]["annotation_bias_control"]
+    ols_j = abc["ols_models"]["joint_degree_and_annotation"]
+    ols_d = abc["ols_models"]["target_degree_product"]
+    corr_j = abc["correlations"]["spearman_shipped_vs_residual_joint"]
+    kp = abc["key_pairs"]
+    fb = kp["FENTANYL + BUPRENORPHINE"]
+    mf = kp["METHADONE + FLUOXETINE"]
+    fl = kp["FENTANYL + LORAZEPAM"]
+    return [
+        [f"Joint deg+ann OLS, log10 product (R2 = {ols_j['r_squared']:.4f})",
+         f"{corr_j:.4f}",
+         f"1D R2 = {ols_d['r_squared']:.4f}",
+         f"{fb['S_conv_residual_deg']:+.3f} (#{fb['residual_deg_rank']})",
+         f"{mf['S_conv_residual_deg']:+.3f} (#{mf['residual_deg_rank']})",
+         f"{fl['S_conv_residual_deg']:+.3f} (#{fl['residual_deg_rank']})"],
+        [f"Degree-stratum null ({abc['n_permutations_stratum']:,} perms)",
+         f"Q3 {fb['deg_stratum_pct']:.1f}% / Q4 {mf['deg_stratum_pct']:.1f}%",
+         f"S0 {fl['deg_stratum_pct']:.1f}%",
+         f"p = {fb['perm_track_stratum_p']:.4f} (trk)",
+         f"p = {mf['perm_stratum_p']:.4f}",
+         f"p = {fl['perm_stratum_p']:.4f}"],
+    ]
+
+
+_T3C_BIAS_ROWS = _annotation_bias_rows()
 
 #: placeholder written by the model, one per table, each on its own line
 PLACEHOLDER = "<<TABLE_{}>>"
@@ -98,15 +142,19 @@ _t("1a", "2.1", f"Table 1a. Database provenance by functional group ({_T1A_OK}/{
    ["Functional group", "DBs", "Representative sources", "Rows retained", "Status"],
    _T1A_ROWS)
 
+#: The retrieval date used to sit in a sixth column, repeating one identical
+#: value down every row. It told a reader nothing the ledger does not hold, so
+#: the retrieval timestamps stay in data/data_provenance.json and the table
+#: keeps only the identifiers it exists to verify.
 _t("1b", "2.1", "Table 1b. Verified INCB registry metadata for analysed substances.",
-   ["IDS code", "Schedule", "INN", "PDF p.", "CID", "Query date"],
-   [["NM 002", "Schedule I", "METHADONE", "p. 5", "CID 4095", "2026-12-14"],
-    ["NF 001", "Schedule I", "FENTANYL", "p. 5", "CID 3345", "2026-12-14"],
-    ["PM 011", "Schedule I", "MDMA", "p. 5", "CID 1615", "2026-12-14"],
-    ["PB 006", "Schedule III", "BUPRENORPHINE", "p. 9", "CID 644073", "2026-12-14"],
-    ["PM 016", "Schedule IV", "MIDAZOLAM", "p. 11", "CID 4192", "2026-12-14"],
-    ["PL 004", "Schedule IV", "LORAZEPAM", "p. 11", "CID 3958", "2026-12-14"],
-    ["PZ 002", "Schedule IV", "ZOLPIDEM", "p. 12", "CID 5732", "2026-12-14"]])
+   ["IDS code", "Schedule", "INN", "PDF p.", "CID"],
+   [["NM 002", "Schedule I", "METHADONE", "p. 5", "CID 4095"],
+    ["NF 001", "Schedule I", "FENTANYL", "p. 5", "CID 3345"],
+    ["PM 011", "Schedule I", "MDMA", "p. 5", "CID 1615"],
+    ["PB 006", "Schedule III", "BUPRENORPHINE", "p. 9", "CID 644073"],
+    ["PM 016", "Schedule IV", "MIDAZOLAM", "p. 11", "CID 4192"],
+    ["PL 004", "Schedule IV", "LORAZEPAM", "p. 11", "CID 3958"],
+    ["PZ 002", "Schedule IV", "ZOLPIDEM", "p. 12", "CID 5732"]])
 
 _t("1c", "2.1", "Table 1c. Stage-0 INCB exclusion and identifier-trap audit.",
    ["Audit category", "INCB entries", "n", "Decision", "Basis"],
@@ -169,8 +217,8 @@ _t("3b", "3", "Table 3b. Circularity-free ablation metrics and TWOSIDES benchmar
     ["S_base = 0 cross-MIE in S_indirect Top-50/100", "0/215 (0.0%) / 5/215 (2.3%)"],
     ["TWOSIDES AUROC (1,261 pairs; 706 pos)", "S_conv 0.7017 vs S_base 0.6504 (+0.0513, p=4.015e-05)"]])
 
-_t("3c", "3", "Table 3c. Sensitivity, leakage-ablation, and degree-residual rank stability.",
-   ["Model", "Spearman vs shipped", "Top-50 kept", "Fen+Bup", "Met+Flu", "Fen+Lor"],
+_t("3c", "3", "Table 3c. Sensitivity, leakage-ablation, and annotation-bias rank stability.",
+   ["Model", "Spearman / R2", "Top-50 / Null", "Fen+Bup", "Met+Flu", "Fen+Lor"],
    [["Drop S_PK (0 / 0.40 / 0.27 / 0.33)", "0.9745", "33/50", "83", "17", "1025"],
     ["Drop S_PD_AOP (0.36 / 0 / 0.29 / 0.36)", "0.8672", "28/50", "259", "1", "952"],
     ["Drop S_TX (0.31 / 0.38 / 0 / 0.31)", "0.9103", "36/50", "79", "11", "954"],
@@ -178,29 +226,17 @@ _t("3c", "3", "Table 3c. Sensitivity, leakage-ablation, and degree-residual rank
     ["16-model +/-0.10 weight grid", "0.9782 to 0.9989", "-", "88-204", "1-13", "1015-1055"],
     ["FAERS restored (12/1,261 pairs)", "0.9985", "49/50", "127", "3", "1033"],
     ["Percentile axis rescaling", "0.9624", "-", "294", "3", "1095"],
-    ["Degree OLS residuals (R2 57.75%)", "0.4829", "30/50", "rank 85", "rank 5", "rank 335"]])
+    ["Degree-only OLS, log1p terms (R2 57.75%)", "0.4829", "30/50", "rank 85", "rank 5", "rank 335"]]
+   + _T3C_BIAS_ROWS)
 
 # --------------------------------------------------------------------- 4.3 --
-_t("4a", "4.3", "Table 4a. ClinPGx phenoconversion calls by substrate and pharmacogene.",
-   ["Substrate", "Gene", "Inhibitor (pChEMBL)", "Level", "Rows", "Phenotype shift (cells)"],
-   [["METHADONE", "CYP2D6", "FLUOXETINE inhibits CYP2D6 (pChEMBL = 6.2)",
-     "3", "4", "IM/NM -> PM, UM -> IM (3)"],
-    ["METHADONE", "CYP2C19", "FLUOXETINE inhibits CYP2C19 (pChEMBL = 7.4)",
-     "4", "1", "IM/NM -> PM, UM -> IM (3)"],
-    ["METHADONE", "CYP3A4", "FLUOXETINE inhibits CYP3A4 (pChEMBL = 5.4)",
-     "3", "5", "IM/NM -> PM, UM -> IM (3)"],
-    ["Matrix total", "6 unique pharmacogenes", "216 allele-annotation rows",
-     "-", "-", "9 of 56 cells convert"]])
-
-_t("4b", "4.3", "Table 4b. Open Targets 63-gene panel-background consistency check.",
-   ["Disease (class)", "Panel overlap", "Panel OR", "Panel p", "p < 0.05"],
-   [["Opioid use disorder (addiction)", "4/46", "n.d.", "0.274", "No"],
-    ["Respiratory depression (depressant)", "3/46", "n.d.", "0.382", "No"],
-    ["Peripheral nervous disorder", "11/46", "1.467", "0.437", "No"],
-    ["Schizophrenia (psychiatric)", "16/46", "1.280", "0.466", "No"],
-    ["Summary (46/57 panel genes)", "0/10 terms", "6 others p >= 0.807", "-", "No"]])
-
-_t("4c", "4.3", "Table 4c. ClinicalTrials.gov psychiatric and SUD co-use exclusion audit.",
+# The ClinPGx phenoconversion matrix and the Open Targets 63-gene panel check
+# were retired as tables to eliminate figure-table redundancy: Fig13 Panel B +
+# Fig10 Panel A already display all phenoconversion shifts, row counts, and CYP
+# pChEMBL values, and Fig12 already labels every Open Targets overlap and Fisher
+# p-value. The two tables that survive in Section 4.3 therefore carry the
+# sequential numbers 4a and 4b: no table number is skipped.
+_t("4a", "4.3", "Table 4a. ClinicalTrials.gov psychiatric and SUD co-use exclusion audit.",
    ["Trials screened", "Opioid/BZD co-use excluded", "%", "Suicidality excluded"],
    [["695", "292", "42.0", "262"]])
 
@@ -211,7 +247,7 @@ _t("4c", "4.3", "Table 4c. ClinicalTrials.gov psychiatric and SUD co-use exclusi
 # Sources: CPIC allele/diplotype API (CYP2B6, CYP2D6, CYP2C19) and NCBI dbSNP
 # ALFA rs1902023 (UGT2B15), as recorded in
 # experiment/sensitivity_and_audit_analyses.json (A9).
-_t("4d", "4.3", "Table 4d. Background population prevalence of the four pharmacogenetic variants carrying the phenoconversion argument, contrasting the highest and lowest biogeographical groups curated by CPIC and by NCBI ALFA. The CYP2C19 row combines poor and intermediate metaboliser prevalence.",
+_t("4b", "4.3", "Table 4b. Background population prevalence of the four pharmacogenetic variants carrying the phenoconversion argument, contrasting the highest and lowest biogeographical groups curated by CPIC and by NCBI ALFA. The CYP2C19 row combines poor and intermediate metaboliser prevalence.",
    ["Variant", "Clinical function", "Highest group", "Lowest group"],
    [["CYP2B6\\*6", "Decreased function", "Sub-Saharan African 37.49%", "East Asian 17.45%"],
     ["UGT2B15\\*2", "Decreased glucuronidation", "European 52.53%", "East Asian 46.76%"],
@@ -259,7 +295,7 @@ _t("6a", "4.4", "Table 6a. GTEx v8 liver, CNS, and Heart_Left_Ventricle median T
 # ----------------------------------------------------------------------- 5 --
 _t("6b", "5", "Table 6b. Consolidated study limitations, interpretive impact, and resolutions.",
    ["Limitation", "Impact on interpretation", "Resolution"],
-   [["BindingDB REST target-only recovery",
+   [["BindingDB REST returns target-level records",
      "Compound scoring rests on ChEMBL and BioAssay",
      "Use BindingDB for target-level cross-checks"],
     ["Open Targets 63-gene panel bias",
@@ -331,13 +367,9 @@ GUIDES: dict[str, tuple[str, int | None]] = {
            "benchmark.", None),
     "3c": ("Table 3c contrasts the rank of each core pair across the "
            "sensitivity models.", None),
-    "4a": ("Table 4a reports the phenotype shift behind each phenoconversion "
-           "call, by substrate and gene.", 1),
-    "4b": ("Table 4b summarises the Open Targets check against the panel "
-           "background.", 2),
-    "4c": ("Table 4c tabulates the trial exclusions that remove co-exposed "
+    "4a": ("Table 4a tabulates the trial exclusions that remove co-exposed "
            "patients.", 2),
-    "4d": ("Table 4d contrasts the highest and lowest population prevalence of "
+    "4b": ("Table 4b contrasts the highest and lowest population prevalence of "
            "each variant.", None),
     "5a": ("Table 5a separates the class-restricted estimates from the "
            "all-reports estimates for each pair and event.", 1),

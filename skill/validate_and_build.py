@@ -18,20 +18,20 @@ Gates (any failure -> non-zero exit, no PDF kept):
                                 ClinPGx named as the drivers
   C7/C8. table integrity        no raw/escaped/notational '|' inside a cell,
                                 every row matching its header's column count,
-                                Table 4a keeping its phenotype-shift column
+                                Section 4.3 keeping its phenotype-shift tokens
   A6. residual errata           'CDT' (CTD), 'n111_tot' (n11_tot),
                                 'Yellow-Ladder'/'Green-Ladder' (any 'Ladder'),
                                 lower-case metaboliser phenotypes ('im/nm',
                                 'to pm', 'um to im')
-  A7. no duplicated accounting  the Table 4a matrix accounting ('6 unique
+  A7. no duplicated accounting  the ClinPGx matrix accounting ('6 unique
                                 pharmacogenes', '216 allele-annotation rows',
                                 '9 of 56' cells) appears exactly once
-  B. word budget              body words (References excluded): hard 2,900-4,600,
-                                3,300-4,700 recommended
+  B. word budget              body words (References excluded): hard 1,300-4,000,
+                                1,550-3,600 recommended
   C. structural completeness    line 1 is an H1; the five-section skeleton
                                 (## 1..## 5 plus Abstract/References, no ## 6-8);
-                                fig1..fig6 each embedded as a real `![` image tag
-                                AND present on disk; table1..table6 referenced;
+                                fig1..fig13 each embedded as a real `![` image tag
+                                AND present on disk; the 13 tables referenced;
                                 <= 100 pipe rows; zero markdown tables after
                                 `## References`
   D. fact synchronisation       INCB metadata keys + anchor numbers read from
@@ -71,29 +71,31 @@ from pathlib import Path
 # are now rejected by the word gate before the page gate sees them.
 # Calibrated against ~45 Solar Pro 4 calls on the frozen version-11 prompt.
 # The content specification - 46 anchor values, 31 paragraphs, 15 inline
-# citations, 6 figures and 17 injected tables - costs this model about 3,600
-# words unprompted; the median first draft is 3,800. The submission targets a
-# 13-14 page PDF, which this layout reaches at 3,350-3,550 compiled body
-# words, so the recommended band is set there and the repair pass in
-# skill/run_solar_report.py aims at its midpoint. The hard bounds stay wide,
+# citations, 14 figures and 13 injected tables - costs this model about 2,300
+# compiled body words; the visual-first layout moved the quantitative detail
+# out of prose, so the band was lowered with it. The submission targets a
+# 15-page PDF, which this layout reaches at about 2,300 compiled body words,
+# and the repair pass in skill/run_solar_report.py aims at 2,400. The hard
+# bounds stay wide,
 # so a draft that is merely long is repaired rather than discarded.
 #: Measured, not chosen. Over 14 consecutive solar-pro4 drafts on the
 #: version-15 prompt the compiled body came in at 4,192-4,677 words
 #: (mean 4,480); the section and sentence compressors recover 3-5% net once
 #: rewrites that drop a value are rolled back. A 3,600 ceiling therefore
 #: failed every draft on a length the model cannot reach, so the band is set
-#: where the pipeline actually lands. ~810 of these words are the 17 injected
-#: table captions and 12 footnotes, which are verified content, not prose:
-#: the model's own prose runs about 3,400-3,900.
+#: where the pipeline actually lands. About 370 of the counted words are the
+#: 15 injected table captions and their 15 reading guides, which are verified
+#: content, not prose (figure captions are excluded by body_word_count), so
+#: the model's own prose runs about 1,950-2,000.
 # Version 16 ordering fix: WORD_MAX_RECOMMENDED used to be 4,700 while
 # WORD_HARD_MAX was 4,600, so the recommended band reached past the hard
 # bound and a 4,650-word draft was simultaneously 'recommended' and a hard
 # failure. The recommended ceiling is now strictly below the hard ceiling,
 # and both are raised by the three supplementary analyses absorbed into
-# Tables 3b, 4d and 5a (3 extra data rows, 2 extra footnote blocks and
+# Tables 3b, 4b and 5a (3 extra data rows, 2 extra footnote blocks and
 # 4-5 sentences of prose, about +230 words over version 15).
 # Measured on version 16 (three supplementary analyses absorbed into
-# Tables 3b, 4d and 5a): drafts come in at 4,500-5,000 compiled words and
+# Tables 3b, 4b and 5a): drafts come in at 4,500-5,000 compiled words and
 # compile to 16-17 A4 pages, well inside the 20-page submission ceiling.
 # The word band is therefore set above the measured distribution so that
 # length alone never re-rolls a draft that is otherwise correct; the page
@@ -111,8 +113,8 @@ PAGES_HARD_MIN = 10
 PAGES_HARD_MAX = 20
 
 PIPE_ROWS_HARD_MAX = 122
-PIPE_ROWS_MIN = 90
-TABLES_EXPECTED = 15
+PIPE_ROWS_MIN = 80
+TABLES_EXPECTED = 13
 TABLE_MAX_COLUMNS = 10
 
 # Visual-refactor .docx hard readability gates
@@ -274,8 +276,8 @@ LEAKAGE_PATTERNS = [
     r"\bmust\s+be\s+distinguished\s+explicitly\b",
     r"\bmust\s+be\s+(?:written|named|stated|printed|reported)\s+as\b",
     r"\(\s*drafting\s+note\b",
-    # version-17, third pass: the Table 4d paragraph narrating what it
-    # leaves out ('No cell value of Table 4d is quoted here, and no
+    # version-17, third pass: the prevalence-table paragraph narrating what
+    # it leaves out ('No cell value of Table 4b is quoted here, and no
     # sentence is written about interaction effects ...')
     r"\bno\s+cell\s+value\b",
     r"\bis\s+quoted\s+here\b",
@@ -284,7 +286,7 @@ LEAKAGE_PATTERNS = [
     # and the Section 3 ablation line opened 'Conclude that ...'; both were
     # copied into the shipped manuscript as if they were findings
     # version-18, second pass: 'the four per-class counts are that table's rows
-    # and are not repeated in prose', 'belong to the injected Table 4a
+    # and are not repeated in prose', 'belong to the injected table
     # footnote, so they are not counted in prose'
     r"\bin\s+(?:the\s+|running\s+|body\s+)?prose\b",
     r"\binjected\s+(?:table|caption|footnote)",
@@ -293,6 +295,38 @@ LEAKAGE_PATTERNS = [
     r"\bgate\s+failures?\b",
     r"\bhard\s+failures?\b",
     r"(?:^|(?<=[.!?]\s))(?-i:Conclude)\s+that\b",
+    # --- version-19 leak family -------------------------------------------
+    # With reasoning_effort=max the draft followed the section blueprint
+    # literally and copied its imperatives into the manuscript: "Contrast the
+    # zero-tie collapse ...", "State that excluding FAERS ...", "Present Fig8
+    # as a descriptive cohort map", "Cite Fig10 ONCE in this paragraph, in the
+    # opening sentence", "Cite Table 3a." A blueprint line is an instruction to
+    # the writer; the manuscript carries the finished sentence it asks for.
+    # Anchored to a paragraph or sentence start and case-sensitive, so a
+    # Table 6b resolution cell ("| Use BindingDB for target-level
+    # cross-checks") never trips them.
+    r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:(?:Contrast|Explain|Reconcile|Present|"
+    r"Describe|Mention|Introduce|Outline|Summarise|Summarize))\s+\w",
+    r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:State)\s+(?:that|why|how|plainly|the)\b",
+    r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:Note)\s+(?:that|the)\b",
+    r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:(?:Open|Close|Begin))\s+"
+    r"(?:by|with|that|the|this)\b",
+    r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:(?:Cite|Place|Keep|Carry|Give))\s+"
+    r"(?:Fig|Table|the|a|an|this|that|no|all|one)\b",
+    r"\bONCE\s+in\s+this\s+paragraph\b",
+    r"\bin\s+the\s+opening\s+sentence\b",
+    r"\bbehind\s+this\s+(?:subsection|paragraph|section)\b",
+    # internal portfolio keys written out with a space ('Focus 1 tracks INCB
+    # Yellow x Green pairs'); focus_pair_ is already blocked, this is the same
+    # key wearing a different coat
+    r"\bFocus\s+[1-9]\s+(?:tracks|is|carries|covers)\b",
+    # Every meta-directive in the schema's section blueprints is wrapped in
+    # "(RULE: ...)". The wrapper exists so that copying one is caught here
+    # instead of shipping: no manuscript sentence contains the marker.
+    r"\(?\bRULE\s*:",
+    # the same self-reference family as 'this paragraph names ...', with the
+    # verbs the RULE rewrite introduced
+    r"\bthis\s+(?:paragraph|section|subsection)\s+(?:carries|holds|contains)\b",
 ]
 
 # Gate A2: internal data-structure keys, raw missing values, encoding artefacts
@@ -306,7 +340,7 @@ FORBIDDEN_TOKEN_PATTERNS = [
     (r"[가-힣]", "Korean (Hangul) character; the manuscript must be English only"),
     (r"[぀-ヿ一-鿿]", "CJK character; the manuscript must be English only"),
     (r"\|\|", "broken table delimiter '||'; an empty cell must be written as '-'"),
-    # version 11: the 17 tables are injected into the draft by
+    # the 13 tables are injected into the draft by
     # skill/run_solar_report.py. A surviving '<<TABLE_xx>>' means the
     # substitution did not run or named a table the manifest does not define.
     (r"<<TABLE_", "an un-substituted table placeholder reached the manuscript; "
@@ -372,6 +406,28 @@ def abstract_required(facts: dict):
          "pharmacokinetic role in the screening results"),
         ("ClinPGx", r"ClinPGx|pharmacogenomic",
          "pharmacogenomic role in the screening results"),
+        # Version 8 wrote '21 zero-baseline cross-MIE pairs enter the Top-50',
+        # which is neither the ablation result nor any number in Table 3b. The
+        # measured figure is the S_indirect ablation's 0/215 (0.0%), and the
+        # Abstract has to agree with the table.
+        ("cross-MIE ablation share", r"\b0\s*/\s*215\b",
+         "the circularity-free ablation result 0/215: the share of S_base = 0 "
+         "cross-MIE pairs that reach the S_indirect Top-50 (Table 3b)"),
+        # Version 19 wrote "retains three combinations after excluding a
+        # pharmacologically self-contradictory pair", naming nothing. An
+        # abstract of 90 words had room for all four names, so the names are
+        # required rather than hoped for.
+        ("retained pair 1", r"METHADONE\s*\+\s*FLUOXETINE",
+         "the first retained core pair by name"),
+        ("retained pair 2", r"FENTANYL\s*\+\s*BUPRENORPHINE",
+         "the second retained core pair by name"),
+        ("retained pair 3", r"FENTANYL\s*\+\s*LORAZEPAM",
+         "the PK-sparing contrast pair by name"),
+        ("excluded rank-1 pair", r"MDMA\s*\+\s*FLUOXETINE",
+         "the excluded data-driven rank-1 pair by name"),
+        ("ablation basis", r"S_indirect",
+         "that the 0/215 share comes from the circularity-free S_indirect "
+         "ablation, not from the four-axis S_conv ranking"),
     ]
 
 
@@ -399,6 +455,16 @@ def abstract_forbidden(facts: dict):
          f"stale pair count"),
         (r"\bzero\s+baseline\s+pairs\b",
          "inverted ablation logic"),
+        # any count other than 0/215 for the baseline-zero cross-MIE share
+        (r"(?<!0/)\b(?!0\b)\d{1,4}\s+(?:zero-?baseline|baseline-?zero)[^.]{0,40}"
+         r"cross-?MIE",
+         "only 0/215 (0.0%) baseline-zero cross-MIE pairs reach the Top-50; no "
+         "other count may be stated in the Abstract"),
+        # the share is an S_indirect ablation result, never an S_conv Top-50 count
+        (r"cross-?MIE[^.]{0,80}Top-?50[^.]{0,60}"
+         r"(?:four-?axis|S_conv|convergence\s+score)",
+         "the 0/215 cross-MIE share is the circularity-free S_indirect ablation "
+         "result, not a count of Top-50 entrants under the four-axis S_conv score"),
         (r"cross-?MIE(?![^.]*\b(?:cannot|can not|never|does not|do not|is not|are not|no longer|alone)\b)[^.]{0,80}(?:drive|dominat|lead the|top the)",
          "cross-MIE cannot be said to drive the upper ranks"),
         (r"toxicity\s+and\s+ClinPGx",
@@ -426,6 +492,62 @@ TABLE_CELL_FORBIDDEN = [
 # 'pm' and 'um' collide with the time-of-day and micro- abbreviations.
 # (regex, re.IGNORECASE?, reason)
 ERRATA_PATTERNS = [
+    # Version 19b emitted the visual label as a standalone parenthetical at the
+    # head of a sentence ('(Table 4a) In 695 screened trials, ...',
+    # '(Fig10) The three outlined fluoxetine CYP cells ...'). A label belongs
+    # inside the sentence that makes the claim, not stranded in front of it,
+    # where it reads as editing residue.
+    (r"(?:(?<=\n)|(?<=[.!?]\s))\((?:Fig\s*\d{1,2}|Tables?\s*\d[a-z])\)\s+(?=[A-Z])", False,
+     "a figure or table label may not stand alone in front of a sentence; "
+     "cite it inside the sentence that makes the claim"),
+    # a negative control that passes shows the disproportionality is not an
+    # artefact of that event; it does not validate the assay
+    (r"\bconfirm(?:s|ing)?\s+(?:the\s+)?assay\s+validity\b", True,
+     "a passing negative control bounds the signal, it does not confirm assay "
+     "validity"),
+    # Version 19 padded short paragraphs with sentences whose only content was
+    # that the method had worked: "The ablation confirms the four-axis design
+    # works", "This convergence creates a neurotoxicity hub". Both promote a
+    # Tier-4 computational hypothesis to a demonstrated mechanism.
+    (r"\bconvergence\s+(?:creates|causes|produces|establishes|generates)\s+"
+     r"(?:a|an|the)\b", True,
+     "network convergence is a Tier 4 hypothesis; it does not create, cause or "
+     "establish a mechanism"),
+    (r"\b(?:confirms?|proves?|validates?|demonstrates?)\s+(?:that\s+)?the\s+"
+     r"(?:four-axis|convergence|scoring)\s+"
+     r"(?:design|score|scoring|approach|method)\b", True,
+     "an ablation shows which axes carry the ranking; it never confirms that "
+     "the design 'works'"),
+    (r"\bneurotoxicity\s+hub\b", True,
+     "a shared-target convergence is not a demonstrated neurotoxicity hub"),
+    # Version 21 opened Section 4.1 Para 3 with a sentence about the
+    # manuscript's own layout: "The three outlined fluoxetine CYP cells of
+    # Fig10 Panel A carry the labelled potency evidence for this subsection,
+    # and their values are not restated." A reader does not need to be told
+    # what prose declines to repeat; the sentence spends a slot on editorial
+    # bookkeeping instead of mechanism.
+    (r"\b(?:are|is|were|was)\s+not\s+(?:re-?stated|repeated)\b", True,
+     "no sentence announces what the prose does not restate; write the "
+     "mechanism and cite the figure inside that same sentence"),
+    (r"\bcarr(?:y|ies)\s+the\s+(?:labelled\s+)?[a-z]+\s+evidence\s+for\s+"
+     r"this\s+(?:sub)?section\b", True,
+     "no sentence declares that a figure holds this subsection's evidence; "
+     "state the finding itself and cite the figure"),
+    # Version 8 narrated the collection history in Section 2.1: "Legacy
+    # BindingDB SOAP failed with HTTP 404 and was recovered via the official
+    # REST endpoint". A reader of a scientific report wants the method, not the
+    # debugging log. Databases are described by what they returned.
+    (r"\bSOAP\b", False,
+     "no database error or recovery history belongs in the manuscript; "
+     "describe BindingDB as the official REST API (getLigandsByUniprot) that "
+     "supplied quantitative binding affinity"),
+    (r"\bHTTP\s*404\b|\b404\s+error\b", True,
+     "no HTTP error history belongs in the manuscript; state what the database "
+     "returned, not how it was collected"),
+    (r"\b(?:recovered|recovery|fell\s+back|fallback)\b[^.\n]{0,40}\bBindingDB\b"
+     r"|\bBindingDB\b[^.\n]{0,40}\b(?:recovered|recovery|failed|failure)\b", True,
+     "BindingDB is reported as a successful REST collection, never as an "
+     "error that was recovered from"),
     # the version-12 submission shipped 'UGT-gluronidated' in Section 4.2:
     # the specification spells it correctly, the model dropped two letters,
     # and no gate looked at drug-metabolism spelling
@@ -485,11 +607,11 @@ ERRATA_PATTERNS = [
     (r"S_TX[^.]{0,30}\btoxicity\b", True,
      "S_TX is the LINCS/GEO transcriptomic axis; toxicity is the endpoint the "
      "whole score predicts, not one of its four terms"),
-    # --- retired figure panels (replaced by inline Tables 1a, 3d, 4a, 6a) -- #
+    # --- retired figure panels and retired table numbers --------------- #
     # Figure numbers below are DISPLAY labels under the sequential scheme in
     # FIG_SEQUENCE: Fig3 = pipeline coverage, Fig5 = discovery/ablation volcano,
-    # Fig7 = S_PK x S_PD_AOP quadrant, Fig9 = psychiatric potency heatmap,
-    # Fig11 = Open Targets panel check, Fig12 = CYP2B6 genotype grid.
+    # Fig8 = S_PK x S_PD_AOP quadrant, Fig10 = psychiatric potency heatmap,
+    # Fig12 = Open Targets panel check, Fig13 = CYP2B6 genotype grid.
     (r"\bFig(?:ure)?\s*3\s*(?:Panel\s*)?C\b|\bFig3C\b", True,
      "Fig3 now has only Panels A (coverage) and B (CTD filter); database "
      "provenance lives in Table 1a"),
@@ -497,13 +619,17 @@ ERRATA_PATTERNS = [
      "Fig3 Panel A (database architecture) was retired in favour of Table 1a; "
      "Fig3 Panel A is now per-compound record coverage"),
     (r"\bFig(?:ure)?\s*5\s*(?:Panel\s*)?C\b|\bFig5C\b", True,
-     "Fig5 Panel C was retired; cite Fig7 for the S_PK x S_PD_AOP quadrant landscape"),
-    (r"\bFig(?:ure)?\s*11\s*(?:Panel\s*)?[BC]\b|\bFig11[BC]\b", True,
-     "Fig11 Panels B and C were retired; cite Table 4a (ClinPGx) and Table 6a (GTEx) directly"),
+     "Fig5 Panel C was retired; cite Fig8 for the S_PK x S_PD_AOP quadrant landscape"),
+    (r"\bFig(?:ure)?\s*12\s*(?:Panel\s*)?[BC]\b|\bFig12[BC]\b", True,
+     "Fig12 Panels B and C were retired; cite Fig13 Panel B (ClinPGx) and Table 6a (GTEx) directly"),
     (r"\bTable\s*3d\b", True,
-     "Table 3d was retired and replaced by Fig7 (S_PK x S_PD_AOP quadrant scatter)"),
+     "Table 3d was retired and replaced by Fig8 (S_PK x S_PD_AOP quadrant scatter)"),
     (r"\bTable\s*3e\b", True,
-     "Table 3e was retired and replaced by Fig9 (14 psychiatric partner potency heatmap)"),
+     "Table 3e was retired and replaced by Fig10 (14 psychiatric partner potency heatmap)"),
+    (r"\bTable\s*4c\b", True,
+     "there is no Table 4c: Section 4.3 ships Table 4a (ClinicalTrials.gov exclusion audit) and Table 4b (population prevalence)"),
+    (r"\bTable\s*4d\b", True,
+     "there is no Table 4d: the population prevalence matrix is Table 4b"),
     # The axis weights are this study's own pre-declared design. A bracketed
     # reference next to them credits a source in the reference list with a
     # choice it never made; drafts kept attaching [2], the INCB Yellow List.
@@ -520,15 +646,14 @@ ERRATA_PATTERNS = [
      "the Abstract names the axes once in a plain list; it never restates "
      "them as a summarising apposition"),
     # --- version-15 errata: numbers and references that no longer exist ---- #
-    # Every converting cell of Table 4a is a METHADONE row under FLUOXETINE.
+    # Every converting ClinPGx cell is a METHADONE row under FLUOXETINE.
     # Drafts kept adding a fentanyl CYP3A4 shift under midazolam, which the
     # table it cites in the same sentence contradicts.
     (r"fentanyl[^.\n]{0,80}\bCYP3A4\b[^.\n]{0,80}\bmidazolam\b", True,
-     "Table 4a records phenoconversion on METHADONE rows only; fentanyl "
-     "CYP3A4 under midazolam is not a converting cell and contradicts the "
-     "table the sentence cites"),
+     "ClinPGx phenoconversion is recorded on METHADONE rows only; fentanyl "
+     "CYP3A4 under midazolam is not a converting cell"),
     (r"\bmidazolam\b[^.\n]{0,80}\bfentanyl[^.\n]{0,60}\bCYP3A4\b", True,
-     "Table 4a records phenoconversion on METHADONE rows only; fentanyl "
+     "ClinPGx phenoconversion is recorded on METHADONE rows only; fentanyl "
      "CYP3A4 under midazolam is not a converting cell"),
     # Table 6b ships six limitation rows.
     (r"\b(?:four|4)\s+(?:declared\s+)?limitation\s+classes\b", True,
@@ -583,7 +708,7 @@ def _negated_context(md: str, start: int, end: int) -> bool:
     return bool(NEGATION_CUE.search(md[left + 1: right]))
 
 # Gate A7: accounting that belongs to exactly one place. Version 4 printed the
-# ClinPGx matrix accounting twice - once in the paragraph above Table 4a and
+# ClinPGx matrix accounting twice - once in the paragraph above the matrix and
 # once in that table's mandatory footnote - so the same three figures were
 # stated twice within six lines.
 SINGLE_OCCURRENCE_PATTERNS = [
@@ -592,10 +717,9 @@ SINGLE_OCCURRENCE_PATTERNS = [
     (r"9 of 56 cells", "the '9 of 56 matrix cells' count"),
 ]
 
-#: Table 4a must keep the phenotype-shift column that version 3 lost to a
-#: broken pipe; these tokens are what make the phenoconversion claim checkable.
+#: Section 4.3 prose must retain both metaboliser phenotype-shift tokens now
+#: that the ClinPGx matrix table is retired and shown by Fig13 Panel B.
 TABLE_4A_REQUIRED = [
-    (r"Phenotype shift", "the 'Phenotype shift (cells)' column header"),
     (r"IM/NM\s*->\s*PM", "the 'IM/NM -> PM' shift"),
     (r"UM\s*->\s*IM", "the 'UM -> IM' shift"),
 ]
@@ -613,33 +737,33 @@ REQUIRED_SUBSECTIONS = ["2.1", "2.2", "2.3", "4.1", "4.2", "4.3", "4.4"]
 RETIRED_SECTION_NUMBERS = [6, 7, 8]
 
 #: Canonical figure sequence, in the order the figures first appear in the
-#: manuscript. The *display label* (Fig1-Fig13) is assigned by this order, so
-#: a reader meets Fig1 first and Fig13 last. The PNG file stems are historical
-#: (fig8_, fig7_, fig1_, ...) and are deliberately left untouched so that no
-#: image path, plotting script or archived run breaks. Never renumber the
-#: files; renumber only this list.
+#: manuscript. Display labels run in strict ascending order, Fig1 to Fig14:
+#: Fig7 (annotation/degree bias control) sits in Section 3 immediately after
+#: Fig6's rank-stability discussion. The PNG file stems are historical and
+#: deliberately left untouched so no image path or plotting script breaks.
 #:
 #:     (display label, png file name, expected home H2 section)
 FIG_SEQUENCE = [
-    ("Fig1",  "fig8_incb_selection_funnel.png",         "2"),
-    ("Fig2",  "fig7_db_integration_architecture.png",   "2"),
-    ("Fig3",  "fig1_pipeline_coverage.png",             "2"),
-    ("Fig4",  "fig9_score_distribution_histogram.png",  "3"),
-    ("Fig5",  "fig2_discovery_ablation_volcano.png",    "3"),
-    ("Fig6",  "fig11_sensitivity_rank_bump.png",        "3"),
-    ("Fig7",  "fig10_pk_pd_quadrant_scatter.png",       "3"),
-    ("Fig8",  "fig3_integrated_aop_ppi_network.png",    "4"),
-    ("Fig9",  "fig12_psych_partner_potency_heatmap.png", "4"),
-    ("Fig10", "fig4_assays_lincs_concordance.png",      "4"),
-    ("Fig11", "fig5_psych_clinpgx_gtex.png",            "4"),
-    ("Fig12", "fig13_cyp2b6_genotype_comed_grid.png",   "4"),
-    ("Fig13", "fig6_faers_stress_evidence_tiers.png",   "4"),
+    ("Fig1",  "fig8_incb_selection_funnel.png",          "2"),
+    ("Fig2",  "fig7_db_integration_architecture.png",    "2"),
+    ("Fig3",  "fig1_pipeline_coverage.png",              "2"),
+    ("Fig4",  "fig9_score_distribution_histogram.png",   "3"),
+    ("Fig5",  "fig2_discovery_ablation_volcano.png",     "3"),
+    ("Fig6",  "fig11_sensitivity_rank_bump.png",         "3"),
+    ("Fig7",  "fig14_annotation_bias_control.png",       "3"),
+    ("Fig8",  "fig10_pk_pd_quadrant_scatter.png",        "3"),
+    ("Fig9",  "fig3_integrated_aop_ppi_network.png",     "4"),
+    ("Fig10", "fig12_psych_partner_potency_heatmap.png", "4"),
+    ("Fig11", "fig4_assays_lincs_concordance.png",       "4"),
+    ("Fig12", "fig5_psych_clinpgx_gtex.png",             "4"),
+    ("Fig13", "fig13_cyp2b6_genotype_comed_grid.png",    "4"),
+    ("Fig14", "fig6_faers_stress_evidence_tiers.png",    "4"),
 ]
 
 #: display label -> png file name
 FIG_FILES = {label: fname for label, fname, _ in FIG_SEQUENCE}
 
-#: expected home section of each figure (13 total: Fig1-Fig13)
+#: expected home section of each figure (14 total: Fig1-Fig14)
 FIG_SECTIONS = {label: sec for label, _, sec in FIG_SEQUENCE}
 
 INCB_METADATA_KEYS = {
@@ -884,6 +1008,24 @@ def anchor_values(facts: dict) -> list[tuple[str, list[str]]]:
               f"to {c3_deg}",
               f"rank {c3_deg}"]),
         ]
+    abc = rob.get("annotation_bias_control")
+    if abc:
+        ols_j = abc["ols_models"]["joint_degree_and_annotation"]
+        kp = abc["key_pairs"]
+        mf = kp["METHADONE + FLUOXETINE"]
+        fb = kp["FENTANYL + BUPRENORPHINE"]
+        anchors += [
+            ("joint degree+annotation OLS R^2",
+             [num(ols_j["r_squared"], 4), f"{ols_j['r_squared'] * 100:.2f}%"]),
+            ("Focus 2 OLS residual (annotation bias control)",
+             [num(mf["S_conv_residual_deg"], 3), num(mf["S_conv_residual_deg"], 2)]),
+            ("Focus 2 degree-stratum permutation p-value",
+             [num(mf["perm_stratum_p"], 4)]),
+            ("Focus 1 OLS residual (annotation bias control)",
+             [num(fb["S_conv_residual_deg"], 3), num(fb["S_conv_residual_deg"], 2)]),
+            ("Focus 1 within-track degree-stratum permutation p-value",
+             [num(fb["perm_track_stratum_p"], 4)]),
+        ]
     bs = facts.get("psych_enrichment", {}).get("background_sensitivity")
     if bs:
         anchors += [
@@ -1025,12 +1167,11 @@ def gate_no_duplicate_accounting(body: str, rep: Report):
         if n > 1:
             bad = True
             rep.error("A7 duplication",
-                      f"{what} appears {n} times; it belongs to the Table 4a "
-                      f"footnote only, and the paragraph above the table must "
-                      f"state the mechanism instead of re-counting it")
+                      f"{what} appears {n} times; state the ClinPGx matrix "
+                      f"accounting once in Section 4.3 instead of repeating it")
     if not bad:
         rep.ok("A7 duplication",
-               "the Table 4a matrix accounting is stated exactly once "
+               "the ClinPGx matrix accounting is stated at most once "
                f"({len(SINGLE_OCCURRENCE_PATTERNS)} figures checked)")
 
 
@@ -1256,8 +1397,8 @@ def n_cells(line: str) -> int:
 
 def gate_table_integrity(md: str, rep: Report):
     """Gate C7/C8: a raw '|' inside a cell silently removes a column, which is
-    how version 3 lost the 'Phenotype shift' column of Table 4a and broke the
-    header alignment of Tables 2a, 2b and 4a. Two checks catch it: no pipe-
+    how version 3 lost the 'Phenotype shift' column of the ClinPGx matrix and
+    broke the header alignment of Tables 2a and 2b. Two checks catch it: no pipe-
     bearing notation inside a cell, and every data row matching its header."""
     hits = []
     for start, lines in table_blocks(md):
@@ -1294,33 +1435,25 @@ def gate_table_integrity(md: str, rep: Report):
         rep.ok("C7 table cells",
                "every table row has exactly as many columns as its header")
 
-    # --- C8: Table 4a must keep its phenotype-shift column ------------------
-    m4a = re.search(r"\*\*Table 4a\.", md)
-    if not m4a:
-        rep.error("C8 table 4a", "the 'Table 4a.' caption is missing")
-        return
-    tail = md[m4a.end():]
-    nxt = re.search(r"\n\*\*Table |\n#{2,3}\s", tail)
-    block = tail[: nxt.start()] if nxt else tail
+    # --- C8: Section 4.3 prose retains explicit phenotype-shift tokens ------
+    sec43 = section_slice(md, "4.3")
     missing = [why for pat, why in TABLE_4A_REQUIRED
-               if not re.search(pat, block)]
+               if not re.search(pat, sec43)]
     for why in missing:
-        rep.error("C8 table 4a",
-                  f"Table 4a has lost {why}; the phenoconversion claim is then "
-                  f"unverifiable (a raw '|' in the inhibitor cell is the usual "
-                  f"cause)")
+        rep.error("C8 phenotype shift",
+                  f"Section 4.3 is missing {why}; both phenotype shifts must "
+                  f"be stated alongside Fig13 Panel B now that the ClinPGx "
+                  f"matrix table is retired")
     if not missing:
-        rep.ok("C8 table 4a",
-               "Table 4a keeps the phenotype-shift column with both IM/NM -> PM "
-               "and UM -> IM")
+        rep.ok("C8 phenotype shift",
+               "Section 4.3 preserves both IM/NM -> PM and UM -> IM "
+               "phenotype-shift tokens alongside Fig13 Panel B")
 
 
-#: the order in which the 16 injected tables must first appear, taken from the
-#: placement manifest in the report-schema appendix of skill/SKILL.md. A table that is cited in
-#: Section 3 but printed after Table 3d, or a 4c that lands after 4d, reads as
-#: an editing slip in the compiled PDF, so the order is a gate and not a note.
+#: the order in which the 13 injected tables must first appear, taken from the
+#: placement manifest in the report-schema appendix of skill/SKILL.md.
 TABLE_ORDER = ["1a", "1b", "1c", "2a", "2b", "3a", "3b", "3c",
-               "4a", "4b", "4c", "4d", "5a", "6a", "6b"]
+               "4a", "4b", "5a", "6a", "6b"]
 
 TABLE_CAPTION_RE = re.compile(r"^\*\*Table\s+(\d[a-z])\.", re.M)
 
@@ -1404,7 +1537,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
                   f"figures mentioned but not embedded as '![' image tags: "
                   f"{', '.join(not_embedded)}")
     else:
-        rep.ok("C structure", f"all {len(FIG_FILES)} figures (Fig1-Fig13) embedded as markdown image tags")
+        rep.ok("C structure", f"all {len(FIG_FILES)} figures (Fig1-Fig14) embedded as markdown image tags")
 
     # --- C2b: exactly 6 image lines, each figure embedded exactly once -----
     # version 7 attempt 6 printed Fig1 twice - once in 2.1 and again in
@@ -1423,7 +1556,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     if len(img_sources) != len(FIG_FILES):
         rep.error("C structure",
                   f"{len(img_sources)} standalone image lines; the manuscript "
-                  f"ships exactly {len(FIG_FILES)} (Fig1-Fig13)")
+                  f"ships exactly {len(FIG_FILES)} (Fig1-Fig14)")
     elif not repeated:
         rep.ok("C structure",
                f"exactly {len(FIG_FILES)} image lines, no figure repeated")
@@ -1525,7 +1658,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     elif len(headers) != TABLES_EXPECTED:
         rep.error("C structure",
                   f"{len(headers)} tables found, the manifest requires exactly "
-                  f"{TABLES_EXPECTED} (1a-1c, 2a-2b, 3a-3c, 4a-4d, 5a, 6a, 6b)")
+                  f"{TABLES_EXPECTED} (1a-1c, 2a-2b, 3a-3c, 4a-4b, 5a, 6a, 6b)")
     else:
         rep.ok("C structure", f"exactly {len(headers)} tables, none repeated")
 
@@ -1547,15 +1680,23 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
         rep.ok("C structure", f"every table is within {TABLE_MAX_COLUMNS} columns")
 
 
-#: the caveat Fig12 and Section 4.3 must both carry. The genotype-by-
+#: the caveat Fig13 and Section 4.3 must both carry. The genotype-by-
 #: co-medication grid mixes one measured axis (CYP2B6 genotype against baseline
 #: QTc) with one modelled axis (co-medication PK pressure). Without this
 #: sentence the grid reads as a measured CYP2B6-by-SSRI clinical interaction,
 #: which no study in the evidence base reports.
+#: The two halves may sit in one sentence or in two adjacent ones. Requiring a
+#: single sentence ([^.]) fought the style rules: 'carries Tier 4
+#: phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI
+#: interaction behind them' is exactly the kind of long, comma-spliced sentence
+#: the 40-word and 2-number rules push a draft to split, and a draft that split
+#: it failed this gate while saying precisely the required thing. The span is
+#: bounded to one line, which in this manuscript is one paragraph, so the two
+#: halves must still be adjacent.
 TIER4_CAVEAT_RE = re.compile(
-    r"Tier\s*4\s+phenoconversion\s+hypothes[ei]s[^.]{0,120}?"
+    r"Tier\s*4\s+phenoconversion\s+hypothes[ei]s\b[^\n]{0,160}?"
     r"no\s+measured\s+clinical\s+CYP2B6-by-SSRI\s+interaction",
-    re.I | re.S)
+    re.I)
 
 #: prose that narrates a modelled co-medicated genotype cell as a real case
 OBSERVED_PATIENT_PATTERNS = [
@@ -1586,6 +1727,8 @@ SUSPECT_CHARS = {
     "–": "en dash",
     "—": "em dash",
     "−": "unicode minus",
+    "\u00d7": "unicode multiplication sign (write 'x' in 'Yellow List x Green "
+               "List' and a spaced asterisk in a formula)",
     "­": "soft hyphen",
     "﻿": "byte-order mark",
     "�": "unicode replacement character",
@@ -1627,14 +1770,15 @@ CANONICAL_DRUGS = {
     "CLOZAPINE", "QUETIAPINE", "NORFLUOXETINE",
 }
 CANONICAL_GENES = {
-    "CYP2D6", "CYP2C19", "CYP3A4", "CYP2B6", "UGT2B15", "ABCB1",
-    "KCNH2", "OPRM1", "OPRK1", "OPRD1", "SLC6A4",
+    "CYP2D6", "CYP2C19", "CYP3A4", "CYP2B6", "UGT2B15", "UGT2B7", "ABCB1",
+    "KCNH2", "OPRM1", "OPRK1", "OPRD1", "SLC6A4", "HTR2A",
+    "GABRA", "GABRA1", "GABRA2", "GABRA3", "GABRA4", "GABRA5", "GABRG2",
 }
 
 #: upper-case tokens that are legitimate and are not drugs or genes
 SPELLING_ALLOWLIST = {
     "INCB", "FAERS", "GTEX", "GEO", "CTD", "STRING", "KEGG", "AOP", "LINCS",
-    "CPIC", "ALFA", "PMID", "CID", "INN", "IDS", "PDF", "REST", "SOAP", "API",
+    "CPIC", "ALFA", "PMID", "CID", "INN", "IDS", "PDF", "REST", "API",
     "SSRI", "SNRI", "NDRI", "TCA", "FGA", "SGA", "PGX", "PGS", "PPI", "DEG",
     "ROR", "PRR", "AUROC", "OLS", "HWE", "QTC", "ECG", "CNS", "BBB", "MIE",
     "DDI", "PK", "PD", "TX", "NM", "IM", "PM", "UM", "OR", "HR", "CI", "DPI",
@@ -1683,7 +1827,7 @@ def _near_miss(token: str, canon: set[str]) -> str | None:
 #: Prose-word band per H2 section, captions and table rows excluded. The point
 #: of the lower bound is not length for its own sake: a section under it has
 #: stopped interpreting and is only pointing at its figures. The point of the
-#: upper bound is that 13 figures and 15 tables already carry the numbers, so
+#: upper bound is that 14 figures and 13 tables already carry the numbers, so
 #: prose that runs long is restating them.
 #: Floors are set below the drafting targets in skill/SKILL.md, not at them: a
 #: floor the generator cannot reach turns every regeneration into a failed loop.
@@ -1944,7 +2088,7 @@ def gate_guide_variety(md: str, rep: Report):
 
 #: A paragraph may introduce a figure once; a second mention is tolerated,
 #: ideally panel-qualified ("FigN Panel B") so it sends the reader somewhere
-#: new. A third is what this gate exists for: drafts were hanging "(Fig9)" on
+#: new. A third is what this gate exists for: drafts were hanging "(Fig10)" on
 #: five consecutive sentences, pointing at the figure the reader already has
 #: open. Failing at two was tried and cost attempts without buying prose that
 #: read any better, so the line sits at three.
@@ -2026,10 +2170,60 @@ def gate_lincs_antagonism(md: str, facts: dict, rep: Report):
                   f"its LINCS concordance {want} -> {sents[0][:90]!r}")
 
 
+def gate_caption_manifest_sync(md: str, root: Path, rep: Report):
+    """Gate C18: every embedded caption still matches the SKILL.md manifest.
+
+    The captions are code-owned: ``report_tables.assemble()`` injects the 13
+    image lines from the ``figure_manifest`` appendix of SKILL.md at generation
+    time. Nothing afterwards re-checked them, so redrawing a figure and
+    rewriting its manifest caption left the SHIPPED report describing a figure
+    that no longer exists, and every other gate still passed - C3 only compares
+    the label and the file stem, C5 only looks for the Tier 4 clause. This gate
+    closes that gap: it re-reads the manifest and compares the whole line.
+
+    A failure here means the report is stale, not wrong in itself. The fix is
+    to regenerate, never to hand-edit the caption in report/final_report.md.
+    """
+    skill_md = root / "skill" / "SKILL.md"
+    if not skill_md.exists():
+        rep.warn("C18 caption sync", f"{skill_md} not found; captions unchecked")
+        return
+    doc = skill_md.read_text(encoding="utf-8")
+    start = doc.find("<!-- SPEC:figure_manifest START -->")
+    end = doc.find("<!-- SPEC:figure_manifest END -->")
+    if start < 0 or end < 0 or end < start:
+        rep.warn("C18 caption sync",
+                 "SKILL.md figure_manifest appendix markers not found; "
+                 "captions unchecked")
+        return
+    want = {m.group(1): m.group(0).strip()
+            for m in re.finditer(r"^!\[(Fig\d+):[^\n]*$",
+                                 doc[start:end], re.M)}
+    got = {m.group(1): m.group(0).strip()
+           for m in re.finditer(r"^!\[\s*(Fig\d+)\s*:[^\n]*$", md, re.M)}
+    stale = []
+    for label in sorted(want, key=lambda s: int(s[3:])):
+        if label not in got:
+            continue
+        if got[label] != want[label]:
+            stale.append(label)
+    if stale:
+        for label in stale[:4]:
+            rep.error("C18 caption sync",
+                      f"{label}'s caption in the report differs from the "
+                      f"SKILL.md manifest; the figure was redrawn or the "
+                      f"manifest edited without regenerating the report")
+        if len(stale) > 4:
+            rep.error("C18 caption sync", f"... and {len(stale) - 4} more")
+    else:
+        rep.ok("C18 caption sync",
+               f"all {len(got)} captions match the SKILL.md figure manifest")
+
+
 def gate_cyp2b6_frame(md: str, rep: Report):
     """Gate C5: the CYP2B6 genotype grid stays an explicit Tier 4 hypothesis.
 
-    Two things are checked. The caveat must appear both in the Fig12 caption
+    Two things are checked. The caveat must appear both in the Fig13 caption
     and in Section 4.3 prose, and no sentence may narrate a modelled
     co-medicated cell as a patient someone actually saw.
     """
@@ -2059,22 +2253,22 @@ def gate_cyp2b6_frame(md: str, rep: Report):
         rep.error("C5 CYP2B6 frame",
                   f"the Tier 4 caveat is stated {len(TIER4_CAVEAT_RE.findall(sec))} "
                   f"times in Section 4.3 prose; it belongs exactly once, in the "
-                  f"paragraph that introduces Fig12")
+                  f"paragraph that introduces Fig13")
     else:
         # the grid, its frame and the prevalence point all live in one
         # paragraph; drafts kept previewing them at the end of the paragraph
-        # before, so a reader met Fig12 twice
+        # before, so a reader met Fig13 twice
         paras = [p for p in sec.split("\n") if p.strip()]
         owner = next((i for i, p in enumerate(paras) if TIER4_CAVEAT_RE.search(p)), None)
         strays = [i for i, p in enumerate(paras)
-                  if i != owner and re.search(r"\bFig12\b", p)
+                  if i != owner and re.search(r"\bFig13\b", p)
                   and re.search(r"\b(?:prevalen|common rather than rare|"
                                 r"population-level|Tier 4)\b", p, re.I)]
         if strays:
             rep.error("C5 CYP2B6 frame",
-                      "Fig12 with the Tier 4 frame or the prevalence point appears "
+                      "Fig13 with the Tier 4 frame or the prevalence point appears "
                       "in more than one Section 4.3 paragraph; all three belong to "
-                      "the paragraph that introduces Fig12")
+                      "the paragraph that introduces Fig13")
 
     hits = []
     for pat, reason in OBSERVED_PATIENT_PATTERNS:
@@ -2085,7 +2279,7 @@ def gate_cyp2b6_frame(md: str, rep: Report):
         rep.error("C5 CYP2B6 frame", h)
     if not hits and cap and TIER4_CAVEAT_RE.search(cap) and sec_full and TIER4_CAVEAT_RE.search(sec):
         rep.ok("C5 CYP2B6 frame",
-               "Fig12 caption and Section 4.3 both declare the Tier 4 frame, and "
+               "Fig13 caption and Section 4.3 both declare the Tier 4 frame, and "
                f"no modelled cell is narrated as an observed patient "
                f"({len(OBSERVED_PATIENT_PATTERNS)} patterns checked)")
 
@@ -2121,91 +2315,29 @@ def gate_figure_sequence(md: str, rep: Report):
             rep.error("C3 figure order", f"... and {len(problems) - 8} more")
     else:
         rep.ok("C3 figure order",
-               f"all {len(FIG_SEQUENCE)} figures numbered Fig1-Fig13 in first-appearance order")
+               f"all {len(FIG_SEQUENCE)} figures match FIG_SEQUENCE in placement order")
 
-    # no caption may advertise a figure number other than its own position
-    for pos, (label, _src) in enumerate(found, start=1):
-        if label.strip() != f"Fig{pos}":
-            break
-    else:
-        rep.ok("C3 figure order", "caption labels run Fig1 ... Fig13 with no gap")
-
-
-#: The reproducibility provenance line that must sit on its own line directly
-#: under the H1 title. It names the generating model, the generation instant,
-#: the rule file the prose came from, and the no-hand-editing guarantee.
-PROVENANCE_RE = re.compile(
-    r"^Report generated by\s+(?P<model>[A-Za-z0-9][\w.\-]*)\s+on\s+"
-    r"(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+from rules in\s+"
-    r"(?P<rules>[\w./\-]+\.md)\.\s+"
-    r"No prose sentence was edited by hand\.$"
-)
-
-#: where the prose rules live; the provenance line must name this file
-PROVENANCE_RULES_FILE = "skill/SKILL.md"
+    want_set = {f"Fig{n}" for n in range(1, len(FIG_SEQUENCE) + 1)}
+    got_labels = [label.strip() for label, _src in found]
+    if len(got_labels) == len(want_set) and set(got_labels) == want_set:
+        rep.ok("C3 figure order",
+               f"caption labels cover Fig1 ... Fig{len(FIG_SEQUENCE)} with no gap")
 
 
-def provenance_line(md: str) -> str:
-    """Return the provenance line of the document, or '' when absent."""
-    lines = md.splitlines()
-    for ln in lines[1:6]:
-        if PROVENANCE_RE.match(ln.strip()):
-            return ln.strip()
-    return ""
+#: A "Report generated by ..." line is no longer printed in the manuscript:
+#: the generating model, the generation instant, the passing attempt and the
+#: reproduction command are recorded in report/final_report_gate_log.txt, which
+#: ships beside the report. The pattern is kept only to blank out such a line
+#: if a draft invents one, so it never reaches the prose gates.
+PROVENANCE_RE = re.compile(r"^Report generated by\b.*$")
 
 
 def strip_provenance(md: str) -> str:
-    """Blank out the provenance line so prose gates never audit it.
-
-    The line is metadata, not prose: it legitimately carries a timestamp and a
-    file path, which the per-sentence number and token gates would otherwise
-    flag.
-    """
+    """Blank out any 'generated by' line so prose gates never audit it."""
     out = []
     for i, ln in enumerate(md.splitlines()):
         out.append("" if i and PROVENANCE_RE.match(ln.strip()) else ln)
     return "\n".join(out)
-
-
-def gate_provenance(md: str, rep: Report):
-    """Gate C4: a machine-checkable reproducibility declaration on line 2."""
-    lines = [ln for ln in md.splitlines()]
-    if len(lines) < 3:
-        rep.error("C4 provenance", "document too short to carry a provenance line")
-        return
-    # line 1 is the H1; the declaration is the first non-empty line after it,
-    # and it must come before the Abstract heading
-    idx = next((i for i in range(1, len(lines)) if lines[i].strip()), None)
-    if idx is None:
-        rep.error("C4 provenance", "no content after the H1 title")
-        return
-    cand = lines[idx].strip()
-    if cand.startswith("#"):
-        rep.error("C4 provenance",
-                  "the line after the H1 title must be the reproducibility "
-                  "declaration, not a heading; "
-                  f"found {cand[:60]!r}")
-        return
-    m = PROVENANCE_RE.match(cand)
-    if not m:
-        rep.error("C4 provenance",
-                  "line after the H1 title is not a valid provenance "
-                  "declaration. Required form: 'Report generated by <model> on "
-                  "<YYYY-MM-DDTHH:MM:SSZ> from rules in skill/SKILL.md. "
-                  f"No prose sentence was edited by hand.' Found {cand[:80]!r}")
-        return
-    if m.group("rules") != PROVENANCE_RULES_FILE:
-        rep.error("C4 provenance",
-                  f"provenance names rules file {m.group('rules')!r}; "
-                  f"expected {PROVENANCE_RULES_FILE!r}")
-        return
-    if provenance_line(md) != cand or sum(
-            1 for ln in lines if PROVENANCE_RE.match(ln.strip())) != 1:
-        rep.error("C4 provenance", "the provenance declaration appears more than once")
-        return
-    rep.ok("C4 provenance",
-           f"reproducibility declaration present (model {m.group('model')}, "
-           f"generated {m.group('ts')})")
 
 
 def gate_sections(md: str, rep: Report):
@@ -2288,7 +2420,7 @@ def gate_sections(md: str, rep: Report):
     elif len(placement) == len(FIG_SECTIONS):
         rep.ok("C structure",
                "figure placement follows the blueprint (Fig1-Fig3 -> Sec 2, "
-               "Fig4-Fig7 -> Sec 3, Fig8-Fig13 -> Sec 4)")
+               "Fig4-Fig8 -> Sec 3, Fig9-Fig14 -> Sec 4)")
 
 
 
@@ -2616,6 +2748,17 @@ def gate_sampling_basis(md: str, facts: dict, rep: Report):
                "cohort count appears, and Table 6b declares excluded classes")
 
 
+#: Inline bracketed citations required in body prose. The five published
+#: versions carried 36-42, and a draft that drops the blueprint's citations
+#: fell to 18 while still clearing the old floor of 15. The floor sits at 25:
+#: well under what the generator reaches when it keeps the citations the
+#: blueprint places, and well over a draft that has stripped them.
+MIN_INLINE_CITATIONS = 25
+
+#: the fixed reference list is [1]-[32]
+N_REFERENCES = 32
+
+
 def gate_citations(body: str, refs: str, facts: dict, rep: Report):
     """Gate C9: require at least 15 inline bracketed numeric citations ([1], [2, 3])
     in the body prose and at least 5 verified PMID: citations across the manuscript."""
@@ -2625,13 +2768,40 @@ def gate_citations(body: str, refs: str, facts: dict, rep: Report):
     # Match [1], [2, 3], [1-4], [23, 24]
     inline_cites = re.findall(r"\[\d+(?:\s*[-–,]\s*\d+)*\]", prose)
     n_inline = len(inline_cites)
-    if n_inline < 15:
+    if n_inline < MIN_INLINE_CITATIONS:
         rep.error("C9 citations",
                   f"only {n_inline} inline bracketed numeric citations ([1], [2, 3]) "
-                  f"found in body prose; at least 15 are required")
+                  f"found in body prose; at least {MIN_INLINE_CITATIONS} are required. "
+                  f"Carry the bracketed citations the section blueprint places on "
+                  f"each claim instead of dropping them")
     else:
         rep.ok("C9 citations",
-               f"{n_inline} inline bracketed numeric citations in body prose (>= 15)")
+               f"{n_inline} inline bracketed numeric citations in body prose "
+               f"(>= {MIN_INLINE_CITATIONS})")
+
+    # Every reference has to be cited somewhere. A reference list whose entries
+    # are never cited is a bibliography, not a citation apparatus: version 19c
+    # left [1] (the Noren Omega method it uses throughout Section 4.4) and [32]
+    # (SIDER, named in the Independent Action limit) uncited.
+    cited: set[int] = set()
+    for m in re.finditer(r"\[(\d{1,2}(?:\s*[-–,]\s*\d{1,2})*)\]", prose):
+        for part in re.split(r",", m.group(1)):
+            part = part.strip()
+            rng = re.match(r"^(\d{1,2})\s*[-–]\s*(\d{1,2})$", part)
+            if rng:
+                cited.update(range(int(rng.group(1)), int(rng.group(2)) + 1))
+            elif part.isdigit():
+                cited.add(int(part))
+    uncited = [n for n in range(1, N_REFERENCES + 1) if n not in cited]
+    if uncited:
+        rep.error("C9 citations",
+                  f"reference(s) {', '.join(f'[{n}]' for n in uncited)} are listed "
+                  f"but never cited in body prose; every entry of [1]-"
+                  f"{N_REFERENCES} must be cited at least once")
+    else:
+        rep.ok("C9 citations",
+               f"every reference [1]-[{N_REFERENCES}] is cited at least once in "
+               f"body prose")
 
     full_doc = body + "\n" + refs
     pmid_matches = re.findall(r"\bPMID:\s*(\d{4,9})\b", full_doc)
@@ -2919,7 +3089,7 @@ def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
     cell_h = ParagraphStyle("cellh", parent=cell, fontName="Helvetica-Bold")
     cell_w = ParagraphStyle("cellw", parent=cell, fontSize=7.2, leading=8.4)
     cell_wh = ParagraphStyle("cellwh", parent=cell_w, fontName="Helvetica-Bold")
-    # a bold '**Table 4d. ...**' caption line always travels with its table
+    # a bold '**Table 4b. ...**' caption line always travels with its table
     tabcap = ParagraphStyle("tabcap", parent=body, spaceBefore=3.0, spaceAfter=2.0,
                             alignment=TA_LEFT)
     # the reference list is 32 single entries; at 8.2/9.9 pt its last four
@@ -3597,12 +3767,12 @@ def gate_docx_readability(docx_path: Path, facts: dict, rep: Report) -> dict:
             body_para_chars += len(re.sub(r"\s+", "", t))
             # Only a paragraph that actually carries Word's Caption style is a
             # caption. Matching on a leading 'FigN'/'TableN' also caught body
-            # prose that opens with 'Fig7 maps ...', which then failed the
+            # prose that opens with 'Fig8 maps ...', which then failed the
             # 60-word caption limit as if it were a caption.
             if st == "Caption":
                 captions.append(t)
             elif PROVENANCE_RE.match(t):
-                # machine-written reproducibility metadata, audited by Gate C4
+                # a stray 'generated by' line is metadata, never prose
                 continue
             elif not st.startswith(("Heading", "Title")):
                 prose_paras.append(t)
@@ -3863,10 +4033,10 @@ def main(argv=None) -> int:
 
     md = md_path.read_text(encoding="utf-8")
     facts = json.loads(facts_path.read_text(encoding="utf-8"))
-    # The provenance declaration is machine-written metadata. It is checked by
-    # its own gate and then blanked out, so the prose gates (sentence length,
-    # numbers per sentence, duplicate statistics) never audit it.
-    gate_provenance(md, rep)
+    # No provenance or 'generated by' line is printed in the manuscript. Any
+    # line a draft invents is blanked out here so the prose gates (sentence
+    # length, numbers per sentence, duplicate statistics) never audit it, and
+    # the generation evidence lives in report/final_report_gate_log.txt.
     md_gates = strip_provenance(md)
     body, refs = split_sections(md_gates)
     title_m = re.search(r"^#\s+(.+)$", md, re.M)
@@ -3885,6 +4055,7 @@ def main(argv=None) -> int:
     gate_words(body, refs, rep)
     gate_sections(md_gates, rep)
     gate_figure_sequence(md_gates, rep)
+    gate_caption_manifest_sync(md_gates, root, rep)
     gate_cyp2b6_frame(md_gates, rep)
     gate_lincs_antagonism(md_gates, facts, rep)
     gate_cell_prose_integrity(md_gates, rep)
