@@ -306,7 +306,7 @@ LEAKAGE_PATTERNS = [
     # Table 6b resolution cell ("| Use BindingDB for target-level
     # cross-checks") never trips them.
     r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:(?:Contrast|Explain|Reconcile|Present|"
-    r"Describe|Mention|Introduce|Outline|Summarise|Summarize))\s+\w",
+    r"Describe|Mention|Introduce|Outline|Summarise|Summarize|Define))\s+\w",
     r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:State)\s+(?:that|why|how|plainly|the)\b",
     r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:Note)\s+(?:that|the)\b",
     r"(?:(?<=\n)|(?<=[.!?]\s))(?-i:(?:Open|Close|Begin))\s+"
@@ -428,6 +428,8 @@ def abstract_required(facts: dict):
         ("ablation basis", r"S_indirect",
          "that the 0/215 share comes from the circularity-free S_indirect "
          "ablation, not from the four-axis S_conv ranking"),
+        ("LINCS null concordance", r"\b0\.000\b",
+         "state that non-neural LINCS concordance remains 0.000"),
     ]
 
 
@@ -696,6 +698,20 @@ ERRATA_PATTERNS = [
     (r"3\s*/\s*4\s+overall", True,
      "the rash negative control passes 3/3 estimable class-restricted core "
      "pairs and 4/4 all-reports rows; there is no '3/4 overall' denominator"),
+    # run3 residual errata: duplicated phrase, overclaiming 'validates',
+    # and mixed numeral/word consistency ('11 ... while three ...').
+    (r"\bpanel\s+spans\s+a\s+panel\b", True,
+     "duplicate word 'panel spans a panel'; state 'spans 10 nervous-system, "
+     "pain, and respiratory terms'"),
+    (r"\bvalidat(?:e|es|ed|ing)\s+the\s+selection\s+process\b", True,
+     "a failure-mode audit documents limitations; it does not validate the "
+     "selection process"),
+    (r"\bvalidat(?:e|es|ed|ing)\s+the\s+mechanistic\s+separation\b", True,
+     "GTEx spatial expression characterizes compartmentalization; it does not "
+     "validate mechanistic separation of risks"),
+    (r"\bwhile\s+three\s+carry\s+ABCB1\b", True,
+     "keep numeral consistency with '11': write '11 carry CYP inhibition "
+     "while 3 carry ABCB1 efflux only'"),
 ]
 
 # Version 19: the two fentanyl/CYP3A4/midazolam errata patterns above fire on
@@ -2736,6 +2752,17 @@ SAMPLING_REQUIRED_6C = [
 ]
 
 
+def _section_prose(text: str) -> str:
+    """Return pure prose lines of a section slice, excluding image lines,
+    markdown table rows, and **Table caption lines."""
+    return "\n".join(
+        ln for ln in text.splitlines()
+        if not ln.lstrip().startswith("![")
+        and not TABLE_LINE.match(ln)
+        and not ln.lstrip().startswith("**Table")
+    )
+
+
 def gate_sampling_basis(md: str, facts: dict, rep: Report):
     """Gate A11: Section 2.1 declares the objective Stage-0 funnel, forbids the
     retired purposive counts, and Table 6b declares the classes excluded by the
@@ -2745,11 +2772,55 @@ def gate_sampling_basis(md: str, facts: dict, rep: Report):
     if not s21:
         rep.error("A11 sampling basis", "'### 2.1' subsection not found")
         return
+    prose21 = _section_prose(s21)
     missing = [why for pat, why in sampling_required_21(facts)
-               if not re.search(pat, s21, re.I)]
+               if not re.search(pat, prose21, re.I)]
     for why in missing:
         rep.error("A11 sampling basis",
                   f"Section 2.1 does not state the Stage-0 objective funnel: {why} is absent")
+
+    extra_errs = []
+    m50 = re.search(rf"\b{c['incb']}\b", prose21)
+    if m50:
+        for label, pat in (
+            ("Survivors", r"\bSurvivors\b"),
+            (str(c["yellow"]), rf"\b{c['yellow']}\b"),
+            (str(c["green"]), rf"\b{c['green']}\b"),
+        ):
+            m_other = re.search(pat, prose21, re.I)
+            if m_other and m_other.start() < m50.start():
+                extra_errs.append(
+                    f"Section 2.1 prose mentions {label!r} before {c['incb']}; "
+                    f"state the {c['incb']}-substance retention sentence before "
+                    f"the Yellow/Green split"
+                )
+    if not re.search(r"\b1,?261\b", prose21):
+        extra_errs.append(
+            "Section 2.1 prose must state the 1,261 candidate pairs count"
+        )
+    if not re.search(r"\b63[-\s]*gene\b", prose21, re.I):
+        extra_errs.append(
+            "Section 2.1 prose must state the 63-gene CNS/PK panel"
+        )
+
+    s23 = section_slice(md, "2.3")
+    prose23 = _section_prose(s23) if s23 else ""
+    if prose23 and not re.search(r"\b10\b", prose23):
+        extra_errs.append(
+            "Section 2.3 prose must state the 10 Open Targets nervous-system, "
+            "pain, and respiratory terms"
+        )
+
+    s43 = section_slice(md, "4.3")
+    prose43 = _section_prose(s43) if s43 else ""
+    if prose43 and not re.search(r"\b63[-\s]*gene\b", prose43, re.I):
+        extra_errs.append(
+            "Section 4.3 prose must state the 63-gene panel-background check"
+        )
+
+    for err in extra_errs:
+        rep.error("A11 sampling basis", err)
+
     bad = []
     for pat, why in sampling_forbidden(facts):
         for m in re.finditer(pat, md, re.I):
@@ -2764,7 +2835,7 @@ def gate_sampling_basis(md: str, facts: dict, rep: Report):
         rep.error("A11 sampling basis",
                   f"Table 6b does not declare what the Stage-0 cutoff excludes: {why} is absent")
 
-    if not missing and not bad and not excluded:
+    if not missing and not extra_errs and not bad and not excluded:
         rep.ok("A11 sampling basis",
                f"Section 2.1 declares the Stage-0 objective funnel ({c['unique']} -> "
                f"{c['single_cid']} -> {c['incb']}; Y{c['yellow']}/G{c['green']}), no retired "
@@ -3269,6 +3340,8 @@ def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
             flush_bullets()
             level = len(stripped) - len(stripped.lstrip("#"))
             text = stripped[level:].strip()
+            if level == 1:
+                text = re.sub(r"^(?:#+\s*)+", "", text)
             if level == 2:
                 story.append(CondPageBreak(KEEP_H2))
             elif level >= 3:
@@ -3568,6 +3641,8 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
             flush()
             level = len(stripped) - len(stripped.lstrip("#"))
             text = stripped[level:].strip()
+            if level == 1:
+                text = re.sub(r"^(?:#+\s*)+", "", text)
             style_name = {1: "Title", 2: "Heading 1", 3: "Heading 2"}.get(level, "Heading 2")
             size = {1: 15.5, 2: 11.5, 3: 10.2}.get(level, 10.2)
             _para(text, size=size, bold=True,
@@ -4215,7 +4290,7 @@ def main(argv=None) -> int:
     md_gates = strip_provenance(md)
     body, refs = split_sections(md_gates)
     title_m = re.search(r"^#\s+(.+)$", md, re.M)
-    title = title_m.group(1).strip() if title_m else md_path.stem
+    title = re.sub(r"^(?:#+\s*)+", "", title_m.group(1).strip()) if title_m else md_path.stem
 
     gate_leakage(body, rep)
     gate_forbidden_tokens(md_gates, rep)
