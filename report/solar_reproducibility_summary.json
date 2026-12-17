@@ -4,7 +4,9 @@
   "attempts": 1,
   "passed": true,
   "failures": [],
-  "repairs": 1,
+  "repairs": 2,
+  "stalled_repairs": 1,
+  "rollbacks": 1,
   "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run1.gate_log.txt"
  },
  {
@@ -17,20 +19,9 @@
  },
  {
   "run": 3,
-  "attempts": 2,
+  "attempts": 1,
   "passed": true,
-  "failures": [
-   {
-    "attempt": 1,
-    "errors": [
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
-     "FAIL  [C6 cell/prose integrity] line 229: unicode minus in a body paragraph -> 'Because FAERS is excluded from Stage-1 scoring, openFDA FAER'",
-     "FAIL  [B2 section budget] section 2 runs 522 prose words, over the 520 ceiling; move numbers into its tables and figures",
-     "FAIL  [A10 rank-1 pair] Section 3 does not name MDMA + FLUOXETINE as the data-driven rank-1 excluded pair"
-    ]
-   }
-  ],
+  "failures": [],
   "repairs": 1,
   "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run3.gate_log.txt"
  }

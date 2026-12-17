@@ -1,29 +1,29 @@
-# QA gate log - run 1
+# QA gate log - run 2
 # generator      : solar-pro4
-# recorded       : 2026-12-16T20:02:49Z
+# recorded       : 2026-12-17T00:24:01Z
 # passing attempt: 1 (1 fix step(s))
-# command        : validate_and_build.py --input report/runs/run1.md
+# command        : validate_and_build.py --input report/runs/run2.md
 # --------------------------------------------------------------------
 ==============================================================================
 validate_and_build
-  input  : C:\Users\DS\data-mining\기말과제\newnew\report\runs\run1.md
+  input  : C:\Users\DS\data-mining\기말과제\newnew\report\runs\run2.md
   facts  : C:\Users\DS\data-mining\기말과제\newnew\experiment\verified_facts.json
-  output : C:\Users\DS\data-mining\기말과제\newnew\report\runs\run1.pdf
+  output : C:\Users\DS\data-mining\기말과제\newnew\report\runs\run2.pdf
 ==============================================================================
 
   OK    [A zero-leakage] no instruction artefact matched (117 patterns checked)
   OK    [A2 forbidden token] no internal key, raw nan, non-Latin character, broken delimiter or 'p = X' potency (11 patterns checked)
   OK    [A3 numerals] every data figure is written in Arabic numerals (5 patterns checked)
-  OK    [A4 abstract] abstract is 94 words across 3 paragraphs with zero pipeline scale
+  OK    [A4 abstract] abstract is 95 words across 3 paragraphs with zero pipeline scale
   OK    [C7 table cells] no table cell carries a raw, escaped or notational '|' (abs(log2FC) and 'inhibits' used instead)
   OK    [C7 table cells] every table row has exactly as many columns as its header
   OK    [C8 phenotype shift] Section 4.3 preserves both IM/NM -> PM and UM -> IM phenotype-shift tokens alongside Fig13 Panel B
-  OK    [A6 errata] INCB sources named as Yellow List / Green List (no 'Ladder'), every metaboliser phenotype written IM/NM, PM, UM, and no 'CDT' / 'n111_tot' transposition (44 patterns checked)
+  OK    [A6 errata] INCB sources named as Yellow List / Green List (no 'Ladder'), every metaboliser phenotype written IM/NM, PM, UM, and no 'CDT' / 'n111_tot' transposition (49 patterns checked)
   OK    [A7 duplication] the ClinPGx matrix accounting is stated at most once (3 figures checked)
   OK    [A12 paragraph repetition] no paragraph prints a statistic twice or re-states the values of an earlier sentence
   OK    [A8 section scope] Section 2.1 is scoped to the registry and integration (8 patterns checked) and Tables 2a and 2b sit under Section 2.2
   OK    [C14 table order] 13 captions in manifest order (1a -> 6b)
-  OK    [B word budget] body 2381 words (references 907, excluded)
+  OK    [B word budget] body 2365 words (references 907, excluded)
   OK    [C0 sections] five-section skeleton present (5 numbered H2 headings, no retired section)
   OK    [C0 sections] all 7 required subsections present (2.1-2.3, 4.1-4.4)
   OK    [C structure] figure placement follows the blueprint (Fig1-Fig3 -> Sec 2, Fig4-Fig8 -> Sec 3, Fig9-Fig14 -> Sec 4)
@@ -32,41 +32,45 @@ validate_and_build
   OK    [C18 caption sync] all 14 captions match the SKILL.md figure manifest
   OK    [C5 CYP2B6 frame] Fig13 caption and Section 4.3 both declare the Tier 4 frame, and no modelled cell is narrated as an observed patient (4 patterns checked)
   OK    [C17 lincs value] MIDAZOLAM + RISPERIDONE is dropped on its measured LINCS concordance -0.1667
-  OK    [C6 cell/prose integrity] 465 table cells and 103 prose lines audited separately: no CJK, no empty cell, no suspect character (12 checked)
+  OK    [C6 cell/prose integrity] 460 table cells and 103 prose lines audited separately: no CJK, no empty cell, no suspect character (12 checked)
   OK    [C8 table guide] Tables 1a, 1b, 1c, 2a, 2b, 3a, 3b, 3c, 4a, 4b, 5a, 6a, 6b each introduced once, on the line directly above the table
   OK    [C15 guide variety] 13 guides, 11 verbs, top 'compares' at 15%, 0 embedded opening(s)
   OK    [C16 figure density] no paragraph cites one figure more than 2 times
+  OK    [C19 US spelling] prose, table cells and captions are US English (13 spelling families checked)
+  OK    [C20 inline PMID] no inline 'PMID:' citation outside the References block
+  OK    [C21 tier delegation] Section 2.2 prose delegates the per-tier criteria to Table 2a
+  OK    [C22 sentence rhythm] every paragraph of 5+ sentences averages at least 12 words per sentence
   OK    [C7 entity spelling] no near-miss spelling among 43 canonical compound and gene names
-  OK    [B2 section budget] prose distribution within band Abstract=93, 1=75, 2=429, 3=353, 4=1022, 5=118 | section 2 share 22%
+  OK    [B2 section budget] prose distribution within band Abstract=94, 1=106, 2=451, 3=362, 4=951, 5=118 | section 2 share 24%
   OK    [C12 figure lead-in] every figure is introduced by at least one paragraph of its own section
   OK    [C13 section lead-in] sections 2.2, 5 each open on prose, not on a table
-  OK    [C structure] H1 title on line 1: 'Multi-Axis Network Convergence Resolves Drug-Drug Interactio'
+  OK    [C structure] H1 title on line 1: 'Multi-Axis Network Convergence Screening of INCB-Controlled '
   OK    [C structure] all 14 figures (Fig1-Fig14) embedded as markdown image tags
   OK    [C structure] exactly 14 image lines, no figure repeated
   OK    [C structure] all 14 figures referenced in the text and present at 300 DPI
   OK    [C structure] table1-table6 all referenced
-  OK    [C structure] 98 markdown table rows embedded (budget 80-122)
+  OK    [C structure] 97 markdown table rows embedded (budget 80-122)
   OK    [C structure] no markdown table after '## References'
   OK    [C structure] the reference list ends the document
   OK    [C structure] exactly 13 tables, none repeated
   OK    [C structure] every table is within 10 columns
-  OK    [C9 citations] 45 inline bracketed numeric citations in body prose (>= 25)
+  OK    [C9 citations] 41 inline bracketed numeric citations in body prose (>= 25)
   OK    [C9 citations] every reference [1]-[32] is cited at least once in body prose
-  OK    [C9 citations] 10 distinct 'PMID:' citations present (>= 5; e.g. 10950475, 15961980, 17329992, 2122773, 22422992)
+  OK    [C9 citations] 9 distinct 'PMID:' citations present (>= 5; e.g. 10950475, 15961980, 17329992, 2122773, 22422992)
   OK    [C10 star alleles] every star allele carries escaped asterisks and survives the render
   OK    [C11 reference layout] 32 reference entries, each separated by a blank line
   OK    [A9 Open Targets scope] Section 4.3 carries the 63-gene panel-background refit only (5 retired anchors checked)
   OK    [A10 rank-1 pair] MDMA + FLUOXETINE is named as the excluded data-driven rank-1 pair in Section 3 and in the Section 5 direction-blindness item
   OK    [A11 sampling basis] Section 2.1 declares the Stage-0 objective funnel (354 -> 319 -> 50; Y17/G33), no retired cohort count appears, and Table 6b declares excluded classes
   OK    [D fact sync] INCB metadata present (IDS code, Schedule, PDF page, CID, query date)
-  OK    [D fact sync] 7 registry IDS codes cited (e.g. NF 001, NM 002, PM 011, PB 006)
-  OK    [D fact sync] 7 registry PubChem CIDs cited
+  OK    [D fact sync] 6 registry IDS codes cited (e.g. NF 001, NM 002, PM 011, PB 006)
+  OK    [D fact sync] 6 registry PubChem CIDs cited
   OK    [D fact sync] all 51 verified_facts anchors cross-checked
   OK    [D fact sync] negative control 'rash' discussed (status validated_both_universes)
   OK    [F docx graphics] graphic = drawing = r:embed = word/media = inline shape = 14, no empty graphic object
-  OK    [F docx readability] chars=24,242 (all=30,461) | figs=14 tables=13 ratio=897.9 | max_sent=40w (>40w:0, ;/dash:0, >=3num:0) | abs=97w/3p/3num | cap_max=58w (>60w:0) | cell>10w:0 | dup_num:0
+  OK    [F docx readability] chars=24,055 (all=30,274) | figs=14 tables=13 ratio=890.9 | max_sent=39w (>40w:0, ;/dash:0, >=3num:0) | abs=98w/3p/2num | cap_max=58w (>60w:0) | cell>10w:0 | dup_num:0
   OK    [E pdf build] PDF engine selected: reportlab
-  OK    [E pdf build] 15 pages, within 12-20
+  OK    [E pdf build] 14 pages, within 12-20
 
-  OK    [E docx build] C:\Users\DS\data-mining\기말과제\newnew\report\runs\run1.docx (4,327 KB)
-RESULT: PASSED  (0 warning(s)) -> C:\Users\DS\data-mining\기말과제\newnew\report\runs\run1.pdf (15 pages, 4,398 KB)
+  OK    [E docx build] C:\Users\DS\data-mining\기말과제\newnew\report\runs\run2.docx (4,327 KB)
+RESULT: PASSED  (0 warning(s)) -> C:\Users\DS\data-mining\기말과제\newnew\report\runs\run2.pdf (14 pages, 4,397 KB)

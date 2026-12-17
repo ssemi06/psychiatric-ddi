@@ -6,7 +6,7 @@
 
 | 구분 | 파일 | 핵심 요약 |
 |---|---|---|
-| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 13개, 그림 14개, 참고문헌 32편 |
+| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **14쪽**(≤20쪽 준수), 영문, 표 13개, 그림 14개, 참고문헌 32편 |
 | **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **채택 실행(run 1)은 1번째 시도에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
 
 ### 한눈에 보는 핵심 지표
@@ -93,7 +93,7 @@ newnew/
 │   ├── validate_and_build.py                          # 자동 QA 게이트 + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
 ├── report/
-│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (15쪽, ≤20쪽 준수)
+│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (14쪽, ≤20쪽 준수)
 │   ├── solar_generation_receipt.json                  # Solar Pro 4 모델·응답 ID·4종 파일 SHA-256
 │   ├── solar_reproducibility_summary.json             # 채택 실행의 시도·수리 횟수 기록
 │   ├── final_report_gate_log.txt                      # 채택 실행의 QA 게이트 통과 로그

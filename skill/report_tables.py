@@ -15,7 +15,7 @@ prevalence matrix that Fig13 Panel B does not encode):
     `Limitation | Impact on interpretation | Resolution`.
 
 Row budget (13 tables):
-    72 data rows + 13 header rows + 13 delimiter rows = 98 pipe rows.
+    71 data rows + 13 header rows + 13 delimiter rows = 97 pipe rows.
     `stats()` recomputes this from `_SPEC`, so it is the figure to trust
     after any row is added or removed.
 """
@@ -142,19 +142,23 @@ _t("1a", "2.1", f"Table 1a. Database provenance by functional group ({_T1A_OK}/{
    ["Functional group", "DBs", "Representative sources", "Rows retained", "Status"],
    _T1A_ROWS)
 
+#: Table 1b lists only substances the manuscript actually discusses. ZOLPIDEM
+#: (PZ 002) was carried in the screening pool but appears in no prose sentence,
+#: no figure and no other table, so a reader met a registry row that nothing in
+#: the report ever used. It is dropped here rather than annotated: a row whose
+#: only purpose is to be explained away is noise.
 #: The retrieval date used to sit in a sixth column, repeating one identical
 #: value down every row. It told a reader nothing the ledger does not hold, so
 #: the retrieval timestamps stay in data/data_provenance.json and the table
 #: keeps only the identifiers it exists to verify.
-_t("1b", "2.1", "Table 1b. Verified INCB registry metadata for analysed substances.",
+_t("1b", "2.1", "Table 1b. Verified INCB registry metadata for analyzed substances.",
    ["IDS code", "Schedule", "INN", "PDF p.", "CID"],
    [["NM 002", "Schedule I", "METHADONE", "p. 5", "CID 4095"],
     ["NF 001", "Schedule I", "FENTANYL", "p. 5", "CID 3345"],
     ["PM 011", "Schedule I", "MDMA", "p. 5", "CID 1615"],
     ["PB 006", "Schedule III", "BUPRENORPHINE", "p. 9", "CID 644073"],
     ["PM 016", "Schedule IV", "MIDAZOLAM", "p. 11", "CID 4192"],
-    ["PL 004", "Schedule IV", "LORAZEPAM", "p. 11", "CID 3958"],
-    ["PZ 002", "Schedule IV", "ZOLPIDEM", "p. 12", "CID 5732"]])
+    ["PL 004", "Schedule IV", "LORAZEPAM", "p. 11", "CID 3958"]])
 
 _t("1c", "2.1", "Table 1c. Stage-0 INCB exclusion and identifier-trap audit.",
    ["Audit category", "INCB entries", "n", "Decision", "Basis"],
@@ -247,7 +251,7 @@ _t("4a", "4.3", "Table 4a. ClinicalTrials.gov psychiatric and SUD co-use exclusi
 # Sources: CPIC allele/diplotype API (CYP2B6, CYP2D6, CYP2C19) and NCBI dbSNP
 # ALFA rs1902023 (UGT2B15), as recorded in
 # experiment/sensitivity_and_audit_analyses.json (A9).
-_t("4b", "4.3", "Table 4b. Background population prevalence of the four pharmacogenetic variants carrying the phenoconversion argument, contrasting the highest and lowest biogeographical groups curated by CPIC and by NCBI ALFA. The CYP2C19 row combines poor and intermediate metaboliser prevalence.",
+_t("4b", "4.3", "Table 4b. Background population prevalence of the four pharmacogenetic variants carrying the phenoconversion argument, contrasting the highest and lowest biogeographical groups curated by CPIC and by NCBI ALFA. The CYP2C19 row combines poor and intermediate metabolizer prevalence.",
    ["Variant", "Clinical function", "Highest group", "Lowest group"],
    [["CYP2B6\\*6", "Decreased function", "Sub-Saharan African 37.49%", "East Asian 17.45%"],
     ["UGT2B15\\*2", "Decreased glucuronidation", "European 52.53%", "East Asian 46.76%"],
@@ -310,7 +314,7 @@ _t("6b", "5", "Table 6b. Consolidated study limitations, interpretive impact, an
     ["Spontaneous FAERS and SIDER reports",
      "Lacks denominators for Independent Action synergy",
      "Measure incidence in shared-cohort EHR data"],
-    ["US FDA clinical labelling cutoff",
+    ["US FDA clinical labeling cutoff",
      "Excludes non-US benzodiazepines by jurisdiction",
      "Integrate EMA and PMDA product labels"],
     ["Missing potency (mech = 0; lorazepam)",
@@ -355,7 +359,7 @@ _HEADING_RE = re.compile(r"^#{2,3}\s+(\d(?:\.\d)?)[.\s]", re.M)
 GUIDES: dict[str, tuple[str, int | None]] = {
     "1a": ("Table 1a lists the databases by functional group, with their "
            "representative sources and retained rows.", None),
-    "1b": ("Table 1b records the registry identifiers behind each analysed "
+    "1b": ("Table 1b records the registry identifiers behind each analyzed "
            "substance.", None),
     "1c": ("Table 1c sets out which registry entries were excluded and which "
            "identifier traps were corrected.", None),

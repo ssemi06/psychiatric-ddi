@@ -668,6 +668,29 @@ ERRATA_PATTERNS = [
     (r"(?<!\d)4,?879(?!\d)\s*(?:compound|Tier)", True,
      "there is no 4,879 compound-level count in verified_facts.json; the "
      "locked figures are 59,049 Tier-2 edges across 55 compounds with targets"),
+    # --- editorial-polish errata (redundancy, register, line styles) ------ #
+    # "All 22/22 queried databases connect ..." says 'all' twice: the ratio is
+    # the Table 1a caption's job, and prose counts the databases once.
+    (r"\ball\s+22\s*/\s*22\b", True,
+     "write 'all 22 queried databases': the 22/22 ratio belongs to the Table 1a "
+     "caption, and 'all 22/22' states the same completeness twice"),
+    # Section 4.4 stated hepatic PK / neural PD compartmentalization and then
+    # repeated it in other words in the next sentence.
+    (r"\bsegregate\s+as\s+expected\b", True,
+     "a sentence that restates the previous sentence in other words adds "
+     "nothing: GTEx compartmentalization is stated once, with its declared "
+     "exceptions, and the paragraph moves on"),
+    (r"\bliver-enriched\s+PK\s+genes\b[^.\n]{0,60}\bCNS-enriched\s+PD\s+genes\b", True,
+     "the hepatic PK versus neural PD split is stated once in Section 4.4; "
+     "do not restate it as a second sentence about the same two gene sets"),
+    # Convergence onto an adverse outcome is a pre-declared test, not a drift.
+    (r"\bdrifts?\s+toward\b", True,
+     "pathways and PPI links 'converge on' or 'point toward' an outcome; "
+     "'drift toward' reads as aimless and understates a pre-declared test"),
+    # Fig9 draws the STRING PPI arcs dashed; prose called them dotted.
+    (r"\bdotted\b[^.\n]{0,40}\bSTRING\b|\bSTRING\b[^.\n]{0,40}\bdotted\b", True,
+     "the STRING PPI arcs of Fig9 are drawn dashed, not dotted; the caption "
+     "and the prose must name the same line style"),
     # The rash control is estimable on 3/3 class-restricted and 4/4
     # all-reports rows; PHENTERMINE + FLUVOXAMINE is excluded, not failed.
     (r"3\s*/\s*4\s+overall", True,
@@ -3690,6 +3713,158 @@ _DOCX_DRAWING_RE = re.compile(r"<w:drawing\b")
 _DOCX_EMBED_RE = re.compile(r"r:embed=")
 
 
+# --------------------------------------------------------------------------
+# Gates C19-C22: editorial polish (US spelling, citation form, delegation to
+# the tables, sentence rhythm). Each names a local, mechanical defect, so all
+# four are registered in run_solar_report.REPAIRABLE_GATES.
+# --------------------------------------------------------------------------
+
+#: British spellings and their US forms. The manuscript is written in US
+#: English end to end: prose, table cells and figure captions. Mixed spelling
+#: inside one report ('analysed' in a table caption, 'analyzed' in prose) is
+#: the single most visible copy-editing failure a reader meets.
+#: 'organism', 'analysis', 'analyses', 'emphasis' and 'metabolism' are correct
+#: in both variants, so every pattern below pins the inflections that are not.
+BRITISH_SPELLINGS = [
+    (r"\banalys(?:e|ed|es|ing)\b", "analyze / analyzed / analyzes / analyzing"),
+    (r"\bmetabolis(?:e|ed|er|ers|es|ing|ation)\b",
+     "metabolize / metabolized / metabolizer(s) / metabolizing / metabolization"),
+    (r"\bcompartmentalis(?:e|ed|es|ing|ation)\b", "compartmentalization"),
+    (r"\bchannell(?:ed|ing)\b", "channeled / channeling"),
+    (r"\bcolour(?:s|ed|ing|less)?\b", "color"),
+    (r"\bgrey(?:s|ish)?\b", "gray"),
+    (r"\blabell(?:ed|ing)\b", "labeled / labeling"),
+    (r"\bmodell(?:ed|ing)\b", "modeled / modeling"),
+    (r"\bsignall(?:ed|ing)\b", "signaled / signaling"),
+    (r"\bartefact(?:s|ual)?\b", "artifact"),
+    (r"\bfavour(?:s|ed|ing|able|ably)?\b", "favor"),
+    (r"\bbehaviour(?:s|al|ally)?\b", "behavior"),
+    (r"\b(?:prioritis|normalis|organis|summaris|recognis|utilis|categoris|"
+     r"characteris|standardis|minimis|maximis|emphasis|hypothesis|stratifis)"
+     r"(?:e|ed|es|ing|ation|ations)\b",
+     "the -ize / -ization form (prioritization, normalized, organized, "
+     "summarized, recognized, utilized, categorized, characterized, "
+     "standardized, minimized, maximized, emphasized)"),
+]
+
+
+def gate_us_spelling(body: str, rep: Report):
+    """Gate C19: the manuscript is US English in prose, cells and captions.
+
+    Run on the body only. A reference title is quoted verbatim from its
+    journal, so a British spelling inside the reference list is the source's,
+    not the manuscript's.
+    """
+    hits = []
+    lines = body.splitlines()
+    for pat, us in BRITISH_SPELLINGS:
+        for m in re.finditer(pat, body, re.I):
+            ln = body[: m.start()].count("\n") + 1
+            hits.append(f"line {ln}: British spelling {m.group(0)!r}; "
+                        f"write {us} -> {lines[ln - 1].strip()[:70]!r}")
+    if hits:
+        for h in hits[:12]:
+            rep.error("C19 US spelling", h)
+        if len(hits) > 12:
+            rep.error("C19 US spelling", f"... and {len(hits) - 12} more")
+    else:
+        rep.ok("C19 US spelling",
+               f"prose, table cells and captions are US English "
+               f"({len(BRITISH_SPELLINGS)} spelling families checked)")
+
+
+def gate_inline_pmid(body: str, rep: Report):
+    """Gate C20: a body claim is cited by its bracketed number, never by PMID.
+
+    Every clinical reference prints its own PMID in the reference list, so a
+    parenthetical '(PMID: 10950475)' next to '[23]' cites the same study
+    twice, and drafts attached one to some references and not to others.
+    """
+    hits = []
+    lines = body.splitlines()
+    for m in re.finditer(r"\bPMID[:\s]\s*\d{4,9}", body, re.I):
+        ln = body[: m.start()].count("\n") + 1
+        hits.append(f"line {ln}: {m.group(0)!r} stands in body text; cite the "
+                    f"bracketed reference number alone and leave the PMID to "
+                    f"the References entry -> {lines[ln - 1].strip()[:70]!r}")
+    if hits:
+        for h in hits[:10]:
+            rep.error("C20 inline PMID", h)
+    else:
+        rep.ok("C20 inline PMID",
+               "no inline 'PMID:' citation outside the References block")
+
+
+#: Section 2.2 prose may name one tier in passing. Four consecutive
+#: definitions ('Tier 1 covers ..., Tier 2 includes ...') duplicate Table 2a
+#: line for line, which is the table's whole job.
+MAX_SPACED_TIER_TOKENS_22 = 1
+
+
+def gate_tier_delegation(md: str, rep: Report):
+    """Gate C21: Section 2.2 prose states the tiering principle, not the table."""
+    sec = section_slice(md, "2.2")
+    if not sec:
+        rep.error("C21 tier delegation", "'### 2.2' subsection not found")
+        return
+    prose = "\n".join(
+        ln for ln in re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", sec).splitlines()
+        if not TABLE_LINE.match(ln) and not ln.strip().startswith("**Table"))
+    tokens = re.findall(r"\bTier\s[1-4]\b", prose)
+    if len(tokens) > MAX_SPACED_TIER_TOKENS_22:
+        rep.error("C21 tier delegation",
+                  f"Section 2.2 prose names {len(tokens)} tiers one by one "
+                  f"({', '.join(tokens)}); Table 2a already prints the rule and "
+                  f"the portfolio role of each tier, so the prose keeps the "
+                  f"design principle and at most "
+                  f"{MAX_SPACED_TIER_TOKENS_22} spaced 'Tier N' token")
+    else:
+        rep.ok("C21 tier delegation",
+               "Section 2.2 prose delegates the per-tier criteria to Table 2a")
+
+
+#: A paragraph of this many sentences or more is held to an average length.
+RHYTHM_MIN_SENTENCES = 5
+#: Mean words per sentence below this reads as a list of fragments.
+RHYTHM_MIN_MEAN_WORDS = 12.0
+
+
+def gate_sentence_rhythm(md: str, rep: Report):
+    """Gate C22: no paragraph is a run of clipped statements.
+
+    The <= 40-word rule pushes drafts the other way, into chains of five-to-
+    ten-word sentences that read as bullet points with periods. The Abstract
+    is exempt: it is deliberately telegraphic.
+    """
+    abstract = extract_abstract(md)
+    bad = []
+    for i, ln in enumerate(md.splitlines(), 1):
+        t = ln.strip()
+        if not t or t.startswith(("#", "![", "|", "<<")) or TABLE_LINE.match(t):
+            continue
+        if t.startswith("**Table") or PROVENANCE_RE.match(t) or t in abstract:
+            continue
+        sents = _split_docx_sentences(t)
+        if len(sents) < RHYTHM_MIN_SENTENCES:
+            continue
+        lens = [len(x.split()) for x in sents]
+        mean = sum(lens) / len(lens)
+        if mean < RHYTHM_MIN_MEAN_WORDS:
+            bad.append(
+                f"line {i}: {len(sents)} sentences averaging {mean:.1f} words "
+                f"({lens}); join the clipped statements with a conjunction or a "
+                f"relative clause until the paragraph averages at least "
+                f"{RHYTHM_MIN_MEAN_WORDS:.0f} words, keeping every sentence under "
+                f"40 words -> {t[:60]!r}")
+    if bad:
+        for b in bad[:6]:
+            rep.error("C22 sentence rhythm", b)
+    else:
+        rep.ok("C22 sentence rhythm",
+               f"every paragraph of {RHYTHM_MIN_SENTENCES}+ sentences averages "
+               f"at least {RHYTHM_MIN_MEAN_WORDS:.0f} words per sentence")
+
+
 def gate_docx_graphics(docx_path: Path, n_inline_shapes: int, rep: Report):
     """Gate F: every graphic object in the .docx embeds exactly one image."""
     import zipfile
@@ -4062,6 +4237,10 @@ def main(argv=None) -> int:
     gate_table_guide_adjacency(md_gates, rep)
     gate_guide_variety(md_gates, rep)
     gate_figure_reference_density(md_gates, rep)
+    gate_us_spelling(body, rep)
+    gate_inline_pmid(body, rep)
+    gate_tier_delegation(md_gates, rep)
+    gate_sentence_rhythm(body, rep)
     gate_entity_spelling(md_gates, rep)
     gate_section_budget(md_gates, rep)
     gate_figure_lead_in(md_gates, rep)
