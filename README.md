@@ -2,6 +2,43 @@
 
 > 공개 데이터베이스 **22종**과 임상 문헌을 통합해 **INCB 국제통제물질 전체(Yellow List 65th + Green List 36th)**와 **정신과 병용약물 14종**의 2-약물 조합 **1,261쌍**을 객관적으로 스크리닝하고, **핵심 3개 조합**의 기전·약물유전체(ClinPGx)·정신질환 임상시험 제외 공백·시판 후 이상사례(openFDA FAERS / TWOSIDES)·조직 발현(GTEx v8)을 검증한 데이터 마이닝 기말 프로젝트입니다.
 
+## 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
+
+여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 원고를 검증하고 다시 빌드하는 일**이다. 아래 한 묶음이면 API 키 없이 제출본과 같은 내용의 `.pdf`와 `.docx`가 `report/runs/rebuild/`에 나온다(제출본은 덮어쓰지 않는다).
+
+```powershell
+python skill/validate_and_build.py `
+  --input report/final_report.md `
+  --facts experiment/verified_facts.json `
+  --output report/runs/rebuild/final_report.pdf `
+  --docx report/runs/rebuild/final_report.docx `
+  --figures experiment/figures `
+  --tables experiment/tables
+```
+
+`report/final_report.md`는 이 빌드의 **입력이자 제출 원고**이며, 에이전트가 새로 써서 갈아 끼우는 초안이 아니다. 분석 산출물을 읽고 직접 원고를 작성하지 않는다. 그렇게 만든 글은 `validate_and_build.py`의 자동 QA 게이트와 `.docx` 가독성 기준을 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/psychiatric-ddi`이다.
+
+### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
+
+| 항목 | 값 | 박혀 있는 자리 |
+|---|---|---|
+| 집필 모델 | **`solar-pro4`** (Upstage 응답 ID `solar-pro4-260806`) | `skill/run_solar_report.py`의 `MODEL` |
+| `reasoning_effort` | **`max`** | 같은 파일의 `REASONING_EFFORT` |
+| `max_tokens` | **생략** — 모델 기본 최대값 `128K` | 요청 조립부 |
+| `timeout` | `1800` | 같은 파일 |
+| 컨텍스트 | 모델 최대 (`512K`, 프롬프트는 약 `67.4K` 토큰) | 위 설정의 귀결 |
+
+`solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 단어 예산과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
+
+```powershell
+$env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
+python skill/run_solar_report.py --runs 3 --until-pass
+```
+
+제출본은 독립 실행 3회가 모두 게이트를 통과했고, 채택한 실행의 영수증이 `report/solar_generation_receipt.json`에 있다. 새 실행은 `report/runs/`에 쌓이며 `--ship <N>` 없이는 제출본을 덮어쓰지 않는다.
+
+**제출본과 새 원고를 비교하는 기준.** 표 14개와 그림 14개의 번호·구성, `experiment/verified_facts.json`에 잠긴 수치, 참고문헌 `[1]`–`[32]`, 그리고 `validate_and_build.py`의 전체 게이트 통과는 **같아야 한다 — 다르면 결함이다.** 반면 영문 문장 표현과 문단 안의 어순, 산문 단어 수(`1,700–2,120` 예산 안)는 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+
 ### 주요 산출물 바로가기
 
 | 구분 | 파일 | 핵심 요약 |

@@ -5,18 +5,20 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 
 # 재현 가능한 영문 과학 보고서 생성 스킬 (`report/final_report.md`)
 
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 제출 산출물은 `report/final_report.pdf`와 `.docx`이고, `report/final_report.md`는 그 빌드의 입력이자 제출 원고다. 이미 집필을 마친 이 저장소에서 "보고서 작성"은 저장된 원고를 `skill/validate_and_build.py`로 검증하고 다시 빌드하는 일이며, API 키 없이 끝난다(4절 2). 분석 산출물을 읽고 사람이나 다른 모델이 직접 원고를 써서 `final_report.md`를 갈아 끼우지 않는다 — 아래 게이트는 생성 파이프라인을 거친 원고에만 적용된다. 재현성 테스트로 새 원고를 생성할 때의 집필 설정은 0절 카드대로 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `max_tokens` 생략(모델 기본 최대값 `128K`)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
+
 ## 0. 한눈에 보는 실행 설정
 
 | 항목 | 고정값 |
 |---|---|
-| 생성 모델 | `solar-pro4` (동일 계열 `solar-mini-4-5`) |
-| 호출 파라미터 | `reasoning_effort: max`, `max_tokens: 96000`, `timeout: 1800` |
+| 생성 모델 | `solar-pro4` (Upstage 공식 엔드포인트, 응답 `solar-pro4-260806`) |
+| 호출 파라미터 | `reasoning_effort: max` (기본값, `--reasoning-effort <none\|minimal\|low\|medium\|high\|xhigh\|max\|off>`, `off` 지정 시 생략), `max_tokens` 생략(모델 기본 최대값 `128K`), `timeout: 1800` |
 | 프롬프트 규모 | 약 `67.4K` 토큰 = `512K` context의 `13%` (출력 상한 `128K`) |
 | 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `14`쪽) |
 | 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `14`개 (`Table 1a`–`6b`, `Table 2c` 포함 번호 연속), 참고문헌 `[1]`–`[32]` |
 | 본문 분량 | 산문 `1,700–2,120`단어 (`References` 및 표 행 제외, 현행 `2,082`단어) |
 | 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` -> `--ship <N>` |
-| 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` |
+| 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` (`model`·`provider`·`request_params`·`finish_reason`·`tokens` 확인) |
 
 > 보고서 본문은 **사람이 직접 고치지 않는다.** 문체·분량·표기·누락 문제는 이 문서나 빌드·검증 스크립트를 고친 뒤 재생성으로만 해결한다[cite: 3].
 
@@ -236,6 +238,7 @@ if len(fails) > 12 or not all(any(g in f for g in REPAIRABLE_GATES) for f in fai
 통과한 시도의 게이트 로그는 터미널 스크롤백이 아니라 원고 옆에 남는다. 제출 원고가 모든 게이트를 통과했다는 **증거**이기 때문이다.
 
 - `run_until_pass()`가 통과 즉시 `write_gate_log()`로 `report/runs/run<N>.gate_log.txt`를 남긴다. 머리말에 생성 모델, 기록 시각(UTC), 통과한 시도 번호와 수리 단계 수, 재현 명령이 들어간다.
+- `report/runs/run<N>.receipt.json`(및 발행 후 `report/solar_generation_receipt.json`)에서 `model`, `provider`, `finish_reason: "stop"`, `request_params`(`reasoning_effort`·`max_tokens: null`), `tokens`를 함께 확인한다.
 - `--ship <N>`이 그 로그를 `report/final_report_gate_log.txt`로 복사한다. 로그가 없으면 ship은 경고를 내고 직접 재실행해 남기라고 안내한다(발행 자체는 막지 않는다).
 - 이 파일은 `final_report.md`/`.pdf`/`.docx`/`solar_generation_receipt.json`과 한 묶음이다. 보고서를 다시 발행하면 로그도 함께 갱신된다.
 
@@ -323,7 +326,7 @@ Every generated `.docx` is audited automatically across all body paragraphs, tab
 ---
 
 ## 4. Generation Parameters (adopted)
-`model: solar-pro4`, `reasoning_effort: max`, `max_tokens: 96000`, `timeout: 1800`. The provider envelope is `512K` context and `128K` maximum output, and this frozen prompt is about `67.4K` tokens (`13%` of context), so deep structural analysis of the prompt fits with room to spare. Reasoning length never relaxes the output rules: whatever the reasoning budget, the prose must still obey each section's word band and the limit of 2 numeric values per sentence.
+`model: solar-pro4`, `reasoning_effort: max` (default; overridable via `--reasoning-effort`, `off` omits it), `max_tokens` omitted (model default `128K` ceiling), `timeout: 1800`. The provider envelope is `512K` context and `128K` maximum output, and this frozen prompt is about `67.4K` tokens (`13%` of context), so deep structural analysis of the prompt fits with room to spare. Reasoning length never relaxes the output rules: whatever the reasoning budget, the prose must still obey each section's word band and the limit of 2 numeric values per sentence.
 
 ---
 

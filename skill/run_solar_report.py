@@ -51,18 +51,21 @@ MODEL = "solar-pro4"
 #: API response object names the build that replied (`model`) and the call
 #: (`id`), and those are what the receipt records.
 API_URL = "https://api.upstage.ai/v1/chat/completions"
+PROVIDER = "upstage"
 API_KEY_ENV = "UPSTAGE_API_KEY"
 
-#: Adopted after checking the provider's published envelope for solar-pro4 and
-#: solar-mini-4-5: 512K context, 128K maximum output. The frozen prompt is
-#: about 67.4K tokens, roughly 13% of the context, so the deep structural
-#: analysis this manuscript needs fits with room to spare. Reasoning is pinned
-#: at the highest setting on that basis.
+#: Adopted after checking the provider's published envelope for solar-pro4:
+#: 512K context, 128K maximum output. The frozen prompt is about 67.4K tokens,
+#: roughly 13% of the context, so the deep structural analysis this manuscript
+#: needs fits with room to spare. Reasoning defaults to 'max' and can be
+#: overridden with --reasoning-effort ('off' omits the parameter).
 REASONING_EFFORT = "max"
-#: Headroom inside the 128K output ceiling. At 16000 the reasoning tokens of a
-#: 'max' call could eat the whole allowance and return an empty content field,
-#: which is the failure the empty-reply guard in call_solar() catches.
-MAX_OUTPUT_TOKENS = 96000
+REASONING_EFFORT_CHOICES = (
+    "none", "minimal", "low", "medium", "high", "xhigh", "max", "off"
+)
+#: Omit max_tokens from API payloads so the provider applies the model's full
+#: output ceiling (prevents reasoning tokens from truncating visible content).
+MAX_OUTPUT_TOKENS: int | None = None
 
 # arrays inside verified_facts.json that the six source tables already carry in
 # compressed form; dropping them keeps the prompt inside a comfortable context
@@ -448,7 +451,8 @@ def _layout_rules(facts: dict) -> str:
 
 
 def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
-                  md: str, elapsed_s: float) -> Path:
+                  md: str, elapsed_s: float,
+                  reasoning_effort: str = REASONING_EFFORT) -> Path:
     """Save reproducibility receipt.json with prompt/response SHA-256 hashes,
     the raw API response object, and the model string the provider returned."""
     try:
@@ -460,11 +464,13 @@ def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
         model_ver, model_src = response_model.strip(), "response_model"
     else:
         model_ver, model_src = MODEL, "request_argument_fallback"
+    applied_effort = None if reasoning_effort == "off" else reasoning_effort
     receipt = {
         "run_id": run_id,
         "attempt": attempt,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_seconds": round(elapsed_s, 3),
+        "provider": PROVIDER,
         "model": model_ver,
         "requested_model": MODEL,
         "model_source": model_src,
@@ -476,8 +482,12 @@ def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
         "api_endpoint": API_URL,
         # the generation parameters this run was made with: the receipt is the
         # only record of them once the process exits
-        "request_params": {"reasoning_effort": REASONING_EFFORT,
-                           "max_tokens": MAX_OUTPUT_TOKENS},
+        "request_params": {
+            "model": MODEL,
+            "provider": PROVIDER,
+            "reasoning_effort": applied_effort,
+            "max_tokens": MAX_OUTPUT_TOKENS,
+        },
         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         "response_sha256": hashlib.sha256(raw_body.encode("utf-8")).hexdigest(),
         "markdown_sha256": hashlib.sha256(md.encode("utf-8")).hexdigest(),
@@ -659,12 +669,14 @@ MAX_PLAUSIBLE_CHARS = 80_000
 
 
 def run_once(prompt: str, run_id: int, timeout: int, attempts: int = 3,
-             attempt_offset: int = 0) -> Path:
+             attempt_offset: int = 0,
+             reasoning_effort: str = REASONING_EFFORT) -> Path:
     """One independent generation, retried only when the provider returns a
     degenerate (truncated) reply. A complete reply is kept as-is, pass or fail."""
     last = None
     for attempt in range(1, attempts + 1):
-        out = _invoke(prompt, run_id, timeout, attempt_offset + attempt)
+        out = _invoke(prompt, run_id, timeout, attempt_offset + attempt,
+                      reasoning_effort=reasoning_effort)
         md = out.read_text(encoding="utf-8")
         if (MIN_PLAUSIBLE_CHARS <= len(md) <= MAX_PLAUSIBLE_CHARS
                 and "## References" in md):
@@ -684,7 +696,8 @@ NETWORK_RETRIES = 4
 NETWORK_BACKOFF = 30
 
 
-def call_solar(prompt: str, timeout: int) -> str:
+def call_solar(prompt: str, timeout: int,
+               reasoning_effort: str = REASONING_EFFORT) -> str:
     """One chat completion from Solar Pro 4; returns the raw response body.
 
     Transient transport failures - a connection reset, a socket timeout, a
@@ -700,12 +713,13 @@ def call_solar(prompt: str, timeout: int) -> str:
     key = os.environ.get(API_KEY_ENV)
     if not key:
         raise RuntimeError(f"{API_KEY_ENV} is not set")
-    body = json.dumps({
+    payload: dict[str, object] = {
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": MAX_OUTPUT_TOKENS,
-        "reasoning_effort": REASONING_EFFORT,
-    }).encode("utf-8")
+    }
+    if reasoning_effort and reasoning_effort != "off":
+        payload["reasoning_effort"] = reasoning_effort
+    body = json.dumps(payload).encode("utf-8")
     last: Exception | None = None
     for attempt in range(1, NETWORK_RETRIES + 1):
         req = urllib.request.Request(
@@ -746,12 +760,14 @@ def call_solar(prompt: str, timeout: int) -> str:
 
 
 def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
-            kind: str = "draft") -> Path:
+            kind: str = "draft",
+            reasoning_effort: str = REASONING_EFFORT) -> Path:
     RUNS.mkdir(parents=True, exist_ok=True)
     started = time.time()
     print(f"[run{run_id}] calling {MODEL} "
-          f"({len(prompt):,} prompt chars) ...", flush=True)
-    raw_body = call_solar(prompt, timeout)
+          f"(reasoning_effort={reasoning_effort}, {len(prompt):,} prompt chars) ...",
+          flush=True)
+    raw_body = call_solar(prompt, timeout, reasoning_effort=reasoning_effort)
 
     raw = RUNS / f"run{run_id}.raw.json"
     raw.write_text(raw_body, encoding="utf-8")
@@ -770,7 +786,8 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
     out = RUNS / f"run{run_id}.md"
     out.write_text(md, encoding="utf-8")
     elapsed = time.time() - started
-    receipt_path = write_receipt(run_id, attempt, prompt, raw_body, md, elapsed)
+    receipt_path = write_receipt(run_id, attempt, prompt, raw_body, md, elapsed,
+                                 reasoning_effort=reasoning_effort)
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     receipt["call_kind"] = kind
     receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=1),
@@ -1031,7 +1048,8 @@ def _parse_paragraphs(reply: str, n: int) -> list[str] | None:
 
 
 def compress_section(section: str, ceiling: int, run_id: int, key: str,
-                     timeout: int) -> str:
+                     timeout: int,
+                     reasoning_effort: str = REASONING_EFFORT) -> str:
     """One call per section; each paragraph kept only if it is safe."""
     blocks = _blocks(section)
     idx = [i for i, (is_prose, _t) in enumerate(blocks) if is_prose]
@@ -1042,7 +1060,8 @@ def compress_section(section: str, ceiling: int, run_id: int, key: str,
     if all(b >= len(t.split()) for t, b in zip(prose, budgets)):
         return section
     try:
-        raw = call_solar(build_paragraph_prompt(prose, budgets), timeout)
+        raw = call_solar(build_paragraph_prompt(prose, budgets), timeout,
+                         reasoning_effort=reasoning_effort)
     except Exception as exc:                                # noqa: BLE001
         print(f"[run{run_id}]   section {key}: call failed "
               f"({type(exc).__name__}); kept as written", flush=True)
@@ -1191,7 +1210,8 @@ def build_sentence_prompt(sents: list[str]) -> str:
 
 
 def shorten_long_sentences(prose: str, run_id: int,
-                           timeout: int) -> tuple[str, int, int]:
+                           timeout: int,
+                           reasoning_effort: str = REASONING_EFFORT) -> tuple[str, int, int]:
     """Rewrite the over-long sentences in place. (prose, rewritten, words saved).
 
     Sentence by sentence is the one compression task this model performs
@@ -1205,7 +1225,8 @@ def shorten_long_sentences(prose: str, run_id: int,
     for start in range(0, len(sents), SENT_BATCH):
         batch = sents[start:start + SENT_BATCH]
         try:
-            raw = call_solar(build_sentence_prompt(batch), timeout)
+            raw = call_solar(build_sentence_prompt(batch), timeout,
+                             reasoning_effort=reasoning_effort)
         except Exception as exc:                            # noqa: BLE001
             print(f"[run{run_id}]   sentence batch failed "
                   f"({type(exc).__name__})", flush=True)
@@ -1252,7 +1273,8 @@ def publish_prose(prose: str, run_id: int) -> Path:
     return out
 
 
-def compress_prose(prose: str, run_id: int, timeout: int) -> tuple[str, bool]:
+def compress_prose(prose: str, run_id: int, timeout: int,
+                   reasoning_effort: str = REASONING_EFFORT) -> tuple[str, bool]:
     """Re-ask the model for any section over its ceiling. (prose, changed)."""
     blocks = _split_h2(prose)
     changed = False
@@ -1264,7 +1286,8 @@ def compress_prose(prose: str, run_id: int, timeout: int) -> tuple[str, bool]:
         if words <= ceiling:
             continue
         before = "\n".join(lines).strip()
-        after = compress_section(before, ceiling, run_id, key or "?", timeout)
+        after = compress_section(before, ceiling, run_id, key or "?", timeout,
+                                 reasoning_effort=reasoning_effort)
         if after.strip() == before:
             continue
         why = _compression_is_safe(before, after)
@@ -1557,7 +1580,8 @@ def validate(run_id: int, allow_warnings: bool = False) -> tuple[bool, str]:
 
 
 def run_until_pass(prompt: str, run_id: int, timeout: int,
-                   max_attempts: int) -> dict:
+                   max_attempts: int,
+                   reasoning_effort: str = REASONING_EFFORT) -> dict:
     """Regenerate one independent run until its draft passes every gate.
 
     Each attempt is a fresh single-shot Solar call on the unchanged prompt; the
@@ -1569,7 +1593,8 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
         record["attempts"] = attempt
         # attempt_offset keeps receipt.json's "attempt" equal to the
         # until-pass call index, not the inner degenerate-retry index
-        run_once(prompt, run_id, timeout, attempt_offset=attempt - 1)
+        run_once(prompt, run_id, timeout, attempt_offset=attempt - 1,
+                 reasoning_effort=reasoning_effort)
         passed, out = validate(run_id)
         if passed:
             record["passed"] = True
@@ -1615,7 +1640,8 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
                       + (f" from {body_words:,} words" if body_words else ""),
                       flush=True)
                 new_prose, changed = compress_prose(
-                    prose_p.read_text(encoding="utf-8"), run_id, timeout)
+                    prose_p.read_text(encoding="utf-8"), run_id, timeout,
+                    reasoning_effort=reasoning_effort)
                 if not changed:
                     print(f"[run{run_id}] compression changed nothing",
                           flush=True)
@@ -1677,7 +1703,8 @@ def run_until_pass(prompt: str, run_id: int, timeout: int,
             shutil.copyfile(RUNS / f"run{run_id}.md", snap_md)
             shutil.copyfile(prose_p, snap_prose)
             _invoke(build_repair_prompt(before_prose, fails, body_words),
-                    run_id, timeout, attempt, kind=f"repair{step}")
+                    run_id, timeout, attempt, kind=f"repair{step}",
+                    reasoning_effort=reasoning_effort)
             record["repairs"] = record.get("repairs", 0) + 1
             passed, out = validate(run_id)
             fails = _gate_failures(out)
@@ -1800,11 +1827,15 @@ def ship(run_id: int) -> int:
 
     receipt = json.loads(rcp.read_text(encoding="utf-8"))
     receipt["shipped_from_run"] = run_id
+    receipt.setdefault("provider", PROVIDER)
     # restated here as well as in the per-attempt receipt, so the published
     # receipt always names the adopted generation parameters
-    receipt.setdefault("request_params",
-                       {"reasoning_effort": REASONING_EFFORT,
-                        "max_tokens": MAX_OUTPUT_TOKENS})
+    receipt.setdefault("request_params", {
+        "model": MODEL,
+        "provider": PROVIDER,
+        "reasoning_effort": REASONING_EFFORT,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+    })
     receipt["markdown_sha256"] = md_sha
     receipt["markdown_chars"] = md_bytes
     receipt["prompt_sha256"] = pr_sha
@@ -1843,6 +1874,9 @@ def main(argv=None) -> int:
     ap.add_argument("--gap", type=int, default=90,
                     help="seconds between independent runs")
     ap.add_argument("--timeout", type=int, default=1800, help="per-run timeout (s)")
+    ap.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES,
+                    default=REASONING_EFFORT,
+                    help="reasoning_effort level (default: max; 'off' omits the parameter)")
     ap.add_argument("--until-pass", action="store_true",
                     help="regenerate each run until its draft passes every gate, "
                          "recording the attempt count")
@@ -1878,7 +1912,8 @@ def main(argv=None) -> int:
             # with it: it is recorded as a failed run and the loop goes on
             try:
                 records.append(run_until_pass(prompt, run_id, args.timeout,
-                                              args.max_attempts))
+                                              args.max_attempts,
+                                              reasoning_effort=args.reasoning_effort))
             except Exception as exc:                      # noqa: BLE001
                 print(f"[run{run_id}] aborted: "
                       f"{type(exc).__name__}: {exc}", flush=True)
@@ -1886,7 +1921,8 @@ def main(argv=None) -> int:
                                 "failures": [{"attempt": 0,
                                               "errors": [f"{type(exc).__name__}: {exc}"]}]})
         else:
-            run_once(prompt, run_id, args.timeout)
+            run_once(prompt, run_id, args.timeout,
+                     reasoning_effort=args.reasoning_effort)
 
     if records:
         summary = ROOT / "report" / "solar_reproducibility_summary.json"
