@@ -15,7 +15,7 @@ OUTPUT CONTRACT (absolute):
 - Write no filler sentence whose only content is that a result matters or that the
   method worked ('This supports the hypothesis', 'The ablation confirms the design
   works', 'This convergence creates a hub'). If a section is short, it stays short.
-- Write PROSE ONLY. The build inserts all 14 figures with their captions and all 13 tables with their one-line introductions. So write NO image lines, NO Markdown tables, NO pipe characters '|', NO table or figure captions, NO table markers, and NO sentence whose only job is to say what a table holds.
+- Write PROSE ONLY. The build inserts all 14 figures with their captions and all 14 tables with their one-line introductions. So write NO image lines, NO Markdown tables, NO pipe characters '|', NO table or figure captions, NO table markers, and NO sentence whose only job is to say what a table holds.
 - Refer to visuals inside your argument: '(Fig4)', '(Table 3c)'. Cite each figure in its own section, once per paragraph at most:
   2.1: Fig1 INCB funnel, Fig2 database integration map, Fig3 record coverage
   3:   Fig4 score distributions, Fig5 ablation and GEO volcano, Fig6 rank sensitivity, Fig7 annotation-bias OLS control, Fig8 S_PK versus S_PD_AOP map
@@ -33,7 +33,7 @@ PROSE BUDGET PER SECTION (prose words only, captions and table rows excluded):
 - Section 2 (registry, integration, filtering) must stay under 30% of the
   Sections 2-5 prose, and Section 4 must hold at least 44% of it. Do not spend the
   manuscript on collection and filtering.
-- The 14 figures and 13 tables already print every count, score and interval. Prose
+- The 14 figures and 14 tables already print every count, score and interval. Prose
   carries interpretation, contrast, caveats and the links between sections. Never
   walk a reader through values a table already shows.
 - Never write a sentence about the manuscript's own layout. Sentences such as
@@ -96,11 +96,13 @@ NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build)
 This skill governs deterministic generation of a publication-grade English research report at `report/final_report.md` compiled to PDF and DOCX (`report/final_report.pdf`, `report/final_report.docx`) that passes every automated QA and `.docx` hard readability gate in `skill/validate_and_build.py`.
 
 The manuscript reports a **two-stage study** in **five numbered sections** (`## 1.` to `## 5.`), preceded by `## Abstract` and closed by `## References`:
-- **Stage 1 (Sections 2-3)**: objective Stage-0 funnel screening of the full INCB Yellow List 65th + Green List 36th (`354` -> `319` -> `50`: `17` Yellow, `33` Green) paired with `14` psychiatric co-medications (`64` compounds, `1,261` pairs) across `22/22` databases (`Fig1`, `Fig2`, `Fig3`, Tables `1a`-`2b`), four-axis FAERS-free convergence scoring, ablation, sensitivity and annotation/degree bias audits, and candidate filtering (`Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Tables `3a`-`3c`).
-- **Stage 2 (Section 4)**: mechanistic, clinical, pharmacogenomic, post-marketing, and spatial deep dive into the three retained core combinations — `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, and the PK-sparing contrast `FENTANYL + LORAZEPAM` (`Fig9`, `Fig10`, `Fig11`, `Fig12`, `Fig13`, `Fig14`, Tables `4c`-`6a`).
+- **Stage 1 (Sections 2-3)**: objective Stage-0 funnel screening of the full INCB Yellow List 65th + Green List 36th (`354` -> `319` -> `50`: `17` Yellow, `33` Green) paired with `14` psychiatric co-medications (`64` compounds, `1,261` pairs) across `22/22` databases (`Fig1`, `Fig2`, `Fig3`, Tables `1a`-`2c`), four-axis FAERS-free convergence scoring, ablation, sensitivity and annotation/degree bias audits, and candidate filtering (`Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Tables `3a`-`3c`).
+- **Stage 2 (Section 4)**: mechanistic, clinical, pharmacogenomic, post-marketing, and spatial deep dive into the three retained core combinations — `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, and the PK-sparing contrast `FENTANYL + LORAZEPAM` (`Fig9`, `Fig10`, `Fig11`, `Fig12`, `Fig13`, `Fig14`, Tables `4a`-`6a`).
 - **Section 5**: three observed failure modes of automated interaction mining, consolidated 3-column limitations (`Table 6b`), and Tier-4 safety scope.
 
-The model writes prose. The build places the 14 figures (`Fig1`-`Fig14`, in strict ascending order) and the 13 tables with their introductions. Tables `3d` and `3e` are retired and replaced by `Fig8` and `Fig10`, and the Section 4.3 ClinPGx matrix and Open Targets table are replaced by `Fig13 Panel B` and `Fig12`. Section 4.3 ships Table `4a` and Table `4b`, and Table `4b` carries the population allele prevalence. No Table `4c` or `4d` exists. `Fig13` Panel B does NOT encode prevalence: it draws the modeled metabolizer phenotype shifts.
+The model writes prose. The build places the 14 figures (`Fig1`-`Fig14`, in strict ascending order) and the 14 tables with their introductions (`Table 1a`-`Table 6b`, including `Table 2c` in Section 2.3). Tables `3d` and `3e` are retired and replaced by `Fig8` and `Fig10`, and the Section 4.3 ClinPGx matrix and Open Targets table are replaced by `Fig13 Panel B` and `Fig12`. Section 4.3 ships Table `4a` and Table `4b`, and Table `4b` carries the population allele prevalence. No Table `4c` or `4d` exists. `Fig13` Panel B does NOT encode prevalence: it draws the modeled metabolizer phenotype shifts.
+
+In Section 2.3, explain `S_conv` and its four `0-100` axes in plain academic English rather than nested code expressions such as `norm(...)`. Across 2-3 concise sentences (`<= 40` words, `<= 2` numeric values per sentence, zero semicolons or dashes), convey three intuitions: (1) each axis is a cohort-relative score rather than an absolute clinical risk, scaling the highest-evidence pair in the screened cohort to `100` while pairs lacking evidence remain at `0`; (2) the four axes measure metabolic inhibition (`S_PK`), direct-target and downstream pathway convergence (`S_PD_AOP`), transcriptomic pattern concordance (`S_TX`), and pharmacogenomic plus nervous-system network linkage (`S_ClinPGx`), combined by weighted average into `S_conv`; and (3) cite `(Table 2c)` for the plain-language raw-evidence and cohort max-normalization rules of each axis without reciting table cells or repeating `1,261` from Section 2.1.
 
 ---
 
@@ -158,7 +160,7 @@ Every generated `.docx` is audited automatically across all body paragraphs, tab
 - Write NO provenance line, NO generation timestamp, NO model name and NO "edited by hand" notice. Line 2 of the manuscript is `## Abstract`.
 
 ===== SPECIFICATION 2/3: SKILL.md appendix - report schema =====
-# Report Schema: `report/final_report.md` (14 Figures, 13 Compact Tables)
+# Report Schema: `report/final_report.md` (14 Figures, 14 Compact Tables)
 
 This schema aligns 1:1 with `skill/report_tables.py` and `skill/validate_and_build.py`.
 
@@ -172,7 +174,7 @@ This schema aligns 1:1 with `skill/report_tables.py` and `skill/validate_and_bui
 ## 2. Multi-Database Integration and Screening Pipeline
 ### 2.1 Registry, identity audit and database integration   <- Fig1, Fig2, Fig3, Tables 1a-1c
 ### 2.2 Evidence tiers and edge filtering                   <- Tables 2a-2b
-### 2.3 Four-axis convergence scoring and circularity-free ablation
+### 2.3 Four-axis convergence scoring and circularity-free ablation <- Table 2c
 ## 3. Cohort-Wide Screening and Selection of Three Core Pairs <- Fig4, Fig5, Fig6, Fig7, Fig8, Tables 3a-3c
 ## 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs
 ### 4.1 High-risk psychiatric co-medication: METHADONE + FLUOXETINE <- Fig9, Fig10
@@ -195,7 +197,7 @@ Hard structural rules:
 ---
 
 ## 1. Figures and Tables Are Placed by the Build
-Write prose only. The build inserts 14 captioned figures and 13 tables, each table under its own one-line introduction. Write no image line, caption, table, table marker, or sentence that only says what a table holds. Cite visuals inside the argument as `(Fig4)` or `(Table 3c)`.
+Write prose only. The build inserts 14 captioned figures and 14 tables, each table under its own one-line introduction. Write no image line, caption, table, table marker, or sentence that only says what a table holds. Cite visuals inside the argument as `(Fig4)` or `(Table 3c)`.
 
 What each table holds, so prose can cite it without repeating its cells:
 - Table 1a (Section 2.1): Database provenance by functional group (22/22 usable; 249,554 integrated rows + 27 TWOSIDES rows = 249,581 total; BindingDB REST)
@@ -203,6 +205,7 @@ What each table holds, so prose can cite it without repeating its cells:
 - Table 1c (Section 2.1): Stage-0 INCB exclusion (35) and identifier-trap (6) audit
 - Table 2a (Section 2.2): Edge definitions, Tiers 1-4, and portfolio roles
 - Table 2b (Section 2.2): CTD noise filtering (96.6%) and GEO primary/sensitivity ortholog bridge
+- Table 2c (Section 2.3): Plain-language scoring and cohort max-normalization rules for S_PK, S_PD_AOP, S_TX, S_ClinPGx, and composite S_conv
 - Table 3a (Section 3): Stage-1 outcomes for 3 retained core pairs and 3 excluded pairs
 - Table 3b (Section 3): Circularity-free ablation metrics and TWOSIDES cohort AUROC benchmark
 - Table 3c (Section 3): LOAO, 16-model grid, FAERS-restored, percentile, degree-OLS, joint degree+annotation OLS residuals, and degree-stratum null permutation sensitivity
@@ -236,8 +239,8 @@ What each table holds, so prose can cite it without repeating its cells:
 - **2.2 Evidence tiers and edge filtering** (2 short paragraphs; Table 2a, Table 2b):
   - **Para 1** (design principle only, 1-2 sentences): State why the edge set is tiered at all. Four pre-declared evidence tiers rank each edge by the strength of the source behind it, from clinical labels down to purely computational network links. The tier an edge carries, not the database it came from, decides how far an interpretation of that edge may go (Table 2a). (RULE: Table 2a already prints the pre-declared rule and the portfolio role of every tier, so prose never walks through them. Write no per-tier definition and no enumeration of the shape 'Tier 1 covers ..., Tier 2 includes ..., Tier 3 uses ..., Tier 4 draws on ...'. Section 2.2 prose holds at most one spaced `Tier N` token in total. Gate C21.)
   - **Para 2**: CTD literature-to-experimental noise reduction [8] and the GEO primary versus sensitivity cuts [21] sharpen the edge set, with rodent probes carried to human orthologs through MyGene.info [22]. `GDS5047` is a human Tier-2 dataset separated from the rodent Tier-3 datasets (`GDS1608`, `GDS2815`). (RULE: no cell of Table 2b is restated. Reference [22] is cited here, because Para 1 no longer names the tiers one by one.)
-- **2.3 Four-axis convergence scoring and circularity-free ablation** (2 short paragraphs):
-  - **Para 1**: Define `S_base` on its integer `0-6` scale versus cohort-normalized `0-100` axis scores (`S_PK`, `S_PD_AOP`, transcriptomic `S_TX`, and `S_ClinPGx`). State the pre-declared axis weights across two short sentences (never 4 weights in one sentence): `S_conv` assigns the largest weight (`0.30`) to `S_PD_AOP` and the smallest (`0.20`) to `S_TX`. `S_PK` and `S_ClinPGx` each carry a `0.25` weight (`Fig2`), and `S_ClinPGx` contains no FAERS term so Section 4.4 stays independent.
+- **2.3 Four-axis convergence scoring and circularity-free ablation** (2 short paragraphs; Table 2c):
+  - **Para 1**: Define `S_base` on its integer `0-6` scale versus the cohort-relative `0-100` axis scores (`Fig2`). Explain in plain academic English (never nested code formulas like `norm(...)`) that each axis measures relative evidence across the screened cohort rather than absolute clinical risk, scaling the highest-evidence pair to `100` while pairs without evidence remain at `0` (RULE: do not repeat `1,261` here, because Section 2.1 already states it once). State what the four axes capture in plain terms: metabolic inhibition (`S_PK`), direct-target and downstream pathway convergence (`S_PD_AOP`), transcriptomic pattern concordance (`S_TX`), and pharmacogenomic plus nervous-system network linkage (`S_ClinPGx`), which combine by weighted average into `S_conv` (`Table 2c`). State the pre-declared axis weights across two short sentences (never 4 weights in one sentence, and attach no bracketed citation): `S_conv` assigns the largest weight (`0.30`) to `S_PD_AOP` and the smallest (`0.20`) to `S_TX`. `S_PK` and `S_ClinPGx` each carry a `0.25` weight, and `S_ClinPGx` contains no FAERS term so Section 4.4 stays independent.
   - **Para 2**: Define `S_indirect` (dropping direct overlap from Axis 2 and redistributing its weight across cross-MIE, STRING, and pathways) and note that the Open Targets panel spans `10` nervous-system, pain, and respiratory terms [16] rather than psychiatry alone. Add one short sentence stating that annotation and target-degree bias is controlled through OLS regression residuals against target-degree product and total multi-database annotation density, annotation-stratified percentiles, and degree-preserving null permutations.
 
 ### 3. Cohort-Wide Screening and Selection of Three Core Pairs (5 crisp paragraphs; `Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Table 3a-Table 3c)
@@ -364,7 +367,7 @@ All metrics below are hard-gated directly on the compiled `.docx` (paragraphs + 
 | Body prose word count (excl. References & table rows) | `1,400-4,000` | `1,750-2,550` |
 
 ### 1.1 Per-Section Prose Budgets (Concise Visual-First Layout)
-Because 14 figures and 13 compact tables carry the quantitative detail, prose states **mechanism and interpretation** without reciting table cells.
+Because 14 figures and 14 compact tables carry the quantitative detail, prose states **mechanism and interpretation** without reciting table cells.
 
 | Section | Paragraphs | Target prose words | Embedded assets |
 |---|---:|---:|---|
@@ -372,14 +375,14 @@ Because 14 figures and 13 compact tables carry the quantitative detail, prose st
 | 1. Introduction | 3 | 90-120 | none |
 | 2.1 Registry & integration | 2 | 185-235 | `Fig1`, `Fig2`, `Fig3`, Table 1a-Table 1c |
 | 2.2 Tiers & edge filtering | 2 | 80-120 | Table 2a, Table 2b |
-| 2.3 Scoring & ablation | 2 | 70-95 | none |
+| 2.3 Scoring & ablation | 2 | 100-135 | Table 2c |
 | 3. Cohort-wide screening | 5 | 295-350 | `Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Table 3a-Table 3c |
 | 4.1 `METHADONE + FLUOXETINE` | 3 | 160-195 | `Fig9`, `Fig10` |
 | 4.2 `FENTANYL + BUPRENORPHINE` vs `LORAZEPAM` | 3 | 145-170 | `Fig11` |
 | 4.3 Psychiatric linkage, trials, PGx | 4 | 280-360 | `Fig12`, `Fig13`, Table 4a, Table 4b |
 | 4.4 FAERS & GTEx | 2 | 225-250 | `Fig14`, Table 5a, Table 6a |
 | 5. Limitations & safety scope | 2 | 100-120 | Table 6b |
-| **Total prose (excl. References)** | **31** | **1,715-2,120** | **14 figures, 13 tables** |
+| **Total prose (excl. References)** | **31** | **1,745-2,160** | **14 figures, 14 tables** |
 
 ---
 
@@ -4890,7 +4893,7 @@ Negative control = `rash`. The comparable-universe restriction re-runs each cont
 - Section 2.1: Stage-0 funnel 354 unique INCB entries -> 319 single PubChem CID -> 50 surviving INCB substances under the openfda.generic_name dual cutoff. The Yellow/Green split is a SEPARATE sentence: 'Survivors split into 17 Yellow List and 33 Green List substances.' NEVER write 50, 17 and 33 in one sentence. Then add 14 psychiatric co-medications (SSRI, SNRI, NDRI, TCA, FGA, SGA) giving 64 compounds and 1,261 pairs (Fig1). Keep every sentence <= 2 numbers! Cite Table 1a as '(Table 1a [2-22, 31])'. Keep all CTD/GEO/GDS5047 details strictly out of Section 2.1.
 - Section 2.1 record-level cross-source agreement (1 sentence): on UniProt target P31645 (SLC6A4), ChEMBL and BindingDB REST return FLUOXETINE from one shared primary source at identical Kd = 0.81 nM (write no PMID and no bracketed citation in this sentence).
 - Section 2.2: paragraph 1 gives the PRINCIPLE of the four pre-declared evidence tiers in 1-2 sentences (each edge is ranked by the strength of the source behind it, and that tier decides how far an interpretation of the edge may go, Table 2a). Table 2a already prints the rule and the portfolio role of every tier, so NEVER write 'Tier 1 covers ... Tier 2 includes ... Tier 3 uses ... Tier 4 draws on ...': the whole of Section 2.2 prose holds at most ONE spaced 'Tier N' token. Paragraph 2: CTD experimental filtering [8] and the GEO primary versus sensitivity cuts [21] sharpen the edge set, with rodent probes carried to human orthologs through MyGene.info [22], and GDS5047 is a human Tier-2 dataset separated from the rodent Tier-3 datasets (GDS1608, GDS2815). Cite [22] there. Do not repeat Table 2b's numeric cells.
-- Section 2.3: S_base is a 0-6 integer scale while S_conv uses 0-100 cohort normalization. Split the axis weights across two short sentences (<= 2 numbers each): S_PD_AOP carries the largest weight (0.30) and S_TX carries 0.20; then S_PK and S_ClinPGx each carry 0.25 (Fig2), and attach NO bracketed reference to the weights: they are this study's own pre-declared design, not a result taken from any source in the reference list, with S_ClinPGx containing no FAERS term. Note in one short sentence that annotation and target-degree bias is controlled by OLS residuals, annotation-stratified percentiles, and degree-preserving null permutations.
+- Section 2.3: S_base is a 0-6 integer scale while S_conv uses cohort-relative 0-100 normalization (Fig2). Explain in plain English (never nested code formulas like norm(...)) that each axis measures relative evidence across the screened cohort rather than absolute clinical risk, scaling the highest-evidence pair to 100 while pairs with no evidence stay at 0 (do NOT repeat 1,261 here, because Section 2.1 already states it once). Summarize what the four axes capture in plain terms: metabolic inhibition (S_PK), direct-target and downstream pathway convergence (S_PD_AOP), transcriptomic pattern concordance (S_TX), and pharmacogenomic plus nervous-system network linkage (S_ClinPGx), combined by weighted average into S_conv (Table 2c). Split the axis weights across two short sentences (<= 2 numbers each): S_PD_AOP carries the largest weight (0.30) and S_TX carries 0.20; then S_PK and S_ClinPGx each carry 0.25, and attach NO bracketed reference to the weights: they are this study's own pre-declared design, not a result taken from any source in the reference list, with S_ClinPGx containing no FAERS term. Note in one short sentence that annotation and target-degree bias is controlled by OLS residuals, annotation-stratified percentiles, and degree-preserving null permutations.
 - Section 3: State 43/50 Top-50 pairs sit in the dual-positive quadrant (Fig8, a descriptive map only). Never write the phrase '2 x 2' or '2 by 2', and never restate the 1,261 pair count in Section 3. State excluding FAERS moves FENTANYL + MIDAZOLAM from rank 117 to 256 (Table 3c). Write the degree-confounding point as two sentences, with NO table and NO figure label on the first: (1) 'Target-degree product correlates with S_conv at Spearman = 0.7342 on untransformed degrees.' (2) 'Fig7 Panel A rescales that product logarithmically, where the same correlation reads 0.795.' 0.7342 is the RAW degree-product correlation, which appears in no table and in no figure, so NEVER cite Table 3c or Fig6 for it. In that same audit paragraph interpret excess convergence above target-degree and total-annotation expectation, degree-preserving null tests (Table 3c), and the separation of FENTANYL + LORAZEPAM Tier-2 GABRA missingness (zero mapped human targets across the 355-pair zero-target stratum) from true UGT PK-sparing. Add one short sentence stating that Panel A draws all but one of those pairs outside the Top-50, which is why its zero-target legend counts one pair fewer than the stratum. NEVER print the number 354 in prose: Section 2.1 already spends that number on the Stage-0 entry count. Keep every sentence <= 2 numbers and do NOT restate numeric cells of Tables 3a, 3b, or 3c (including 0.5557, 31.762, 10.096, 0.0137, 0.0170). Name MDMA + FLUOXETINE as the excluded rank-1 pair. Give the selection rationale in this academic frame: METHADONE + FLUOXETINE was selected over FENTANYL + FLUOXETINE to avoid over-representing fentanyl among the core pairs, while linking triple-CYP inhibition to established clinical QT-prolongation and serotonin-toxicity cohorts. Never phrase it as spending, using up or wasting slots.
 - Section 4.1: cite the two clinical anchors as [23] and [24], with no PMID token in the sentence. Distinguish ABCB1 efflux (pChEMBL = 5.1) from metabolic phenoconversion. The STRING PPI arcs of Fig9 are DASHED, never dotted, and pathways and links 'converge on' or 'point toward' an outcome, never 'drift toward' it. Paragraph 3 runs at most 6 sentences averaging >= 12 words, each joining its clauses with a conjunction or a relative clause instead of standing as a fragment: 'None of methadone's psychiatric partners is free of a PK edge, because 11 carry CYP inhibition while 3 carry ABCB1 efflux only.' Then 'ESCITALOPRAM, the sole partner lower across PK, PD, and ClinPGx, sits at rank 168 with a convergence score of 29.934.' (write 'rank 168', not '168/1,261', so 1,261 is not repeated). Then 'Its S_PK falls to 15.385, whereas SERTRALINE matches fluoxetine's PK burden.' Then 'All-reports FAERS co-exposures for METHADONE + ESCITALOPRAM total 396 reports [18], which remain too sparse to evaluate safety.' Cite Fig10 exactly once, in the opening mechanism sentence.
 - Section 4.2: Describe FENTANYL + BUPRENORPHINE bidirectional convergence (S_PK = 0.0, undetermined direction). Cite [25] and [26] (HR = 6.98) with no PMID token. Write the midazolam versus lorazepam paragraph as these four sentences, in order, each under 40 words with <= 2 numbers and no dash: (1) Among fentanyl's benzodiazepine partners, FENTANYL + MIDAZOLAM involves CYP3A4 inhibition (pChEMBL = 7.3 [6]). (2) By contrast, lorazepam undergoes UGT2B15-mediated glucuronidation, where UGT2B15\*2/\*2 reduces clearance 0.58-fold [27], and is spared from CYP-mediated interaction by cimetidine [28], forming a PK-sparing link in Fig9. (3) Substituting lorazepam for midazolam eliminates CYP-driven PK amplification, whereas Core Pair 1 (FENTANYL + BUPRENORPHINE) lacks any PK interaction term to begin with. (4) Meanwhile, lorazepam's link to GABRA1 remains a Tier-4 CTD-only edge due to the absence of measured Tier-2 human binding assays. Never name a line style (dashed, dotted, solid) as a mechanism. Note null LINCS concordance (Fig11).

@@ -114,7 +114,7 @@ PAGES_HARD_MAX = 20
 
 PIPE_ROWS_HARD_MAX = 122
 PIPE_ROWS_MIN = 80
-TABLES_EXPECTED = 13
+TABLES_EXPECTED = 14
 TABLE_MAX_COLUMNS = 10
 
 # Visual-refactor .docx hard readability gates
@@ -1473,9 +1473,9 @@ def gate_table_integrity(md: str, rep: Report):
                "phenotype-shift tokens alongside Fig13 Panel B")
 
 
-#: the order in which the 13 injected tables must first appear, taken from the
+#: the order in which the 14 injected tables must first appear, taken from the
 #: placement manifest in the report-schema appendix of skill/SKILL.md.
-TABLE_ORDER = ["1a", "1b", "1c", "2a", "2b", "3a", "3b", "3c",
+TABLE_ORDER = ["1a", "1b", "1c", "2a", "2b", "2c", "3a", "3b", "3c",
                "4a", "4b", "5a", "6a", "6b"]
 
 TABLE_CAPTION_RE = re.compile(r"^\*\*Table\s+(\d[a-z])\.", re.M)
@@ -1681,7 +1681,7 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
     elif len(headers) != TABLES_EXPECTED:
         rep.error("C structure",
                   f"{len(headers)} tables found, the manifest requires exactly "
-                  f"{TABLES_EXPECTED} (1a-1c, 2a-2b, 3a-3c, 4a-4b, 5a, 6a, 6b)")
+                  f"{TABLES_EXPECTED} (1a-1c, 2a-2c, 3a-3c, 4a-4b, 5a, 6a, 6b)")
     else:
         rep.ok("C structure", f"exactly {len(headers)} tables, none repeated")
 

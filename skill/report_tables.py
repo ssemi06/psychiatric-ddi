@@ -1,11 +1,12 @@
 #!/usr/bin/env python
 """Canonical, pre-validated Markdown for every table of `report/final_report.md`.
 
-Visual-refactor edition (13 compact tables; the retired ClinPGx phenoconversion
-and Open Targets tables of Section 4.3 are replaced by Fig13 Panel B and Fig12,
-as Tables 3d and 3e are by Fig8 and Fig10; the two surviving Section 4.3 tables
-are numbered Table 4a and Table 4b, and Table 4b carries the population-
-prevalence matrix that Fig13 Panel B does not encode):
+Visual-refactor edition (14 compact tables; includes plain-language Table 2c for
+Section 2.3; the retired ClinPGx phenoconversion and Open Targets tables of
+Section 4.3 are replaced by Fig13 Panel B and Fig12, as Tables 3d and 3e are by
+Fig8 and Fig10; the two surviving Section 4.3 tables are numbered Table 4a and
+Table 4b, and Table 4b carries the population-prevalence matrix that Fig13
+Panel B does not encode):
   - Every table cell is strictly <= 10 words (values, labels, or compact phrases;
     no full sentences).
   - Every table caption is strictly descriptive and <= 60 words.
@@ -14,8 +15,8 @@ prevalence matrix that Fig13 Panel B does not encode):
   - Table 6b consolidates all limitations into a 3-column matrix:
     `Limitation | Impact on interpretation | Resolution`.
 
-Row budget (13 tables):
-    71 data rows + 13 header rows + 13 delimiter rows = 97 pipe rows.
+Row budget (14 tables):
+    76 data rows + 14 header rows + 14 delimiter rows = 104 pipe rows.
     `stats()` recomputes this from `_SPEC`, so it is the figure to trust
     after any row is added or removed.
 """
@@ -196,6 +197,26 @@ _t("2b", "2.2", "Table 2b. CTD noise filtering and GEO ortholog-bridge summary."
      "504 probes -> 352 human orthologs", "Spearman 0.9378; Jaccard 0.6129",
      "Axis-3 sensitivity check"]])
 
+# --------------------------------------------------------------------- 2.3 --
+_t("2c", "2.3",
+   "Table 2c. Plain-language scoring and cohort max-normalization rules for the four convergence axes.",
+   ["Axis (Weight)", "What it captures", "Raw evidence rule", "Scaling to 0-100"],
+   [["S_PK (0.25)", "Bidirectional metabolic enzyme inhibition",
+     "pChEMBL>=6 (+1.0), >=5 (+0.6), weak (+0.3); liver TPM>10 (+0.2)",
+     "Divide by cohort max, times 100 (0 stays 0)"],
+    ["S_PD_AOP (0.30)", "Direct targets and downstream pathway convergence",
+     "Targets 30%, KE+5x cross-MIE 30%, 2-hop PPI 20%, pathways 20%",
+     "Normalize each term to 0-100, weight-sum, rescale by max"],
+    ["S_TX (0.20)", "Transcriptomic expression pattern concordance",
+     "LINCS concordance (0-1) + GEO human ortholog overlap (0-0.5)",
+     "Divide combined sum by cohort max, times 100"],
+    ["S_ClinPGx (0.25)", "Pharmacogenomic and nervous-system network linkage",
+     "PGx genes (40/75) + nervous-system score (35/75); FAERS removed",
+     "Normalize both terms, reweight over 0.75, rescale by max"],
+    ["S_conv (Composite)", "Overall four-axis interaction convergence",
+     "0.25(S_PK) + 0.30(S_PD_AOP) + 0.20(S_TX) + 0.25(S_ClinPGx)",
+     "Automatically stays 0-100 because weights sum to 1.0"]])
+
 # ----------------------------------------------------------------------- 3 --
 _t("3a", "3", "Table 3a. Stage-1 screening outcome for retained and excluded pairs.",
    ["Outcome", "Pair", "Rank / 1,261", "S_base", "S_PK", "S_PD_AOP",
@@ -366,6 +387,8 @@ GUIDES: dict[str, tuple[str, int | None]] = {
     "2a": ("Table 2a pairs each edge type with its evidence tier and its role "
            "in the portfolio.", 1),
     "2b": ("Table 2b tracks how many records survive each filtering step.", None),
+    "2c": ("Table 2c breaks down how each axis converts raw evidence into a "
+           "cohort-relative score.", None),
     "3a": ("Table 3a compares the retained and excluded pairs axis by axis.", None),
     "3b": ("Table 3b gives the ablation metrics beside the external TWOSIDES "
            "benchmark.", None),

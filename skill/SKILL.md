@@ -13,7 +13,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 호출 파라미터 | `reasoning_effort: max`, `max_tokens: 96000`, `timeout: 1800` |
 | 프롬프트 규모 | 약 `67.4K` 토큰 = `512K` context의 `13%` (출력 상한 `128K`) |
 | 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `14`쪽) |
-| 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `13`개 (`Table 1a`–`6b`, 번호 연속), 참고문헌 `[1]`–`[32]` |
+| 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `14`개 (`Table 1a`–`6b`, `Table 2c` 포함 번호 연속), 참고문헌 `[1]`–`[32]` |
 | 본문 분량 | 산문 `1,700–2,120`단어 (`References` 및 표 행 제외, 현행 `2,082`단어) |
 | 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` -> `--ship <N>` |
 | 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` |
@@ -29,7 +29,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 - **원고에 메타 선언줄을 넣지 않는다**: 생성 시각, 생성 모델, "No prose sentence was edited by hand" 같은 무수정 안내를 본문에 인쇄하지 않는다. 제목 다음 줄은 `## Abstract`이다. 생성 모델명·기록 시각·통과 시도 번호·재현 명령은 `report/final_report_gate_log.txt`에만 남기며, 이것이 재현성 증빙의 유일한 위치다. `run_solar_report.py`의 `strip_generated_by()`가 모델이 임의로 쓴 선언줄을 지운다[cite: 1, 3].
 - **생성 파라미터 고정**: 0절 카드의 값을 공식 채택했다. 추론 길이와 무관하게 출력 산문은 절별 단어 예산과 문장당 숫자 `2`개 제약을 그대로 지킨다. 추론 토큰이 출력을 잠식해 `content`가 비는 경우 `call_solar()`가 파싱·수리 단계로 넘기지 않고 즉시 재호출한다[cite: 1, 3].
 - **2단계(Two-Stage) 연구 구조**:
-  - **Stage 1 (2~3절)**: INCB Yellow List(65판) 및 Green List(36판) 전체 항목(`354` -> `319` -> `50`: Yellow `17`, Green `33`)과 정신과 병용약 `14`종(`64`개 화합물, `1,261`쌍)을 대상으로 `22/22`개 데이터베이스를 통합(`Fig1`–`Fig3`, `Table 1a`–`2b`)하고, FAERS를 배제한 4축 수렴 점수(`S_conv`), 순환성 배제 절제(ablation), 민감도·정보량 편향(차수/주석 밀도 OLS 잔차·층화 백분위·차수 보존 순열) 감사 및 약리학적 필터링(`Fig4`–`Fig8`, `Table 3a`–`3c`)을 수행한다.
+  - **Stage 1 (2~3절)**: INCB Yellow List(65판) 및 Green List(36판) 전체 항목(`354` -> `319` -> `50`: Yellow `17`, Green `33`)과 정신과 병용약 `14`종(`64`개 화합물, `1,261`쌍)을 대상으로 `22/22`개 데이터베이스를 통합(`Fig1`–`Fig3`, `Table 1a`–`2c`)하고, FAERS를 배제한 4축 수렴 점수(`S_conv`), 순환성 배제 절제(ablation), 민감도·정보량 편향(차수/주석 밀도 OLS 잔차·층화 백분위·차수 보존 순열) 감사 및 약리학적 필터링(`Fig4`–`Fig8`, `Table 3a`–`3c`)을 수행한다.
   - **Stage 2 (4절)**: 최종 선정된 3개 핵심 조합(`METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK 절약 대조군 `FENTANYL + LORAZEPAM`)에 대한 기전·임상·약물유전체·인구집단 빈도·시판후 감시·공간 발현 심층 검증(`Fig9`–`Fig14`, `Table 4a`–`6a`)을 제시한다[cite: 4, 6].
   - **5절**: 자동화 상호작용 채굴에서 관측된 3가지 실패 모드, 통합 3열 한계표(`Table 6b`), 그리고 Tier 4 비임상 안전 범위를 정리한다[cite: 4, 6].
 
@@ -65,14 +65,14 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 1. Introduction | 3 | `90–120` | 없음 |
 | 2.1 Registry & integration | 2 | `185–235` | `Fig1`, `Fig2`, `Fig3`, `Table 1a`–`Table 1c` |
 | 2.2 Tiers & edge filtering | 2 | `80–120` | `Table 2a`, `Table 2b` |
-| 2.3 Scoring & ablation | 2 | `70–95` | 없음 |
+| 2.3 Scoring & ablation | 2 | `100–135` | `Table 2c` |
 | 3. Cohort-wide screening | 5 | `295–350` | `Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, `Table 3a`–`Table 3c` |
 | 4.1 `METHADONE + FLUOXETINE` | 3 | `160–195` | `Fig9`, `Fig10` |
 | 4.2 `FENTANYL + BUPRENORPHINE` vs `LORAZEPAM` | 3 | `145–170` | `Fig11` |
 | 4.3 Psychiatric linkage, trials, PGx | 4 | `280–360` | `Fig12`, `Fig13`, `Table 4a`, `Table 4b` |
 | 4.4 FAERS & GTEx | 2 | `225–250` | `Fig14`, `Table 5a`, `Table 6a` |
 | 5. Limitations & safety scope | 2 | `100–120` | `Table 6b` |
-| **합계 (`References` 제외)** | **31** | **`1,715–2,120`** | **그림 14개 (`Fig1`–`Fig14`), 표 13개 (`1a`–`3c`, `4c`–`6b`)** |
+| **합계 (`References` 제외)** | **31** | **`1,745–2,160`** | **그림 14개 (`Fig1`–`Fig14`), 표 14개 (`1a`–`6b`, `2c` 포함)** |
 
 위 밴드는 희망치가 아니라 **발행된 5개 판본의 실측 분포**(산문 총계 `1,709`–`1,833`단어)에 약간의 여유만 둔 값이다. 도달 불가능한 목표는 모델이 문장을 늘리게 만들고, 늘어난 문장은 그대로 `40`단어·숫자 `2`개 게이트에 걸린다. 이 표의 숫자는 **목표**이며, 부록 `SPEC:style_and_length_rules`의 섹션별 목표와 같은 값을 유지한다.
 
@@ -99,7 +99,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
    - 한 문장에 숫자를 **최대 2개**까지만 넣는다. `"A at X, B at Y, and C at Z"` 형태의 인라인 수치 나열을 금지하며, 다중 수치는 표나 그림으로 넘기거나 문장을 나눈다[cite: 4, 5].
 
 2. **시각자료 우선 및 압축 방식 (분량 감각)**
-   - 14개 그림과 13개 표가 모든 집계·점수·구간을 이미 인쇄한다. 본문 산문은 **해석, 대조, 단서, 절 사이의 연결**만 담당하며, 표가 보여주는 값을 독자에게 다시 읊지 않는다[cite: 5, 10].
+   - 14개 그림과 14개 표가 모든 집계·점수·구간을 이미 인쇄한다. 본문 산문은 **해석, 대조, 단서, 절 사이의 연결**만 담당하며, 표가 보여주는 값을 독자에게 다시 읊지 않는다[cite: 5, 10].
    - 분량을 줄일 때는 **중복 정보를 빼거나 긴 문장을 짧은 두 문장으로 나눈다**. 같은 내용을 수식절(subordinate clause)로 접어 넣어 한 문장을 길게 만드는 방식은 금지한다. 섹션 총 단어 수가 줄어도 40단어·숫자 2개 게이트에 그대로 걸린다[cite: 5, 10].
    - **같은 그림을 한 문단에서 되풀이 인용하지 않는다 (Gate C16)**: 한 문단은 그림을 한 번 소개하면 족하다. 같은 `FigN`을 `3`회 이상 인용하면 실패하고, `2`회째는 반드시 패널을 지정해(`FigN Panel B`) 독자를 새 위치로 보내야 한다. 같은 그림의 다른 패널을 말할 때는 `FigN`을 되풀이하지 말고 `Panel B`만 쓴다[cite: 5, 10].
    - 수집·필터링(2절)에 분량을 몰아쓰지 않는다. 2절은 2~5절 산문의 `30%` 이하, 4절 심층검증은 `42%` 이상을 유지한다(Gate B2의 `FRONT_LOAD_MAX_SHARE = 0.30`, `DEEP_DIVE_MIN_SHARE = 0.42`). 생성 프롬프트는 4절에 `44%`를 목표로 요구해 하한 위에 여유를 둔다[cite: 5, 10].
@@ -165,14 +165,14 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 - 고정 목차 순서:
   `# <Title>` -> `## Abstract` -> `## 1. Introduction` -> `## 2. Multi-Database Integration and Screening Pipeline` (`### 2.1`, `### 2.2`, `### 2.3`) -> `## 3. Cohort-Wide Screening and Selection of Three Core Pairs` -> `## 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs` (`### 4.1`, `### 4.2`, `### 4.3`, `### 4.4`) -> `## 5. Limitations, Evidence Boundaries and Safety Scope` -> `## References` (`[1]`–`[32]`, 항목 사이 빈 줄, 이후 아무 내용도 출력 금지).
 - 모든 절과 소절은 반드시 **본문 문장으로 시작**한다(제목 바로 아래에 그림이나 표 플레이스홀더 배치 금지).
-- 은퇴된 `Table 3d`, `Table 3e`와 과거 4.3절의 ClinPGx 전환 행렬·Open Targets 표는 사용하지 않는다(각각 `Fig8`, `Fig10`, `Fig13 Panel B`, `Fig12`로 대체됨). 4.3절에 남는 두 표는 `Table 4a`(ClinicalTrials.gov 배제 감사)와 `Table 4b`(인구집단 빈도)로 **연속 번호**를 쓰며 둘 다 **필수**다. `Table 4c`·`Table 4d`라는 번호는 존재하지 않는다. 표는 모두 `13`개이고 번호는 `Table 1a`–`6b`까지 건너뜀 없이 이어진다[cite: 4, 6].
+- 은퇴된 `Table 3d`, `Table 3e`와 과거 4.3절의 ClinPGx 전환 행렬·Open Targets 표는 사용하지 않는다(각각 `Fig8`, `Fig10`, `Fig13 Panel B`, `Fig12`로 대체됨). 4.3절에 남는 두 표는 `Table 4a`(ClinicalTrials.gov 배제 감사)와 `Table 4b`(인구집단 빈도)로 **연속 번호**를 쓰며 둘 다 **필수**다. `Table 4c`·`Table 4d`라는 번호는 존재하지 않는다. 표는 모두 `14`개이고(`2.3`절 `Table 2c` 포함) 번호는 `Table 1a`–`6b`까지 건너뜀 없이 이어진다[cite: 4, 6].
 
 ### 5.2 그림·표 배치는 코드가 담당한다
-모델은 **산문만** 쓴다. 그림 줄 `14`개, 표 `13`개, 표 안내 문장 `13`개는 `report_tables.assemble()`이 넣는다.
+모델은 **산문만** 쓴다. 그림 줄 `14`개, 표 `14`개, 표 안내 문장 `14`개는 `report_tables.assemble()`이 넣는다.
 
 - **이유**: 과거 실패의 대부분은 모델이 그림 줄을 빠뜨리거나 두 번 쓰고, 플레이스홀더를 백틱이나 문장 끝에 섞어 쓴 탓이었다(C3·C8·C14). 내용이 고정된 요소를 모델에게 다시 쓰게 할 이유가 없다.
 - **그림**: 원본은 부록 `SPEC:figure_manifest`. 자기 절에서 그 그림을 처음 인용한 문단 뒤에 `FIG_SEQUENCE` 순서로 놓는다. 표시 번호는 본문 등장 순서대로 `Fig1`부터 `Fig14`까지 **엄격한 오름차순**이며(2절 `Fig1`–`Fig3`, 3절 `Fig4`–`Fig8`, 4절 `Fig9`–`Fig14`), 번호를 건너뛰거나 되돌리는 배치는 금지한다. PNG 파일 번호는 과거 번호라 표시 번호와 다르다.
-- **표와 안내 문장**: 원본은 `report_tables.py`의 `_SPEC`과 `GUIDES`. 안내 문장은 표의 값을 옮겨 적지 않으며 표 바로 윗줄에 놓인다. **이 `13`문장은 모델이 아니라 스크립트에 고정된 문장이다.**
+- **표와 안내 문장**: 원본은 `report_tables.py`의 `_SPEC`과 `GUIDES`. 안내 문장은 표의 값을 옮겨 적지 않으며 표 바로 윗줄에 놓인다. **이 `14`문장은 모델이 아니라 스크립트에 고정된 문장이다.**
 - **정리**: `prose_only()`는 모델이 쓴 그림 줄, 표, 캡션, 표 소개만 하는 문장, 한 문단에서 되풀이된 `(FigN)` 라벨을 지운다. 문장을 고쳐 쓰지는 않는다.
 
 ### 5.3 섹션별 역할 요약
@@ -185,7 +185,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | **1. Introduction** (3) | 임상 위험 -> `S_base` 한계 -> 2단계 설계 | 임상시험·유전형 투약 사각지대, 직접 표적 중첩의 붕괴, 자동화 채굴 실패 모드 감사 예고 | 결과 수치 선공개 |
 | **2.1 Registry & integration** (2) | Stage-0 퍼널과 22-DB 통합 | `354` -> `319` -> `50` 및 Yellow `17`/Green `33`을 **별도 문장**으로, `14`종 정신과 약물·`64`화합물·`1,261`쌍, BindingDB REST(`getLigandsByUniprot`), `P31645`에서 `Kd = 0.81 nM` 일치 | DB 오류·복구 서술, CTD/GEO/`GDS5047` 내용, `Fig1`·`Fig3` 중복 인용 |
 | **2.2 Tiers & edge filtering** (2) | 근거 계층 **설계 원칙**과 간선 필터링 | 1문단은 4단계 계층의 원칙만 1~2문장(세부 기준은 `Table 2a`에 위임), 2문단은 CTD 문헌 노이즈 필터·GEO 1차/민감도 컷오프·MyGene.info `[22]`·인간 `GDS5047`과 설치류 `GDS1608`·`GDS2815` 구분 | `Tier 1 covers... Tier 2 includes...` 식 4문장 나열(Gate C21), `Table 2b` 셀 재진술 |
-| **2.3 Scoring & ablation** (2) | `S_conv` 정의와 순환성·편향 통제 | 가중치를 **두 문장으로 나누어**(`S_PD_AOP` `0.30`, `S_TX` `0.20`, `S_PK`·`S_ClinPGx` 각 `0.25`), FAERS 배제 원칙, `S_indirect` 정의, Open Targets `10`개 용어 범위, 정보량 편향 통제(OLS 잔차·층화 백분위·차수 보존 순열) 설계 | 한 문장에 4개 가중치, 가중치에 대괄호 인용 |
+| **2.3 Scoring & ablation** (2) | `S_conv` 직관적 설명과 순환성·편향 통제 | 코호트 상대 점수 원리(최댓값=100, 근거 없음=0), 4축의 평이한 의미(`S_PK`, `S_PD_AOP`, `S_TX`, `S_ClinPGx`)와 가중 평균(`Table 2c` 위임), 가중치 두 문장 분리(`0.30`/`0.20`, `0.25`/`0.25`), FAERS 배제 원칙, `S_indirect` 정의, Open Targets `10`개 용어 범위, 정보량 편향 통제 설계 | 중첩 코드 수식(`norm(...)`), `1,261` 중복 출력, 한 문장에 4개 가중치, 가중치에 대괄호 인용 |
 | **3. Cohort-wide screening** (5) | 분포·절제·민감도·편향통제·제외·선정 | `Fig4`–`Fig8`(`Fig7`은 잔차/정보량 통제 직후), TWOSIDES 외부 벤치마크, FAERS 제외 시 `117` -> `256`, 원시 차수 곱 `Spearman = 0.7342`(표·그림 참조 없이) 및 `Fig7` Panel A의 로그 변환 `0.795`, 정보량 통제 후 핵심 쌍 초과 수렴 및 `FENTANYL + LORAZEPAM` `GABRA` Tier-2 결측 분리(`Table 3c`), 양축 양수 `43/50`, 제외 3종(`MDMA + FLUOXETINE`, `PHENTERMINE + FLUVOXAMINE` CTD `3` -> `0`, `MIDAZOLAM + RISPERIDONE` `-0.1667`) | `2 x 2`·`2 by 2` 표현, 길항 사분면 명명, `1,261` 재진술, `Table 3c` 셀 재진술, 표 안내 문장 직접 작성 |
 | **4.1 `METHADONE + FLUOXETINE`** (3) | 삼중 CYP 억제 심층 검증 (3문단은 6문장 이하, 문장 평균 `12`단어 이상) | `Fig9` 4계층 노드-엣지 네트워크 그래프(약물↔PK↔PD/AOP↔이상반응; 실선 `pChEMBL`/파선/점선), 임상 근거(`PMID: 10950475` `7`명, `PMID: 24306340` `6,790`명), `ABCB1`(`pChEMBL = 5.1`) 분포 기전, `14`개 파트너 비교(`0` PK-free, `11` CYP, `3` `ABCB1` 단독, `ESCITALOPRAM` rank `168`·`29.934`·`S_PK = 15.385`, `396`건 FAERS) | `Fig10` 라벨 2회 이상, 강조 셀 수치의 산문 재진술 |
 | **4.2 `FENTANYL + BUPRENORPHINE` vs `LORAZEPAM`** (3) | 교차 MIE 수렴과 PK 절약 대조 | `Fig9` 4계층 네트워크 내 오피오이드 수용체·`KCNH2` 실선 수렴과 `LORAZEPAM`의 `UGT2B15` 파선 PK 회피 및 `GABRA1` CTD-only 결측, 양방향 교차 MIE(`OPRM1`, `OPRK1`, `OPRD1`, `KCNH2`), 임상 근거(`PMID: 2122773`, `PMID: 35224799` `37,879`명), `MIDAZOLAM`(`pChEMBL = 7.3`) 대 `LORAZEPAM` 대조, 비신경계 세포주 기반 null LINCS | `LORAZEPAM`을 "안전한 대안"으로 서술 |
@@ -208,8 +208,8 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | **C5** CYP2B6 프레임 | `Fig13` 캡션과 4.3절 **산문 양쪽**에 Tier 4 단서(한 문단 안이면 인접 두 문장으로 나뉘어도 통과), 관찰 사례 서술 4종 차단 |
 | **C6** 셀/산문 분리 | 표 셀과 본문 단락을 **따로** 감사: 한글·CJK 잔존, 빈 셀, 비이스케이프 별 대립유전자, 특수문자 11종(곡선 따옴표, en/em 대시, NBSP, BOM, 대체문자 등) |
 | **C7** 엔티티 철자 | 화합물·유전자명 근접 오타 탐지(편집거리: 짧은 유전자 기호 1자, 긴 약물명 2자). `CYP2D8`, `FENTANYNL` 같은 "형태는 멀쩡하지만 아무것도 가리키지 않는" 토큰을 잡는다 |
-| **C8** 표 안내 인접성 | 표 `13`개 모두 안내 문장이 **바로 윗줄**에 있고 표마다 `1`회뿐인지 검사. 배치는 코드가 하므로, 걸리면 모델이 안내를 하나 더 쓴 것이다 |
-| **C14** 표 순서 | `13`개 표 캡션이 매니페스트 순서(`1a` -> `3c`, `4c` -> `6b`)대로 한 번씩만 등장 |
+| **C8** 표 안내 인접성 | 표 `14`개 모두 안내 문장이 **바로 윗줄**에 있고 표마다 `1`회뿐인지 검사. 배치는 코드가 하므로, 걸리면 모델이 안내를 하나 더 쓴 것이다 |
+| **C14** 표 순서 | `14`개 표 캡션이 매니페스트 순서(`1a` -> `2c`, `3a` -> `6b`)대로 한 번씩만 등장 |
 | **C15** 안내 문장 다양성 | 표 안내 동사가 한 가지로 쏠리지 않도록: 한 동사 `45%` 이하, 서로 다른 동사 `4`개 이상. 문장 시작 형태는 보고만 하고 강제하지 않음 |
 | **C16** 그림 참조 밀도 | 한 문단에서 같은 `FigN`을 `3`회 이상 인용 금지. `2`회째는 반드시 패널을 지정(`FigN Panel B`)해 새 위치를 가리킬 것 |
 | **C17** LINCS 값 | 3절이 `MIDAZOLAM + RISPERIDONE`을 폐기하는 문장에 원장의 측정값 `-0.1667`이 있는지 검사. `null`/`0.000` 표기는 실패 |
@@ -269,11 +269,13 @@ if len(fails) > 12 or not all(any(g in f for g in REPAIRABLE_GATES) for f in fai
 This skill governs deterministic generation of a publication-grade English research report at `report/final_report.md` compiled to PDF and DOCX (`report/final_report.pdf`, `report/final_report.docx`) that passes every automated QA and `.docx` hard readability gate in `skill/validate_and_build.py`.
 
 The manuscript reports a **two-stage study** in **five numbered sections** (`## 1.` to `## 5.`), preceded by `## Abstract` and closed by `## References`:
-- **Stage 1 (Sections 2-3)**: objective Stage-0 funnel screening of the full INCB Yellow List 65th + Green List 36th (`354` -> `319` -> `50`: `17` Yellow, `33` Green) paired with `14` psychiatric co-medications (`64` compounds, `1,261` pairs) across `22/22` databases (`Fig1`, `Fig2`, `Fig3`, Tables `1a`-`2b`), four-axis FAERS-free convergence scoring, ablation, sensitivity and annotation/degree bias audits, and candidate filtering (`Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Tables `3a`-`3c`).
-- **Stage 2 (Section 4)**: mechanistic, clinical, pharmacogenomic, post-marketing, and spatial deep dive into the three retained core combinations — `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, and the PK-sparing contrast `FENTANYL + LORAZEPAM` (`Fig9`, `Fig10`, `Fig11`, `Fig12`, `Fig13`, `Fig14`, Tables `4c`-`6a`).
+- **Stage 1 (Sections 2-3)**: objective Stage-0 funnel screening of the full INCB Yellow List 65th + Green List 36th (`354` -> `319` -> `50`: `17` Yellow, `33` Green) paired with `14` psychiatric co-medications (`64` compounds, `1,261` pairs) across `22/22` databases (`Fig1`, `Fig2`, `Fig3`, Tables `1a`-`2c`), four-axis FAERS-free convergence scoring, ablation, sensitivity and annotation/degree bias audits, and candidate filtering (`Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Tables `3a`-`3c`).
+- **Stage 2 (Section 4)**: mechanistic, clinical, pharmacogenomic, post-marketing, and spatial deep dive into the three retained core combinations — `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, and the PK-sparing contrast `FENTANYL + LORAZEPAM` (`Fig9`, `Fig10`, `Fig11`, `Fig12`, `Fig13`, `Fig14`, Tables `4a`-`6a`).
 - **Section 5**: three observed failure modes of automated interaction mining, consolidated 3-column limitations (`Table 6b`), and Tier-4 safety scope.
 
-The model writes prose. The build places the 14 figures (`Fig1`-`Fig14`, in strict ascending order) and the 13 tables with their introductions. Tables `3d` and `3e` are retired and replaced by `Fig8` and `Fig10`, and the Section 4.3 ClinPGx matrix and Open Targets table are replaced by `Fig13 Panel B` and `Fig12`. Section 4.3 ships Table `4a` and Table `4b`, and Table `4b` carries the population allele prevalence. No Table `4c` or `4d` exists. `Fig13` Panel B does NOT encode prevalence: it draws the modeled metabolizer phenotype shifts.
+The model writes prose. The build places the 14 figures (`Fig1`-`Fig14`, in strict ascending order) and the 14 tables with their introductions (`Table 1a`-`Table 6b`, including `Table 2c` in Section 2.3). Tables `3d` and `3e` are retired and replaced by `Fig8` and `Fig10`, and the Section 4.3 ClinPGx matrix and Open Targets table are replaced by `Fig13 Panel B` and `Fig12`. Section 4.3 ships Table `4a` and Table `4b`, and Table `4b` carries the population allele prevalence. No Table `4c` or `4d` exists. `Fig13` Panel B does NOT encode prevalence: it draws the modeled metabolizer phenotype shifts.
+
+In Section 2.3, explain `S_conv` and its four `0-100` axes in plain academic English rather than nested code expressions such as `norm(...)`. Across 2-3 concise sentences (`<= 40` words, `<= 2` numeric values per sentence, zero semicolons or dashes), convey three intuitions: (1) each axis is a cohort-relative score rather than an absolute clinical risk, scaling the highest-evidence pair in the screened cohort to `100` while pairs lacking evidence remain at `0`; (2) the four axes measure metabolic inhibition (`S_PK`), direct-target and downstream pathway convergence (`S_PD_AOP`), transcriptomic pattern concordance (`S_TX`), and pharmacogenomic plus nervous-system network linkage (`S_ClinPGx`), combined by weighted average into `S_conv`; and (3) cite `(Table 2c)` for the plain-language raw-evidence and cohort max-normalization rules of each axis without reciting table cells or repeating `1,261` from Section 2.1.
 
 ---
 
@@ -334,7 +336,7 @@ Every generated `.docx` is audited automatically across all body paragraphs, tab
 ### 부록 Report Schema (`report_schema`)
 
 <!-- SPEC:report_schema START -->
-# Report Schema: `report/final_report.md` (14 Figures, 13 Compact Tables)
+# Report Schema: `report/final_report.md` (14 Figures, 14 Compact Tables)
 
 This schema aligns 1:1 with `skill/report_tables.py` and `skill/validate_and_build.py`.
 
@@ -348,7 +350,7 @@ This schema aligns 1:1 with `skill/report_tables.py` and `skill/validate_and_bui
 ## 2. Multi-Database Integration and Screening Pipeline
 ### 2.1 Registry, identity audit and database integration   <- Fig1, Fig2, Fig3, Tables 1a-1c
 ### 2.2 Evidence tiers and edge filtering                   <- Tables 2a-2b
-### 2.3 Four-axis convergence scoring and circularity-free ablation
+### 2.3 Four-axis convergence scoring and circularity-free ablation <- Table 2c
 ## 3. Cohort-Wide Screening and Selection of Three Core Pairs <- Fig4, Fig5, Fig6, Fig7, Fig8, Tables 3a-3c
 ## 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs
 ### 4.1 High-risk psychiatric co-medication: METHADONE + FLUOXETINE <- Fig9, Fig10
@@ -371,7 +373,7 @@ Hard structural rules:
 ---
 
 ## 1. Figures and Tables Are Placed by the Build
-Write prose only. The build inserts 14 captioned figures and 13 tables, each table under its own one-line introduction. Write no image line, caption, table, table marker, or sentence that only says what a table holds. Cite visuals inside the argument as `(Fig4)` or `(Table 3c)`.
+Write prose only. The build inserts 14 captioned figures and 14 tables, each table under its own one-line introduction. Write no image line, caption, table, table marker, or sentence that only says what a table holds. Cite visuals inside the argument as `(Fig4)` or `(Table 3c)`.
 
 What each table holds, so prose can cite it without repeating its cells:
 - Table 1a (Section 2.1): Database provenance by functional group (22/22 usable; 249,554 integrated rows + 27 TWOSIDES rows = 249,581 total; BindingDB REST)
@@ -379,6 +381,7 @@ What each table holds, so prose can cite it without repeating its cells:
 - Table 1c (Section 2.1): Stage-0 INCB exclusion (35) and identifier-trap (6) audit
 - Table 2a (Section 2.2): Edge definitions, Tiers 1-4, and portfolio roles
 - Table 2b (Section 2.2): CTD noise filtering (96.6%) and GEO primary/sensitivity ortholog bridge
+- Table 2c (Section 2.3): Plain-language scoring and cohort max-normalization rules for S_PK, S_PD_AOP, S_TX, S_ClinPGx, and composite S_conv
 - Table 3a (Section 3): Stage-1 outcomes for 3 retained core pairs and 3 excluded pairs
 - Table 3b (Section 3): Circularity-free ablation metrics and TWOSIDES cohort AUROC benchmark
 - Table 3c (Section 3): LOAO, 16-model grid, FAERS-restored, percentile, degree-OLS, joint degree+annotation OLS residuals, and degree-stratum null permutation sensitivity
@@ -412,8 +415,8 @@ What each table holds, so prose can cite it without repeating its cells:
 - **2.2 Evidence tiers and edge filtering** (2 short paragraphs; Table 2a, Table 2b):
   - **Para 1** (design principle only, 1-2 sentences): State why the edge set is tiered at all. Four pre-declared evidence tiers rank each edge by the strength of the source behind it, from clinical labels down to purely computational network links. The tier an edge carries, not the database it came from, decides how far an interpretation of that edge may go (Table 2a). (RULE: Table 2a already prints the pre-declared rule and the portfolio role of every tier, so prose never walks through them. Write no per-tier definition and no enumeration of the shape 'Tier 1 covers ..., Tier 2 includes ..., Tier 3 uses ..., Tier 4 draws on ...'. Section 2.2 prose holds at most one spaced `Tier N` token in total. Gate C21.)
   - **Para 2**: CTD literature-to-experimental noise reduction [8] and the GEO primary versus sensitivity cuts [21] sharpen the edge set, with rodent probes carried to human orthologs through MyGene.info [22]. `GDS5047` is a human Tier-2 dataset separated from the rodent Tier-3 datasets (`GDS1608`, `GDS2815`). (RULE: no cell of Table 2b is restated. Reference [22] is cited here, because Para 1 no longer names the tiers one by one.)
-- **2.3 Four-axis convergence scoring and circularity-free ablation** (2 short paragraphs):
-  - **Para 1**: Define `S_base` on its integer `0-6` scale versus cohort-normalized `0-100` axis scores (`S_PK`, `S_PD_AOP`, transcriptomic `S_TX`, and `S_ClinPGx`). State the pre-declared axis weights across two short sentences (never 4 weights in one sentence): `S_conv` assigns the largest weight (`0.30`) to `S_PD_AOP` and the smallest (`0.20`) to `S_TX`. `S_PK` and `S_ClinPGx` each carry a `0.25` weight (`Fig2`), and `S_ClinPGx` contains no FAERS term so Section 4.4 stays independent.
+- **2.3 Four-axis convergence scoring and circularity-free ablation** (2 short paragraphs; Table 2c):
+  - **Para 1**: Define `S_base` on its integer `0-6` scale versus the cohort-relative `0-100` axis scores (`Fig2`). Explain in plain academic English (never nested code formulas like `norm(...)`) that each axis measures relative evidence across the screened cohort rather than absolute clinical risk, scaling the highest-evidence pair to `100` while pairs without evidence remain at `0` (RULE: do not repeat `1,261` here, because Section 2.1 already states it once). State what the four axes capture in plain terms: metabolic inhibition (`S_PK`), direct-target and downstream pathway convergence (`S_PD_AOP`), transcriptomic pattern concordance (`S_TX`), and pharmacogenomic plus nervous-system network linkage (`S_ClinPGx`), which combine by weighted average into `S_conv` (`Table 2c`). State the pre-declared axis weights across two short sentences (never 4 weights in one sentence, and attach no bracketed citation): `S_conv` assigns the largest weight (`0.30`) to `S_PD_AOP` and the smallest (`0.20`) to `S_TX`. `S_PK` and `S_ClinPGx` each carry a `0.25` weight, and `S_ClinPGx` contains no FAERS term so Section 4.4 stays independent.
   - **Para 2**: Define `S_indirect` (dropping direct overlap from Axis 2 and redistributing its weight across cross-MIE, STRING, and pathways) and note that the Open Targets panel spans `10` nervous-system, pain, and respiratory terms [16] rather than psychiatry alone. Add one short sentence stating that annotation and target-degree bias is controlled through OLS regression residuals against target-degree product and total multi-database annotation density, annotation-stratified percentiles, and degree-preserving null permutations.
 
 ### 3. Cohort-Wide Screening and Selection of Three Core Pairs (5 crisp paragraphs; `Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Table 3a-Table 3c)
@@ -543,7 +546,7 @@ All metrics below are hard-gated directly on the compiled `.docx` (paragraphs + 
 | Body prose word count (excl. References & table rows) | `1,400-4,000` | `1,750-2,550` |
 
 ### 1.1 Per-Section Prose Budgets (Concise Visual-First Layout)
-Because 14 figures and 13 compact tables carry the quantitative detail, prose states **mechanism and interpretation** without reciting table cells.
+Because 14 figures and 14 compact tables carry the quantitative detail, prose states **mechanism and interpretation** without reciting table cells.
 
 | Section | Paragraphs | Target prose words | Embedded assets |
 |---|---:|---:|---|
@@ -551,14 +554,14 @@ Because 14 figures and 13 compact tables carry the quantitative detail, prose st
 | 1. Introduction | 3 | 90-120 | none |
 | 2.1 Registry & integration | 2 | 185-235 | `Fig1`, `Fig2`, `Fig3`, Table 1a-Table 1c |
 | 2.2 Tiers & edge filtering | 2 | 80-120 | Table 2a, Table 2b |
-| 2.3 Scoring & ablation | 2 | 70-95 | none |
+| 2.3 Scoring & ablation | 2 | 100-135 | Table 2c |
 | 3. Cohort-wide screening | 5 | 295-350 | `Fig4`, `Fig5`, `Fig6`, `Fig7`, `Fig8`, Table 3a-Table 3c |
 | 4.1 `METHADONE + FLUOXETINE` | 3 | 160-195 | `Fig9`, `Fig10` |
 | 4.2 `FENTANYL + BUPRENORPHINE` vs `LORAZEPAM` | 3 | 145-170 | `Fig11` |
 | 4.3 Psychiatric linkage, trials, PGx | 4 | 280-360 | `Fig12`, `Fig13`, Table 4a, Table 4b |
 | 4.4 FAERS & GTEx | 2 | 225-250 | `Fig14`, Table 5a, Table 6a |
 | 5. Limitations & safety scope | 2 | 100-120 | Table 6b |
-| **Total prose (excl. References)** | **31** | **1,715-2,120** | **14 figures, 13 tables** |
+| **Total prose (excl. References)** | **31** | **1,745-2,160** | **14 figures, 14 tables** |
 
 ---
 
