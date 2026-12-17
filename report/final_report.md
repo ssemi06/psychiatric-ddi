@@ -1,4 +1,4 @@
-# # Multi-Axis Network Convergence Resolves Drug-Drug Interaction Risk Between INCB-Controlled Substances and Psychiatric Co-Medications
+# Multi-Axis Network Convergence Resolves Drug-Drug Interaction Risk Between INCB-Controlled Substances and Psychiatric Co-Medications
 
 ## Abstract
 

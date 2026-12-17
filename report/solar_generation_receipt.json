@@ -18,10 +18,10 @@
   },
   "prompt_sha256": "b17505cdc42fa52da4e00bc929f132533a945f139dd4ae2e1bcb03eb75eecc90",
   "response_sha256": "ce5f8e3cfcbb9371d5e1768bb9bfb679172aed300ee3b495d7daf9b9371e88be",
-  "markdown_sha256": "4194cbf666013d9914022a6dba60d2701810c133c01bc5ef706bd834d5abe9c5",
+  "markdown_sha256": "bc85c7d5d7321bee84f09e2e8d189c20722ac9dbd49ac988d83a9a747ba34723",
   "prompt_chars": 222599,
   "response_chars": 61078,
-  "markdown_chars": 39259,
+  "markdown_chars": 39257,
   "tokens": {
     "prompt_tokens": 7592,
     "completion_tokens": 16815,
@@ -74,8 +74,8 @@
   },
   "shipped_from_run": 3,
   "hash_basis": "SHA-256 over the bytes on disk: markdown_* describe report/final_report.md (UTF-8, LF), prompt_* describe report/solar_frozen_prompt.md (UTF-8, LF), pdf_* and docx_* describe report/final_report.pdf and report/final_report.docx as built from that markdown; all four reproduce under Get-FileHash -Algorithm SHA256",
-  "pdf_sha256": "043b4d6b4aa72f2e7ff56a9c3c3da52eee7a344bfd76c66c5afba1ddb1cde005",
-  "pdf_bytes": 4504832,
-  "docx_sha256": "82e995ea5fb94da2f1fb4ef41c3afc3cdb9187dfd6096fcc5ea23cac3beb279d",
-  "docx_bytes": 4432008
+  "pdf_sha256": "e6bd74a3bae8233cd6f72316afe30e7507b28b70521231f86f5a8f0c88620bda",
+  "pdf_bytes": 4504828,
+  "docx_sha256": "4a5b26cbfdfa89b137190dc9a801c52e0c8ad2f98ff790e91bbbb9dc8694a55a",
+  "docx_bytes": 4432004
 }
