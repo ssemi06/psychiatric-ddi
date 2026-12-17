@@ -4,7 +4,26 @@
 
 ## 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 
-여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 원고를 검증하고 다시 빌드하는 일**이다. 아래 한 묶음이면 API 키 없이 제출본과 같은 내용의 `.pdf`와 `.docx`가 `report/runs/rebuild/`에 나온다(제출본은 덮어쓰지 않는다).
+제출 산출물은 `report/final_report.pdf`와 `.docx`이고, `report/final_report.md`는 그 제출 원고다. 저장소 주소는 `https://github.com/ssemi06/psychiatric-ddi`이며, 아래 동작은 `skill/SKILL.md` 최상단과 같다.
+
+**기본 동작 ("보고서 작성", "새로 작성", "재현 테스트" 요청): 새 원고를 생성한다.** 기존 `report/final_report.md`는 읽거나 복사하지 않고, 새 원고로 덮어쓰지도 않는다.
+
+- **API 키(`UPSTAGE_API_KEY`)가 있으면:** `python skill/run_solar_report.py --runs 3 --until-pass`를 실행한다. 제출 증빙을 덮어쓰지 않도록 아래 명령대로 `git worktree`로 만든 별도 폴더에서 실행한다.
+- **에이전트 자체가 `solar-pro4`로 직접 집필하면(API 키 미사용):** 다음 4단계를 실행한다.
+  1. `python skill/run_solar_report.py --dump-prompt repro_prompt.md`로 고정 프롬프트를 추출한다.
+  2. `repro_prompt.md`의 규칙과 SOURCE DATA만 근거로 순수 영문 산문 `repro.prose.md`를 집필한다(표·그림·캡션·파이프 문자 금지).
+  3. `python skill/run_solar_report.py --assemble repro.prose.md repro_report.md`로 그림 14개·표 14개·안내 문장 14개를 조립한다.
+  4. 아래 명령으로 검증하고, **0 error / 0 warning**이 될 때까지 `repro.prose.md` 수정 -> 재조립 -> 재검증을 반복한다.
+
+```powershell
+python skill/validate_and_build.py `
+  --input repro_report.md `
+  --facts experiment/verified_facts.json `
+  --output repro_report.pdf `
+  --docx repro_report.docx
+```
+
+**예외 동작 ("기존 제출본 검증" 또는 "재빌드"를 명시한 경우에만):** `report/final_report.md`에 `validate_and_build.py`를 실행한다. API 키 없이 끝나며, 결과는 `report/runs/rebuild/`에 나오고 제출본은 덮어쓰지 않는다.
 
 ```powershell
 python skill/validate_and_build.py `
@@ -16,11 +35,11 @@ python skill/validate_and_build.py `
   --tables experiment/tables
 ```
 
-`report/final_report.md`는 이 빌드의 **입력이자 제출 원고**이며, 에이전트가 새로 써서 갈아 끼우는 초안이 아니다. 분석 산출물을 읽고 직접 원고를 작성하지 않는다. 그렇게 만든 글은 `validate_and_build.py`의 자동 QA 게이트와 `.docx` 가독성 기준을 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/psychiatric-ddi`이다.
+파이프라인(`--dump-prompt` / `--assemble` / `validate_and_build.py`)을 건너뛰고 임의로 원고를 작성하거나 `report/final_report.md`를 덮어쓰지 않는다. 그렇게 만든 글은 자동 QA 게이트와 `.docx` 가독성 기준을 거치지 않아 제출본과 비교할 수 없다.
 
 ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 
-**재현성 테스트는 위의 `validate_and_build.py`(재빌드)가 아니라 아래 `run_solar_report.py`로 한다.** 재빌드는 저장된 원고를 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
+**재현성 테스트는 기존 원고의 재빌드가 아니라, API 키가 있으면 아래 `run_solar_report.py`로, 없으면 위의 4단계로 한다.** 재빌드는 저장된 원고를 다시 조판할 뿐 새로 집필하지 않으므로 모델의 재현성을 확인하지 못한다.
 
 | 항목 | 값 | 박혀 있는 자리 |
 |---|---|---|
