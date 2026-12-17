@@ -5,7 +5,25 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 
 # 재현 가능한 영문 과학 보고서 생성 스킬 (`report/final_report.md`)
 
-> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 제출 산출물은 `report/final_report.pdf`와 `.docx`이고, `report/final_report.md`는 그 빌드의 입력이자 제출 원고다. 이미 집필을 마친 이 저장소에서 "보고서 작성"은 저장된 원고를 `skill/validate_and_build.py`로 검증하고 다시 빌드하는 일이며, API 키 없이 끝난다(4절 2). 분석 산출물을 읽고 사람이나 다른 모델이 직접 원고를 써서 `final_report.md`를 갈아 끼우지 않는다 — 아래 게이트는 생성 파이프라인을 거친 원고에만 적용된다. 재현성 테스트로 새 원고를 생성할 때의 집필 설정은 0절 카드대로 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `max_tokens` 생략(모델 기본 최대값 `128K`)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 제출 산출물은 `report/final_report.pdf`와 `.docx`이고, `report/final_report.md`는 그 제출 원고다.
+>
+> - **기본 동작 ("보고서 작성", "새로 작성", "재현 테스트" 요청):** 새 원고를 생성한다. 기존 `report/final_report.md`는 읽거나 복사하지 않고, 새 원고로 덮어쓰지도 않는다.
+>   - **API 키(`UPSTAGE_API_KEY`)가 있으면:** `python skill/run_solar_report.py --runs 3 --until-pass`를 실행한다.
+>   - **에이전트 자체가 `solar-pro4`로 직접 집필하면(API 키 미사용):** 아래 4단계(`--dump-prompt` -> `repro.prose.md` 집필 -> `--assemble` -> `validate_and_build.py` **0 error / 0 warning** 통과)를 실행한다.
+> - **예외 동작 ("기존 제출본 검증" 또는 "재빌드"를 명시한 경우에만):** `report/final_report.md`에 `validate_and_build.py`를 실행한다. API 키 없이 끝나며 명령은 `README.md` 4절의 2를 따른다.
+>
+> **재현성 테스트 — 새 원고 생성 (API 키가 있을 때).** `validate_and_build.py`(재빌드, API 호출 없음)가 아니라 `run_solar_report.py --runs 3 --until-pass`(신규 API 호출)를 실행한다. 이 명령은 `--ship` 없이도 `report/solar_reproducibility_summary.json`과 `report/runs/run<N>`을 덮어쓰므로, `README.md`의 명령대로 `git worktree`로 만든 별도 폴더에서 실행한다. `--ship`과 `finalize_submission.py`는 제출본을 교체하는 명령이라 재현성 테스트에서는 쓰지 않는다. 집필 설정은 다음으로 고정돼 있다.
+>
+> - **집필 모델:** `solar-pro4` (Upstage 응답 ID `solar-pro4-260806`, `solar-mini-4-5`는 채택 모델이 아니다)
+> - **추론 레벨:** `reasoning_effort="max"`
+> - **컨텍스트:** 모델 최대 `512K` · `max_tokens` 생략(모델 기본 최대값 `128K`)
+>
+> **에이전트(`oh-my-codex` 등) 자체가 `solar-pro4`로 직접 집필하는 경우 (API 키 미사용 경로):**
+> 기존 제출본(`report/final_report.md`)은 참조하거나 덮어쓰지 않고, 아래 4단계를 별도 작업 파일로 실행한다.
+> 1. `python skill/run_solar_report.py --dump-prompt repro_prompt.md`로 고정 프롬프트(약 67.4K 토큰)를 추출한다.
+> 2. `repro_prompt.md`의 규칙과 SOURCE DATA만 근거로 순수 영문 산문(`repro.prose.md`)을 작성한다(표·그림·캡션·파이프 문자 금지).
+> 3. `python skill/run_solar_report.py --assemble repro.prose.md repro_report.md`로 14개 그림·14개 표·14개 안내 문장을 결정론적으로 조립한다.
+> 4. `python skill/validate_and_build.py --input repro_report.md --facts experiment/verified_facts.json --output repro_report.pdf --docx repro_report.docx`를 실행하고, **0 error / 0 warning**이 될 때까지 `repro.prose.md` 수정 -> 재조립 -> 재검증을 반복한다.
 
 ## 0. 한눈에 보는 실행 설정
 
@@ -14,10 +32,10 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 생성 모델 | `solar-pro4` (Upstage 공식 엔드포인트, 응답 `solar-pro4-260806`) |
 | 호출 파라미터 | `reasoning_effort: max` (기본값, `--reasoning-effort <none\|minimal\|low\|medium\|high\|xhigh\|max\|off>`, `off` 지정 시 생략), `max_tokens` 생략(모델 기본 최대값 `128K`), `timeout: 1800` |
 | 프롬프트 규모 | 약 `67.4K` 토큰 = `512K` context의 `13%` (출력 상한 `128K`) |
-| 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `14`쪽) |
+| 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `15`쪽) |
 | 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `14`개 (`Table 1a`–`6b`, `Table 2c` 포함 번호 연속), 참고문헌 `[1]`–`[32]` |
 | 본문 분량 | 산문 `1,700–2,120`단어 (`References` 및 표 행 제외, 현행 `2,082`단어) |
-| 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` -> `--ship <N>` |
+| 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` (`--ship <N>`은 제출본을 교체할 때만) |
 | 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` (`model`·`provider`·`request_params`·`finish_reason`·`tokens` 확인) |
 
 > 보고서 본문은 **사람이 직접 고치지 않는다.** 문체·분량·표기·누락 문제는 이 문서나 빌드·검증 스크립트를 고친 뒤 재생성으로만 해결한다[cite: 3].
@@ -54,7 +72,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 60단어를 초과하는 그림 캡션 수 | `0`개 | `0`개 (`25–45`단어, 서술형만 허용) |
 | 10단어를 초과하는 표 셀 수 | `0`개 | `0`개 (`skill/report_tables.py` 보장) |
 | 본문 내 특이 통계 수치 중복 출력 | `0`회 | `0`회 |
-| 컴파일된 PDF 페이지 수 | `10–20` A4 쪽 (하드) | `12–20` A4 쪽 (권장, 현행 `14`쪽) |
+| 컴파일된 PDF 페이지 수 | `10–20` A4 쪽 (하드) | `12–20` A4 쪽 (권장, 현행 `15`쪽) |
 | 본문 산문 단어 수 (`References` 및 표 행 제외) | `1,300–4,000`단어 | `1,550–3,600`단어 |
 
 ### 2.1 섹션별 목표 분량 (시각자료 중심 간결 구성)

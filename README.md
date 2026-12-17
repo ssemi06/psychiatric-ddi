@@ -20,6 +20,8 @@ python skill/validate_and_build.py `
 
 ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 
+**재현성 테스트는 위의 `validate_and_build.py`(재빌드)가 아니라 아래 `run_solar_report.py`로 한다.** 재빌드는 저장된 원고를 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
+
 | 항목 | 값 | 박혀 있는 자리 |
 |---|---|---|
 | 집필 모델 | **`solar-pro4`** (Upstage 응답 ID `solar-pro4-260806`) | `skill/run_solar_report.py`의 `MODEL` |
@@ -31,11 +33,13 @@ python skill/validate_and_build.py `
 `solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 단어 예산과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
 
 ```powershell
+git worktree add --detach ../psychiatric-ddi-repro HEAD
+Set-Location ../psychiatric-ddi-repro
 $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
 python skill/run_solar_report.py --runs 3 --until-pass
 ```
 
-제출본은 독립 실행 3회가 모두 게이트를 통과했고, 채택한 실행의 영수증이 `report/solar_generation_receipt.json`에 있다. 새 실행은 `report/runs/`에 쌓이며 `--ship <N>` 없이는 제출본을 덮어쓰지 않는다.
+제출본은 독립 실행 3회가 모두 게이트를 통과했고, 채택한 실행의 영수증이 `report/solar_generation_receipt.json`에 있다. 새 원고는 별도 작업 폴더의 `../psychiatric-ddi-repro/report/runs/run<N>.md`·`.pdf`·`.docx`에 생긴다. 작업 폴더를 나누는 이유는 `run_solar_report.py --until-pass`가 `--ship` 없이도 `report/solar_reproducibility_summary.json`(제출 증빙)과 기존 `report/runs/run1`–`run3`을 덮어쓰기 때문이다. 원래 폴더에서 바로 실행하지 않는다.
 
 **제출본과 새 원고를 비교하는 기준.** 표 14개와 그림 14개의 번호·구성, `experiment/verified_facts.json`에 잠긴 수치, 참고문헌 `[1]`–`[32]`, 그리고 `validate_and_build.py`의 전체 게이트 통과는 **같아야 한다 — 다르면 결함이다.** 반면 영문 문장 표현과 문단 안의 어순, 산문 단어 수(`1,700–2,120` 예산 안)는 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
 
@@ -170,11 +174,16 @@ python skill/validate_and_build.py `
 ```
 
 ### 3) Solar Pro 4 신규 보고서 재현 생성 *(`UPSTAGE_API_KEY` 필요)*
+제출본과 제출 증빙을 덮어쓰지 않도록 별도 작업 폴더에서 실행합니다. 결과는 `../psychiatric-ddi-repro/report/runs/`에 생깁니다.
 ```powershell
+git worktree add --detach ../psychiatric-ddi-repro HEAD
+Set-Location ../psychiatric-ddi-repro
 $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
 python skill/run_solar_report.py --runs 3 --until-pass
-python skill/finalize_submission.py --run 1
 ```
+
+> [!WARNING]
+> `run_solar_report.py --ship <N>`과 `finalize_submission.py --run <N>`은 제출본(`report/final_report.*`)과 영수증을 새 실행으로 **교체**하는 명령입니다. 재현성 테스트에서는 실행하지 마세요.
 
 ---
 

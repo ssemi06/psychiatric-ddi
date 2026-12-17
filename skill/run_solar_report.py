@@ -4,7 +4,7 @@ independent report generations.
 
 Solar Pro 4 writes the argument: every paragraph, the title and the references.
 This script places what is fixed: the 14 captioned figures (figure_manifest
-appendix of skill/SKILL.md) and the 13 tables with their one-line reading
+appendix of skill/SKILL.md) and the 14 tables with their one-line reading
 guides (report_tables.py). It also removes figure lines, table markup, table
 guides and repeated "(FigN)" labels from the reply; it never rewrites a sentence.
 
@@ -661,7 +661,7 @@ def postprocess(md: str) -> tuple[str, list[str]]:
     return md.rstrip() + "\n", unplaced
 
 
-#: a complete manuscript with the 13 tables injected runs about 37,000
+#: a complete manuscript with the 14 tables injected runs about 37,000
 #: characters; anything far outside this band is a truncated or degenerate
 #: reply and is retried rather than scored
 MIN_PLAUSIBLE_CHARS = 15_000
@@ -820,7 +820,7 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
 #: SECTION_PROSE_BAND in skill/validate_and_build.py (Gate B2): a ceiling
 #: above the gate's leaves a section the compressor never touches and the
 #: gate then fails, which is exactly what a 450-word Section 3 did.
-#: Measured on a full draft, the 15 table captions and their 15 reading
+#: Measured on a full draft, the 14 table captions and their 14 reading
 #: guides add about 370 words to the body the gate counts (figure captions
 #: are excluded from that count), so these ceilings sum to 2,485 and land the
 #: compiled body near 2,855, inside the recommended 1,550-3,600 band.
@@ -1446,8 +1446,8 @@ def build_repair_prompt(prose: str, fails: list[str],
         "",
         (f"The compiled body of this draft is {body_words:,} words. The "
          f"shipping band is 1,550-3,600 words and this pipeline aims at "
-         f"{REPAIR_TARGET_WORDS:,}. The 15 injected table captions and their "
-         f"15 reading guides contribute about 370 of those words and you "
+         f"{REPAIR_TARGET_WORDS:,}. The 14 injected table captions and their "
+         f"14 reading guides contribute about 370 of those words and you "
          f"cannot touch them, so the whole cut comes out of your own "
          f"sentences.\n"
          f"\nDELETE {n_sent} WHOLE SENTENCES, about {cut:,} words. Counting "
@@ -1884,6 +1884,9 @@ def main(argv=None) -> int:
                     help="attempt cap per run when --until-pass is set")
     ap.add_argument("--dump-prompt", default=None,
                     help="write the assembled prompt to this path and exit")
+    ap.add_argument("--assemble", nargs=2, metavar=("PROSE_MD", "OUT_MD"),
+                    help="assemble a pure-prose draft with the 14 figures, "
+                         "14 tables and reading guides without calling the API")
     ap.add_argument("--ship", type=int, default=None, metavar="RUN_ID",
                     help="publish report/runs/run<N>.md as report/final_report.md "
                          "with LF endings, re-freeze the prompt, and rewrite "
@@ -1898,6 +1901,23 @@ def main(argv=None) -> int:
         n = write_lf(Path(args.dump_prompt), prompt)
         print(f"prompt: {len(prompt):,} chars, {n:,} bytes on disk "
               f"-> {args.dump_prompt}")
+        return 0
+    if args.assemble:
+        src_p, out_p = Path(args.assemble[0]), Path(args.assemble[1])
+        shipped = ROOT / "report" / "final_report.md"
+        # normcase: Windows paths are case-insensitive
+        if (os.path.normcase(out_p.resolve())
+                == os.path.normcase(shipped.resolve())):
+            print(f"assemble: ERROR - refusing to overwrite the shipped "
+                  f"manuscript {shipped}", file=sys.stderr)
+            return 2
+        raw_md = clean_markdown(src_p.read_text(encoding="utf-8"))
+        assembled, unplaced = postprocess(raw_md)
+        if unplaced:
+            print(f"assemble: WARNING - unplaced: {', '.join(unplaced)}",
+                  file=sys.stderr)
+        n = write_lf(out_p, assembled)
+        print(f"assembled {out_p} ({n:,} bytes)")
         return 0
 
     ids = [args.run_id] if args.run_id else list(range(1, args.runs + 1))

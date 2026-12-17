@@ -12,5 +12,8 @@ report/runs_loop*.log
 ~$*.docx
 *.bak
 
+# Reproducibility-test working files (agent-written drafts and builds)
+repro*
+
 # Session handoff notes - working document, not part of the submission
 HANDOFF.md
