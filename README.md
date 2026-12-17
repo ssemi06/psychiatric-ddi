@@ -103,14 +103,7 @@ python skill/run_solar_report.py --runs 3 --until-pass
 
 ## 2. 시도·실수·개선 이력 (Audit Summary)
 
-| 항목 | 초기 관찰 / 문제 | 적용한 수정 및 결과 |
-|---|---|---|
-| **Open Targets 농축 편향** | 네트워크 유전자 `46/57`개가 사전 63-유전자 패널 출신이어서 전체 유전체 배경 Fisher 검정이 과대 농축 | 63-유전자 패널 배경으로 재적합(`0/10` 유의)해 순환성 제거; 정신질환 연계 주 근거를 DailyMed·CTD·ClinicalTrials.gov(`695`건 중 `42.0%` 병용 제외)로 전환 |
-| **FAERS 데이터 누수 방지** | Stage-1 Axis 4에 FAERS 항이 포함되면 Stage-2 FAERS 검증과 순환 | `S_ClinPGx`에서 FAERS 항 완전 제거(FAERS-free 재정규화), Class-restricted ROR + 보정 4-층 Noren $\Omega$ + `rash` 음성 대조(`3/3` 핵심 조합 통과)로 독립 검증 |
-| **INCB 식별자·명칭 함정** | 약어(`DMA`/`DOC`/`PMA`), CAS 오기(`PC 016` clonazolam), CTD 염 명칭(duloxetine MeSH `D000068736`), 미확정 이성질체(`PM 017`, `PT 002`) | 전체 화학명 조회·CAS 보정·MeSH 조회·35건 Stage-0 제외 규칙을 감사표(Table 1c)로 고정 |
-| **Solar Pro 4 스킬 재현성** | 초기 실행에서 문장 반복·구버전 수치·인용 누락 발생 | 보고서 직접 수정 없이 `skill/` 프롬프트·스키마·자동 QA 게이트를 개선해 채택 실행이 1번째 시도에서 전체 게이트 통과 |
-| **캡션 동기화 사각지대** | `Fig13`를 다시 그리고 매니페스트 캡션만 고쳤는데 기존 게이트 `54`개가 전부 통과. 발행본이 존재하지 않는 그림을 설명한 채 남았다. `C3`는 라벨·파일명만, `C5`는 Tier 4 문구만 검사하기 때문 | 게이트 `C18` 신설: 보고서에 박힌 그림 줄 `14`개를 `SPEC:figure_manifest`와 문자 단위로 대조. 도입 시 `Fig13` 하나만 적발하고 나머지 `13`개는 통과해 오탐 없음을 확인. 캡션은 `assemble()`이 넣으므로 모델이 고칠 수 없어 `REPAIRABLE_GATES`에서 제외(사유 주석 병기) |
-| **새 명칭과 금지어 충돌** | `Fig13` Panel B 재설계 후 이름을 `ladder`로 지정하자 `A6` 게이트의 INCB 금지어 `\bLadder\b`에 걸려 **`6`회 시도 전부 실패**(통과율 `0%`). 모델 변동성이 아니라 지시문이 만든 충돌 | 명칭을 `phenotype-shift arrows`로 변경해 재생성, attempt `1`에서 통과(수리 `1`단계). 교훈: 새 용어를 스킬에 넣기 전 `ERRATA_PATTERNS` 전체와 먼저 대조한다. 금지어를 '쓰지 말라'고 프롬프트에 적는 것 자체가 유출 경로이므로 긍정형으로만 지시한다 |
+시도한 방법, 실수, 수정 결과는 [`experiment/attempt_log.md`](experiment/attempt_log.md)에 정리했습니다.
 
 ---
 
@@ -144,6 +137,7 @@ newnew/
 │   ├── integration_results.json                       # 4축 통합·어블레이션·포트폴리오 결과
 │   ├── sensitivity_and_audit_analyses.json            # 민감도·차수·누수 감사 결과
 │   ├── screening_analysis_summary.md                  # 핵심 스크리닝 분석 요약
+│   ├── attempt_log.md                                 # 시도·실수·개선 기록
 │   ├── tables/                                        # 원천 근거표 6종 (table1_incb_database_provenance.md 등)
 │   └── figures/                                       # 최종 그림 14종 (fig1 ~ fig14 PNG)
 ├── skill/
