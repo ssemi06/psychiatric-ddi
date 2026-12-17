@@ -712,6 +712,14 @@ ERRATA_PATTERNS = [
     (r"\bwhile\s+three\s+carry\s+ABCB1\b", True,
      "keep numeral consistency with '11': write '11 carry CYP inhibition "
      "while 3 carry ABCB1 efflux only'"),
+    (r"\binsufficient\s+disease-gene\s+associations\b", True,
+     "Fig12 shows overlaps 4/46 and 3/46; do not claim n.d. odds ratios are "
+     "due to insufficient disease-gene associations"),
+    (r"\bcompounding\s+risk\s+beyond\s+either\s+mechanism\s+alone\b", True,
+     "the trial exclusion gap and phenoconversion matrix are overlapping "
+     "evidence blind spots, not proven compounding risk"),
+    (r"\bconfirming\s+comparator-dependent\s+signaling\b", True,
+     "state the comparator-dependent pattern without claiming 'confirming'"),
 ]
 
 # Version 19: the two fentanyl/CYP3A4/midazolam errata patterns above fire on
@@ -2802,6 +2810,9 @@ def gate_sampling_basis(md: str, facts: dict, rep: Report):
         extra_errs.append(
             "Section 2.1 prose must state the 63-gene CNS/PK panel"
         )
+    # the lookahead skips the guide the build injects (report_tables.GUIDES)
+    if not re.search(r"\bTable\s+1b\b(?!\s+records\s+the\s+registry)", prose21):
+        extra_errs.append("Section 2.1 prose must mention Table 1b")
 
     s23 = section_slice(md, "2.3")
     prose23 = _section_prose(s23) if s23 else ""

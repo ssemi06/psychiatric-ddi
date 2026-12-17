@@ -1969,8 +1969,10 @@ def main(argv=None) -> int:
             ensure_ascii=False, indent=1), encoding="utf-8")
         total = sum(r["attempts"] for r in records)
         passed = sum(1 for r in records if r["passed"])
+        # total is 0 when every run aborted on the transport
+        rate = (passed / total) if total else 0.0
         print(f"\n{passed}/{len(records)} runs passing after {total} Solar calls "
-              f"(per-call pass rate {passed / total:.0%}) -> {summary}")
+              f"(per-call pass rate {rate:.0%}) -> {summary}")
         return 0 if passed == len(records) else 1
     return 0
 
