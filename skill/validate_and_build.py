@@ -430,6 +430,8 @@ def abstract_required(facts: dict):
          "ablation, not from the four-axis S_conv ranking"),
         ("LINCS null concordance", r"\b0\.000\b",
          "state that non-neural LINCS concordance remains 0.000"),
+        ("TWOSIDES benchmark", r"\bTWOSIDES\b",
+         "the external TWOSIDES benchmark that S_conv beats S_base on"),
     ]
 
 
@@ -720,6 +722,14 @@ ERRATA_PATTERNS = [
      "evidence blind spots, not proven compounding risk"),
     (r"\bconfirming\s+comparator-dependent\s+signaling\b", True,
      "state the comparator-dependent pattern without claiming 'confirming'"),
+    # Section 4.2 cites observational studies [25, 26]; they report an
+    # association, so the sentence may not assert causation.
+    (r"\bcauses?\s+(?:frequent\s+)?hypoxemia\b", True,
+     "the opioid-benzodiazepine hypoxemia/apnea finding [25] is observational; "
+     "write 'Human studies document ...' instead of 'causes'"),
+    (r"\belevates\s+(?:the\s+)?overdose\s+risk\b", True,
+     "the overdose HR = 6.98 [26] is an observational association; write "
+     "'elevated overdose risk' as a documented finding, not as 'elevates'"),
 ]
 
 # Version 19: the two fentanyl/CYP3A4/midazolam errata patterns above fire on
@@ -2813,6 +2823,13 @@ def gate_sampling_basis(md: str, facts: dict, rep: Report):
     # the lookahead skips the guide the build injects (report_tables.GUIDES)
     if not re.search(r"\bTable\s+1b\b(?!\s+records\s+the\s+registry)", prose21):
         extra_errs.append("Section 2.1 prose must mention Table 1b")
+    # the guide for Table 1c ("Table 1c sets out which ...") is injected too
+    if not re.search(r"\bTable\s+1c\b(?!\s+sets\s+out\s+which)", prose21):
+        extra_errs.append("Section 2.1 prose must cite Table 1c (the Stage-0 "
+                          "exclusion audit) outside the injected guide")
+    if not re.search(r"\b10\s+UniProt\s+targets\b", prose21):
+        extra_errs.append("Section 2.1 prose must keep the count '10 UniProt "
+                          "targets' for the BindingDB REST query")
 
     s23 = section_slice(md, "2.3")
     prose23 = _section_prose(s23) if s23 else ""

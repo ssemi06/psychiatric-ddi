@@ -5,6 +5,11 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 
 # 재현 가능한 영문 과학 보고서 생성 스킬 (`report/final_report.md`)
 
+> **어떤 한 문장 요청(예: "보고서 작성")이든 진입점은 하나다.**
+> - 실행: `python skill/run_solar_report.py --runs 3 --until-pass` (API 키 없는 에이전트 자체 집필은 아래 `--dump-prompt` -> `--assemble` -> `validate_and_build.py` 경로).
+> - **금지:** `report/final_report.*`, `solar_generation_receipt.json`, `final_report_gate_log.txt`, `solar_frozen_prompt.md` 등 locked 6개 파일 수정 / 파이프라인 없이 수동 집필 / `--ship` / `finalize_submission.py`.
+> - `PASSED`는 `report/runs/run<N>.docx`, `.pdf`, `.gate_log.txt`가 모두 있을 때만 유효하다.
+
 > **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 제출 산출물은 `report/final_report.pdf`와 `.docx`이고, `report/final_report.md`는 그 제출 원고다.
 >
 > - **기본 동작 ("보고서 작성", "새로 작성", "재현 테스트" 요청):** 새 원고를 생성한다. 기존 `report/final_report.md`는 읽거나 복사하지 않고, 새 원고로 덮어쓰지도 않는다.

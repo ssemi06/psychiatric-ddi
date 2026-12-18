@@ -1597,9 +1597,35 @@ def validate(run_id: int, allow_warnings: bool = False) -> tuple[bool, str]:
     return ok, proc.stdout
 
 
+def missing_artifacts(run_id: int) -> list[str]:
+    """Names of the three files a PASSED run must leave in report/runs/."""
+    return [n for n in (f"run{run_id}.docx", f"run{run_id}.pdf",
+                        f"run{run_id}.gate_log.txt")
+            if not (RUNS / n).is_file() or (RUNS / n).stat().st_size == 0]
+
+
 def run_until_pass(prompt: str, run_id: int, timeout: int,
                    max_attempts: int,
                    reasoning_effort: str = REASONING_EFFORT) -> dict:
+    """Run `_run_until_pass`, then refuse a PASSED run whose docx, pdf or gate
+    log is absent: a gate verdict without its evidence is not reproducible."""
+    record = _run_until_pass(prompt, run_id, timeout, max_attempts,
+                             reasoning_effort)
+    if record.get("passed"):
+        gone = missing_artifacts(run_id)
+        if gone:
+            record["passed"] = False
+            record.setdefault("failures", []).append(
+                {"attempt": record.get("attempts", 0),
+                 "errors": [f"FAIL  [artifacts] PASSED but missing: {', '.join(gone)}"]})
+            print(f"[run{run_id}] FAILED: gate passed but {', '.join(gone)} "
+                  f"missing or empty in {RUNS}", flush=True)
+    return record
+
+
+def _run_until_pass(prompt: str, run_id: int, timeout: int,
+                    max_attempts: int,
+                    reasoning_effort: str = REASONING_EFFORT) -> dict:
     """Regenerate one independent run until its draft passes every gate.
 
     Each attempt is a fresh single-shot Solar call on the unchanged prompt; the
