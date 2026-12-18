@@ -7,32 +7,21 @@
    {
     "attempt": 1,
     "errors": [
-     "FAIL  [D fact sync] anchor value absent or altered: contrast pair rank (expected one of ['168/1261', 'rank 168'])"
+     "FAIL  [B2 section budget] section 2 runs 526 prose words, over the 520 ceiling; move numbers into its tables and figures"
     ]
    }
   ],
-  "repairs": 3,
-  "stalled_repairs": 2,
-  "rollbacks": 1,
+  "repairs": 6,
+  "stalled_repairs": 3,
+  "rollbacks": 2,
   "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run1.gate_log.txt"
  },
  {
   "run": 2,
-  "attempts": 2,
+  "attempts": 1,
   "passed": true,
-  "failures": [
-   {
-    "attempt": 1,
-    "errors": [
-     "FAIL  [C22 sentence rhythm] line 23: 8 sentences averaging 9.9 words ([14, 11, 13, 8, 9, 9, 8, 7]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'Stage-0 funnel processing of 354 unique INCB entries produce'",
-     "FAIL  [A11 sampling basis] Section 2.1 does not state the Stage-0 objective funnel: the SSRI/SNRI/NDRI/TCA composition of the 14 psychiatric co-medications is absent",
-     "FAIL  [A11 sampling basis] Section 2.1 does not state the Stage-0 objective funnel: the SNRI count of the 14 psychiatric co-medications is absent"
-    ]
-   }
-  ],
-  "repairs": 4,
-  "stalled_repairs": 2,
-  "rollbacks": 1,
+  "failures": [],
+  "repairs": 1,
   "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run2.gate_log.txt"
  },
  {

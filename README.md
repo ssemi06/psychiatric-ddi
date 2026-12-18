@@ -115,7 +115,7 @@ python skill/run_solar_report.py --runs 3 --until-pass
 ## 3. 저장소 구성
 
 ```text
-newnew/
+psychiatric-ddi/
 ├── data/
 │   ├── data_provenance.json                           # 22개 DB 수집 시점·버전·행 수 기록
 │   ├── raw/                                           # INCB 원자료 (incb_yellow_list.pdf 등)
@@ -148,8 +148,8 @@ newnew/
 ├── skill/
 │   ├── SKILL.md                                       # 단일 스킬 문서 (한국어 지침 + 영문 사양 부록 4종)
 │   ├── report_tables.py                               # 14개 표 결정론적 주입 모듈 (`Table 2c` 포함)
-│   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출 및 3회 재현 실행기
-│   ├── validate_and_build.py                          # 자동 QA 게이트 + PDF(ReportLab)/DOCX 빌더
+│   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출, --dump-prompt/--assemble 및 3회 재현 실행기
+│   ├── validate_and_build.py                          # 자동 QA 게이트(사실·누락·과잉해석·문체·H1 정리) + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
 ├── report/
 │   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (15쪽, ≤20쪽 준수)
