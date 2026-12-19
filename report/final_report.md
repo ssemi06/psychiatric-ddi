@@ -2,25 +2,25 @@
 
 ## Abstract
 
-Does multi-axis network convergence resolve drug-drug interaction risk between INCB-controlled substances and psychiatric co-medications beyond direct target overlap?
+Whether multi-axis network convergence resolves drug-drug interaction risk between INCB-controlled substances and psychiatric co-medications beyond direct target overlap remains unclear.
 
-Two-stage screening across pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and clinical-pharmacogenomic axes retains METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and pharmacokinetic-sparing FENTANYL + LORAZEPAM after excluding MDMA + FLUOXETINE. External TWOSIDES benchmarking improves discrimination over direct overlap. Under the circularity-free S_indirect ablation, 0/215 baseline-zero cross-MIE pairs reach the Top-50 (0.0%). PK inhibition and ClinPGx carry the upper ranks. Non-neural LINCS concordance remains 0.000.
+Screening across pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and clinical-pharmacogenomic axes retains METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and pharmacokinetic-sparing FENTANYL + LORAZEPAM after excluding MDMA + FLUOXETINE. External TWOSIDES benchmarking improves discrimination over direct overlap. Under the circularity-free S_indirect ablation, 0/215 baseline-zero cross-MIE pairs reach the Top-50 (0.0%). PK inhibition and ClinPGx carry the upper ranks. Non-neural LINCS concordance remains 0.000.
 
 All convergence ranks represent Tier-4 computational hypotheses for adverse-event prevention, not proven clinical synergy, validated antidotes, or prescribing recommendations.
 
 ## 1. Introduction
 
-Combining INCB-controlled opioids, benzodiazepines, and stimulants with psychiatric drugs risks respiratory depression, serotonin toxicity, and QT prolongation, and co-exposed patients fall inside overlapping clinical-trial and genotype-dosing blind spots [17, 29, 30].
+Combining INCB-controlled opioids, benzodiazepines, and stimulants with psychiatric drugs creates overlapping risks of respiratory depression, serotonin toxicity, and QT prolongation, and co-exposed patients fall inside blind spots spanning overlapping clinical-trial exclusions and genotype-guided dosing gaps [17, 29, 30].
 
-Naive direct-target overlap (S_base) collapses non-overlapping mechanisms to zero and misses pharmacokinetic amplification and downstream pathway convergence.
+Naive direct-target overlap collapses non-overlapping mechanisms to zero and misses pharmacokinetic amplification and downstream pathway convergence.
 
-A two-stage architecture first screens the cohort widely with pharmacological filtering, then conducts a mechanistic, pharmacogenomic, and pharmacovigilance deep dive, alongside a secondary audit of automated interaction-mining failure modes.
+A two-stage architecture screens the full cohort with pharmacological filtering in Stage 1 and then conducts a mechanistic, pharmacogenomic, and pharmacovigilance deep dive into the retained pairs in Stage 2, alongside a secondary audit of automated interaction-mining failure modes.
 
 ## 2. Multi-Database Integration and Screening Pipeline
 
 ### 2.1 Registry, identity audit and database integration
 
-The INCB Yellow List 65th edition [2] and Green List 36th edition [3] yield 354 unique entries, which reduce to 319 single PubChem CID entities [5] after non-entity exclusion (Fig1, Table 1c). Dual mechanistic and openfda.generic_name clinical criteria retain 50 INCB substances. Survivors split into 17 Yellow List and 33 Green List substances. Adding 14 psychiatric co-medications across SSRI, SNRI, NDRI, TCA, FGA, and SGA classes forms a 64-compound pool. These classes map onto the 63-gene CNS/PK panel and generate 1,261 candidate pairs across the Yellow List x Green List and INCB x psychiatric tracks. Table 1b and Table 1c carry the registry metadata and Stage-0 exclusion audit.
+The INCB Yellow List 65th edition [2] and Green List 36th edition [3] yield 354 unique entries, which reduce to 319 single PubChem CID entities [5] after non-entity exclusion (Fig1, Table 1c). Dual mechanistic and openfda.generic_name clinical criteria retain 50 INCB substances. Survivors split into 17 Yellow List and 33 Green List substances. Adding 14 psychiatric co-medications across SSRI, SNRI, NDRI, TCA, FGA, and SGA classes forms a 64-compound pool. This pool maps onto the 63-gene CNS/PK panel. The design generates 1,261 candidate pairs across the Yellow List x Green List and INCB x psychiatric tracks (Fig1, Table 1b, Table 1c).
 
 ![Fig1: Stage-0 INCB funnel from 354 unique entries to 50 surviving substances paired with 14 psychiatric drugs; right boxes tally 35 non-entity and 269 cutoff exclusions.](experiment/figures/fig8_incb_selection_funnel.png)
 
@@ -70,7 +70,7 @@ Table 1c sets out which registry entries were excluded and which identifier trap
 
 ### 2.2 Evidence tiers and edge filtering
 
-Each edge carries a pre-declared evidence tier ranked by the strength of the source behind it, from clinical labels down to purely computational network links. The tier an edge carries, not the database it came from, decides how far an interpretation of that edge may go (Table 2a).
+The edge set is tiered at all because each edge is ranked by the strength of the source behind it, and that tier decides how far an interpretation of that edge may go (Table 2a).
 
 Table 2a pairs each edge type with its evidence tier and its role in the portfolio.
 
@@ -98,9 +98,9 @@ Table 2b tracks how many records survive each filtering step.
 
 ### 2.3 Four-axis convergence scoring and circularity-free ablation
 
-S_base measures direct shared-target overlap on a 0-6 integer scale, while the four axes use cohort-relative 0-100 normalization (Fig2). Each axis measures relative evidence across the screened cohort rather than absolute clinical risk, scaling the highest-evidence pair to 100 while pairs without evidence remain at 0. The four axes capture metabolic inhibition (S_PK), direct-target and downstream pathway convergence (S_PD_AOP), transcriptomic pattern concordance (S_TX), and pharmacogenomic plus nervous-system network linkage (S_ClinPGx), which combine by weighted average into S_conv (Table 2c). S_PK and S_ClinPGx each carry a 0.25 weight, and S_ClinPGx contains no FAERS term so Section 4.4 stays independent.
+S_base is a 0-6 integer scale while the cohort-relative 0-100 axis scores resolve the cohort continuously (Fig2). Each axis measures relative evidence across the screened cohort rather than absolute clinical risk, scaling the highest-evidence pair to 100 while pairs with no evidence remain at 0. The four axes capture metabolic inhibition (S_PK), direct-target and downstream pathway convergence (S_PD_AOP), transcriptomic pattern concordance (S_TX), and pharmacogenomic plus nervous-system network linkage (S_ClinPGx), combined by weighted average into S_conv (Table 2c). S_PD_AOP carries the largest weight (0.30) and S_TX carries 0.20. S_PK and S_ClinPGx each carry 0.25, and S_ClinPGx contains no FAERS term so Section 4.4 stays independent.
 
-S_indirect drops direct overlap from the second axis and redistributes its weight across cross-MIE, STRING, and pathways, and the Open Targets panel spans 10 nervous-system, pain, and respiratory terms [16] rather than psychiatry alone. Annotation and target-degree bias is controlled through OLS regression residuals against target-degree product and total multi-database annotation density, annotation-stratified percentiles, and degree-preserving null permutations.
+S_indirect drops direct overlap from Axis 2 and redistributes its weight across cross-MIE, STRING, and pathways, and the Open Targets panel spans 10 nervous-system, pain, and respiratory terms [16]. Annotation and target-degree bias is controlled through OLS regression residuals against target-degree product and total multi-database annotation density, annotation-stratified percentiles, and degree-preserving null permutations.
 
 Table 2c breaks down how each axis converts raw evidence into a cohort-relative score.
 
@@ -237,7 +237,7 @@ Table 4b contrasts the highest and lowest population prevalence of each variant.
 
 ### 4.4 Post-marketing FAERS stress test and GTEx spatial check
 
-Because FAERS is excluded from Stage-1 scoring, openFDA FAERS [18] provides an independent post-hoc stress test using Noren Omega [1] (Fig14, Table 5a). All estimable core pairs pass the rash negative control in both universes, while PHENTERMINE + FLUVOXAMINE has zero class-restricted co-exposed reports and is not estimable. Class-restricted comparison shows no super-additivity for FENTANYL + BUPRENORPHINE respiratory depression, lower reporting for FENTANYL + LORAZEPAM, sparse serotonin-syndrome reports for METHADONE + FLUOXETINE, and comparator-dependent QT prolongation (Table 5a). In the SRI-restricted universe the co-reported QT signal stays sparse (Omega025 = -2.954). Against opioid agonist comparators (Omega025 = +1.337) and across all reports (Omega025 = +0.266) the same event exceeds expectation. TWOSIDES adds concordant QT prolongation (PRR = 20.0) and torsade de pointes (PRR = 100.0) signals [31]. Published TWOSIDES PRRs [31] align in direction and ordering without overriding class-restricted Omega, and formal Independent Action synergy (EA + EB - EA * EB) remains indeterminate without shared-cohort absolute risks beyond spontaneous reports and SIDER 4.1 [32] (Table 6b).
+Because FAERS is excluded from Stage-1 scoring, openFDA FAERS [18] provides an independent post-hoc stress test using Noren Omega [1] (Fig14, Table 5a). All 3/3 estimable core pairs pass the rash negative control in the class-restricted universe, and 4/4 rows pass across all reports, while PHENTERMINE + FLUVOXAMINE has zero class-restricted co-exposed reports and is not estimable. Class-restricted comparison shows no super-additivity for FENTANYL + BUPRENORPHINE respiratory depression, lower reporting for FENTANYL + LORAZEPAM, sparse serotonin-syndrome reports for METHADONE + FLUOXETINE, and comparator-dependent QT prolongation (Table 5a). In the SRI-restricted universe the co-reported QT signal stays sparse (Omega025 = -2.954). Against opioid agonist comparators (Omega025 = +1.337) and across all reports (Omega025 = +0.266) the same event exceeds expectation. TWOSIDES adds concordant QT prolongation (PRR = 20.0) and torsade de pointes (PRR = 100.0) signals [31]. Published TWOSIDES PRRs [31] align in direction and ordering without overriding class-restricted Omega, and formal Independent Action synergy (EA + EB - EA * EB) remains indeterminate without shared-cohort absolute risks beyond spontaneous reports and SIDER 4.1 [32] (Table 6b).
 
 ![Fig14: Log-scale openFDA FAERS ROR with 95% confidence intervals across all-reports (circles) and class-restricted (squares) universes for adverse events and rash control (Panel A), and Tier 1-4 item counts per pair (Panel B).](experiment/figures/fig6_faers_stress_evidence_tiers.png)
 

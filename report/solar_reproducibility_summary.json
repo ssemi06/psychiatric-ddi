@@ -1,35 +1,89 @@
 [
  {
+  "git_commit": "75fdd828d7e58633da025591183bce403bbd511a",
+  "git_dirty": false,
+  "model": "solar-pro4",
+  "reasoning_effort": "max",
+  "max_tokens": null,
+  "prompt_sha256": "40ec09ff261edf60dd6a26e622187343278d11f61f7988c3cb3a14c2b3713383",
+  "timestamp_utc": "2026-12-19T10:06:48.699442+00:00",
   "run": 1,
+  "attempts": 1,
+  "passed": true,
+  "failures": [],
+  "repairs": 1,
+  "gate_log": "report/final_report_gate_log.txt"
+ },
+ {
+  "git_commit": "75fdd828d7e58633da025591183bce403bbd511a",
+  "git_dirty": false,
+  "model": "solar-pro4",
+  "reasoning_effort": "max",
+  "max_tokens": null,
+  "prompt_sha256": "40ec09ff261edf60dd6a26e622187343278d11f61f7988c3cb3a14c2b3713383",
+  "timestamp_utc": "2026-12-19T10:06:48.699442+00:00",
+  "run": 2,
+  "attempts": 5,
+  "passed": true,
+  "failures": [
+   {
+    "attempt": 1,
+    "errors": [
+     "FAIL  [C8 table guide] Table 1c carries 2 reading guides; exactly one belongs, directly above the table"
+    ]
+   },
+   {
+    "attempt": 2,
+    "errors": [
+     "FAIL  [A11 sampling basis] Section 2.1 prose must keep the count '10 UniProt targets' for the BindingDB REST query"
+    ]
+   },
+   {
+    "attempt": 3,
+    "errors": [
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C0 sections] numbered section heading(s) missing: ## 2.; the manuscript must carry exactly ## 1. to ## 5.",
+     "FAIL  [C0 sections] figure placement differs from the blueprint: Fig1 in section 1 (expected 2); Fig2 in section 1 (expected 2); Fig3 in section 1 (expected 2)",
+     "FAIL  [B2 section budget] section 1 runs 569 prose words, over the 240 ceiling; move numbers into its tables and figures",
+     "FAIL  [B2 section budget] section 2 has no prose",
+     "FAIL  [A11 sampling basis] Section 2.1 prose must mention Table 1b",
+     "FAIL  [F docx readability] sentence exceeds 40 words (48w): 'Published TWOSIDES PRRs [31] align in direction and ordering without overriding class-restricted Omega, and fo'"
+    ]
+   },
+   {
+    "attempt": 4,
+    "errors": [
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['50', '17', '33']): 'The Stage-0 objective funnel retains 50 surviving INCB substances (17 Yellow List, 33 Green List) under the op'"
+    ]
+   }
+  ],
+  "repairs": 14,
+  "stalled_repairs": 6,
+  "rollbacks": 3,
+  "gate_log": null
+ },
+ {
+  "git_commit": "75fdd828d7e58633da025591183bce403bbd511a",
+  "git_dirty": false,
+  "model": "solar-pro4",
+  "reasoning_effort": "max",
+  "max_tokens": null,
+  "prompt_sha256": "40ec09ff261edf60dd6a26e622187343278d11f61f7988c3cb3a14c2b3713383",
+  "timestamp_utc": "2026-12-19T10:06:48.699442+00:00",
+  "run": 3,
   "attempts": 2,
   "passed": true,
   "failures": [
    {
     "attempt": 1,
     "errors": [
-     "FAIL  [B2 section budget] section 2 runs 526 prose words, over the 520 ceiling; move numbers into its tables and figures"
+     "FAIL  [C22 sentence rhythm] line 185: 5 sentences averaging 11.8 words ([16, 13, 8, 11, 11]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'The four-layer node-edge network links core drugs to PK enzy'",
+     "FAIL  [A10 rank-1 pair] Section 3 does not name MDMA + FLUOXETINE as the data-driven rank-1 excluded pair",
+     "FAIL  [A11 sampling basis] Section 2.1 prose must mention Table 1b"
     ]
    }
   ],
-  "repairs": 6,
-  "stalled_repairs": 3,
-  "rollbacks": 2,
-  "gate_log": "report/runs/run1.gate_log.txt"
- },
- {
-  "run": 2,
-  "attempts": 1,
-  "passed": true,
-  "failures": [],
-  "repairs": 1,
-  "gate_log": "report/runs/run2.gate_log.txt"
- },
- {
-  "run": 3,
-  "attempts": 1,
-  "passed": true,
-  "failures": [],
-  "repairs": 1,
-  "gate_log": "report/runs/run3.gate_log.txt"
+  "gate_log": null
  }
 ]
