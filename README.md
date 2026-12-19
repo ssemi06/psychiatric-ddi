@@ -129,9 +129,10 @@ psychiatric-ddi/
 │   ├── 03_integrate_network_score.py                  # 4축 수렴 점수 및 순환성 제거 어블레이션
 │   ├── 04_pgx_psych_faers_audit.py                    # ClinPGx·Open Targets·ClinicalTrials·FAERS·GTEx 감사
 │   ├── 05_generate_figures.py                         # matplotlib 그림 14종 생성 (experiment/figures/)
-│   ├── 06_sensitivity_and_benchmark_analyses.py       # 민감도·가중치·TWOSIDES 벤치마크
+│   ├── 06_sensitivity_and_benchmark_analyses.py       # LOAO·가중치 섭동 민감도(A1~A3) — 벤치마크 아님
 │   ├── 07_methadone_escitalopram_contrast.py          # Methadone + Escitalopram FAERS 대조
 │   ├── 08_leakage_degree_audit.py                     # 차수 편향 잔차 및 FAERS 누수 감사
+│   ├── 09_twosides_cohort_and_supplementary.py        # TWOSIDES 1,261쌍 코호트 벤치마크(A8) 및 보충 분석(A9·A10·GTEx·IAF) 재현/검증
 │   ├── lock_clinical_pmids_and_bindingdb.py           # 임상 문헌 PMID 및 BindingDB REST 결과 잠금
 │   ├── lock_cross_source_join.py                      # 교차 출처 조인 검증 잠금
 │   ├── lock_leakage_degree_audit_facts.py             # 누수·차수 감사 팩트 잠금
@@ -141,7 +142,8 @@ psychiatric-ddi/
 │   ├── verify_experiment_outputs.py                   # 실험 산출물·팩트·표 무결성 일괄 검증
 │   ├── verified_facts.json                            # 보고서 팩트 잠금(Fact-Lock) 기준 파일
 │   ├── integration_results.json                       # 4축 통합·어블레이션·포트폴리오 결과
-│   ├── sensitivity_and_audit_analyses.json            # 민감도·차수·누수 감사 결과
+│   ├── sensitivity_and_audit_analyses.json            # 민감도(A1~A3)·TWOSIDES 벤치마크(A8)·보충 분석(A9·A10) 결과
+│   ├── 09_twosides_cohort_and_supplementary_reproduction.json  # 09_ 기본 실행 산출물 (재현 결과, 기존 JSON 미변경)
 │   ├── screening_analysis_summary.md                  # 핵심 스크리닝 분석 요약
 │   ├── attempt_log.md                                 # 시도·실수·개선 기록
 │   ├── tables/                                        # 원천 근거표 6종 (table1_incb_database_provenance.md 등)
@@ -174,8 +176,12 @@ pip install -r requirements.txt
 ### 1) 오프라인 데이터·팩트 무결성 및 프롬프트 조립 Dry-Run *(API 키 불필요)*
 ```powershell
 python experiment/verify_experiment_outputs.py
+python experiment/09_twosides_cohort_and_supplementary.py --verify
 python skill/run_solar_report.py --dump-prompt report/runs/dryrun_prompt.md
 ```
+
+> [!NOTE]
+> `09_twosides_cohort_and_supplementary.py --verify`는 TWOSIDES 코호트 벤치마크(A8)를 `data/processed/pair_convergence_scores.csv`와 `twosides_cohort_pairs_summary.csv`에서 전량 재계산하고, 보충 분석(A9·A10·GTEx·IAF)의 파생 통계를 재산출해 기존 JSON과 대조만 합니다(쓰기 없음). `gtex.heart_lv_summary`의 Heart_Left_Ventricle 값 5개는 `data/processed/`에 원천이 없어 기본 실행에서 SKIP으로 보고되며, `--online`을 붙이면 GTEx v8 API로 함께 검증합니다.
 
 > [!NOTE]
 > Dry-Run 출력은 `report/runs/dryrun_prompt.md`(Git 미추적)로 보냅니다. 제출본 `report/solar_frozen_prompt.md`는 SHA-256 검증 대상이므로 덮어쓰지 마세요. 두 파일을 비교하면 `skill/`이 제출 당시 프롬프트를 그대로 재생성하는지 확인할 수 있습니다.

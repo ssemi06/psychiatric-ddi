@@ -36,7 +36,7 @@ Gates (any failure -> non-zero exit, no PDF kept):
                                 `## References`
   D. fact synchronisation       INCB metadata keys + anchor numbers read from
                                 verified_facts.json must appear in the report
-  E. PDF build + page count     weasyprint -> pandoc -> reportlab fallback,
+  E. PDF build + page count     reportlab -> weasyprint -> pandoc fallback,
                                 hard 10-20 pages (>= 21 fails), 12-14 target
 """
 
@@ -1355,9 +1355,9 @@ def gate_paragraph_repetition(body: str, rep: Report):
 SECTION_21_FORBIDDEN = [
     # digit-bounded: a PubChem CID or PDF page in Table 1b must not be read as
     # the CTD row counts
-    (r"(?<!\d)34,?596(?!\d)", "the CTD raw-row count belongs to Section 2.2"),
-    (r"(?<!\d)1,?168(?!\d)", "the CTD filtered-row count belongs to Section 2.2"),
-    (r"(?<!\d)96\.62", "the CTD noise-reduction percentage belongs to Section 2.2"),
+    (r"(?<!\d)34,?623(?!\d)", "the CTD raw-row count belongs to Section 2.2"),
+    (r"(?<!\d)1,?177(?!\d)", "the CTD filtered-row count belongs to Section 2.2"),
+    (r"(?<!\d)96\.6\d?", "the CTD noise-reduction percentage belongs to Section 2.2"),
     (r"\bGDS5047\b", "the GDS5047 human-dataset note belongs to Section 2.2"),
     (r"log2FC", "the GEO fold-change cuts belong to Section 2.2"),
     (r"\bortholog", "the ortholog bridge belongs to Section 2.2"),
@@ -4362,15 +4362,15 @@ def gate_pdf(md: str, md_path: Path, root: Path, out: Path, rep: Report,
     if tmp.exists():
         tmp.unlink()
     used = None
-    order = ["weasyprint", "pandoc", "reportlab"] if engines == "auto" else [engines]
+    order = ["reportlab", "weasyprint", "pandoc"] if engines == "auto" else [engines]
     for eng in order:
         try:
-            if eng == "weasyprint" and build_with_weasyprint(md, root, tmp, title):
+            if eng == "reportlab" and build_with_reportlab(md, root, tmp, title):
+                used = "reportlab"
+            elif eng == "weasyprint" and build_with_weasyprint(md, root, tmp, title):
                 used = "weasyprint"
             elif eng == "pandoc" and build_with_pandoc(md_path, root, tmp):
                 used = "pandoc"
-            elif eng == "reportlab" and build_with_reportlab(md, root, tmp, title):
-                used = "reportlab"
         except Exception as exc:  # engine present but failed
             rep.warn("E pdf build", f"{eng} failed: {type(exc).__name__}: {exc}")
             used = None
@@ -4378,7 +4378,7 @@ def gate_pdf(md: str, md_path: Path, root: Path, out: Path, rep: Report,
             break
     if not used:
         rep.error("E pdf build", "no PDF engine available "
-                                 "(tried weasyprint, pandoc, reportlab)")
+                                 "(tried reportlab, weasyprint, pandoc)")
         return None, None
 
     rep.ok("E pdf build", f"PDF engine selected: {used}")
