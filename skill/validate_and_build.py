@@ -425,6 +425,8 @@ def abstract_required(facts: dict):
          "the PK-sparing contrast pair by name"),
         ("excluded rank-1 pair", r"MDMA\s*\+\s*FLUOXETINE",
          "the excluded data-driven rank-1 pair by name"),
+        ("0.0% share", r"(?<![\d.])0\.0\s*%",
+         "the percentage form of the 0/215 share: '0/215 (0.0%)'"),
         ("ablation basis", r"S_indirect",
          "that the 0/215 share comes from the circularity-free S_indirect "
          "ablation, not from the four-axis S_conv ranking"),
@@ -727,6 +729,18 @@ ERRATA_PATTERNS = [
     (r"\bcauses?\s+(?:frequent\s+)?hypoxemia\b", True,
      "the opioid-benzodiazepine hypoxemia/apnea finding [25] is observational; "
      "write 'Human studies document ...' instead of 'causes'"),
+    # paraphrases of the same causal overreach
+    (r"\b(?:produces?|induces?|triggers?|results?\s+in|leads?\s+to)\s+"
+     r"(?:frequent\s+|severe\s+|profound\s+)?hypoxemia\b", True,
+     "the opioid-benzodiazepine hypoxemia/apnea finding [25] is observational; "
+     "write 'Human studies document ...' instead of 'produces/induces' hypoxemia"),
+    (r"\b(?:raises?|increases?|doubles?|drives?)\s+(?:the\s+)?overdose\s+"
+     r"(?:risk|mortality)\b", True,
+     "the overdose HR = 6.98 [26] is an observational association; write "
+     "'elevated overdose risk' as a documented finding"),
+    (r"\bsafe(?:r)?\s+(?:clinical\s+|therapeutic\s+)?alternative\b", True,
+     "FENTANYL + LORAZEPAM is a PK-sparing mechanistic contrast; receptor-level "
+     "respiratory depression remains, so it is never a safe alternative"),
     (r"\belevates\s+(?:the\s+)?overdose\s+risk\b", True,
      "the overdose HR = 6.98 [26] is an observational association; write "
      "'elevated overdose risk' as a documented finding, not as 'elevates'"),
@@ -741,6 +755,8 @@ ERRATA_PATTERNS = [
 NEGATION_TOLERANT_ERRATA = frozenset({
     r"fentanyl[^.\n]{0,80}\bCYP3A4\b[^.\n]{0,80}\bmidazolam\b",
     r"\bmidazolam\b[^.\n]{0,80}\bfentanyl[^.\n]{0,60}\bCYP3A4\b",
+    # "... rather than a safe alternative" is the correct, negated statement
+    r"\bsafe(?:r)?\s+(?:clinical\s+|therapeutic\s+)?alternative\b",
 })
 
 #: Negation cues that make a conversion claim a valid denial rather than the
@@ -1082,6 +1098,24 @@ def anchor_values(facts: dict) -> list[tuple[str, list[str]]]:
              [num(fb["S_conv_residual_deg"], 3), num(fb["S_conv_residual_deg"], 2)]),
             ("Focus 1 within-track degree-stratum permutation p-value",
              [num(fb["perm_track_stratum_p"], 4)]),
+        ]
+    # external TWOSIDES benchmark (Table 3b): S_conv vs S_base DeLong test
+    try:
+        dl = (facts["robustness"]["twosides_cohort_benchmark"]["benchmarks"]
+              ["full_cohort_prr2_a5"]["delong_tests"]["S_conv_vs_S_base"])
+    except KeyError:
+        dl = None
+    if dl:
+        p_e = f"{dl['p_value']:.3e}"                    # 4.015e-05
+        mant = p_e.split("e")[0]
+        anchors += [
+            ("TWOSIDES AUROC S_conv", [num(dl["auc_1"], 4)]),
+            ("TWOSIDES AUROC S_base", [num(dl["auc_2"], 4)]),
+            ("TWOSIDES DeLong delta AUC", [f"+{dl['delta_auc']:.4f}",
+                                           f"{dl['delta_auc']:.4f}"]),
+            ("TWOSIDES DeLong p-value",
+             [p_e, p_e.replace("e-0", "e-"), f"{mant}×10", f"{mant} × 10",
+              f"{mant}x10"]),
         ]
     bs = facts.get("psych_enrichment", {}).get("background_sensitivity")
     if bs:
@@ -1572,6 +1606,9 @@ def gate_structure(md: str, root: Path, figdir: Path, tabledir: Path, rep: Repor
                   f"line 1 must be an H1 title starting with '# '; found {first[:70]!r}")
     elif not first[2:].strip():
         rep.error("C structure", "line 1 H1 title is empty")
+    elif re.match(r"#\s+#", first):
+        rep.error("C structure",
+                  f"line 1 carries a doubled H1 marker ('# # '); found {first[:70]!r}")
     else:
         rep.ok("C structure", f"H1 title on line 1: {first[2:].strip()[:60]!r}")
 
@@ -4294,11 +4331,18 @@ def main(argv=None) -> int:
     figdir = Path(args.figures).resolve() if args.figures else root / "experiment" / "figures"
     tabdir = Path(args.tables).resolve() if args.tables else root / "experiment" / "tables"
 
+    def rel(path: Path) -> str:
+        """Repository-relative POSIX path; a file outside the repo shows its name."""
+        try:
+            return Path(path).resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            return Path(path).name
+
     print("=" * 78)
     print("validate_and_build")
-    print(f"  input  : {md_path}")
-    print(f"  facts  : {facts_path}")
-    print(f"  output : {out_path}")
+    print(f"  input  : {rel(md_path)}")
+    print(f"  facts  : {rel(facts_path)}")
+    print(f"  output : {rel(out_path)}")
     print("=" * 78)
 
     rep = Report()
@@ -4398,7 +4442,7 @@ def main(argv=None) -> int:
             if docx_target.exists():
                 docx_target.unlink()
             tmp_docx.replace(docx_target)
-            print(f"  OK    [E docx build] {docx_target} "
+            print(f"  OK    [E docx build] {rel(docx_target)} "
                   f"({docx_target.stat().st_size / 1024:,.0f} KB)")
         else:
             tmp_docx.unlink()
@@ -4410,7 +4454,7 @@ def main(argv=None) -> int:
         tmp.replace(out_path)
         size_kb = out_path.stat().st_size / 1024
         print(f"RESULT: PASSED  ({len(rep.warnings)} warning(s)) -> "
-              f"{out_path} ({pages} pages, {size_kb:,.0f} KB)")
+              f"{rel(out_path)} ({pages} pages, {size_kb:,.0f} KB)")
     else:
         print(f"RESULT: PASSED  ({len(rep.warnings)} warning(s)) - gates only")
     return 0

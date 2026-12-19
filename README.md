@@ -6,6 +6,7 @@
 > - 실행: `python skill/run_solar_report.py --runs 3 --until-pass` (API 키 없는 에이전트 자체 집필은 아래 `--dump-prompt` -> `--assemble` -> `validate_and_build.py` 경로).
 > - **금지:** `report/final_report.*`, `solar_generation_receipt.json`, `final_report_gate_log.txt`, `solar_frozen_prompt.md` 등 locked 6개 파일 수정 / 파이프라인 없이 수동 집필 / `--ship` / `finalize_submission.py`.
 > - `PASSED`는 `report/runs/run<N>.docx`, `.pdf`, `.gate_log.txt`가 모두 있을 때만 유효하다.
+> - **권장:** 제출 증빙을 덮어쓰지 않도록 별도 클린 클론 또는 `git worktree`에서 실행한다(아래 4절 3).
 
 ## 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 
@@ -50,7 +51,7 @@ python skill/validate_and_build.py `
 |---|---|---|
 | 집필 모델 | **`solar-pro4`** (Upstage 응답 ID `solar-pro4-260806`) | `skill/run_solar_report.py`의 `MODEL` |
 | `reasoning_effort` | **`max`** | 같은 파일의 `REASONING_EFFORT` |
-| `max_tokens` | **생략** — 모델 기본 최대값 `128K` | 요청 조립부 |
+| `max_tokens` | **생략** — `MAX_OUTPUT_TOKENS = None`이면 payload에 넣지 않아 서버 기본 최대값 `128K` 적용(영수증에는 `null`) | `skill/run_solar_report.py`의 `MAX_OUTPUT_TOKENS`, `call_solar()` |
 | `timeout` | `1800` | 같은 파일 |
 | 컨텍스트 | 모델 최대 (`512K`, 프롬프트는 약 `67.4K` 토큰) | 위 설정의 귀결 |
 

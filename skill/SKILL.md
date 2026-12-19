@@ -21,7 +21,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 >
 > - **집필 모델:** `solar-pro4` (Upstage 응답 ID `solar-pro4-260806`, `solar-mini-4-5`는 채택 모델이 아니다)
 > - **추론 레벨:** `reasoning_effort="max"`
-> - **컨텍스트:** 모델 최대 `512K` · `max_tokens` 생략(모델 기본 최대값 `128K`)
+> - **컨텍스트:** 모델 최대 `512K` · `max_tokens` 생략(`MAX_OUTPUT_TOKENS = None`이면 요청 payload에 넣지 않아 서버 기본 최대값 `128K`가 적용되고, 영수증에는 `max_tokens: null`로 남는다)
 >
 > **에이전트(`oh-my-codex` 등) 자체가 `solar-pro4`로 직접 집필하는 경우 (API 키 미사용 경로):**
 > 기존 제출본(`report/final_report.md`)은 참조하거나 덮어쓰지 않고, 아래 4단계를 별도 작업 파일로 실행한다.
@@ -35,7 +35,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 항목 | 고정값 |
 |---|---|
 | 생성 모델 | `solar-pro4` (Upstage 공식 엔드포인트, 응답 `solar-pro4-260806`) |
-| 호출 파라미터 | `reasoning_effort: max` (기본값, `--reasoning-effort <none\|minimal\|low\|medium\|high\|xhigh\|max\|off>`, `off` 지정 시 생략), `max_tokens` 생략(모델 기본 최대값 `128K`), `timeout: 1800` |
+| 호출 파라미터 | `reasoning_effort: max` (기본값, `--reasoning-effort <none\|minimal\|low\|medium\|high\|xhigh\|max\|off>`, `off` 지정 시 생략), `max_tokens` 생략(`MAX_OUTPUT_TOKENS = None`이면 요청 payload에 넣지 않아 서버 기본 최대값 `128K`가 적용되고, 영수증에는 `max_tokens: null`로 남는다), `timeout: 1800` |
 | 프롬프트 규모 | 약 `67.4K` 토큰 = `512K` context의 `13%` (출력 상한 `128K`) |
 | 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `15`쪽) |
 | 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `14`개 (`Table 1a`–`6b`, `Table 2c` 포함 번호 연속), 참고문헌 `[1]`–`[32]` |
@@ -43,25 +43,25 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` (`--ship <N>`은 제출본을 교체할 때만) |
 | 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` (`model`·`provider`·`request_params`·`finish_reason`·`tokens` 확인) |
 
-> 보고서 본문은 **사람이 직접 고치지 않는다.** 문체·분량·표기·누락 문제는 이 문서나 빌드·검증 스크립트를 고친 뒤 재생성으로만 해결한다[cite: 3].
+> 보고서 본문은 **사람이 직접 고치지 않는다.** 문체·분량·표기·누락 문제는 이 문서나 빌드·검증 스크립트를 고친 뒤 재생성으로만 해결한다.
 
 ---
 
 ## 1. 목적, 언어 원칙 및 연구 구조
-이 스킬은 저장소의 분석 산출물만을 근거로 출판 수준의 **영문 보고서(`report/final_report.md`)**를 결정론적으로 작성하고, `skill/validate_and_build.py` 및 `skill/report_tables.py`의 모든 자동 검증 게이트를 통과하도록 제어한다[cite: 4].
+이 스킬은 저장소의 분석 산출물만을 근거로 출판 수준의 **영문 보고서(`report/final_report.md`)**를 결정론적으로 작성하고, `skill/validate_and_build.py` 및 `skill/report_tables.py`의 모든 자동 검증 게이트를 통과하도록 제어한다.
 
-- **언어 원칙**: 이 스킬의 지침은 한국어로 기술되어 있으나, **생성하는 보고서의 모든 텍스트(제목, 초록, 본문, 표 셀, 그림 캡션, 참고문헌 등)는 반드시 영문으로만 작성**한다. 보고서 안에 한글이나 한자(CJK)가 한 글자라도 포함되면 빌드가 실패한다[cite: 4].
-- **원고에 메타 선언줄을 넣지 않는다**: 생성 시각, 생성 모델, "No prose sentence was edited by hand" 같은 무수정 안내를 본문에 인쇄하지 않는다. 제목 다음 줄은 `## Abstract`이다. 생성 모델명·기록 시각·통과 시도 번호·재현 명령은 `report/final_report_gate_log.txt`에만 남기며, 이것이 재현성 증빙의 유일한 위치다. `run_solar_report.py`의 `strip_generated_by()`가 모델이 임의로 쓴 선언줄을 지운다[cite: 1, 3].
-- **생성 파라미터 고정**: 0절 카드의 값을 공식 채택했다. 추론 길이와 무관하게 출력 산문은 절별 단어 예산과 문장당 숫자 `2`개 제약을 그대로 지킨다. 추론 토큰이 출력을 잠식해 `content`가 비는 경우 `call_solar()`가 파싱·수리 단계로 넘기지 않고 즉시 재호출한다[cite: 1, 3].
+- **언어 원칙**: 이 스킬의 지침은 한국어로 기술되어 있으나, **생성하는 보고서의 모든 텍스트(제목, 초록, 본문, 표 셀, 그림 캡션, 참고문헌 등)는 반드시 영문으로만 작성**한다. 보고서 안에 한글이나 한자(CJK)가 한 글자라도 포함되면 빌드가 실패한다.
+- **원고에 메타 선언줄을 넣지 않는다**: 생성 시각, 생성 모델, "No prose sentence was edited by hand" 같은 무수정 안내를 본문에 인쇄하지 않는다. 제목 다음 줄은 `## Abstract`이다. 생성 모델명·기록 시각·통과 시도 번호·재현 명령은 `report/final_report_gate_log.txt`에만 남기며, 이것이 재현성 증빙의 유일한 위치다. `run_solar_report.py`의 `strip_generated_by()`가 모델이 임의로 쓴 선언줄을 지운다.
+- **생성 파라미터 고정**: 0절 카드의 값을 공식 채택했다. 추론 길이와 무관하게 출력 산문은 절별 단어 예산과 문장당 숫자 `2`개 제약을 그대로 지킨다. 추론 토큰이 출력을 잠식해 `content`가 비는 경우 `call_solar()`가 파싱·수리 단계로 넘기지 않고 즉시 재호출한다.
 - **2단계(Two-Stage) 연구 구조**:
   - **Stage 1 (2~3절)**: INCB Yellow List(65판) 및 Green List(36판) 전체 항목(`354` -> `319` -> `50`: Yellow `17`, Green `33`)과 정신과 병용약 `14`종(`64`개 화합물, `1,261`쌍)을 대상으로 `22/22`개 데이터베이스를 통합(`Fig1`–`Fig3`, `Table 1a`–`2c`)하고, FAERS를 배제한 4축 수렴 점수(`S_conv`), 순환성 배제 절제(ablation), 민감도·정보량 편향(차수/주석 밀도 OLS 잔차·층화 백분위·차수 보존 순열) 감사 및 약리학적 필터링(`Fig4`–`Fig8`, `Table 3a`–`3c`)을 수행한다.
-  - **Stage 2 (4절)**: 최종 선정된 3개 핵심 조합(`METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK 절약 대조군 `FENTANYL + LORAZEPAM`)에 대한 기전·임상·약물유전체·인구집단 빈도·시판후 감시·공간 발현 심층 검증(`Fig9`–`Fig14`, `Table 4a`–`6a`)을 제시한다[cite: 4, 6].
-  - **5절**: 자동화 상호작용 채굴에서 관측된 3가지 실패 모드, 통합 3열 한계표(`Table 6b`), 그리고 Tier 4 비임상 안전 범위를 정리한다[cite: 4, 6].
+  - **Stage 2 (4절)**: 최종 선정된 3개 핵심 조합(`METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK 절약 대조군 `FENTANYL + LORAZEPAM`)에 대한 기전·임상·약물유전체·인구집단 빈도·시판후 감시·공간 발현 심층 검증(`Fig9`–`Fig14`, `Table 4a`–`6a`)을 제시한다.
+  - **5절**: 자동화 상호작용 채굴에서 관측된 3가지 실패 모드, 통합 3열 한계표(`Table 6b`), 그리고 Tier 4 비임상 안전 범위를 정리한다.
 
 ---
 
 ## 2. `.docx` 하드 가독성 및 분량 예산 (절대 준수)
-컴파일된 `.docx`의 본문 문단, 표 셀, 캡션 전체가 자동 감사되며, 단 하나의 위반만 있어도 빌드가 실패한다[cite: 4, 5].
+컴파일된 `.docx`의 본문 문단, 표 셀, 캡션 전체가 자동 감사되며, 단 하나의 위반만 있어도 빌드가 실패한다.
 
 | 검증 항목 | 하드 상한 / 기준 | 권장 목표 |
 |---|---|---|
@@ -81,7 +81,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 본문 산문 단어 수 (`References` 및 표 행 제외) | `1,300–4,000`단어 | `1,550–3,600`단어 |
 
 ### 2.1 섹션별 목표 분량 (시각자료 중심 간결 구성)
-14개 그림과 압축 표가 정량 수치를 담당하므로, 본문 산문은 **기전 설명, 읽기 안내, 해석 및 한계 경계**만 간결히 서술한다[cite: 5].
+14개 그림과 압축 표가 정량 수치를 담당하므로, 본문 산문은 **기전 설명, 읽기 안내, 해석 및 한계 경계**만 간결히 서술한다.
 
 | 섹션 | 문단 수 | 목표 산문 단어 수 | 포함 시각자료 (문서 등장순) |
 |---|---:|---:|---|
@@ -122,36 +122,36 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 > **산문 안내 (게이트 아님, 하드 검사 없음):** ① 4.4절에서 `no super-additivity`는 자발적 보고 자료에서 초과 신호가 관찰되지 않았다는 뜻이며, "추가적인 임상적 호흡기 위험이 없다" 같은 안전성 주장으로 바꿔 쓰지 않는다. ② 자료에 없는 배경 일반화(예: 임상시험 제외 관행), 자료에 없는 비교 대상(예: "other benzodiazepine partners"), 내용 없는 필러 문장, 캡션에 없는 시각 요소 추측을 쓰지 않는다. ③ 각 절은 주어가 있는 평서문으로 시작하고("Start from ..." 같은 명령형 금지), 표 인용은 `Table 1b`, `Table 1c`처럼 오름차순으로 한다.
 
 1. **짧고 단문 위주의 호흡 (`<= 40`단어, 목표 `14–25`단어)**
-   - 두 개의 절을 세미콜론(`;`)이나 대시(`—`, `–`, ` - `)로 잇지 말고 마침표로 문장을 끊어 새 문장으로 시작한다[cite: 4, 5].
-   - 한 문장에 숫자를 **최대 2개**까지만 넣는다. `"A at X, B at Y, and C at Z"` 형태의 인라인 수치 나열을 금지하며, 다중 수치는 표나 그림으로 넘기거나 문장을 나눈다[cite: 4, 5].
+   - 두 개의 절을 세미콜론(`;`)이나 대시(`—`, `–`, ` - `)로 잇지 말고 마침표로 문장을 끊어 새 문장으로 시작한다.
+   - 한 문장에 숫자를 **최대 2개**까지만 넣는다. `"A at X, B at Y, and C at Z"` 형태의 인라인 수치 나열을 금지하며, 다중 수치는 표나 그림으로 넘기거나 문장을 나눈다.
 
 2. **시각자료 우선 및 압축 방식 (분량 감각)**
-   - 14개 그림과 14개 표가 모든 집계·점수·구간을 이미 인쇄한다. 본문 산문은 **해석, 대조, 단서, 절 사이의 연결**만 담당하며, 표가 보여주는 값을 독자에게 다시 읊지 않는다[cite: 5, 10].
-   - 분량을 줄일 때는 **중복 정보를 빼거나 긴 문장을 짧은 두 문장으로 나눈다**. 같은 내용을 수식절(subordinate clause)로 접어 넣어 한 문장을 길게 만드는 방식은 금지한다. 섹션 총 단어 수가 줄어도 40단어·숫자 2개 게이트에 그대로 걸린다[cite: 5, 10].
-   - **같은 그림을 한 문단에서 되풀이 인용하지 않는다 (Gate C16)**: 한 문단은 그림을 한 번 소개하면 족하다. 같은 `FigN`을 `3`회 이상 인용하면 실패하고, `2`회째는 반드시 패널을 지정해(`FigN Panel B`) 독자를 새 위치로 보내야 한다. 같은 그림의 다른 패널을 말할 때는 `FigN`을 되풀이하지 말고 `Panel B`만 쓴다[cite: 5, 10].
-   - 수집·필터링(2절)에 분량을 몰아쓰지 않는다. 2절은 2~5절 산문의 `30%` 이하, 4절 심층검증은 `42%` 이상을 유지한다(Gate B2의 `FRONT_LOAD_MAX_SHARE = 0.30`, `DEEP_DIVE_MIN_SHARE = 0.42`). 생성 프롬프트는 4절에 `44%`를 목표로 요구해 하한 위에 여유를 둔다[cite: 5, 10].
+   - 14개 그림과 14개 표가 모든 집계·점수·구간을 이미 인쇄한다. 본문 산문은 **해석, 대조, 단서, 절 사이의 연결**만 담당하며, 표가 보여주는 값을 독자에게 다시 읊지 않는다.
+   - 분량을 줄일 때는 **중복 정보를 빼거나 긴 문장을 짧은 두 문장으로 나눈다**. 같은 내용을 수식절(subordinate clause)로 접어 넣어 한 문장을 길게 만드는 방식은 금지한다. 섹션 총 단어 수가 줄어도 40단어·숫자 2개 게이트에 그대로 걸린다.
+   - **같은 그림을 한 문단에서 되풀이 인용하지 않는다 (Gate C16)**: 한 문단은 그림을 한 번 소개하면 족하다. 같은 `FigN`을 `3`회 이상 인용하면 실패하고, `2`회째는 반드시 패널을 지정해(`FigN Panel B`) 독자를 새 위치로 보내야 한다. 같은 그림의 다른 패널을 말할 때는 `FigN`을 되풀이하지 말고 `Panel B`만 쓴다.
+   - 수집·필터링(2절)에 분량을 몰아쓰지 않는다. 2절은 2~5절 산문의 `30%` 이하, 4절 심층검증은 `42%` 이상을 유지한다(Gate B2의 `FRONT_LOAD_MAX_SHARE = 0.30`, `DEEP_DIVE_MIN_SHARE = 0.42`). 생성 프롬프트는 4절에 `44%`를 목표로 요구해 하한 위에 여유를 둔다.
 
 3. **표 내용 재진술 금지 및 수치 중복 금지**
-   - 표의 셀 값을 본문 문장으로 다시 풀어쓰지 않는다. 표 바로 위의 안내 문장은 코드가 넣는다[cite: 4, 5].
+   - 표의 셀 값을 본문 문장으로 다시 풀어쓰지 않는다. 표 바로 위의 안내 문장은 코드가 넣는다.
    - **안내 문장은 `GUIDES`에 고정한다 (Gate C15)**: 한 동사가 `45%`를 넘지 않고 서로 다른 동사를 `4`개 이상 쓴다. 모델에게는 안내 문장을 쓰지 말라고 지시한다.
-   - 소수점 둘째 자리 이상을 포함한 고유 측정치나 코호트 통계(예: `0.7342`, `29.934`, `15.385`, `439`, `421`, `1.93`, `0.81`)를 본문 문단 전체에서 두 번 이상 반복 출력하지 않는다[cite: 4, 5].
+   - 소수점 둘째 자리 이상을 포함한 고유 측정치나 코호트 통계(예: `0.7342`, `29.934`, `15.385`, `439`, `421`, `1.93`, `0.81`)를 본문 문단 전체에서 두 번 이상 반복 출력하지 않는다.
 
 4. **프롬프트·메타데이터 누출 절대 금지**
-   - 보고서 출력에 `TODO`, `TBD`, `placeholder`, `word budget`, `Frame A/B/C`, `verified_facts`, `focus_pair_`, `comparator_`, `caveat_`, `nan`, 한글/한자(CJK), `||`, 로컬 파일 경로(`experiment/tables/...`), 자기참조 메타 표현(`in prose`, `table rows`, `build failure`)을 절대 포함하지 않는다[cite: 4].
+   - 보고서 출력에 `TODO`, `TBD`, `placeholder`, `word budget`, `Frame A/B/C`, `verified_facts`, `focus_pair_`, `comparator_`, `caveat_`, `nan`, 한글/한자(CJK), `||`, 로컬 파일 경로(`experiment/tables/...`), 자기참조 메타 표현(`in prose`, `table rows`, `build failure`)을 절대 포함하지 않는다.
 
 5. **아라비아 숫자 및 고정 표기 규칙**
-   - `13` 이상의 모든 데이터 수량과 소수·백분율·범위는 아라비아 숫자(`50`, `354`, `1,261`, `96.6%`, `0-6`, `0-100`)로 적는다. `13` 이상의 수를 영어 단어로 풀어쓰거나 `hundred`, `thousand` 같은 단위 단어를 쓰지 않는다(`one`~`twelve`의 구조적 서술은 허용)[cite: 4, 5].
-   - ChEMBL 활성 효능은 반드시 `pChEMBL = X`로 적는다(`p = X` 금지)[cite: 4, 5].
-   - `S_conv` 축 가중치(`0.30`, `0.25`, `0.20`)에는 **대괄호 인용을 붙이지 않는다**. 가중치는 이 연구가 사전 선언한 설계값이지 참고문헌에서 가져온 결과가 아니다(Gate A6)[cite: 5].
-   - LINCS `0.000` 일치도는 `null/zero`로 표기한다(`negative` 또는 `discordant` 금지). **이 규칙은 일치도가 실제로 `0.000`인 코어 3쌍에만 적용된다.** 3절에서 폐기한 `MIDAZOLAM + RISPERIDONE`의 측정값은 음수 `-0.1667`이므로 그대로 적는다. 이 값을 `null`이나 `0.000`으로 쓰면 폐기 사유 자체가 뒤집히며 Gate C17이 차단한다[cite: 4, 5].
-   - 별 대립유전자는 별표를 이스케이프하여 적는다(`CYP2B6\*6/\*6`, `non-\*6/\*6`, `UGT2B15\*2/\*2`)[cite: 5].
-   - 곱셈 기호는 앞뒤 공백을 둔 별표를 사용한다(`0.25 * S_PK`, `EA + EB - EA * EB`)[cite: 5].
-   - 대사 표현형은 대문자로 통일한다(`IM/NM`, `PM`, `UM`, `IM/NM -> PM`, `UM -> IM`)[cite: 5].
-   - INCB 목록 명칭은 `Yellow List`와 `Green List`만 사용한다(`Ladder` 금지)[cite: 4, 5].
-   - 초안 어디에도 파이프 문자 `|`를 쓰지 않는다(`abs(log2FC)`, `inhibits` 등으로 표기)[cite: 4, 5].
+   - `13` 이상의 모든 데이터 수량과 소수·백분율·범위는 아라비아 숫자(`50`, `354`, `1,261`, `96.6%`, `0-6`, `0-100`)로 적는다. `13` 이상의 수를 영어 단어로 풀어쓰거나 `hundred`, `thousand` 같은 단위 단어를 쓰지 않는다(`one`~`twelve`의 구조적 서술은 허용).
+   - ChEMBL 활성 효능은 반드시 `pChEMBL = X`로 적는다(`p = X` 금지).
+   - `S_conv` 축 가중치(`0.30`, `0.25`, `0.20`)에는 **대괄호 인용을 붙이지 않는다**. 가중치는 이 연구가 사전 선언한 설계값이지 참고문헌에서 가져온 결과가 아니다(Gate A6).
+   - LINCS `0.000` 일치도는 `null/zero`로 표기한다(`negative` 또는 `discordant` 금지). **이 규칙은 일치도가 실제로 `0.000`인 코어 3쌍에만 적용된다.** 3절에서 폐기한 `MIDAZOLAM + RISPERIDONE`의 측정값은 음수 `-0.1667`이므로 그대로 적는다. 이 값을 `null`이나 `0.000`으로 쓰면 폐기 사유 자체가 뒤집히며 Gate C17이 차단한다.
+   - 별 대립유전자는 별표를 이스케이프하여 적는다(`CYP2B6\*6/\*6`, `non-\*6/\*6`, `UGT2B15\*2/\*2`).
+   - 곱셈 기호는 앞뒤 공백을 둔 별표를 사용한다(`0.25 * S_PK`, `EA + EB - EA * EB`).
+   - 대사 표현형은 대문자로 통일한다(`IM/NM`, `PM`, `UM`, `IM/NM -> PM`, `UM -> IM`).
+   - INCB 목록 명칭은 `Yellow List`와 `Green List`만 사용한다(`Ladder` 금지).
+   - 초안 어디에도 파이프 문자 `|`를 쓰지 않는다(`abs(log2FC)`, `inhibits` 등으로 표기).
 
 6. **인용 규칙**
-   - 본문에 `[1]`, `[2, 3]`, `[23, 24]` 형식의 인라인 인용을 최소 `15`개 이상 포함하며, 말미의 고정 참고문헌 `[1]`–`[32]` 및 검증된 `PMID:` `5`건 이상과 정확히 일치시킨다[cite: 4].
+   - 본문에 `[1]`, `[2, 3]`, `[23, 24]` 형식의 인라인 인용을 최소 `15`개 이상 포함하며, 말미의 고정 참고문헌 `[1]`–`[32]` 및 검증된 `PMID:` `5`건 이상과 정확히 일치시킨다.
 
 ---
 
@@ -166,33 +166,33 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 
 ### 4.1 필수 해석 및 안전성 단서 가드레일
 - **`CYP2B6 × SSRI` 미측정·Tier 4 가설 프레임 명시 (절대 생략 금지)**:
-  - `Fig13` 캡션과 4.3절 본문에는 반드시 **"Tier 4 phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI interaction"**이라는 단서를 명시한다(Gate C5의 `TIER4_CAVEAT_RE`가 이 두 조각만 본다)[cite: 2].
-  - 실측 임상 코호트(`CYP2B6\*6/\*6` 단일약 메사돈 데이터)와 병용 시뮬레이션(Tier 4 가설)을 한 문장 안에서 실제 관찰된 환자 사례처럼 합쳐 쓰지 않는다[cite: 2].
+  - `Fig13` 캡션과 4.3절 본문에는 반드시 **"Tier 4 phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI interaction"**이라는 단서를 명시한다(Gate C5의 `TIER4_CAVEAT_RE`가 이 두 조각만 본다).
+  - 실측 임상 코호트(`CYP2B6\*6/\*6` 단일약 메사돈 데이터)와 병용 시뮬레이션(Tier 4 가설)을 한 문장 안에서 실제 관찰된 환자 사례처럼 합쳐 쓰지 않는다.
 - **인구집단 대립유전자 빈도 보존 (개인별 부작용 차이 핵심 근거)**:
-  - `CYP2B6\*6` (`37.49%` Sub-Saharan African vs `17.45%` East Asian), `UGT2B15\*2` (`52.53%` European vs `46.76%` East Asian), `CYP2D6\*10` (`42.84%` East Asian vs `1.57%` European), `CYP2C19` PM+IM (`59.03%` East Asian vs `28.63%` European)의 CPIC/NCBI ALFA 배경 빈도를 누락하지 않는다[cite: 2]. 4.3절의 4행 압축 표 `Table 4b`로 제시한다(`Fig13` Panel B에는 인코딩하지 않는다). 네 수치는 `experiment/sensitivity_and_audit_analyses.json`의 `A9_cpic_alfa_population_frequencies`(CPIC allele API, UGT2B15는 NCBI ALFA rs1902023)에서 가져온 실측값이다[cite: 2].
+  - `CYP2B6\*6` (`37.49%` Sub-Saharan African vs `17.45%` East Asian), `UGT2B15\*2` (`52.53%` European vs `46.76%` East Asian), `CYP2D6\*10` (`42.84%` East Asian vs `1.57%` European), `CYP2C19` PM+IM (`59.03%` East Asian vs `28.63%` European)의 CPIC/NCBI ALFA 배경 빈도를 누락하지 않는다. 4.3절의 4행 압축 표 `Table 4b`로 제시한다(`Fig13` Panel B에는 인코딩하지 않는다). 네 수치는 `experiment/sensitivity_and_audit_analyses.json`의 `A9_cpic_alfa_population_frequencies`(CPIC allele API, UGT2B15는 NCBI ALFA rs1902023)에서 가져온 실측값이다.
 - **핵심 효능 수치 라벨 보존**:
-  - `Fig10` 히트맵(파일 `fig12_psych_partner_potency_heatmap.png`) Panel A는 `FLUOXETINE`의 3개 핵심 `pChEMBL` 셀(`CYP2D6 = 6.2`, `CYP2C19 = 7.4`, `CYP3A4 = 5.4`)을 주홍색 외곽선으로 강조하며, 캡션과 4.1절이 이 세 셀을 가리킨다[cite: 2, 6].
+  - `Fig10` 히트맵(파일 `fig12_psych_partner_potency_heatmap.png`) Panel A는 `FLUOXETINE`의 3개 핵심 `pChEMBL` 셀(`CYP2D6 = 6.2`, `CYP2C19 = 7.4`, `CYP3A4 = 5.4`)을 주홍색 외곽선으로 강조하며, 캡션과 4.1절이 이 세 셀을 가리킨다.
 - **기타 과학적 정직성 규칙**:
-  - `S_TX`는 **전사체(transcriptomic)** 축이며 독성 축이 아니다. `S_conv`에서 가장 큰 가중치는 `S_PD_AOP`(`0.30`)이다[cite: 5].
-  - `S_ClinPGx`에는 **FAERS 항목이 전혀 포함되지 않으므로** 4.4절의 FAERS 분석은 완전한 사후 독립 검증이다[cite: 5].
-  - `MDMA + FLUOXETINE`은 PK-PD 자기모순으로 제외된 데이터상 1위(`66.246`) 조합이다. `66.246`을 `METHADONE + FLUOXETINE`과 같은 문장에 쓰지 않는다[cite: 5].
-  - `ABCB1`은 분포에 관여하는 CNS 농축 유출 수송체이지 대사 효소 표현형 전환 인자가 아니다. BBB 투과도나 뇌 내 농도 변화 폭을 단정하지 않는다[cite: 5].
-  - ClinPGx 표현형 전환(`Fig13` Panel B)에서 전환되는 모든 셀은 `FLUOXETINE` 병용 시의 `METHADONE` 행이다[cite: 5].
-  - Open Targets는 `63`개 유전자 패널 배경 일관성 점검(`0/10` 유의)으로만 보고하며, 폐기된 전장유전체 오즈비(`32.122`, `162.969`, `19,500`)는 절대 인용하지 않는다[cite: 5].
-  - `FENTANYL + LORAZEPAM`은 `FENTANYL + MIDAZOLAM` 대비 PK 증폭을 제거한 기전적 대조군이며 수용체 수준의 호흡억제 위험은 그대로 남아 있으므로 절대 "안전한 대안"으로 표현하지 않는다[cite: 5].
-  - `FENTANYL + BUPRENORPHINE`은 양방향 교차 MIE 수렴(`S_PK = 0.0`)이며, `METHADONE + ESCITALOPRAM`은 코호트 내 저부담 대조 파트너일 뿐 "더 안전하다"고 단정하지 않는다[cite: 5].
-  - 모든 연구 한계는 3열 표 `Table 6b` (`Limitation | Impact on interpretation | Resolution`)에 통합하며, 5절 본문에서 표의 행을 반복 서술하지 않는다[cite: 4].
+  - `S_TX`는 **전사체(transcriptomic)** 축이며 독성 축이 아니다. `S_conv`에서 가장 큰 가중치는 `S_PD_AOP`(`0.30`)이다.
+  - `S_ClinPGx`에는 **FAERS 항목이 전혀 포함되지 않으므로** 4.4절의 FAERS 분석은 완전한 사후 독립 검증이다.
+  - `MDMA + FLUOXETINE`은 PK-PD 자기모순으로 제외된 데이터상 1위(`66.246`) 조합이다. `66.246`을 `METHADONE + FLUOXETINE`과 같은 문장에 쓰지 않는다.
+  - `ABCB1`은 분포에 관여하는 CNS 농축 유출 수송체이지 대사 효소 표현형 전환 인자가 아니다. BBB 투과도나 뇌 내 농도 변화 폭을 단정하지 않는다.
+  - ClinPGx 표현형 전환(`Fig13` Panel B)에서 전환되는 모든 셀은 `FLUOXETINE` 병용 시의 `METHADONE` 행이다.
+  - Open Targets는 `63`개 유전자 패널 배경 일관성 점검(`0/10` 유의)으로만 보고하며, 폐기된 전장유전체 오즈비(`32.122`, `162.969`, `19,500`)는 절대 인용하지 않는다.
+  - `FENTANYL + LORAZEPAM`은 `FENTANYL + MIDAZOLAM` 대비 PK 증폭을 제거한 기전적 대조군이며 수용체 수준의 호흡억제 위험은 그대로 남아 있으므로 절대 "안전한 대안"으로 표현하지 않는다.
+  - `FENTANYL + BUPRENORPHINE`은 양방향 교차 MIE 수렴(`S_PK = 0.0`)이며, `METHADONE + ESCITALOPRAM`은 코호트 내 저부담 대조 파트너일 뿐 "더 안전하다"고 단정하지 않는다.
+  - 모든 연구 한계는 3열 표 `Table 6b` (`Limitation | Impact on interpretation | Resolution`)에 통합하며, 5절 본문에서 표의 행을 반복 서술하지 않는다.
 
 ---
 
 ## 5. 문서 골격 및 섹션 설계 요약
 
 ### 5.1 문서 골격 규칙
-- 1행은 `# `(H1 제목)으로 시작하고(철자 숫자 금지), 그 다음 줄은 곧바로 `## Abstract`다[cite: 1, 6].
+- 1행은 `# `(H1 제목)으로 시작하고(철자 숫자 금지), 그 다음 줄은 곧바로 `## Abstract`다.
 - 고정 목차 순서:
   `# <Title>` -> `## Abstract` -> `## 1. Introduction` -> `## 2. Multi-Database Integration and Screening Pipeline` (`### 2.1`, `### 2.2`, `### 2.3`) -> `## 3. Cohort-Wide Screening and Selection of Three Core Pairs` -> `## 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs` (`### 4.1`, `### 4.2`, `### 4.3`, `### 4.4`) -> `## 5. Limitations, Evidence Boundaries and Safety Scope` -> `## References` (`[1]`–`[32]`, 항목 사이 빈 줄, 이후 아무 내용도 출력 금지).
 - 모든 절과 소절은 반드시 **본문 문장으로 시작**한다(제목 바로 아래에 그림이나 표 플레이스홀더 배치 금지).
-- 은퇴된 `Table 3d`, `Table 3e`와 과거 4.3절의 ClinPGx 전환 행렬·Open Targets 표는 사용하지 않는다(각각 `Fig8`, `Fig10`, `Fig13 Panel B`, `Fig12`로 대체됨). 4.3절에 남는 두 표는 `Table 4a`(ClinicalTrials.gov 배제 감사)와 `Table 4b`(인구집단 빈도)로 **연속 번호**를 쓰며 둘 다 **필수**다. `Table 4c`·`Table 4d`라는 번호는 존재하지 않는다. 표는 모두 `14`개이고(`2.3`절 `Table 2c` 포함) 번호는 `Table 1a`–`6b`까지 건너뜀 없이 이어진다[cite: 4, 6].
+- 은퇴된 `Table 3d`, `Table 3e`와 과거 4.3절의 ClinPGx 전환 행렬·Open Targets 표는 사용하지 않는다(각각 `Fig8`, `Fig10`, `Fig13 Panel B`, `Fig12`로 대체됨). 4.3절에 남는 두 표는 `Table 4a`(ClinicalTrials.gov 배제 감사)와 `Table 4b`(인구집단 빈도)로 **연속 번호**를 쓰며 둘 다 **필수**다. `Table 4c`·`Table 4d`라는 번호는 존재하지 않는다. 표는 모두 `14`개이고(`2.3`절 `Table 2c` 포함) 번호는 `Table 1a`–`6b`까지 건너뜀 없이 이어진다.
 
 ### 5.2 그림·표 배치는 코드가 담당한다
 모델은 **산문만** 쓴다. 그림 줄 `14`개, 표 `14`개, 표 안내 문장 `14`개는 `report_tables.assemble()`이 넣는다.
@@ -225,7 +225,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 
 ## 6. 자동 검증 게이트 및 운영 수칙 (`validate_and_build.py`)
 
-보고서 산문을 사람이 고치는 대신, 아래 게이트가 걸리면 **스킬 문서나 스크립트를 고치고 재생성**한다[cite: 3].
+보고서 산문을 사람이 고치는 대신, 아래 게이트가 걸리면 **스킬 문서나 스크립트를 고치고 재생성**한다.
 
 | 게이트 | 검사 내용 |
 |---|---|
@@ -272,10 +272,10 @@ if len(fails) > 12 or not all(any(g in f for g in REPAIRABLE_GATES) for f in fai
 - **그림으로 인한 하단 공백은 정상이다.** 그림 블록은 높이 `189–309pt`이고 분할되지 않으므로, 남은 공간에 들어가지 않으면 통째로 다음 쪽으로 밀린다. 줄이려면 `max_h`(현재 `A4[1] * 0.37`)를 낮춰야 하는데 그러면 높이 `300pt`대 그림의 폭이 `482` -> `406pt`로 줄고 내부 라벨이 `8.5pt` -> `7.1pt`가 되어 그림 스크립트가 맞춰둔 하한을 깬다. **가독성을 공백과 맞바꾸지 말 것.**
 
 ### 6.4 인용 문맥 분리
-지시문 누수(`LEAKAGE_PATTERNS`) 검사는 **백틱과 큰따옴표로 감싼 구간을 공백으로 마스킹한 뒤** 수행한다. 길이를 보존해 마스킹하므로 행 번호와 오프셋은 그대로다. 금지 표현을 *언급*하는 문장은 통과하고, 실제로 *사용한* 문장만 걸린다[cite: 10]. 단, CJK·`||`·`<<TABLE_`·내부 키처럼 인용 안이어도 결함인 항목은 마스킹 대상이 아니다.
+지시문 누수(`LEAKAGE_PATTERNS`) 검사는 **백틱과 큰따옴표로 감싼 구간을 공백으로 마스킹한 뒤** 수행한다. 길이를 보존해 마스킹하므로 행 번호와 오프셋은 그대로다. 금지 표현을 *언급*하는 문장은 통과하고, 실제로 *사용한* 문장만 걸린다. 단, CJK·`||`·`<<TABLE_`·내부 키처럼 인용 안이어도 결함인 항목은 마스킹 대상이 아니다.
 
 ### 6.5 2차 패스 누수 차단
-`build_compress_prompt` / `build_paragraph_prompt`가 보내는 압축 지시문(`no preamble`, `what must survive exactly`, `copied character for character`, `cite the table instead` 등 `20`여 종)이 본문에 섞여 들어오는 경우를 `LEAKAGE_PATTERNS`에서 직접 차단한다[cite: 10].
+`build_compress_prompt` / `build_paragraph_prompt`가 보내는 압축 지시문(`no preamble`, `what must survive exactly`, `copied character for character`, `cite the table instead` 등 `20`여 종)이 본문에 섞여 들어오는 경우를 `LEAKAGE_PATTERNS`에서 직접 차단한다.
 
 ### 6.6 그림·표 스크립트를 함께 고칠 때
 `experiment/05_generate_figures.py`와 `skill/report_tables.py`의 수치는 모두 `experiment/verified_facts.json`에서 끌어온다. 그림 제목이나 표 셀에 수치를 **직접 타이핑하지 말고** 팩트 키에서 계산한다. 한 원장의 값을 둘로 쪼개어 제목에 쓸 때는(예: 전체 행 수와 TWOSIDES 행 수) 중복 계수가 생기지 않도록 반드시 차감한다.

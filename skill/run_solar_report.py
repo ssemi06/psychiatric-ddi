@@ -467,6 +467,69 @@ def _layout_rules(facts: dict) -> str:
     )
 
 
+def _calls_path(run_id: int) -> Path:
+    return RUNS / f"run{run_id}.calls.json"
+
+
+def _load_calls(run_id: int) -> list[dict]:
+    try:
+        return json.loads(_calls_path(run_id).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def reset_calls(run_id: int) -> None:
+    """Start a run's call chain empty, so a receipt never mixes two runs."""
+    try:
+        _calls_path(run_id).unlink()
+    except OSError:
+        pass
+
+
+def record_call(run_id: int, call_kind: str, detail: str, attempt: int | None,
+                prompt: str, raw_body: str,
+                reasoning_effort: str = REASONING_EFFORT) -> dict:
+    """Append one API call to the run's chain: its own prompt hash, response id,
+    parameters, finish_reason and token usage, exactly as the provider replied."""
+    try:
+        resp = json.loads(raw_body)
+    except (TypeError, ValueError):
+        resp = {}
+    if not isinstance(resp, dict):
+        resp = {}
+    calls = _load_calls(run_id)
+    entry = {
+        "seq": len(calls) + 1,
+        "call_kind": call_kind,          # initial | repair
+        "call_detail": detail,           # draft | repair<N> | compress:<section> | shorten
+        "attempt": attempt,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "response_id": resp.get("id"),
+        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "prompt_chars": len(prompt),
+        "prompt_bytes": len(prompt.encode("utf-8")),
+        "model": resp.get("model") or MODEL,
+        "reasoning_effort": None if reasoning_effort == "off" else reasoning_effort,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "finish_reason": ((resp.get("choices") or [{}])[0] or {}).get("finish_reason"),
+        "usage": resp.get("usage"),
+    }
+    calls.append(entry)
+    RUNS.mkdir(parents=True, exist_ok=True)
+    _calls_path(run_id).write_text(json.dumps(calls, ensure_ascii=False, indent=1),
+                                   encoding="utf-8")
+    return entry
+
+
+def call_lineage(run_id: int) -> tuple[list[dict], int]:
+    """Calls that produced the current manuscript: from the latest `initial`
+    call onward. Returns (lineage, number of earlier calls abandoned)."""
+    calls = _load_calls(run_id)
+    starts = [i for i, c in enumerate(calls) if c.get("call_kind") == "initial"]
+    i0 = starts[-1] if starts else 0
+    return calls[i0:], i0
+
+
 def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
                   md: str, elapsed_s: float,
                   reasoning_effort: str = REASONING_EFFORT) -> Path:
@@ -515,6 +578,30 @@ def write_receipt(run_id: int, attempt: int, prompt: str, raw_body: str,
         "finish_reason": (resp.get("choices") or [{}])[0].get("finish_reason"),
         "raw_response_json": resp,
     }
+    # Full call chain of the manuscript this receipt describes. The top-level
+    # response_id / tokens / finish_reason / response_sha256 belong to the LAST
+    # call (final_response_id); the top-level prompt_sha256 / prompt_chars name
+    # the INITIAL prompt, which is the frozen prompt. Per-call prompts, ids,
+    # parameters and usage are in `calls`.
+    lineage, abandoned = call_lineage(run_id)
+    if lineage:
+        init = lineage[0] if lineage[0].get("call_kind") == "initial" else None
+        receipt["final_prompt_sha256"] = receipt["prompt_sha256"]
+        if init:
+            receipt["initial_prompt_sha256"] = init["prompt_sha256"]
+            receipt["initial_response_id"] = init["response_id"]
+            receipt["prompt_sha256"] = init["prompt_sha256"]
+            receipt["prompt_chars"] = init["prompt_chars"]
+        else:
+            receipt["initial_prompt_sha256"] = None
+        receipt["final_response_id"] = lineage[-1]["response_id"]
+        receipt["calls"] = lineage
+        receipt["abandoned_calls_before_initial"] = abandoned
+        receipt["receipt_scope"] = (
+            "calls[] lists every API call behind the shipped manuscript "
+            "(initial draft, then each repair). Top-level response_id, tokens, "
+            "finish_reason and response_sha256 describe the last call "
+            "(final_response_id); prompt_sha256 is the initial prompt.")
     payload = json.dumps(receipt, ensure_ascii=False, indent=2)
     run_dir = RUNS / f"run{run_id}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -786,6 +873,12 @@ def _invoke(prompt: str, run_id: int, timeout: int, attempt: int = 1,
           f"(reasoning_effort={reasoning_effort}, {len(prompt):,} prompt chars) ...",
           flush=True)
     raw_body = call_solar(prompt, timeout, reasoning_effort=reasoning_effort)
+    is_initial = kind == "draft"
+    if is_initial:
+        # the exact bytes sent, so --ship can freeze what was really asked
+        write_lf(RUNS / f"run{run_id}.initial_prompt.md", prompt)
+    record_call(run_id, "initial" if is_initial else "repair", kind, attempt,
+                prompt, raw_body, reasoning_effort)
 
     raw = RUNS / f"run{run_id}.raw.json"
     raw.write_text(raw_body, encoding="utf-8")
@@ -1078,8 +1171,10 @@ def compress_section(section: str, ceiling: int, run_id: int, key: str,
     if all(b >= len(t.split()) for t, b in zip(prose, budgets)):
         return section
     try:
-        raw = call_solar(build_paragraph_prompt(prose, budgets), timeout,
-                         reasoning_effort=reasoning_effort)
+        _pp = build_paragraph_prompt(prose, budgets)
+        raw = call_solar(_pp, timeout, reasoning_effort=reasoning_effort)
+        record_call(run_id, "repair", f"compress:{key}", None, _pp, raw,
+                    reasoning_effort)
     except Exception as exc:                                # noqa: BLE001
         print(f"[run{run_id}]   section {key}: call failed "
               f"({type(exc).__name__}); kept as written", flush=True)
@@ -1243,8 +1338,10 @@ def shorten_long_sentences(prose: str, run_id: int,
     for start in range(0, len(sents), SENT_BATCH):
         batch = sents[start:start + SENT_BATCH]
         try:
-            raw = call_solar(build_sentence_prompt(batch), timeout,
-                             reasoning_effort=reasoning_effort)
+            _sp = build_sentence_prompt(batch)
+            raw = call_solar(_sp, timeout, reasoning_effort=reasoning_effort)
+            record_call(run_id, "repair", "shorten", None, _sp, raw,
+                        reasoning_effort)
         except Exception as exc:                            # noqa: BLE001
             print(f"[run{run_id}]   sentence batch failed "
                   f"({type(exc).__name__})", flush=True)
@@ -1568,6 +1665,16 @@ def _repo_rel(path: Path) -> str:
         return path.name
 
 
+def scrub_paths(text: str) -> str:
+    """Replace the absolute repository root (any separator style) and any other
+    `X:\\Users\\<name>` prefix, so logs carry repository-relative paths only."""
+    root = str(ROOT.resolve())
+    for variant in {root, root.replace("\\", "/"), root.replace("/", "\\")}:
+        text = text.replace(variant + "\\", "").replace(variant + "/", "")
+        text = text.replace(variant, ".")
+    return re.sub(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+", "<user-home>", text)
+
+
 def write_gate_log(run_id: int, attempt: int, fix_steps: int, out: str) -> Path:
     """Save the gate report of a passing draft next to that draft."""
     RUNS.mkdir(parents=True, exist_ok=True)
@@ -1579,7 +1686,7 @@ def write_gate_log(run_id: int, attempt: int, fix_steps: int, out: str) -> Path:
         f"# passing attempt: {attempt} ({fix_steps} fix step(s))\n"
         f"# command        : validate_and_build.py --input report/runs/run{run_id}.md\n"
         f"# {'-' * 68}\n")
-    write_lf(path, head + out.rstrip() + "\n")
+    write_lf(path, head + scrub_paths(out).rstrip() + "\n")
     return path
 
 
@@ -1872,7 +1979,18 @@ def ship(run_id: int) -> int:
     prompt_path = report_dir / "solar_frozen_prompt.md"
 
     write_lf(md_path, src.read_text(encoding="utf-8"))
-    write_lf(prompt_path, build_prompt())
+    # Freeze the prompt that was actually sent for the initial draft. Only a
+    # run made before this record existed falls back to the current builder.
+    sent = RUNS / f"run{run_id}.initial_prompt.md"
+    if sent.is_file():
+        write_lf(prompt_path, sent.read_text(encoding="utf-8"))
+        prompt_source = "initial_prompt_as_sent"
+    else:
+        write_lf(prompt_path, build_prompt())
+        prompt_source = "rebuilt_from_current_code"
+        print("ship: warning - no recorded initial prompt; the frozen prompt "
+              "was rebuilt from the current code and may differ from what was "
+              "sent", file=sys.stderr)
 
     md_sha, md_bytes = sha256_file(md_path)
     pr_sha, pr_bytes = sha256_file(prompt_path)
@@ -1890,8 +2008,18 @@ def ship(run_id: int) -> int:
     })
     receipt["markdown_sha256"] = md_sha
     receipt["markdown_chars"] = md_bytes
-    receipt["prompt_sha256"] = pr_sha
-    receipt["prompt_chars"] = pr_bytes
+    # prompt_sha256 is NOT rewritten here: it keeps the hash recorded when the
+    # initial call was made. The frozen file is checked against it instead.
+    receipt["frozen_prompt_sha256"] = pr_sha
+    receipt["frozen_prompt_bytes"] = pr_bytes
+    receipt["frozen_prompt_source"] = prompt_source
+    recorded = receipt.get("initial_prompt_sha256") or receipt.get("prompt_sha256")
+    receipt["frozen_prompt_matches_initial"] = (recorded == pr_sha)
+    if recorded == pr_sha:
+        receipt["prompt_chars"] = pr_bytes     # same bytes as the hash covers
+    else:
+        print(f"ship: WARNING - frozen prompt sha256 {pr_sha[:12]} differs from "
+              f"the recorded initial prompt {str(recorded)[:12]}", file=sys.stderr)
     receipt["hash_basis"] = (
         "SHA-256 over the UTF-8 LF bytes on disk: markdown_* describe "
         "report/final_report.md, prompt_* describe report/solar_frozen_prompt.md; "
@@ -1906,16 +2034,35 @@ def ship(run_id: int) -> int:
     log_dst = report_dir / SHIPPED_GATE_LOG
     if log_src.is_file():
         write_lf(log_dst, log_src.read_text(encoding="utf-8"))
-        print(f"  {log_dst}")
+        print(f"  {_repo_rel(log_dst)}")
     else:
         print(f"ship: warning - no gate log for run{run_id}; "
-              f"re-run validate_and_build.py and keep its output as {log_dst}",
+              f"re-run validate_and_build.py and keep its output as {_repo_rel(log_dst)}",
               file=sys.stderr)
 
     print(f"shipped run{run_id}")
-    print(f"  {md_path}  {md_bytes:,} bytes  sha256={md_sha}")
-    print(f"  {prompt_path}  {pr_bytes:,} bytes  sha256={pr_sha}")
+    print(f"  {_repo_rel(md_path)}  {md_bytes:,} bytes  sha256={md_sha}")
+    print(f"  {_repo_rel(prompt_path)}  {pr_bytes:,} bytes  sha256={pr_sha}")
     return 0
+
+
+def _git(*args: str) -> str:
+    try:
+        return subprocess.run(["git", *args], cwd=str(ROOT), capture_output=True,
+                              text=True, encoding="utf-8", errors="replace",
+                              timeout=20).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _git_head() -> str | None:
+    return _git("rev-parse", "HEAD") or None
+
+
+def _git_dirty() -> bool | None:
+    head = _git_head()
+    return None if head is None else bool(_git("status", "--porcelain",
+                                                "--untracked-files=no"))
 
 
 def main(argv=None) -> int:
@@ -1974,11 +2121,22 @@ def main(argv=None) -> int:
 
     ids = [args.run_id] if args.run_id else list(range(1, args.runs + 1))
     records = []
+    meta = {
+        "git_commit": _git_head(),
+        "git_dirty": _git_dirty(),
+        "model": MODEL,
+        "reasoning_effort": (None if args.reasoning_effort == "off"
+                             else args.reasoning_effort),
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
     for i, run_id in enumerate(ids):
         if i:
             print(f"... waiting {args.gap}s before the next independent run",
                   flush=True)
             time.sleep(args.gap)
+        reset_calls(run_id)
         if args.until_pass:
             # one run that dies on the transport must not take the other two
             # with it: it is recorded as a failed run and the loop goes on
@@ -1999,7 +2157,8 @@ def main(argv=None) -> int:
     if records:
         summary = ROOT / "report" / "solar_reproducibility_summary.json"
         summary.write_text(json.dumps(
-            [{k: v for k, v in r.items() if k != "report"} for r in records],
+            [{**meta, **{k: v for k, v in r.items() if k != "report"}}
+             for r in records],
             ensure_ascii=False, indent=1), encoding="utf-8")
         total = sum(r["attempts"] for r in records)
         passed = sum(1 for r in records if r["passed"])
