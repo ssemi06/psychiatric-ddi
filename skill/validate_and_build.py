@@ -46,6 +46,7 @@ import argparse
 import difflib
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -3109,92 +3110,126 @@ def build_with_pandoc(md_path: Path, root: Path, out: Path) -> bool:
 # --------------------------------------------------------------------------
 # table geometry shared by the PDF and the DOCX builder
 # --------------------------------------------------------------------------
-def proportional_col_widths(texts: list[list[str]], ncol: int, frame_w: float,
-                            font_size: float = 7.9) -> list[float]:
-    """Column widths in points: proportional to the longest cell, floored at
-    the widest unbreakable word.
+DOCX_CELL_PAD_TWIPS = 55   # left/right cell margin in twips (50-60 twips band)
+DOCX_CELL_VPAD_TWIPS = 30  # top/bottom cell margin in twips
+_TOKEN_SLACK_TWIPS = 48    # horizontal rendering slack (2.4 pt) for Word/ReportLab
 
-    A column narrower than its longest token makes both renderers break that
-    token: reportlab hyphen-split 'METHADONE' into 'METH/ADON/E', and Word
-    collapsed the nine columns of Tables 3a and 5a to 15.5 mm each. Each
-    column therefore gets a floor of its widest word, and the surplus is taken
-    back proportionally from the columns that still have room to give. Both
-    builders call this, so the two documents lay the tables out alike.
+
+def _plain_cell_text(text: str) -> str:
+    """Strip inline markdown syntax while preserving escaped literals (e.g. \\*)."""
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)
+    t = re.sub(r"\\([*_`\[\]\\|])", lambda m: f"\x00{ord(m.group(1))}\x00", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"\1", t)
+    t = re.sub(r"`(.+?)`", r"\1", t)
+    t = re.sub(r"\x00(\d+)\x00", lambda m: chr(int(m.group(1))), t)
+    return t.strip()
+
+
+def compute_table_col_twips(texts: list[list[str]], ncol: int, frame_w: float,
+                            font_size: float = 8.0,
+                            cell_pad_twips: int = DOCX_CELL_PAD_TWIPS) -> list[int]:
+    """Column widths in integer twips (1 pt = 20 twips).
+
+    1. Reserve a strict minimum width per column from its widest single
+       whitespace-delimited token (header bold / body regular) plus left/right
+       cell margins and rendering slack, so no word or numeric token breaks
+       mid-token.
+    2. Distribute ONLY the remaining table width proportionally to columns
+       whose multi-word cells exceed their single-token floor (narrative/CI
+       columns), keeping single-token numeric/status columns compact.
     """
     from reportlab.pdfbase.pdfmetrics import stringWidth
 
-    # Leave half a point of slack up front so floored columns are never shrunk
-    # below their widest unbreakable token by a post-hoc scaling pass.
-    avail = frame_w - 0.5
-    weights = []
-    for j in range(ncol):
-        lens = [len(t[j]) for t in texts if j < len(t)]
-        weights.append(max(6, min(60, max(lens) if lens else 6)))
-    total = float(sum(weights)) or 1.0
-    widths = [avail * w / total for w in weights]
+    avail_twips = int(round((frame_w - 0.5) * 20))
+    pad_twips = 2 * cell_pad_twips + _TOKEN_SLACK_TWIPS
 
-    pad = 2 * 3.2 + 1.2
-    header = texts[0] if texts else []
-
-    def token_floors(split_pat: str) -> list[float]:
-        out = []
+    def _measure(split_pat: str) -> tuple[list[int], list[int]]:
+        floors: list[int] = []
+        naturals: list[int] = []
         for j in range(ncol):
-            w_head = max(
-                (stringWidth(w, "Helvetica-Bold", font_size)
-                 for w in re.split(split_pat, re.sub(r"[*`\\]", "", header[j]))
-                 if w),
-                default=0.0,
-            ) if j < len(header) else 0.0
-            w_body = max(
-                (stringWidth(w, "Helvetica", font_size)
-                 for t in texts[1:] if j < len(t)
-                 for w in re.split(split_pat, re.sub(r"[*`\\]", "", t[j]))
-                 if w),
-                default=0.0,
-            )
-            widest = max(w_head, w_body)
-            out.append(min(avail * 0.34, max(avail * 0.045, widest + pad)))
-        return out
+            max_tok = 0.0
+            max_full = 0.0
+            for r, row in enumerate(texts):
+                if j >= len(row):
+                    continue
+                plain = _plain_cell_text(row[j])
+                font = "Helvetica-Bold" if r == 0 else "Helvetica"
+                fw = stringWidth(plain, font, font_size)
+                if fw > max_full:
+                    max_full = fw
+                for tok in re.split(split_pat, plain):
+                    if not tok:
+                        continue
+                    tw = stringWidth(tok, font, font_size)
+                    if tw > max_tok:
+                        max_tok = tw
+            f_tw = math.ceil(max_tok * 1.04 * 20) + pad_twips
+            n_tw = math.ceil(max_full * 1.04 * 20) + pad_twips
+            floors.append(f_tw)
+            naturals.append(max(f_tw, n_tw))
+        return floors, naturals
 
-    # ReportLab does not split tokens on '/' or '-', so measure whitespace-delimited
-    # tokens first; fall back to splitting on '/' only if strict floors exceed avail.
-    floors = token_floors(r"\s+")
-    if sum(floors) > avail:
-        floors = token_floors(r"[\s/]+")
+    floors, naturals = _measure(r"\s+")
+    if sum(floors) > avail_twips:
+        # Tighten slack slightly before ever allowing a slash break
+        tight_delta = max(0, _TOKEN_SLACK_TWIPS - 24)
+        floors_t = [f - tight_delta for f in floors]
+        if sum(floors_t) <= avail_twips:
+            floors = floors_t
+            naturals = [max(f, n - tight_delta) for f, n in zip(floors, naturals)]
+        else:
+            floors, naturals = _measure(r"[\s/]+")
 
-    # Optionally keep short multi-word header labels on one line on narrower
-    # tables (ncol < 8) when room permits, without ever pushing sum(floors)
-    # over avail or starving wide 8-9 column data cells.
-    if ncol < 8 and sum(floors) <= avail:
+    if sum(floors) >= avail_twips:
+        scale = avail_twips / float(sum(floors))
+        cols = [max(1, int(math.floor(f * scale))) for f in floors]
+        rem = avail_twips - sum(cols)
+        for k in range(rem):
+            cols[k % ncol] += 1
+        return cols
+
+    cols = list(floors)
+    rem = avail_twips - sum(cols)
+
+    # Distribute remaining width to columns whose multi-word cells need extra room
+    needs = [max(0, n - f) for n, f in zip(naturals, floors)]
+    if sum(needs) > 0:
+        if sum(needs) <= rem:
+            for j in range(ncol):
+                cols[j] += needs[j]
+            rem -= sum(needs)
+        else:
+            total_need = float(sum(needs))
+            exact = [rem * nd / total_need for nd in needs]
+            adds = [int(math.floor(x)) for x in exact]
+            for j in range(ncol):
+                cols[j] += adds[j]
+            rem -= sum(adds)
+            order = sorted(range(ncol), key=lambda j: exact[j] - adds[j], reverse=True)
+            for j in order[:rem]:
+                cols[j] += 1
+            rem = 0
+
+    # If every cell already fits on a single line, share leftover width proportionally
+    if rem > 0:
+        tot_n = float(sum(naturals)) or 1.0
+        exact = [rem * n / tot_n for n in naturals]
+        adds = [int(math.floor(x)) for x in exact]
         for j in range(ncol):
-            if j < len(header):
-                label = re.sub(r"[*`\\]", "", header[j]).strip()
-                if len(label) <= 18:
-                    want = min(avail * 0.16,
-                               stringWidth(label, "Helvetica-Bold", font_size)) + pad
-                    if want > floors[j] and (sum(floors) - floors[j] + want) <= avail:
-                        floors[j] = want
+            cols[j] += adds[j]
+        rem -= sum(adds)
+        order = sorted(range(ncol), key=lambda j: exact[j] - adds[j], reverse=True)
+        for j in order[:rem]:
+            cols[j] += 1
+    return cols
 
-    if sum(floors) <= avail:
-        widths = [max(w, f) for w, f in zip(widths, floors)]
-        surplus = sum(widths) - avail
-        while surplus > 0.01:
-            # never name this index 'i': in the PDF builder that is the line
-            # cursor of the enclosing loop, and shadowing it rewinds the whole
-            # document scan into an endless loop
-            give = [k for k, (w, f) in enumerate(zip(widths, floors))
-                    if w - f > 0.01]
-            if not give:
-                break
-            room = sum(widths[k] - floors[k] for k in give)
-            take = min(surplus, room)
-            for k in give:
-                widths[k] -= take * (widths[k] - floors[k]) / room
-            surplus = sum(widths) - avail
-    else:
-        scale = avail / sum(floors)
-        widths = [f * scale for f in floors]
-    return widths
+
+def proportional_col_widths(texts: list[list[str]], ncol: int, frame_w: float,
+                            font_size: float = 8.0) -> list[float]:
+    """Column widths in points, backed by compute_table_col_twips."""
+    return [tw / 20.0 for tw in compute_table_col_twips(texts, ncol, frame_w, font_size)]
 
 
 def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
@@ -3243,10 +3278,10 @@ def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
     KEEP_H2, KEEP_H3, KEEP_CAP = 95.0, 55.0, 96.0
     cap = ParagraphStyle("cap", parent=body, fontName="Helvetica", fontSize=8.2,
                          leading=10.5, alignment=TA_LEFT, textColor=colors.HexColor("#333333"))
-    cell = ParagraphStyle("cell", parent=body, fontName="Helvetica", fontSize=7.9,
-                          leading=9.3, alignment=TA_LEFT, spaceAfter=0)
+    cell = ParagraphStyle("cell", parent=body, fontName="Helvetica", fontSize=8.0,
+                          leading=9.5, alignment=TA_LEFT, spaceAfter=0)
     cell_h = ParagraphStyle("cellh", parent=cell, fontName="Helvetica-Bold")
-    cell_w = ParagraphStyle("cellw", parent=cell, fontSize=7.2, leading=8.4)
+    cell_w = ParagraphStyle("cellw", parent=cell, fontSize=7.5, leading=8.8)
     cell_wh = ParagraphStyle("cellwh", parent=cell_w, fontName="Helvetica-Bold")
     # a bold '**Table 4b. ...**' caption line always travels with its table
     tabcap = ParagraphStyle("tabcap", parent=body, spaceBefore=3.0, spaceAfter=2.0,
@@ -3338,8 +3373,8 @@ def build_with_reportlab(md: str, root: Path, out: Path, title: str) -> bool:
                     ("LINEBELOW", (0, 1), (-1, -2), 0.25, colors.HexColor("#DCDCDC")),
                     ("LINEBELOW", (0, -1), (-1, -1), 0.7, colors.HexColor("#444444")),
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 3.2),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 3.2),
+                    ("LEFTPADDING", (0, 0), (-1, -1), DOCX_CELL_PAD_TWIPS / 20.0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), DOCX_CELL_PAD_TWIPS / 20.0),
                     ("TOPPADDING", (0, 0), (-1, -1), 1.7),
                     ("BOTTOMPADDING", (0, 0), (-1, -1), 1.7),
                 ]))
@@ -3559,6 +3594,84 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
         el = OxmlElement("w:cantSplit")
         trPr.append(el)
 
+    def _set_cell_width_twips(cell, twips: int):
+        tcPr = cell._tc.get_or_add_tcPr()
+        old = tcPr.find(qn("w:tcW"))
+        if old is not None:
+            tcPr.remove(old)
+        tcW = OxmlElement("w:tcW")
+        tcW.set(qn("w:w"), str(int(twips)))
+        tcW.set(qn("w:type"), "dxa")
+        tcPr.insert(0, tcW)
+
+    def _set_cell_margins(cell, top=DOCX_CELL_VPAD_TWIPS,
+                          bottom=DOCX_CELL_VPAD_TWIPS,
+                          left=DOCX_CELL_PAD_TWIPS,
+                          right=DOCX_CELL_PAD_TWIPS):
+        tcPr = cell._tc.get_or_add_tcPr()
+        old = tcPr.find(qn("w:tcMar"))
+        if old is not None:
+            tcPr.remove(old)
+        tcMar = OxmlElement("w:tcMar")
+        for side, val in (("top", top), ("left", left),
+                          ("bottom", bottom), ("right", right)):
+            el = OxmlElement(f"w:{side}")
+            el.set(qn("w:w"), str(int(val)))
+            el.set(qn("w:type"), "dxa")
+            tcMar.append(el)
+        tcPr.append(tcMar)
+
+    def _set_table_cell_margins(tblPr, top=DOCX_CELL_VPAD_TWIPS,
+                                bottom=DOCX_CELL_VPAD_TWIPS,
+                                left=DOCX_CELL_PAD_TWIPS,
+                                right=DOCX_CELL_PAD_TWIPS):
+        old = tblPr.find(qn("w:tblCellMar"))
+        if old is not None:
+            tblPr.remove(old)
+        tblCellMar = OxmlElement("w:tblCellMar")
+        for side, val in (("top", top), ("left", left),
+                          ("bottom", bottom), ("right", right)):
+            el = OxmlElement(f"w:{side}")
+            el.set(qn("w:w"), str(int(val)))
+            el.set(qn("w:type"), "dxa")
+            tblCellMar.append(el)
+        tblLook = tblPr.find(qn("w:tblLook"))
+        if tblLook is not None:
+            tblLook.addprevious(tblCellMar)
+        else:
+            tblPr.append(tblCellMar)
+
+    def _set_table_grid_and_width(tbl, col_twips: list[int]):
+        tblPr = tbl._tbl.tblPr
+        total_twips = sum(col_twips)
+        tblW = tblPr.find(qn("w:tblW"))
+        if tblW is None:
+            tblW = OxmlElement("w:tblW")
+            tblPr.insert(0, tblW)
+        tblW.set(qn("w:w"), str(int(total_twips)))
+        tblW.set(qn("w:type"), "dxa")
+
+        old_layout = tblPr.find(qn("w:tblLayout"))
+        if old_layout is not None:
+            tblPr.remove(old_layout)
+        layout = OxmlElement("w:tblLayout")
+        layout.set(qn("w:type"), "fixed")
+        tblLook = tblPr.find(qn("w:tblLook"))
+        if tblLook is not None:
+            tblLook.addprevious(layout)
+        else:
+            tblPr.append(layout)
+
+        _set_table_cell_margins(tblPr)
+
+        tblGrid = tbl._tbl.tblGrid
+        for gc in list(tblGrid.findall(qn("w:gridCol"))):
+            tblGrid.remove(gc)
+        for tw in col_twips:
+            gc = OxmlElement("w:gridCol")
+            gc.set(qn("w:w"), str(int(tw)))
+            tblGrid.append(gc)
+
     def _runs(par, text: str, size: float, base_bold: bool = False):
         """Render inline markdown (**bold**, *italic*, `code`) into runs."""
         text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
@@ -3633,17 +3746,14 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
                 continue
             ncol = max(len(t) for t in texts)
             texts = [t + [""] * (ncol - len(t)) for t in texts]
-            t_size = 7.2 if ncol >= 9 else 7.9
-            widths = proportional_col_widths(texts, ncol, frame_w, t_size)
+            t_size = 7.5 if ncol >= 9 else 8.0
+            col_twips = compute_table_col_twips(texts, ncol, frame_w, t_size)
 
             tbl = doc.add_table(rows=0, cols=ncol)
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
             tbl.autofit = False
             tbl.allow_autofit = False
-            tblPr = tbl._tbl.tblPr
-            layout = OxmlElement("w:tblLayout")
-            layout.set(qn("w:type"), "fixed")
-            tblPr.append(layout)
+            _set_table_grid_and_width(tbl, col_twips)
 
             for r, cells in enumerate(texts):
                 row = tbl.add_row()
@@ -3653,7 +3763,7 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
                     trPr.append(OxmlElement("w:tblHeader"))
                 for j, text in enumerate(cells):
                     cell = row.cells[j]
-                    cell.width = Pt(widths[j])
+                    _set_cell_width_twips(cell, col_twips[j])
                     cell.paragraphs[0]._p.getparent().remove(cell.paragraphs[0]._p)
                     par = cell.add_paragraph()
                     pf = par.paragraph_format
@@ -3663,17 +3773,14 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
                     for run in par.runs:
                         run.font.name = "Arial"
                     if r == 0:
-                        _shade(cell, "EDEFF2")
                         _border(cell, "top", 7, "444444")
                         _border(cell, "bottom", 7, "444444")
+                        _shade(cell, "EDEFF2")
                     elif r == len(texts) - 1:
                         _border(cell, "bottom", 6, "444444")
                     else:
                         _border(cell, "bottom", 2, "DCDCDC")
-            # the column widths must also be written on the grid, or Word
-            # recomputes them and collapses the nine-column tables again
-            for j, w in enumerate(widths):
-                tbl.columns[j].width = Pt(w)
+                    _set_cell_margins(cell)
             doc.add_paragraph().paragraph_format.space_after = Pt(4)
             continue
 

@@ -1,14 +1,14 @@
-# QA gate log - run 1
+# QA gate log - run 1 (rebuilt DOCX/PDF after table layout & Fig 8 overlap fix)
 # generator      : solar-pro4
-# recorded       : 2026-12-19T10:11:45Z
+# recorded       : 2026-12-19T15:01:10Z
 # passing attempt: 1 (1 fix step(s))
-# command        : validate_and_build.py --input report/runs/run1.md
+# command        : validate_and_build.py --input report/final_report.md --output report/final_report.pdf --docx report/final_report.docx
 # --------------------------------------------------------------------
 ==============================================================================
 validate_and_build
-  input  : report/runs/run1.md
+  input  : report/final_report.md
   facts  : experiment/verified_facts.json
-  output : report/runs/run1.pdf
+  output : report/final_report.pdf
 ==============================================================================
 
   OK    [A zero-leakage] no instruction artefact matched (117 patterns checked)
@@ -70,7 +70,7 @@ validate_and_build
   OK    [F docx graphics] graphic = drawing = r:embed = word/media = inline shape = 14, no empty graphic object
   OK    [F docx readability] chars=25,490 (all=31,709) | figs=14 tables=14 ratio=910.4 | max_sent=40w (>40w:0, ;/dash:0, >=3num:0) | abs=98w/3p/3num | cap_max=58w (>60w:0) | cell>10w:0 | dup_num:0
   OK    [E pdf build] PDF engine selected: reportlab
-  OK    [E pdf build] 15 pages, within 12-20
+  OK    [E pdf build] 16 pages, within 12-20
 
-  OK    [E docx build] report/runs/run1.docx (4,328 KB)
-RESULT: PASSED  (0 warning(s)) -> report/runs/run1.pdf (15 pages, 4,399 KB)
+  OK    [E docx build] report/final_report.docx (4,326 KB)
+RESULT: PASSED  (0 warning(s)) -> report/final_report.pdf (16 pages, 4,398 KB)

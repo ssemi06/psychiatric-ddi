@@ -1649,17 +1649,17 @@ def fig10():
     rng = np.random.default_rng(20261214)
     sx = pairs["S_PK"].to_numpy(float)
     sy = pairs["S_PD_AOP"].to_numpy(float)
-    px = np.where(sx == 0, -5.5 + rng.uniform(-2.6, 2.6, len(sx)), sx)
-    py = np.where(sy == 0, -5.5 + rng.uniform(-2.6, 2.6, len(sy)), sy)
+    px = np.where(sx == 0, -6.5 + rng.uniform(-2.6, 2.6, len(sx)), sx)
+    py = np.where(sy == 0, -6.8 + rng.uniform(-2.5, 2.5, len(sy)), sy)
     is_top50 = pairs["S_conv"].to_numpy(float) >= top50_cut
 
-    figsize = (6.9, 4.15)
+    figsize = (6.9, 4.35)
     fig, ax = plt.subplots(figsize=figsize)
-    fig.subplots_adjust(left=0.10, right=0.985, top=0.87, bottom=0.17)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.90, bottom=0.235)
 
     # Shaded zero-strips
-    ax.axvspan(-9.5, -1.5, color="#F4F4F4", zorder=0)
-    ax.axhspan(-9.5, -1.5, color="#F4F4F4", zorder=0)
+    ax.axvspan(-11.0, -1.5, color="#F4F4F4", zorder=0)
+    ax.axhspan(-11.5, -1.5, color="#F4F4F4", zorder=0)
     ax.axvline(-1.5, color="#666666", linestyle=(0, (4, 2.5)), lw=1.0, zorder=2)
     ax.axhline(-1.5, color="#666666", linestyle=(0, (4, 2.5)), lw=1.0, zorder=2)
 
@@ -1675,18 +1675,18 @@ def fig10():
     highlights = [
         ("METHADONE + FLUOXETINE", float(PORT["focus_pair_2"]["S_PK"]),
          float(PORT["focus_pair_2"]["S_PD_AOP"]), "Core 2: Met+Flu (#3)",
-         OI["orange"], (52, 54)),
-        ("FENTANYL + BUPRENORPHINE", -5.5,
+         OI["orange"], (52, 57)),
+        ("FENTANYL + BUPRENORPHINE", -6.5,
          float(PORT["focus_pair_1"]["S_PD_AOP"]), "Core 1: Fen+Bup (#127)",
-         OI["vermillion"], (10, 62)),
-        ("FENTANYL + LORAZEPAM", -5.5, -5.5, "Core 3: Fen+Lor (#1,033)",
-         OI["blue"], (19, 11)),
+         OI["vermillion"], (10, 64)),
+        ("FENTANYL + LORAZEPAM", -3.4, -2.5, "Core 3: Fen+Lor (#1,033)",
+         OI["blue"], (19, 12)),
         ("MDMA + FLUOXETINE", float(PORT["caveat_pk_pd_conflict"]["S_PK"]),
          float(PORT["caveat_pk_pd_conflict"]["S_PD_AOP"]), "Excl. #1: MDMA+Flu",
          OI["purple"], (40, 91)),
         ("FENTANYL + MIDAZOLAM", float(mid_row["S_PK"]),
          float(mid_row["S_PD_AOP"]), "Ref: Fen+Mid (#256)",
-         OI["green"], (29, 34)),
+         OI["green"], (29, 37)),
     ]
     for _name, hx, hy, lbl, col, xytext in highlights:
         ax.scatter([hx], [hy], s=72, facecolor="none", edgecolor=col,
@@ -1699,34 +1699,36 @@ def fig10():
          f"Q1 (PK>0, PD>0): n={prof['Q1_PKpos_PDpos']['n']}\n"
          f"mean={prof['Q1_PKpos_PDpos']['mean_S_conv']:.2f} · "
          f"{prof['Q1_PKpos_PDpos']['n_in_top50']}/50 Top-50", OI["vermillion"]),
-        (-8.8, 97.5, "left", "top",
+        (-10.2, 97.5, "left", "top",
          f"Q2 (PK=0, PD>0): n={prof['Q2_PKzero_PDpos']['n']}\n"
          f"mean={prof['Q2_PKzero_PDpos']['mean_S_conv']:.2f} · "
          f"{prof['Q2_PKzero_PDpos']['n_in_top50']}/50 Top-50", OI["blue"]),
-        (98.5, -8.8, "right", "bottom",
+        (100.5, -10.8, "right", "bottom",
          f"Q3 (PK>0, PD=0): n={prof['Q3_PKpos_PDzero']['n']} · "
          f"mean={prof['Q3_PKpos_PDzero']['mean_S_conv']:.2f} · "
          f"{prof['Q3_PKpos_PDzero']['n_in_top50']}/50 Top-50", OI["orange"]),
-        (-8.8, -8.8, "left", "bottom",
-         f"Q4 (both 0): n={prof['Q4_PKzero_PDzero']['n']}\n"
+        (-10.2, -10.8, "left", "bottom",
+         f"Q4 (both 0): n={prof['Q4_PKzero_PDzero']['n']} · "
          f"mean={prof['Q4_PKzero_PDzero']['mean_S_conv']:.2f} · 0/50", "#555555"),
     ]
     for qx, qy, ha, va, txt, ec in qboxes:
-        ax.text(qx, qy, txt, ha=ha, va=va, fontsize=7.6, color="#1A1A1A",
-                bbox=dict(boxstyle="round,pad=0.24", fc="white", ec=ec, lw=0.85, alpha=0.94),
+        ax.text(qx, qy, txt, ha=ha, va=va, fontsize=7.3, color="#1A1A1A",
+                bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=ec, lw=0.85, alpha=0.94),
                 zorder=7)
 
-    ax.set_xticks([-5.5, 0, 20, 40, 60, 80, 100])
+    ax.set_xticks([-6.5, 0, 20, 40, 60, 80, 100])
     ax.set_xticklabels(["0\n(zero)", "0+", "20", "40", "60", "80", "100"], fontsize=8.4)
-    ax.set_yticks([-5.5, 0, 20, 40, 60, 80, 100])
+    ax.set_yticks([-6.8, 0, 20, 40, 60, 80, 100])
     ax.set_yticklabels(["0", "0+", "20", "40", "60", "80", "100"], fontsize=8.4)
-    ax.set_xlim(-10.0, 103.0)
-    ax.set_ylim(-10.5, 103.0)
-    ax.set_xlabel(r"$S_{PK}$ pharmacokinetic axis (0-100; shaded band = exact zero)", fontsize=9.0)
+    ax.set_xlim(-11.5, 103.0)
+    ax.set_ylim(-12.2, 103.0)
+    ax.set_xlabel(r"$S_{PK}$ pharmacokinetic axis (0-100; shaded band = exact zero)",
+                  fontsize=9.0, labelpad=4)
     ax.set_ylabel(r"$S_{PD\_AOP}$ pharmacodynamic/AOP axis (0-100)", fontsize=9.0)
     ps.light_grid(ax, axis="both")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2,
-              fontsize=8.4, frameon=False)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.54, 0.012),
+               ncol=2, fontsize=8.4, frameon=False)
     ax.set_title(
         r"$S_{PK} \times S_{PD\_AOP}$ descriptive quadrant landscape (1,261 pairs; 43/50 Top-50 in Q1)",
         loc="left", fontsize=10.0, fontweight="bold", pad=8)

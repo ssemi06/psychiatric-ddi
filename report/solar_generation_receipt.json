@@ -149,8 +149,8 @@
   "frozen_prompt_source": "initial_prompt_as_sent",
   "frozen_prompt_matches_initial": true,
   "hash_basis": "SHA-256 over the bytes on disk: markdown_* describe report/final_report.md (UTF-8, LF), prompt_* describe report/solar_frozen_prompt.md (UTF-8, LF), pdf_* and docx_* describe report/final_report.pdf and report/final_report.docx as built from that markdown; all four reproduce under Get-FileHash -Algorithm SHA256",
-  "pdf_sha256": "bb6bf2296edeb924c32cb5c25290a86bbdbe0b0c6903a6ac6bc11db97c71058b",
-  "pdf_bytes": 4504858,
-  "docx_sha256": "4cbdcd38c92237d498df9d8960de9d74785e7086c8172b7eb383b32bcd200aaf",
-  "docx_bytes": 4431999
+  "pdf_sha256": "d2e0fe63fdc56457f5d3199dab5c023022f2dc3ec3896c8c1b9412aaeadad994",
+  "pdf_bytes": 4503632,
+  "docx_sha256": "6e8dbb7a5116e8d792a658ea7a9cd01bce7b28ba3bb2d89a1175f79eaea85bc2",
+  "docx_bytes": 4430103
 }
