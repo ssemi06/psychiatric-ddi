@@ -14,7 +14,7 @@
   "repairs": 6,
   "stalled_repairs": 3,
   "rollbacks": 2,
-  "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run1.gate_log.txt"
+  "gate_log": "report/runs/run1.gate_log.txt"
  },
  {
   "run": 2,
@@ -22,7 +22,7 @@
   "passed": true,
   "failures": [],
   "repairs": 1,
-  "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run2.gate_log.txt"
+  "gate_log": "report/runs/run2.gate_log.txt"
  },
  {
   "run": 3,
@@ -30,6 +30,6 @@
   "passed": true,
   "failures": [],
   "repairs": 1,
-  "gate_log": "C:\\Users\\DS\\data-mining\\기말과제\\newnew\\report\\runs\\run3.gate_log.txt"
+  "gate_log": "report/runs/run3.gate_log.txt"
  }
 ]

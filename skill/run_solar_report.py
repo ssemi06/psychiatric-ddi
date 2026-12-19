@@ -1560,6 +1560,14 @@ def _gate_failures(report: str) -> list[str]:
 SHIPPED_GATE_LOG = "final_report_gate_log.txt"
 
 
+def _repo_rel(path: Path) -> str:
+    """Repository-root-relative POSIX path, so summaries carry no local absolute path."""
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
 def write_gate_log(run_id: int, attempt: int, fix_steps: int, out: str) -> Path:
     """Save the gate report of a passing draft next to that draft."""
     RUNS.mkdir(parents=True, exist_ok=True)
@@ -1643,7 +1651,7 @@ def _run_until_pass(prompt: str, run_id: int, timeout: int,
         if passed:
             record["passed"] = True
             record["report"] = out
-            record["gate_log"] = str(write_gate_log(run_id, attempt, 0, out))
+            record["gate_log"] = _repo_rel(write_gate_log(run_id, attempt, 0, out))
             print(f"[run{run_id}] PASSED on attempt {attempt}", flush=True)
             return record
         fails = _gate_failures(out)
@@ -1720,7 +1728,7 @@ def _run_until_pass(prompt: str, run_id: int, timeout: int,
                     if passed:
                         record["passed"] = True
                         record["report"] = out
-                        record["gate_log"] = str(
+                        record["gate_log"] = _repo_rel(
                             write_gate_log(run_id, attempt, step, out))
                         print(f"[run{run_id}] PASSED on attempt {attempt} "
                               f"after {step} fix step(s)", flush=True)
@@ -1786,7 +1794,7 @@ def _run_until_pass(prompt: str, run_id: int, timeout: int,
                         if passed:
                             record["passed"] = True
                             record["report"] = out
-                            record["gate_log"] = str(
+                            record["gate_log"] = _repo_rel(
                                 write_gate_log(run_id, attempt, step, out))
                             return record
                         continue
@@ -1802,7 +1810,7 @@ def _run_until_pass(prompt: str, run_id: int, timeout: int,
             if passed:
                 record["passed"] = True
                 record["report"] = out
-                record["gate_log"] = str(write_gate_log(run_id, attempt, step, out))
+                record["gate_log"] = _repo_rel(write_gate_log(run_id, attempt, step, out))
                 print(f"[run{run_id}] PASSED on attempt {attempt} after "
                       f"{step} fix step(s)", flush=True)
                 return record
