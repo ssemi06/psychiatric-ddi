@@ -37,9 +37,9 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 생성 모델 | `solar-pro4` (Upstage 공식 엔드포인트, 응답 `solar-pro4-260806`) |
 | 호출 파라미터 | `reasoning_effort: max` (기본값, `--reasoning-effort <none\|minimal\|low\|medium\|high\|xhigh\|max\|off>`, `off` 지정 시 생략), `max_tokens` 생략(`MAX_OUTPUT_TOKENS = None`이면 요청 payload에 넣지 않아 서버 기본 최대값 `128K`가 적용되고, 영수증에는 `max_tokens: null`로 남는다), `timeout: 1800` |
 | 프롬프트 규모 | 약 `67.4K` 토큰 = `512K` context의 `13%` (출력 상한 `128K`) |
-| 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `15`쪽) |
+| 산출물 | `report/final_report.md` -> `.pdf` / `.docx` (A4 `16`쪽) |
 | 구성 | 그림 `14`개 (`Fig1`–`Fig14`), 표 `14`개 (`Table 1a`–`6b`, `Table 2c` 포함 번호 연속), 참고문헌 `[1]`–`[32]` |
-| 본문 분량 | 산문 `1,700–2,120`단어 (`References` 및 표 행 제외, 현행 `2,082`단어) |
+| 본문 분량 | 산문 `1,700–2,120`단어 (`References` 및 표 행 제외, 현행 `2,162`단어) |
 | 실행 순서 | `verify_experiment_outputs.py` -> `run_solar_report.py` -> `validate_and_build.py` (`--ship <N>`은 제출본을 교체할 때만) |
 | 재현 증빙 | `report/final_report_gate_log.txt`, `report/solar_generation_receipt.json` (`model`·`provider`·`request_params`·`finish_reason`·`tokens` 확인) |
 
@@ -77,7 +77,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 60단어를 초과하는 그림 캡션 수 | `0`개 | `0`개 (`25–45`단어, 서술형만 허용) |
 | 10단어를 초과하는 표 셀 수 | `0`개 | `0`개 (`skill/report_tables.py` 보장) |
 | 본문 내 특이 통계 수치 중복 출력 | `0`회 | `0`회 |
-| 컴파일된 PDF 페이지 수 | `10–20` A4 쪽 (하드) | `12–20` A4 쪽 (권장, 현행 `15`쪽) |
+| 컴파일된 PDF 페이지 수 | `10–20` A4 쪽 (하드) | `12–20` A4 쪽 (권장, 현행 `16`쪽) |
 | 본문 산문 단어 수 (`References` 및 표 행 제외) | `1,300–4,000`단어 | `1,550–3,600`단어 |
 
 ### 2.1 섹션별 목표 분량 (시각자료 중심 간결 구성)
