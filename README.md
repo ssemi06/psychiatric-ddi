@@ -65,10 +65,12 @@ python skill/validate_and_build.py `
 git worktree add --detach ../psychiatric-ddi-repro HEAD
 Set-Location ../psychiatric-ddi-repro
 $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
-python skill/run_solar_report.py --runs 3 --until-pass
+python skill/run_solar_report.py --run-id 1 --until-pass
 ```
 
-제출본의 재현성 증빙은 독립 실행 1회(run 1)이며 1/1 통과했다(5번째 시도에서 전체 게이트 통과). 채택한 실행의 영수증이 `report/solar_generation_receipt.json`에 있다. 새 원고는 별도 작업 폴더의 `../psychiatric-ddi-repro/report/runs/run<N>.md`·`.pdf`·`.docx`에 생긴다. 작업 폴더를 나누는 이유는 `run_solar_report.py --until-pass`가 `--ship` 없이도 `report/solar_reproducibility_summary.json`(제출 증빙)과 기존 `report/runs/run1`–`run3`을 덮어쓰기 때문이다. 원래 폴더에서 바로 실행하지 않는다.
+여러 번 독립 실행하려면 `--run-id` 대신 `--runs N` 옵션을 쓸 수 있다.
+
+제출본의 재현성 증빙은 독립 실행 1회(run 1)이며 1/1 통과했다(5번째 시도에서 전체 게이트 통과). 채택한 실행의 영수증이 `report/solar_generation_receipt.json`에 있다. 새 원고는 별도 작업 폴더의 `../psychiatric-ddi-repro/report/runs/run<N>.md`·`.pdf`·`.docx`에 생긴다. 작업 폴더를 나누는 이유는 `run_solar_report.py --until-pass`가 `--ship` 없이도 `report/solar_reproducibility_summary.json`(제출 증빙)과 기존 `report/runs/` 산출물을 덮어쓰기 때문이다. 원래 폴더에서 바로 실행하지 않는다.
 
 **제출본과 새 원고를 비교하는 기준.** 표 14개와 그림 14개의 번호·구성, `experiment/verified_facts.json`에 잠긴 수치, 참고문헌 `[1]`–`[32]`, 그리고 `validate_and_build.py`의 전체 게이트 통과는 **같아야 한다 — 다르면 결함이다.** 반면 영문 문장 표현과 문단 안의 어순, 산문 단어 수(`1,700–2,120` 예산 안)는 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
 
@@ -182,7 +184,7 @@ psychiatric-ddi/
 ├── skill/
 │   ├── SKILL.md                                       # 단일 스킬 문서 (한국어 지침 + 영문 사양 부록 4종)
 │   ├── report_tables.py                               # 14개 표 결정론적 주입 모듈 (`Table 2c` 포함)
-│   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출, --dump-prompt/--assemble 및 3회 재현 실행기
+│   ├── run_solar_report.py                            # Upstage Solar Pro 4 호출, --dump-prompt/--assemble 및 Solar 보고서 재현 실행기
 │   ├── validate_and_build.py                          # 자동 QA 게이트(사실·누락·과잉해석·문체·H1 정리) + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
 ├── report/
