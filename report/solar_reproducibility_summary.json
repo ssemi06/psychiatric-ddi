@@ -1,17 +1,100 @@
 [
  {
-  "git_commit": "2ffec2c81bd89e0ee2e4f4eced7908b63409b074",
-  "git_dirty": true,
+  "git_commit": "53672f866f93fb31cccc07c9fe3713d5b6ef3dcf",
+  "git_dirty": false,
   "model": "solar-pro4",
   "reasoning_effort": "max",
   "max_tokens": null,
-  "prompt_sha256": "d17a1f4f13e4bf80f6c53850a09020708a93e323d7a99d37b184c759275ed1a9",
-  "timestamp_utc": "2026-12-20T12:19:18.738596+00:00",
-  "run": 5,
-  "attempts": 1,
+  "prompt_sha256": "80e2689ca9522456e9c992732716c66c8123afa2f46bf7289056ab6c2227e1ff",
+  "timestamp_utc": "2026-12-20T17:31:22.724771+00:00",
+  "run": 1,
+  "attempts": 5,
   "passed": true,
-  "failures": [],
-  "repairs": 1,
-  "gate_log": "report/runs/run5.gate_log.txt"
+  "failures": [
+   {
+    "attempt": 1,
+    "errors": [
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C6 cell/prose integrity] line 7: em dash in a body paragraph -> 'We named four axes—pharmacokinetic, pharmacodynamic-AOP, tra'",
+     "FAIL  [C6 cell/prose integrity] line 197: em dash in a body paragraph -> 'FENTANYL + BUPRENORPHINE showed dense Tier 1-2 solid edges o'",
+     "FAIL  [D2 benchmark anchor] all three benchmark numbers share one sentence, which Gate F rejects at 2 numbers per sentence: 'The published FAERS-derived DDI benchmark TWOSIDES (2019 snapshot) [31] gave S_conv an AUROC of 0.7017 versus '. Split the AUROC pair and the DeLong p-value into two sentences",
+     "FAIL  [D fact sync] anchor value absent or altered: contrast pair rank (expected one of ['168/1261', 'rank 168'])",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'We named four axes—pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and clinical-pharmacogenomic—and reta'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'The INCB Yellow List (65th edition) [2] and Green List (36th edition) [3] supplied 354 unique entries, which c'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'All 22 queried databases linked through shared PubChem CID, UniProt [4], MeSH, and rsID identifiers to build f'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'Cohort max-normalization sets the highest-evidence pair in the screened cohort to 100 and pairs lacking eviden'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'The published FAERS-derived DDI benchmark TWOSIDES (2019 snapshot) [31] gave S_conv an AUROC of 0.7017 versus '",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'A full agonist paired with a partial agonist or antagonist produced bidirectional interaction—respiratory and '",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'FAERS was excluded from Stage 1, so an independent openFDA FAERS [18] post-hoc stress test used Noren Omega [1'",
+     "FAIL  [F docx readability] sentence has 4 numbers (max 2, found ['2019', '0.7017', '0.6504', '4.015e-05']): 'The published FAERS-derived DDI benchmark TWOSIDES (2019 snapshot) [31] gave S_conv an AUROC of 0.7017 versus '",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['439', '421', '1.93']): 'Mean QTc measured 439 ms versus 421 ms in non-*6/*6 carriers (Panel A), and an independent study found a 1.93-'",
+     "FAIL  [F docx readability] sentence has 4 numbers (max 2, found ['3', '3', '4', '4']): 'The rash negative control passed on 3 of 3 estimable class-restricted core pairs and 4 of 4 all-reports rows, '",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['-2.954', '+1.337', '+0.266']): 'The SRI-restricted Omega025 was -2.954, the opioid-agonist Omega025 was +1.337, and the all-reports Omega025 w'",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['2019', '20.0', '100.0']): 'TWOSIDES (published FAERS-derived DDI benchmark, 2019 snapshot) gave QT PRR = 20.0 and torsade de pointes PRR '",
+     "FAIL  [F docx readability] docx Abstract contains 4 numeric values (max 3): ['2019', '0/215', '0.0%', '0.000']",
+     "FAIL  [F docx readability] repeated numeric token '2019' appears 3 times in prose (1st: 'The convergence score improved prediction of a published FAERS-derived DDI benchmark (TWOSIDES,'; 2nd: 'The published FAERS-derived DDI benchmark TWOSIDES (2019 snapshot) [31] gave S_conv an AUROC of')",
+     "FAIL  [F docx readability] repeated numeric token '0.25' appears 2 times in prose (1st: 'S_PK carries 0.25 and S_ClinPGx carries 0.25, with FAERS excluded from S_ClinPGx.'; 2nd: 'S_PK carries 0.25 and S_ClinPGx carries 0.25, with FAERS excluded from S_ClinPGx.')"
+    ]
+   },
+   {
+    "attempt": 2,
+    "errors": [
+     "FAIL  [A4 abstract] abstract does not state TWOSIDES benchmark (the external TWOSIDES benchmark that S_conv beats S_base on)",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C22 sentence rhythm] line 73: 6 sentences averaging 11.2 words ([12, 8, 9, 13, 9, 16]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'Four pre-declared evidence tiers defined source strength and'",
+     "FAIL  [C22 sentence rhythm] line 207: 7 sentences averaging 10.4 words ([10, 11, 7, 6, 9, 13, 17]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'Open Targets provided a 63-gene panel-background consistency'",
+     "FAIL  [A10 rank-1 pair] Section 3 does not name MDMA + FLUOXETINE as the data-driven rank-1 excluded pair",
+     "FAIL  [A11 sampling basis] Section 2.3 prose must state the 10 Open Targets nervous-system, pain, and respiratory terms",
+     "FAIL  [D fact sync] anchor value absent or altered: contrast pair rank (expected one of ['168/1261', 'rank 168'])",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['2019', '20.0', '100.0']): 'TWOSIDES, a published FAERS-derived DDI benchmark from a 2019 snapshot [31], reported QT prolongation PRR = 20'",
+     "FAIL  [F docx readability] repeated numeric token '2019' appears 2 times in prose (1st: 'TWOSIDES, a published FAERS-derived DDI benchmark from a 2019 snapshot [31], gave higher AUROC '; 2nd: 'TWOSIDES, a published FAERS-derived DDI benchmark from a 2019 snapshot [31], reported QT prolon')"
+    ]
+   },
+   {
+    "attempt": 3,
+    "errors": [
+     "FAIL  [A3 numerals] line 131: spelled-out numeral 20-99; every data figure must be an Arabic numeral -> 'Forty-three' in 'The descriptive S_PK versus S_PD_AOP map showed dual-positive pairs do'",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C6 cell/prose integrity] line 23: unicode multiplication sign (write 'x' in 'Yellow List x Green List' and a spaced asterisk in a formula) in a body paragraph -> 'The INCB Yellow List 65th edition [2] and Green List 36th ed'",
+     "FAIL  [C22 sentence rhythm] line 199: 5 sentences averaging 11.6 words ([10, 12, 11, 11, 14]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'FENTANYL + MIDAZOLAM inhibited CYP3A4 at pChEMBL = 7.3 [6]. '",
+     "FAIL  [B2 section budget] section 2 runs 521 prose words, over the 520 ceiling; move numbers into its tables and figures",
+     "FAIL  [C9 citations] reference(s) [32] are listed but never cited in body prose; every entry of [1]-32 must be cited at least once",
+     "FAIL  [D fact sync] anchor value absent or altered: Top-50 pairs in the PK+/PD+ quadrant (expected one of ['43 of the 50', '43 of 50', '43/50', '43 of the Top-50', '43 of Top-50'])",
+     "FAIL  [D fact sync] anchor value absent or altered: contrast pair rank (expected one of ['168/1261', 'rank 168'])",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'The entries collapsed to 319 single PubChem CID entities [5] after non-entity exclusion (Fig1; Table 1b; Table'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'All 22 queried databases linked through shared PubChem CID, UniProt [4], MeSH, and rsID identifiers, supportin'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'S_conv achieved an AUROC of 0.7017 versus 0.6504 for S_base (Fig5; Table 3b).'",
+     "FAIL  [F docx readability] semicolon or clause-splicing dash forbidden in prose: 'FAERS exclusion from Stage 1 enabled an independent openFDA FAERS stress test via Noren Omega [1] (Fig14; Tabl'",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['63', '0', '10']): 'Open Targets served as a 63-gene panel-background consistency check, with 0 of 10 disease terms significant du'",
+     "FAIL  [F docx readability] repeated numeric token '100' appears 2 times in prose (1st: 'The cohort-relative S_conv axes used a 0 to 100 range (Fig2).'; 2nd: 'Each axis scaled the highest-evidence pair in the screened cohort to 100 while pairs lacking ev')"
+    ]
+   },
+   {
+    "attempt": 4,
+    "errors": [
+     "FAIL  [A3 numerals] line 23: spelled-out numeral 13-19; every data figure must be an Arabic numeral -> 'Fourteen' in 'The INCB Yellow List 65th edition [2] supplied the initial narcotic re'",
+     "FAIL  [A4 abstract] abstract does not state TWOSIDES benchmark (the external TWOSIDES benchmark that S_conv beats S_base on)",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
+     "FAIL  [A6 errata] line 240: state the comparator-dependent pattern without claiming 'confirming' -> 'confirming comparator-dependent signaling' in 'FAERS exclusion from Stage 1 enabled an independent openFDA '",
+     "FAIL  [A14 cimetidine pathway] no body sentence mentions cimetidine; Section 4.2 states the lorazepam PK-sparing link on reference [28], so the UGT2B15 glucuronidation evidence has gone missing",
+     "FAIL  [D2 benchmark anchor] body prose does not state S_conv AUROC 0.7017, S_base AUROC 0.6504, DeLong p-value 4.015e-05. The external TWOSIDES benchmark is the study's only out-of-sample validation, and Table 3b alone does not carry it to a reader of the prose. State it in Section 3 as TWO sentences, because 2 numbers per sentence is the cap and the Abstract is already at its 3-number ceiling: 'External TWOSIDES benchmarking raised AUROC to 0.7017 for S_conv from 0.6504 for S_base. The DeLong test placed that gain at p = 4.015e-05.'",
+     "FAIL  [B2 section budget] section 2 runs 562 prose words, over the 520 ceiling; move numbers into its tables and figures",
+     "FAIL  [A11 sampling basis] Section 2.1 prose must mention Table 1b",
+     "FAIL  [A11 sampling basis] Section 2.1 prose must cite Table 1c (the Stage-0 exclusion audit) outside the injected guide",
+     "FAIL  [D fact sync] anchor value absent or altered: screening pool size (expected one of ['64'])",
+     "FAIL  [D fact sync] anchor value absent or altered: contrast pair rank (expected one of ['168/1261', 'rank 168'])",
+     "FAIL  [F docx readability] sentence has 4 numbers (max 2, found ['0', '6,', '0', '100']): 'The integer baseline score ran from 0 to 6, while the convergence axes ran from 0 to 100 on a cohort-relative '",
+     "FAIL  [F docx readability] sentence has 3 numbers (max 2, found ['2019', '20.0', '100.0']): 'TWOSIDES, a published FAERS-derived DDI benchmark from a 2019 snapshot, reported QT prolongation PRR = 20.0 an'",
+     "FAIL  [F docx readability] repeated numeric token '100' appears 2 times in prose (1st: 'The integer baseline score ran from 0 to 6, while the convergence axes ran from 0 to 100 on a c'; 2nd: 'Each axis scored pairs relative to the cohort, with the strongest-evidence pair at 100 and pair')",
+     "FAIL  [F docx readability] repeated numeric token '0.25' appears 2 times in prose (1st: 'The pharmacokinetic axis carried 0.25 and the clinical-pharmacogenomic axis carried 0.25, with '; 2nd: 'The pharmacokinetic axis carried 0.25 and the clinical-pharmacogenomic axis carried 0.25, with ')"
+    ]
+   }
+  ],
+  "repairs": 2,
+  "gate_log": "report/runs/run1.gate_log.txt"
  }
 ]
