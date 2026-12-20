@@ -557,8 +557,8 @@ def _endpoint_label(targets: list[str]) -> str:
 
 def fig3():
     """Actual networkx + matplotlib multi-layer node-edge pharmacology network
-    integrating the 5 core drugs, 5 PK enzymes/transporters, 7 PD/AOP targets,
-    and 3 convergent adverse outcomes.
+    integrating the 5 core drugs, 6 PK enzymes/transporters (incl. CYP2B6),
+    7 PD/AOP targets, and 3 convergent adverse outcomes.
 
     Every Tier 1-2 direct measured edge width is scaled strictly to pChEMBL
     read from data/processed/chem_target_edges.csv; STRING PPI edges are read
@@ -585,7 +585,7 @@ def fig3():
     G = nx.DiGraph()
 
     drug_nodes = ["LORAZEPAM", "FENTANYL", "BUPRENORPHINE", "METHADONE", "FLUOXETINE"]
-    pk_nodes = ["UGT2B15", "CYP3A4", "ABCB1", "CYP2D6", "CYP2C19"]
+    pk_nodes = ["UGT2B15", "CYP3A4", "ABCB1", "CYP2B6", "CYP2D6", "CYP2C19"]
     pd_nodes = ["GABRA1", "OPRM1", "OPRD1", "OPRK1", "KCNH2", "HTR2A", "SLC6A4"]
     out_nodes = ["RespDep", "QTProl", "SerTox"]
 
@@ -624,6 +624,9 @@ def fig3():
     for u, v, et in pk_sub_edges:
         G.add_edge(u, v, etype=et, tier="Tier 3-4")
 
+    # S-methadone oxidative bottleneck route (METHADONE -> CYP2B6; uninhibited by fluoxetine at <10 uM)
+    G.add_edge("METHADONE", "CYP2B6", etype="pk_sub_cyp2b6", tier="Tier 3-4")
+
     # PK-sparing clearance path (LORAZEPAM -> UGT2B15; bypasses CYP3A4)
     G.add_edge("LORAZEPAM", "UGT2B15", etype="pk_sparing", tier="Tier 3-4")
 
@@ -659,12 +662,13 @@ def fig3():
 
     # Carefully tuned 4-column layered coordinates (PK <-> Drugs -> PD/AOP -> Outcomes)
     pos = {
-        # Column 1: PK enzymes & transporters (left wing)
+        # Column 1: PK enzymes & transporters (left wing; 6 nodes incl. CYP2B6)
         "UGT2B15": (-2.95, 4.35),
-        "CYP3A4":  (-2.95, 3.25),
-        "ABCB1":   (-2.95, 2.15),
-        "CYP2D6":  (-2.95, 1.05),
-        "CYP2C19": (-2.95, -0.05),
+        "CYP3A4":  (-2.95, 3.40),
+        "ABCB1":   (-2.95, 2.48),
+        "CYP2B6":  (-2.95, 1.56),
+        "CYP2D6":  (-2.95, 0.64),
+        "CYP2C19": (-2.95, -0.28),
         # Column 2: 5 core drugs (center spine)
         "LORAZEPAM":     (0.00, 4.35),
         "FENTANYL":      (0.00, 3.25),
@@ -732,6 +736,20 @@ def fig3():
             min_source_margin=10, min_target_margin=11, alpha=0.85,
         )
 
+    # Draw METHADONE -> CYP2B6 dashed substrate edge (S-methadone; *6/*6 bottleneck)
+    nx.draw_networkx_edges(
+        G, pos, edgelist=[("METHADONE", "CYP2B6")], ax=ax,
+        edge_color=ps.darken(OI["orange"], 0.82), width=1.40, style=(0, (4.5, 2.2)),
+        arrows=True, arrowstyle="-|>", arrowsize=9.0,
+        connectionstyle="arc3,rad=-0.04",
+        min_source_margin=11, min_target_margin=10, alpha=0.92,
+    )
+    ax.text(-1.52, 1.38, "S-methadone;\n*6/*6 bottleneck", ha="center", va="center",
+            fontsize=6.1, fontweight="bold", color=ps.darken(OI["orange"], 0.68),
+            linespacing=1.08,
+            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec=OI["orange"], lw=0.5, alpha=0.90),
+            zorder=7)
+
     # Draw PK-sparing edge (LORAZEPAM -> UGT2B15, dashed blue)
     nx.draw_networkx_edges(
         G, pos, edgelist=[("LORAZEPAM", "UGT2B15")], ax=ax,
@@ -757,9 +775,9 @@ def fig3():
 
     # Compact pChEMBL labels on key PK inhibition edges (non-overlapping)
     pk_lbls = [
-        ("FLUOXETINE", "CYP2C19", -1.52, -0.22, f"p={p_map[('FLUOXETINE', 'CYP2C19')]:.1f}"),
-        ("FLUOXETINE", "CYP2D6",  -1.68,  0.42, f"p={p_map[('FLUOXETINE', 'CYP2D6')]:.1f}"),
-        ("METHADONE",  "ABCB1",   -1.80,  1.72, f"p={p_map[('METHADONE', 'ABCB1')]:.1f}"),
+        ("FLUOXETINE", "CYP2C19", -1.52, -0.34, f"p={p_map[('FLUOXETINE', 'CYP2C19')]:.1f}"),
+        ("FLUOXETINE", "CYP2D6",  -1.66,  0.18, f"p={p_map[('FLUOXETINE', 'CYP2D6')]:.1f}"),
+        ("METHADONE",  "ABCB1",   -2.20,  2.14, f"p={p_map[('METHADONE', 'ABCB1')]:.1f}"),
     ]
     for _u, _v, lx, ly, txt in pk_lbls:
         ax.text(lx, ly, txt, ha="center", va="center", fontsize=6.4,
