@@ -75,6 +75,8 @@ python skill/run_solar_report.py --runs 3 --until-pass
 | **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 14개(`Table 2c` 포함), 그림 14개, 참고문헌 32편 |
 | **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **3/3 독립 실행 통과 · 채택 실행(run 1)은 1번째 시도(수리 1단계)에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
 
+> `report/final_report.md`의 그림 경로는 빌드 파이프라인용(레포 루트 기준)이라 GitHub 미리보기에서는 이미지가 표시되지 않습니다. 그림은 [`final_report.pdf`](report/final_report.pdf) 또는 [`final_report.docx`](report/final_report.docx)에서 확인하세요.
+
 ### 한눈에 보는 핵심 지표
 
 | 단계 | 지표 | 수치 |
@@ -143,7 +145,7 @@ psychiatric-ddi/
 │   ├── verified_facts.json                            # 보고서 팩트 잠금(Fact-Lock) 기준 파일
 │   ├── integration_results.json                       # 4축 통합·어블레이션·포트폴리오 결과
 │   ├── sensitivity_and_audit_analyses.json            # 민감도(A1~A3)·TWOSIDES 벤치마크(A8)·보충 분석(A9·A10) 결과
-│   ├── 09_twosides_cohort_and_supplementary_reproduction.json  # 09_ 기본 실행 산출물 (재현 결과, 기존 JSON 미변경)
+│   ├── 09_twosides_cohort_and_supplementary_reproduction.json  # (09_ 실행 시 생성, 미추적)
 │   ├── screening_analysis_summary.md                  # 핵심 스크리닝 분석 요약
 │   ├── attempt_log.md                                 # 시도·실수·개선 기록
 │   ├── tables/                                        # 원천 근거표 6종 (table1_incb_database_provenance.md 등)

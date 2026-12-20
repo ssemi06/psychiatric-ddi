@@ -581,7 +581,7 @@ def main():
                 "ChEMBL REST (4954 rows) plus PubChem BioAssay dose-response "
                 "(38 rows), and no independent cross-source deduplication by "
                 "PMID was possible. Official alternative route: BindingDB bulk "
-                "TSV at https://bindingdb.org/bind/downloads/ ."),
+                "TSV at https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp ."),
             "provenance": prov["databases"],
         },
         "screening_pool": {

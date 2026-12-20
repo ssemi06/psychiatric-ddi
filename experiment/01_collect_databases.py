@@ -259,19 +259,13 @@ def db03_bindingdb():
                                         "CYP3A4", "KCNH2"]}
     rows, fails = [], []
     rest_url = "https://bindingdb.org/rest/getLigandsByUniprots"
-    legacy_url = "https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprot"
     used_url = rest_url
     for gene, acc in targets.items():
-        # Try official BindingDB REST endpoint (legacy axis2 SOAP bridge returns HTTP 404)
+        # Official BindingDB REST endpoint (legacy axis2 SOAP bridge returns HTTP 404).
+        # The plural endpoint takes the singular `uniprot` param; `uniprots` returns [].
         js, st = fetch(rest_url, params={"uniprot": acc, "cutoff": "10000",
                                          "response": "application/json"},
                        timeout=90, cache_name=f"bdb_rest_{acc}")
-        if not js:
-            # Fallback attempt to legacy bridge with explicit response format
-            js, st = fetch(legacy_url, params={"uniprot": acc, "cutoff": "10000",
-                                               "code": "0",
-                                               "response": "application/json"},
-                           timeout=60, cache_name=f"bdb_legacy_{acc}")
         if not js:
             fails.append((gene, acc, st))
             continue
@@ -297,13 +291,13 @@ def db03_bindingdb():
     note = (f"Recovered via official BindingDB REST (/rest/getLigandsByUniprots, cutoff<=10000 nM) "
             f"for {len(targets) - len(fails)}/{len(targets)} UniProt targets after legacy axis2 SOAP 404"
             if len(df) else
-            f"BindingDB REST and legacy SOAP returned no parsable payload for "
+            f"BindingDB REST returned no parsable payload for "
             f"{len(fails)} target queries: {fails[:3]}")
     fb = ("" if len(df) else
           "Official fallback used for quantitative affinity: ChEMBL REST "
           "(data/processed/chembl_activities.csv) + PubChem BioAssay dose-response "
           "(data/processed/pubchem_bioassay_targeted.csv). BindingDB bulk TSV "
-          "(https://bindingdb.org/bind/downloads/) is the official alternative route.")
+          "(https://www.bindingdb.org/rwd/bind/chemsearch/marvin/Download.jsp) is the official alternative route.")
     save_df(df, name, db="BindingDB",
             url=used_url,
             version="BindingDB REST (/rest/getLigandsByUniprots)", status=status,
