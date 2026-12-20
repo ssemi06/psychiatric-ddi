@@ -45,7 +45,7 @@ PROSE BUDGET PER SECTION (prose words only, captions and table rows excluded):
 NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build):
 1. ABSTRACT (<= 150 words, >= 3 short paragraphs):
    - Paragraph 1: Research question only (0 numbers).
-   - Paragraph 2: Core findings ONLY, at most 3 numbers total (<= 2 numbers per sentence).
+   - Paragraph 2: Core findings ONLY, at most 5 numbers total (<= 2 numbers per sentence: AUROC 0.7017 vs 0.6504, 0/215, 0.0%, and 0.000).
    - Paragraph 3: What is NOT claimed (Tier-4 hypothesis scope, 0 numbers).
    - Paragraph 2 names the four axes ONCE, inside its first sentence, as a plain
      list: pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and
@@ -53,7 +53,7 @@ NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build)
      must both appear there. Having named them, NEVER restate the axis list later
      in the Abstract and never write a summarizing apposition such as 'the three
      scoring roles, the X axis, the Y axis, and the Z axis, drive the ranks'.
-     The rest of paragraph 2 reports the retained pairs and the benchmark result.
+     The rest of paragraph 2 summarizes top-candidate screening and filtering into the retained pairs, and reports the TWOSIDES benchmark AUROC (0.7017 vs 0.6504; do not repeat 0.7017 or 0.6504 in Section 3).
    - Paragraph 2 states the ablation result as '0/215' baseline-zero cross-MIE pairs reaching the Top-50 '(0.0%)' UNDER THE CIRCULARITY-FREE S_indirect ABLATION, never under S_conv or 'the four-axis score', and never with any other count. Close that sentence with a period, then say that PK inhibition and ClinPGx carry the upper ranks.
    - ZERO pipeline scale in Abstract: NO '249,581', '78,738', '22/22', '354', '319', '50', '34,623', '1,177', '96.6%', '1,261', '64', or '14' in the Abstract.
 2. SENTENCE LENGTH & SYNTAX (ZERO violations allowed):
@@ -63,7 +63,7 @@ NON-NEGOTIABLE .DOCX HARD READABILITY GATES (a single violation fails the build)
    - MAXIMUM 2 numeric values per prose sentence. NEVER put 3+ numbers in one sentence.
    - NEVER write 'A at X, B at Y, and C at Z' enumerations. Put arrays in tables/figures or split across separate short sentences.
 4. ZERO REPEATED NUMERIC TOKENS & NO TABLE RESTATEMENT:
-   - NEVER restate numbers that already appear in a table cell (e.g., 60.178, 32.199, 4.598, 66.246, 34,623, 1,177, 96.6%, 0.5861, 726, 0.7017, 0.8672, 0.9782, 0.9985, 57.75%, 0.4829, 0.9624, 14.346, 1.379, -0.679, 26.58, 0.13, 42.0%, 249,581, 78,738).
+   - NEVER restate numbers that already appear in a table cell (e.g., 60.178, 32.199, 4.598, 66.246, 34,623, 1,177, 96.6%, 0.5861, 726, 0.8672, 0.9782, 0.9985, 57.75%, 0.4829, 0.9624, 14.346, 1.379, -0.679, 26.58, 0.13, 42.0%, 249,581, 78,738).
    - NEVER print any distinctive measured number (decimal or cohort count) more than ONCE across all body prose paragraphs (Abstract + Sections 1-5).
    - EXCEPTION, required by the schema: Section 4.4 must state the comparator-dependent QT values 'Omega025 = -2.954', 'Omega025 = +1.337' and 'Omega025 = +0.266', and the TWOSIDES QT 'PRR = 20.0' and torsade 'PRR = 100.0'. Write each exactly once.
 5. CONSOLIDATED LIMITATIONS:
@@ -122,7 +122,7 @@ Every generated `.docx` is audited automatically across all body paragraphs, tab
 4. **Abstract structure (<= 150 words, >= 3 paragraphs)**:
    - Strictly `<= 150 words` across **at least 3 short paragraphs**:
      - Paragraph 1: Research question (1-2 sentences, 0 numbers).
-     - Paragraph 2: Core findings (**at most 3 numerical metrics total**, <= 2 per sentence).
+     - Paragraph 2: Core findings (**at most 5 numerical metrics total**: AUROC `0.7017` vs `0.6504`, `0/215`, `0.0%`, and `0.000`; `<= 2` per sentence).
      - Paragraph 3: What is NOT claimed (Tier-4 hypothesis scope, 0 numbers).
    - **Zero pipeline scale in the Abstract**: never mention row counts (`249,581`, `78,738`), database counts (`22/22`), or filter step counts (`354`, `319`, `50`, `34,623`, `1,177`, `96.6%`) in the Abstract.
 5. **Zero repeated numeric tokens & no table restatement**:
@@ -240,11 +240,11 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - format: formal academic H1 on line 1; zero spelled-out numerals; zero provenance/timestamp line
 - **Paragraph 1 (Research question; `1-2` sentences; `0` numbers)**:
   - core_question: multi-axis network convergence vs direct target overlap for INCB-controlled substances + psychiatric co-medications DDI prioritization
-- **Paragraph 2 (Core results; `5-6` short sentences, ~`70-78` words; `<= 3` numbers total, `<= 2`/sent)**:
-  - **ALL SIX sub-items below are mandatory and each needs its own sentence.** The two passing abstracts used `6` and `5` sentences here, not `4`. Do not merge items to hit a lower sentence count: merging is what pushes `lincs_null` out of the draft and fails Gate A4.
+- **Paragraph 2 (Core results; `5-6` short sentences, ~`75-95` words; `<= 5` numbers total, `<= 2`/sent)**:
+  - **ALL SIX sub-items below are mandatory and each needs its own sentence.** Do not merge items into dense clauses: merging is what pushes `lincs_null` out of the draft and fails Gate A4.
   - four_axes_once (sentence 1 plain list; zero summarizing apposition): `pharmacokinetic`, `pharmacodynamic-AOP`, `transcriptomic`, `clinical-pharmacogenomic` (mandatory tokens: `transcriptomic`, `pharmacogenomic`)
-  - named_pairs (all four required; Gate A4): retained `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK-sparing `FENTANYL + LORAZEPAM` after excluding data-driven rank-1 `MDMA + FLUOXETINE` for PK-PD conflict (NEVER `"ranked above MDMA + FLUOXETINE"`)
-  - twosides_benchmark: `TWOSIDES` (published FAERS-derived DDI benchmark, 2019 snapshot) -> AUROC gain over `S_base`
+  - screening_and_named_pairs (all four pair names required; Gate A4): briefly state the top-candidate screening and pharmacological filtering step (filtering conflicted or unsupported top candidates, excluding data-driven rank-1 `MDMA + FLUOXETINE` for a PK-PD conflict) to retain `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, and PK-sparing `FENTANYL + LORAZEPAM` (NEVER `"ranked above MDMA + FLUOXETINE"`, and ZERO pipeline-scale counts)
+  - twosides_benchmark: `TWOSIDES` (published FAERS-derived DDI benchmark) -> higher AUROC for `S_conv` (`0.7017`) versus `S_base` (`0.6504`) (state `0.7017` and `0.6504` ONCE here; do NOT repeat them in Section 3, where only the DeLong `p = 4.015e-05` is stated)
   - ablation_share: circularity-free `S_indirect` ablation (never `S_conv` or four-axis score) -> `0/215` (`0.0%`) baseline-zero cross-MIE pairs in Top-50; sentence end with period; zero alternative count
   - rank_drivers: `PK` inhibition + `ClinPGx` in upper ranks (not cross-MIE alone)
   - lincs_null (**NEVER OMIT — the most frequently dropped item; Gate A4 fails without it**): non-neural `LINCS` concordance `0.000` (zero repeat of `0/215` or `0.000` in Sections 1-5). Write this sentence before trimming anything else; if the paragraph is long, shorten the other five sentences rather than cutting this one.
@@ -307,7 +307,7 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - score_distribution: `S_base` zero-tie collapse vs continuous `S_conv` (`Fig4`)
     - **중의성 차단 (Gate A6)**: `S_base produced zero ties`로 쓰면 "타이가 하나도 없었다"로 읽혀 사실과 **정반대**가 된다(실제: `726 of 1,261` 쌍, `57.6%`가 0점에서 동점이라 순위를 매길 수 없음). `produced/yielded/had/showed/generated zero ties` 형태는 게이트가 차단한다. 권장 문형: `S_base tied 726 pairs at zero (57.6%) and could not rank them, whereas S_conv produced a continuous ranking.` (`Fig4` 캡션의 `orange marks zero ties`는 범례 라벨이므로 허용)
   - ablation_finding: circularity-free `S_indirect` -> upper ranks carried by `PK` inhibition + `ClinPGx` (not cross-MIE alone)
-  - twosides_benchmark: `TWOSIDES` `[31]` as published FAERS-derived DDI benchmark (2019 snapshot) -> higher AUROC for `S_conv` vs `S_base` (`Fig5`, `Table 3b`)
+  - twosides_benchmark: `TWOSIDES` `[31]` as published FAERS-derived DDI benchmark (2019 snapshot) -> higher AUROC for `S_conv` vs `S_base` (`Fig5`, `Table 3b`), confirmed by DeLong `p = 4.015e-05` (do NOT repeat `0.7017` or `0.6504` from the Abstract)
 - **Para 2 (Sensitivity, FAERS leakage & annotation/degree bias audit; `Fig6`, `Fig7`, `Table 3c`; `<= 1` citation each)**:
   - sensitivity: GEO sensitivity cuts (`Table 2b`) + weight perturbations -> global rank stability, local Top-50 reshuffling (`Fig6`)
   - faers_leakage: FAERS exclusion from `S_ClinPGx` -> `FENTANYL + MIDAZOLAM` rank `117` -> `256` (`Table 3c`)
@@ -351,11 +351,11 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
     - escitalopram_faers: `METHADONE + ESCITALOPRAM` all-reports FAERS `396` co-exposures `[18]` -> sparse, non-evaluable for safety (never `"safer"`)
     - cross_track_closer: lower-burden partners across both tracks -> PK edge removal, intact receptor-level liability
 - **4.2 `FENTANYL + BUPRENORPHINE` versus `FENTANYL + LORAZEPAM`** (`3` paragraphs; visual: `Fig11`):
-  - **Para 1 (Bidirectional cross-MIE & observational clinical anchors)**:
+  - **Para 1 (Bidirectional cross-MIE for `FENTANYL + BUPRENORPHINE` ONLY; do NOT place `[25]` or `[26]` here)**:
     - network_pd: `FENTANYL + BUPRENORPHINE` in `Fig9` -> dense Tier 1-2 solid edges on `OPRM1`, `OPRK1`, `OPRD1`, `KCNH2` -> respiratory depression + QT prolongation; `S_PK = 0.0`
     - bidirectionality: full agonist + partial agonist/antagonist -> bidirectional interaction (respiratory/QT deepening vs analgesia blunting); direction undetermined (absent shared L1000 profiles)
-    - clinical_anchors: observational opioid-benzodiazepine hypoxemia/apnea `[25]`; elevated overdose risk `HR = 6.98` in `37,879` Medicare beneficiaries `[26]` (observational wording only; zero causal verbs, zero `PMID:` tokens)
-  - **Para 2 (PK-sparing substitution: `MIDAZOLAM` vs `LORAZEPAM`; 4 points in order; `< 40` words/sent, `<= 2` numbers/sent, zero dashes; pharmacology only, zero line styles as mechanisms)**:
+  - **Para 2 (PK-sparing benzodiazepine contrast: `MIDAZOLAM` vs `LORAZEPAM` + clinical anchors `[25]` and `[26]`; `< 40` words/sent, `<= 2` numbers/sent, zero dashes; pharmacology only, zero line styles as mechanisms)**:
+    - point_0_clinical_anchors: place `[25]` (Bailey 1990) HERE in Para 2, NEVER in Para 1, and describe `[25]` explicitly as a **`prospective sedation study`** (NEVER `"observational data"`) documenting frequent hypoxemia and apnea with fentanyl plus midazolam sedation (zero causal verbs); pair with the observational cohort showing elevated overdose risk `HR = 6.98` in `37,879` Medicare beneficiaries under concurrent opioid-benzodiazepine use `[26]` (bracketed citations only; zero `PMID:` tokens)
     - point_1_midazolam: `FENTANYL + MIDAZOLAM` -> `CYP3A4` inhibition (`pChEMBL = 7.3` `[6]`)
     - point_2_lorazepam: `LORAZEPAM` -> `UGT2B15`-mediated glucuronidation (`UGT2B15\*2/\*2` `0.58`-fold clearance reduction `[27]`) + cimetidine does not inhibit lorazepam glucuronidation (`UGT2B15`), leaving lorazepam clearance unchanged `[28]` -> PK-sparing link in `Fig9` (spelling: `glucuronidation`; the cimetidine sentence names glucuronidation or `UGT2B15`. it may name a `CYP` only to negate or contrast it ("a broad CYP inhibitor, did not alter lorazepam glucuronidation"). cimetidine inhibits CYPs, so it is never "CYP-sparing" and never "spares its CYP metabolism": what is spared is lorazepam, whose glucuronidation route carries no CYP step)
     - point_3_contrast: lorazepam substitution for midazolam -> CYP PK-amplification removal; vs Core Pair 1 (`FENTANYL + BUPRENORPHINE`) with zero baseline PK term
@@ -391,7 +391,7 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
     - rash_control (one integrated sentence): `3/3` estimable class-restricted core pairs + `4/4` all-reports rows -> `rash` negative-control pass (`3/3` and `4/4` once; zero `3/4 overall`); `PHENTERMINE + FLUVOXAMINE` zero class-restricted co-exposed reports (non-estimable)
       - **과잉 해석 금지 (Gate A6)**: 통과한 `rash` 음성 대조군은 상호작용 신호가 기대되지 않는 사건에서의 **위양성 상한(false-positive bound)**일 뿐이다. assay나 Omega 추정량을 확정하지 않는다. `confirming (successful) assay validation`, `validating the Omega metric`, `successful validation` 계열 문구는 게이트가 차단한다. 권장 문형(**문장당 숫자 `2`개 상한 때문에 반드시 2문장으로 분할**): `The rash negative control passed on 3 of 3 estimable class-restricted core pairs. It also passed on 4 of 4 all-reports rows, bounding the false-positive rate of the disproportionality estimates.` — `3 of 3`와 `4 of 4`를 한 문장에 넣으면 숫자 `4`개가 되어 Gate F에서 실패한다. (상위 bullet의 `one integrated sentence`보다 이 분할 규칙이 우선한다.)
       - **`licensed comparison` 금지 (Gate A)**: class-restricted 열을 쓰는 이유는 **적응증·동시보고 channeling 때문에 all-reports Omega가 오염되기 때문**이다. 이 사유를 서술하고, `the licensed comparison`처럼 사양의 허가 어휘를 본문에 쓰지 않는다.
-    - class_restricted_outcomes (`Table 5a`): `no super-additivity` in spontaneous reports for `FENTANYL + BUPRENORPHINE` respiratory depression (zero clinical safety claim); lower reporting for `FENTANYL + LORAZEPAM` (no unmeasured partner comparison); sparse serotonin-syndrome reports + comparator-dependent QT prolongation for `METHADONE + FLUOXETINE` (zero `"confirming comparator-dependent signaling"`)
+    - class_restricted_outcomes (`Table 5a`): `no super-additivity` in spontaneous reports for `FENTANYL + BUPRENORPHINE` respiratory depression (zero clinical safety claim); lower reporting for `FENTANYL + LORAZEPAM` (no unmeasured partner comparison); sparse serotonin-syndrome reports for `METHADONE + FLUOXETINE`, where **QT prolongation disproportionality shifted direction by comparator universe** (use that direct phrasing; NEVER write `"confirming comparator-dependent signaling"` AND NEVER contradict the finding with `"was not confirmed"`)
     - five_qt_metrics (each once across short sentences): SRI-restricted `Omega025 = -2.954`; opioid-agonist `Omega025 = +1.337` + all-reports `Omega025 = +0.266`; `TWOSIDES` (published FAERS-derived DDI benchmark, 2019 snapshot) QT prolongation `PRR = 20.0` + torsade de pointes `PRR = 100.0` `[31]`
     - twosides_and_ia: `TWOSIDES` published FAERS-derived DDI benchmark (2019 snapshot) `[31]` direction/order alignment (subordinate to class-restricted Omega); Independent Action (`EA + EB - EA * EB`) indeterminacy -> absent shared-cohort absolute risks beyond spontaneous reports + SIDER 4.1 `[32]` (`Table 6b`)
   - **Para 2 (GTEx v8 spatial check; `Table 6a`; strictly `2` sentences max)**:
@@ -405,8 +405,8 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - mode_2: assay-context mismatch (non-neural cancer lines -> null LINCS concordance) -> tissue-matched validation requirement
   - mode_3: base-rate + channeling illusions (inflated all-reports FAERS ROR vs class-restricted Omega) -> reference-universe controls requirement
   - constraint: never `"validates the selection process"`
-- **Para 2 (Tier-4 safety scope)**:
-  - scope: public-data Tier-4 computational hypotheses for adverse-event prevention only; zero clinical prescribing advice, dosing guidance, or validated antidotes; targeted experimental + clinical cohort validation prerequisite
+- **Para 2 (Tier-4 safety scope; consolidated into ONE concise sentence, ~`30-38` words, `<= 40` words)**:
+  - scope: combine the Tier-4 non-claim disclaimer and validation prerequisite into **a single clean sentence** with zero repeated prescribing-advice phrasing (e.g., public-data Tier-4 computational hypotheses serve adverse-event prevention only rather than clinical synergy proof, dosing guidance, validated antidotes, or prescribing advice, requiring targeted experimental and clinical cohort validation before clinical application)
 
 ### References (Verbatim `[1]`-`[32]`, blank line between every entry, nothing after)
 ```
@@ -532,7 +532,7 @@ Because 14 figures and 14 compact tables carry the quantitative detail, prose st
 5. **One figure mention per paragraph (Gate C16)**: a paragraph introduces a figure once. Citing the same `FigN` `3` or more times in one paragraph fails the build, and a second mention must be panel-qualified (`FigN Panel B`) so it sends the reader somewhere new. Hanging `(Fig10)` on every sentence points at the figure the reader is already looking at. When moving between panels of one figure, write `Panel B` alone and do not repeat the figure label.
 6. **Zero repeated numeric tokens**: state each distinctive measured statistic (such as `0.7342`, `29.934`, `15.385`, `439`, `421`, `1.93`, `0.81`) at most once in body prose. If a number is already in a table cell (e.g., `60.178`, `32.199`, `34,623`, `1,177`, `96.6%`, `0.8672`, `0.9985`, `57.75%`, `0.5557`, `31.762`, `10.096`, `0.0137`, `0.0170`, `14.346`, `1.379`, `-0.679`, `26.58`, `42.0%`), do NOT repeat it in prose unless it is absent from tables, and never print any distinctive statistic twice across prose paragraphs. The schema overrides this for five Section 4.4 values that the comparator-dependence argument needs in prose: `Omega025 = -2.954`, `Omega025 = +1.337`, `Omega025 = +0.266`, `PRR = 20.0` and `PRR = 100.0`. Write each of those exactly once.
 6a. **Cohort size is named once**: write the candidate-pair count `1,261` exactly once in body prose, in Section 2.1, where the funnel that produces it is stated. Every later reference to the same cohort uses a noun phrase - `the full cohort`, `all candidate pairs`, `the screened cohort` - and never the digits again. Sections 2.3 and 3 are where drafts reach for `1,261` a second and third time; that repetition fails Gate F as a repeated numeric token, and the repair loop then spends attempts rewording a sentence that only had to drop four characters.
-6b. **The TWOSIDES benchmark is quantified in Section 3 prose**: the external-validation claim carries its three numbers - S_conv AUROC `0.7017`, S_base AUROC `0.6504`, DeLong `p = 4.015e-05` - in the Section 3 prose that introduces the benchmark, not in Table 3b alone. Because rule 2 caps a sentence at `2` numbers, write them as TWO sentences: the two AUROC values in the first, the DeLong p-value in the second. Each of the three appears exactly once in prose (the Table 3b cell does not count against rule 6). The Abstract carries none of them: it is already at its `3`-number ceiling with `0/215`, `0.0%` and `0.000`, so a fourth value there fails the build (Gate D2).
+6b. **The TWOSIDES benchmark is split cleanly across Abstract and Section 3 (Gate D2)**: state the two AUROC values — `S_conv` AUROC `0.7017` versus `S_base` AUROC `0.6504` — ONCE in Abstract Paragraph 2 (fitting within the `<= 5` Abstract numeric cap alongside `0/215`, `0.0%`, and `0.000`, with at most `2` numbers per sentence). In Section 3 prose, do NOT repeat `0.7017` or `0.6504` (which would trigger Gate F's repeated-number check); state the DeLong test `p = 4.015e-05` ONCE alongside `(Fig5, Table 3b)`. Each of the three values (`0.7017`, `0.6504`, `4.015e-05`) therefore appears exactly once in body prose (the Table 3b cell does not count against rule 6).
 7. **No captions**: the build supplies them.
 7a. **No meta-sentences about the figures and tables**: never write a sentence whose subject is the manuscript's own layout. Sentences of the shape "the outlined cells of `FigN` carry the evidence for this subsection, and their values are not restated", "this figure holds the numbers, so prose does not repeat them", or "the table below lists the values" are forbidden anywhere in the body. State the mechanism or the finding, cite the figure inside that sentence, and say nothing about what prose does or does not repeat.
 8. **Arabic numerals**: every data count >= 13 and every decimal/percentage uses digits (`50`, `354`, `1,261`, `0-6`, `0-100`). Structural words `one`-`twelve` are allowed (`two-stage design`, `three core pairs`, `four axes`), but never mix spelled-out and Arabic numerals in the same sentence (`11 ... and 3 ...`, never `Eleven ... and 3 ...`).

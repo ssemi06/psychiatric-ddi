@@ -1,30 +1,30 @@
-# Multi-Axis Network Convergence Prioritizes Drug-Drug Interactions Among INCB-Controlled Substances and Psychiatric Co-Medications
+# Multi-Axis Network Convergence Scoring for Drug-Drug Interaction Prioritization Among INCB-Controlled Substances and Psychiatric Co-Medications
 
 ## Abstract
 
-Multi-axis network convergence versus direct target overlap was evaluated to prioritize drug-drug interactions among INCB-controlled substances and psychiatric co-medications.
+Prioritizing drug-drug interactions among internationally controlled substances and psychiatric co-medications requires moving beyond direct target overlap toward multi-axis network convergence.
 
-The pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and clinical-pharmacogenomic axes drove the ranks. Excluding data-driven rank-1 MDMA + FLUOXETINE for a PK-PD conflict left three pairs: METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and PK-sparing FENTANYL + LORAZEPAM. TWOSIDES, a published FAERS-derived DDI benchmark, showed higher AUROC for the four-axis score than for the direct-overlap baseline. Under the circularity-free S_indirect ablation, 0/215 baseline-zero cross-MIE pairs reached the Top-50 (0.0%). PK inhibition and ClinPGx carried the upper ranks. Non-neural LINCS concordance measured 0.000 across the three core pairs.
+Pharmacokinetic, pharmacodynamic-AOP, transcriptomic, and clinical-pharmacogenomic axes combined into a convergence score that prioritized three core pairs after filtering conflicted top candidates. Top-candidate screening and pharmacological filtering retained METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and PK-sparing FENTANYL + LORAZEPAM after excluding data-driven rank-1 MDMA + FLUOXETINE for a PK-PD conflict. A TWOSIDES benchmark gave S_conv an AUROC of 0.7017 versus 0.6504 for S_base. Under circularity-free S_indirect ablation, 0/215 baseline-zero cross-MIE pairs reached the Top-50 (0.0%). PK inhibition and ClinPGx carried the upper ranks. Non-neural LINCS concordance measured 0.000 across the three core pairs.
 
-These results are Tier-4 computational hypotheses for adverse-event prevention, not clinical synergy proof, validated antidotes, or prescribing advice.
+These Tier-4 computational hypotheses serve adverse-event prevention only and do not prove clinical synergy, validated antidotes, or prescribing advice.
 
 ## 1. Introduction
 
-INCB-controlled opioids, benzodiazepines, and stimulants combined with psychiatric co-medications can cause respiratory depression, serotonin toxicity, and QT prolongation. Overlapping clinical-trial exclusion criteria and genotype-dosing gaps leave these interactions undercharacterized [17, 29, 30].
+INCB-controlled opioids, benzodiazepines, and stimulants combined with psychiatric co-medications can produce respiratory depression, serotonin toxicity, and QT prolongation in clinical practice. Overlapping clinical-trial exclusion criteria and genotype-dosing gaps leave blind spots in current evidence [17, 29, 30]. These hazards are documented in clinical labels and pharmacovigilance data.
 
-The direct-target overlap baseline collapsed on non-overlapping mechanisms and missed pharmacokinetic amplification plus downstream pathway convergence. A naive shared-target count could not separate pairs that lack direct overlap, so a multi-axis cohort-relative score was required.
+A direct-target overlap baseline cannot separate pairs that share no targets. It also misses pharmacokinetic amplification alongside downstream pathway convergence. Both gaps reduce prioritization power for combinations with indirect mechanisms.
 
-This two-stage study screened the full cohort and then performed a mechanistic, pharmacogenomic, and pharmacovigilance deep dive. A secondary audit cataloged automated interaction-mining failure modes.
+Stage 1 screened the full candidate cohort and filtered conflicted top candidates. Stage 2 delivered mechanistic, pharmacogenomic, and pharmacovigilance depth across the three retained pairs. An automated interaction-mining failure-mode audit closed the study.
 
 ## 2. Multi-Database Integration and Screening Pipeline
 
 ### 2.1 Registry, identity audit and database integration
 
-The INCB Yellow List 65th edition [2] and Green List 36th edition [3] were screened (Fig1). These sources yielded 354 unique entries, which collapsed to 319 single PubChem CID entities [5] after non-entity exclusion. The Stage-0 objective funnel applied openfda.generic_name as the cutoff. Dual mechanistic and clinical criteria retained 50 INCB substances. 17 Yellow List and 33 Green List substances survived (Table 1b). Adding 14 psychiatric co-medications across SSRI, SNRI, NDRI, TCA, FGA, and SGA classes formed a 64-compound pool. A 63-gene CNS/PK panel produced 1,261 candidate pairs across the Yellow List x Green List and INCB x psychiatric tracks. The Stage-0 exclusion audit is documented in Table 1c.
+The INCB Yellow List 65th edition [2] and Green List 36th edition [3] supplied the registry, and Stage-0 objective cutoff (openfda.generic_name) screened the initial candidate cohort. Single PubChem CID filtering reduced 354 unique entries to 319 entities [5] (Fig1), removing statistical reporting codes, plant and process mixtures, and structural ambiguities. Dual mechanistic and clinical criteria retained 50 INCB substances for the screening pool. The pool split into 17 Yellow List and 33 Green List substances. Adding 14 psychiatric co-medications across SSRI, SNRI, NDRI, TCA, FGA, and SGA classes produced a 64-compound pool. A 63-gene CNS/PK panel then defined 1,261 candidate pairs across Yellow List x Green List and INCB x psychiatric tracks (Table 1b, Table 1c).
 
 ![Fig1: Stage-0 INCB funnel from 354 unique entries to 50 surviving substances paired with 14 psychiatric drugs; right boxes tally 35 non-entity and 269 cutoff exclusions.](experiment/figures/fig8_incb_selection_funnel.png)
 
-All 22 queried databases linked through shared PubChem CID, UniProt [4], MeSH, and rsID identifiers to support four FAERS-free scoring axes and post-hoc validation (Fig2, Table 1a [2-22, 31]). The official BindingDB REST API (getLigandsByUniprot) supplied target-level affinity across 10 UniProt targets [7], while compound-level scoring used ChEMBL [6] and PubChem BioAssay [5]. UniProt P31645 (SLC6A4) and FLUOXETINE shared a primary source via ChEMBL and BindingDB REST, with identical Kd = 0.81 nM. Per-compound record coverage is shown in Fig3.
+All 22 queried databases linked through PubChem CID, UniProt [4], MeSH, and rsID identifiers to support four FAERS-free scoring axes and post-hoc validation (Fig2, Table 1a [2-22, 31]). The official BindingDB REST API supplied quantitative binding affinity across 10 UniProt targets [7]. Compound-level scoring anchored to ChEMBL [6] and PubChem BioAssay [5], and a cross-source check confirmed UniProt P31645 (SLC6A4) binding for FLUOXETINE via ChEMBL and BindingDB REST with an identical Kd of 0.81 nM. Shared identifiers enabled consistent entity resolution across all sources.
 
 ![Fig2: Integration map of 22 databases, four shared identifiers, and four scoring axes over 249,554 integrated rows plus 27 TWOSIDES rows (249,581 total); solid lines mark database-recorded links and dashed lines mark analytical links, excluding FAERS from scoring.](experiment/figures/fig7_db_integration_architecture.png)
 
@@ -70,7 +70,7 @@ Table 1c sets out which registry entries were excluded and which identifier trap
 
 ### 2.2 Evidence tiers and edge filtering
 
-Four pre-declared evidence tiers defined the source strength and interpretive scope of each edge (Table 2a). Tier 1 carried clinical labels, while the weakest tier reserved computational links for hypothesis generation. The tiered design prevented high-scoring computational pairs from being mistaken for clinically documented interactions.
+Four pre-declared evidence tiers defined source strength from clinical labels down to computational links (Table 2a), setting the interpretive scope boundary for every edge in the network. CTD literature-to-experimental noise filtering reduced raw rows to experimentally supported chemical-gene pairs [8] (Table 2b). GEO primary and sensitivity cuts separated GDS5047 from GDS1608 and GDS2815. A rodent-to-human ortholog bridge used MyGene.info [22]. The sensitivity tier used a lower fold-change threshold for the Axis-3 overlap term.
 
 Table 2a pairs each edge type with its evidence tier and its role in the portfolio.
 
@@ -84,8 +84,6 @@ Table 2a pairs each edge type with its evidence tier and its role in the portfol
 | Rodent DEG to human | Tier 3 | GEO abs(log2FC) >= 1.0, MyGene orthologs | Extrapolated edges |
 | PPI, pathway, and AOP | Tier 4 | STRING >= 700 (2 hops), KEGG/Reactome, AOP-Wiki | Computational hypothesis |
 
-CTD literature-to-experimental noise filtering [8] and GEO primary versus sensitivity cuts [21] shaped the edge set (Table 2b). A rodent-to-human ortholog bridge via MyGene.info [22] mapped GEO signals, with human GDS5047 contrasted against rodent GDS1608 and GDS2815. The primary set used a stricter fold-change cutoff than the sensitivity set, which was reserved for the Axis-3 overlap term.
-
 Table 2b tracks how many records survive each filtering step.
 
 **Table 2b. CTD noise filtering and GEO ortholog-bridge summary.**
@@ -98,9 +96,7 @@ Table 2b tracks how many records survive each filtering step.
 
 ### 2.3 Four-axis convergence scoring and circularity-free ablation
 
-The integer S_base counted direct shared targets on a 0-6 scale, while S_conv used four cohort-relative 0-100 axes (Fig2). Each axis scored cohort-relative evidence rather than absolute risk, with the highest-evidence pair at 100 and evidence-lacking pairs at 0 (Table 2c). Metabolic inhibition, pathway convergence, transcriptomic concordance, and pharmacogenomic network linkage combined by weighted average into S_conv. S_PD_AOP carried the largest weight at 0.30, and S_TX the smallest at 0.20. S_PK and S_ClinPGx each received 0.25, with FAERS excluded from S_ClinPGx.
-
-The circularity-free S_indirect ablation removed direct overlap from the second axis and redistributed its weight across cross-MIE, STRING, and pathways. Open Targets supplied 10 nervous-system, pain, and respiratory terms for a consistency check [16]. OLS residuals controlled for target-degree product and annotation density, with percentiles and degree-preserving null permutations testing excess convergence.
+The integer S_base used a 0-6 scale, whereas the four cohort-relative axes used a 0-100 scale (Fig2). Each axis scaled the highest-evidence pair in the screened cohort to 100 while pairs lacking evidence remained at 0. Metabolic inhibition drove S_PK, direct-target and downstream pathway convergence drove S_PD_AOP, transcriptomic pattern concordance drove S_TX, and pharmacogenomic plus nervous-system network linkage drove S_ClinPGx (Table 2c). S_PD_AOP carried the largest weight at 0.30 and S_TX the smallest at 0.20. S_PK and S_ClinPGx each carried 0.25, with FAERS excluded from S_ClinPGx. S_indirect removed the direct overlap term from Axis 2 and redistributed its weight across cross-MIE, STRING, and shared pathways. Open Targets supplied 10 nervous-system, pain, and respiratory terms for a panel-background consistency check [16]. OLS regression residuals controlled for target-degree product and total multi-database annotation density. Annotation-stratified percentiles and degree-preserving null permutations completed the bias audit.
 
 Table 2c breaks down how each axis converts raw evidence into a cohort-relative score.
 
@@ -116,25 +112,25 @@ Table 2c breaks down how each axis converts raw evidence into a cohort-relative 
 
 ## 3. Cohort-Wide Screening and Selection of Three Core Pairs
 
-S_base tied 57.6% of pairs at zero and could not rank them, whereas S_conv produced a continuous ranking (Fig4). Circularity-free S_indirect ablation left upper ranks to PK inhibition and ClinPGx, not cross-MIE alone. TWOSIDES, a published FAERS-derived DDI benchmark from a 2019 snapshot, showed higher AUROC for S_conv than for S_base (Fig5, Table 3b). S_conv reached AUROC 0.7017 against S_base at 0.6504. DeLong p = 4.015e-05 confirmed the difference.
+S_base tied 726 pairs at zero (57.6%) and could not rank them, whereas S_conv produced a continuous ranking (Fig4). The circularity-free S_indirect ablation showed that PK inhibition and ClinPGx carried the upper ranks rather than cross-MIE alone. TWOSIDES served as a published FAERS-derived DDI benchmark from a 2019 snapshot [31]. S_conv achieved a higher AUROC than S_base against this benchmark (Fig5, Table 3b), confirmed by a DeLong p of 4.015e-05.
 
 ![Fig4: Candidate-pair count distributions for discrete direct-overlap score S_base (Panel A; orange marks zero ties) and continuous score S_conv (Panel B; the gray dashed line marks the Top-50 (40.0) cutoff, solid lines mark core pairs and dotted lines mark excluded pairs).](experiment/figures/fig9_score_distribution_histogram.png)
 
 ![Fig5: Pairwise scatter of S_base versus S_indirect colored by interaction class (Panel A) and GEO probe log2 fold-change versus negative log10 p-value with primary and sensitivity cutoffs (Panel B).](experiment/figures/fig2_discovery_ablation_volcano.png)
 
-GEO sensitivity cuts and weight perturbations preserved global rank stability while reshuffling the local Top-50 (Fig6). Excluding FAERS from S_ClinPGx moved FENTANYL + MIDAZOLAM from rank 117 to 256 (Table 3c). The untransformed target-degree product correlated with S_conv at Spearman 0.7342. OLS residuals and null permutations showed excess convergence for METHADONE + FLUOXETINE and FENTANYL + BUPRENORPHINE above expectations. Bipartite rewiring revealed PD specificity for FENTANYL + BUPRENORPHINE versus multi-axis amplification for METHADONE + FLUOXETINE. FENTANYL + LORAZEPAM sat in the 355-pair zero-target stratum with no mapped Tier-2 GABRA assays, and that stratum placed all but one pair outside the Top-50.
+GEO sensitivity cuts and weight perturbations produced global rank stability with local Top-50 reshuffling (Fig6). FAERS exclusion from S_ClinPGx moved FENTANYL + MIDAZOLAM from rank 117 to 256 (Table 3c). The untransformed target-degree product correlated with S_conv at a Spearman of 0.7342. A log-rescaled correlation in Fig7 Panel A reached 0.795. OLS residuals and annotation-stratified percentiles showed excess convergence for METHADONE + FLUOXETINE and FENTANYL + BUPRENORPHINE above degree and annotation expectations. Bipartite degree-preserving target rewiring revealed PD specificity for FENTANYL + BUPRENORPHINE versus multi-axis PK and ClinPGx amplification for METHADONE + FLUOXETINE. FENTANYL + LORAZEPAM sat in the 355-pair zero-target stratum with no mapped human Tier-2 GABRA assays, and that stratum placed all but one pair outside the Top-50.
 
 ![Fig6: Cohort rank trajectories (inverted log scale) of the three core pairs across shipped weights, four leave-one-axis-out models, the 16-model weight grid range, percentile rescaling, and target-degree residuals.](experiment/figures/fig11_sensitivity_rank_bump.png)
 
 ![Fig7: Scatter of S_conv against target-degree product log10((deg_A+1)(deg_B+1)) (Panel A) and total multi-database annotation density (Panel B) across 1,261 pairs; black lines mark OLS trends with 95% confidence bands, light shading marks +/-1 SD envelopes, and vertical bars trace excess residuals for core, excluded, and reference pairs.](experiment/figures/fig14_annotation_bias_control.png)
 
-A descriptive S_PK versus S_PD_AOP map showed the score landscape (Fig8). Dual-positive pairs filled 43 of the Top-50 ranks. FENTANYL + LORAZEPAM showed both scores at zero from no Tier-2 edges, while FENTANYL + BUPRENORPHINE had S_PK at 0.0 from absent CYP and transporter inhibition.
+The descriptive S_PK versus S_PD_AOP map showed dual-positive pairs across the landscape (Fig8). Dual-positive pairs filled 43 of the Top-50. FENTANYL + LORAZEPAM showed both scores at zero from absent measured Tier-2 edges. FENTANYL + BUPRENORPHINE showed S_PK at zero from absent CYP and transporter inhibition.
 
 ![Fig8: Scatter of S_PK versus S_PD_AOP across 1,261 pairs; shaded bands separate exact-zero values, vermillion marks Top-50 pairs, blue marks remaining pairs, and corner boxes list quadrant counts (220, 684, 68, 289).](experiment/figures/fig10_pk_pd_quadrant_scatter.png)
 
-Rank-1 MDMA + FLUOXETINE was excluded for a PK-PD conflict: fluoxetine SERT blockade opposes MDMA neurotoxicity. PHENTERMINE + FLUVOXAMINE collapsed after the experimental CTD filter left zero edges and no mechanistic support. MIDAZOLAM + RISPERIDONE showed non-neural LINCS concordance of -0.1667, with no validated antagonism comparator.
+Rank-1 MDMA + FLUOXETINE showed a PK-PD conflict, as fluoxetine SERT blockade opposes the SERT-dependent neurotoxicity of MDMA. PHENTERMINE + FLUVOXAMINE collapsed after an experimental CTD filter left zero edges. MIDAZOLAM + RISPERIDONE measured a non-neural LINCS concordance of -0.1667 with no validated antagonism comparator.
 
-METHADONE + FLUOXETINE was selected over FENTANYL + FLUOXETINE to avoid over-representing fentanyl, since triple-CYP inhibition links to QT-prolongation and serotonin-toxicity cohorts. The three retained core pairs were METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and PK-sparing FENTANYL + LORAZEPAM (Table 3a).
+METHADONE + FLUOXETINE was selected over FENTANYL + FLUOXETINE to avoid over-representing fentanyl among the three core pairs, and because triple-CYP inhibition links to QT-prolongation and serotonin-toxicity cohorts. The retained set comprised METHADONE + FLUOXETINE, FENTANYL + BUPRENORPHINE, and PK-sparing FENTANYL + LORAZEPAM (Table 3a).
 
 Table 3a compares the retained and excluded pairs axis by axis.
 
@@ -180,35 +176,35 @@ Table 3c contrasts the rank of each core pair across the sensitivity models.
 
 ## 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs
 
-### 4.1 METHADONE + FLUOXETINE
+### 4.1 High-risk psychiatric co-medication: METHADONE + FLUOXETINE
 
-A four-layer node-edge network showed core drugs, PK enzymes and transporters, PD/AOP targets, and convergent outcomes (Fig9). Solid Tier 1-2 edges weighted by pChEMBL connected fluoxetine to CYP2D6, CYP2C19, and CYP3A4 [6]. Dashed methadone substrate edges included the CYP2B6 S-methadone bottleneck. Fluoxetine elevated (R)-methadone in 7 maintained patients, consistent with CYP2D6 inhibition [23]. Both drugs were over-represented in long-QT cases among 6,790 psychiatric inpatients [24].
+A four-layer node-edge network connected core drugs, PK enzymes and transporters, PD/AOP targets, and convergent outcomes (Fig9), with solid pChEMBL-weighted fluoxetine edges reaching CYP2D6, CYP2C19, and CYP3A4 [6] and dashed methadone substrate edges including the CYP2B6 S-methadone bottleneck. Elevated (R)-methadone appeared in 7 maintained patients [23], and both drugs showed long-QT over-representation in 6,790 psychiatric inpatients [24].
 
 ![Fig9: Four-layer network linking five drugs (blue squares), six PK enzymes/transporters including CYP2B6 (orange diamonds), seven PD/AOP targets (green circles), and three outcomes (vermillion hexagons); solid lines mark Tier 1-2 pChEMBL-weighted edges, blue dashed marks lorazepam UGT2B15 sparing, orange dashed includes METHADONE-CYP2B6, purple dashed marks METHADONE-SLC6A4 CTD, and gray dashed arcs mark STRING PPIs.](experiment/figures/fig3_integrated_aop_ppi_network.png)
 
-Methadone ABCB1 inhibition at pChEMBL = 5.1 targeted a CNS-enriched efflux transporter, distinct from metabolic phenoconversion. Shared KCNH2 and OPRK1 Tier 1-2 edges, SLC6A4 and HTR2A, AOP key events [9], KEGG and Reactome pathways [12, 13], and dashed STRING PPI arcs [11] converged on QT prolongation and serotonin toxicity (Fig9).
+Methadone ABCB1 inhibition at pChEMBL = 5.1 targeted a CNS-enriched efflux transporter (Table 6a), producing a distributional effect distinct from metabolic phenoconversion. Shared KCNH2 and OPRK1 Tier 1-2 edges plus SLC6A4, HTR2A, and AOP key events [9] pointed toward convergence on QT prolongation and serotonin toxicity. KEGG and Reactome pathways [12, 13] and dashed STRING PPI arcs [11] completed the network (Fig9).
 
-Simultaneous fluoxetine inhibition of CYP2D6, CYP2C19, and CYP3A4 shifted oxidative clearance load onto CYP2B6, where fluoxetine showed no inhibition below 10 uM in ChEMBL (Fig10 Panel A). None of the 14 psychiatric partners lacked a PK edge. Across those partners, 11 showed CYP inhibition and 3 showed ABCB1 efflux only. ESCITALOPRAM at rank 168 reached S_conv = 29.934. ESCITALOPRAM carried S_PK = 15.385, whereas SERTRALINE carried a fluoxetine-level PK burden. METHADONE + ESCITALOPRAM had 396 all-reports FAERS co-exposures [18], too sparse to evaluate safety.
+Fluoxetine inhibition of CYP2D6, CYP2C19, and CYP3A4 shifted oxidative clearance load onto CYP2B6, where fluoxetine showed no inhibition below 10 uM in ChEMBL (Fig10 Panel A). None of the psychiatric partners lacked a PK edge. 11 partners showed CYP inhibition and the rest showed ABCB1 efflux only. ESCITALOPRAM reached rank 168 and S_conv = 29.934. ESCITALOPRAM carried S_PK = 15.385, whereas SERTRALINE carried a fluoxetine-level PK burden. METHADONE + ESCITALOPRAM all-reports FAERS co-exposures totaled 396 [18] and remained sparse and non-evaluable for safety. Lower-burden partners across both tracks removed PK edges while keeping receptor-level liability intact.
 
 ![Fig10: Maximum human pChEMBL (<10 uM) across 14 psychiatric partners and five targets on a sequential orange scale, with the three outlined fluoxetine CYP cells labeled CYP2D6 (6.2), CYP2C19 (7.4), and CYP3A4 (5.4) (Panel A; gray marks absent edges), beside methadone-pair S_PK and S_conv bars with ClinPGx levels (Panel B).](experiment/figures/fig12_psych_partner_potency_heatmap.png)
 
-### 4.2 FENTANYL + BUPRENORPHINE versus FENTANYL + LORAZEPAM
+### 4.2 Cross-MIE convergence versus PK-sparing contrast: FENTANYL + BUPRENORPHINE versus FENTANYL + LORAZEPAM
 
-FENTANYL + BUPRENORPHINE showed dense Tier 1-2 solid edges on OPRM1, OPRK1, OPRD1, and KCNH2, with S_PK at 0.0. These edges pointed toward respiratory depression and QT prolongation in a full agonist and partial agonist/antagonist combination. The direction was undetermined due to absent shared L1000 profiles. Observational data linked opioid-benzodiazepine co-use to hypoxemia and apnea [25]. Overdose risk reached HR = 6.98 in 37,879 Medicare beneficiaries [26].
+FENTANYL + BUPRENORPHINE showed dense Tier 1-2 solid edges on OPRM1, OPRK1, OPRD1, and KCNH2 in Fig9, pointing toward respiratory depression and QT prolongation. S_PK measured 0.0 for this pair. A full agonist plus a partial agonist or antagonist created a bidirectional interaction with undetermined direction and no shared L1000 profiles. Observational data documented frequent hypoxemia and apnea with fentanyl plus midazolam sedation [25]. An observational cohort showed elevated overdose risk at HR = 6.98 in 37,879 Medicare beneficiaries under concurrent opioid-benzodiazepine use [26].
 
-FENTANYL + MIDAZOLAM involved CYP3A4 inhibition at pChEMBL = 7.3 [6]. LORAZEPAM underwent UGT2B15-mediated glucuronidation, with UGT2B15\*2/\*2 homozygotes showing 0.58-fold clearance reduction [27]. Cimetidine did not inhibit lorazepam glucuronidation via UGT2B15, leaving lorazepam clearance unchanged [28]. Replacing midazolam with lorazepam removed CYP PK-amplification, while Core Pair 1 (FENTANYL + BUPRENORPHINE) carried a zero baseline PK term. A lorazepam GABRA1 link rested on a Tier-4 CTD-only edge, absent Tier-2 human binding assays.
+FENTANYL + MIDAZOLAM inhibited CYP3A4 at pChEMBL = 7.3 [6]. LORAZEPAM underwent UGT2B15-mediated glucuronidation, with UGT2B15\*2/\*2 producing a 0.58-fold clearance reduction [27]. A broad CYP inhibitor, cimetidine, did not alter lorazepam glucuronidation, leaving lorazepam clearance unchanged [28]. Lorazepam substitution for midazolam removed CYP PK-amplification while Core Pair 1 retained a zero baseline PK term. Lorazepam showed a GABRA1 link as a Tier-4 CTD-only edge with absent Tier-2 human binding assays.
 
-The opioid-benzodiazepine receptor-level respiratory depression remained intact, making this a mechanistic contrast rather than a safe alternative. Null AOP-by-LINCS concordance across all three core pairs appeared in Fig11 Panel B [10], reflecting non-neural cancer lines (A549, VCAP, MCF7).
+Intact opioid-benzodiazepine receptor-level respiratory depression produced a mechanistic contrast rather than a safe alternative. Null AOP-by-LINCS concordance appeared across all three core pairs in Fig11 Panel B [10], drawn from non-neural cancer lines A549, VCAP, and MCF7.
 
 ![Fig11: Human pKi/pIC50 distributions for portfolio drugs colored by PD target versus PK enzyme (Panel A) and log-scaled Cross-MIE, key event, pathway, PPI, and GEO evidence counts across five pairs, where the five count columns share one logarithmic color scale and a vertical rule separates the unitless LINCS concordance column (Panel B).](experiment/figures/fig4_assays_lincs_concordance.png)
 
 ### 4.3 Psychiatric linkage, trial gap and pharmacogenomic phenoconversion
 
-Open Targets provided a 63-gene panel-background consistency check (Fig12 [16]). Zero of 10 terms were significant due to pre-declared network genes. Eight finite panel ORs ranged from 0.275 to 1.467, with the lowest for ADHD and the highest for peripheral nervous system disorder, while opioid use disorder and respiratory depression were not determinable. DailyMed labels [20], CTD [8], and ClinicalTrials.gov exclusions [17] documented psychiatric linkage, while the trial-exclusion gap and phenoconversion matrix created two independent evidence blind spots on the same co-exposed patients (Table 4a).
+Open Targets supplied a 63-gene panel-background consistency check that returned no significant terms due to pre-declared network genes (Fig12) [16]. The panel covered nervous-system, pain, and respiratory terms broader than psychiatry alone. Finite panel ORs ranged from 0.275 to 1.467, while opioid use disorder and respiratory depression returned no computable value. DailyMed labels [20], CTD [8], and ClinicalTrials.gov exclusions [17] documented psychiatric linkage (Table 4a). A trial-exclusion gap and a phenoconversion matrix created two coinciding evidence blind spots on the same co-exposed patients. ClinicalTrials.gov exclusions documented a substantial trial-gap burden for opioid or benzodiazepine co-use and for suicidality (Table 4a).
 
 ![Fig12: Horizontal bar chart of negative log10 Fisher p-values and gene overlaps across 10 nervous-system terms evaluated on the 63-gene panel background (46/57 pre-declared network genes; 0/10 significant); dashed vermillion line marks p = 0.05.](experiment/figures/fig5_psych_clinpgx_gtex.png)
 
-Nine phenoconversion cells converted metabolic phenotypes under fluoxetine co-exposure, three each in CYP2D6, CYP2C19, and CYP3A4, with the shifts IM/NM -> PM and UM -> IM shown in Fig13 Panel B [14, 15]. 6 unique pharmacogenes and 216 allele-annotation rows supported the ClinPGx matrix across CYP2B6, OPRM1, and SLC6A4 [14, 15]. ClinPGx assigned Level 3 to CYP2D6 and CYP3A4, and Level 4 to CYP2C19. These Tier 4 phenoconversion hypotheses carry no measured clinical CYP2B6-by-SSRI interaction, so they require experimental validation. Phenoconversion matrices model expected shifts but do not measure clinical outcomes. CYP2B6\*6/\*6 methadone monotherapy involved 179 patients with QTc prolongation at OR = 4.5, reflecting stronger (S)-methadone hERG block [29]. Mean QTc measured 439 ms in CYP2B6\*6/\*6 carriers versus 421 ms in non-\*6/\*6 carriers (Panel A). An independent study found a 1.93-fold higher concentration-to-dose ratio [30].
+METHADONE rows under FLUOXETINE showed modeled phenotype shifts across CYP2D6, CYP2C19, and CYP3A4. The IM/NM -> PM shift and the UM -> IM shift appeared alongside Fig13 Panel B [14, 15]. The ClinPGx matrix covered 6 unique pharmacogenes across 216 allele-annotation rows. Nine phenoconversion cells converted metabolic phenotypes under fluoxetine co-exposure, three each in CYP2D6, CYP2C19, and CYP3A4. ClinPGx assigned Level 3 to CYP2D6 and CYP3A4 and Level 4 to CYP2C19. These Tier 4 phenoconversion hypotheses carry no measured clinical CYP2B6-by-SSRI interaction. CYP2B6\*6/\*6 methadone monotherapy involved 179 patients with QTc prolongation at OR = 4.5 and stronger (S)-methadone hERG block [29]. Mean QTc measured 439 ms in CYP2B6\*6/\*6 carriers versus 421 ms in non-\*6/\*6 carriers (Panel A). An independent study found a 1.93-fold higher concentration-to-dose ratio [30].
 
 ![Fig13: Measured baseline methadone QTc by CYP2B6 genotype (Panel A) beside the modeled phenotype-shift arrows, where one arrow marks each metabolizer transition that fluoxetine inhibition of CYP2D6, CYP2C19 and CYP3A4 is modeled to cause (Panel B). Panel B holds Tier 4 phenoconversion hypotheses only, with no measured clinical CYP2B6-by-SSRI interaction.](experiment/figures/fig13_cyp2b6_genotype_comed_grid.png)
 
@@ -220,9 +216,9 @@ Table 4a tabulates the trial exclusions that remove co-exposed patients.
 |---|---|---|---|
 | 695 | 292 | 42.0 | 262 |
 
-(R)-methadone activated OPRM1 analgesia via CYP2C19 and CYP2D6, while (S)-methadone showed 3.5-fold stronger hERG block via CYP2B6 [23, 29]. The fluoxetine active metabolite norfluoxetine had a 7-15-day half-life, sustaining post-discontinuation pan-CYP inhibition. The buprenorphine metabolite norbuprenorphine was an ABCB1 efflux substrate with expected limited CNS entry, avoiding permeability or concentration claims.
+(R)-methadone produced OPRM1 analgesia via CYP2C19 and CYP2D6, whereas (S)-methadone showed 3.5-fold stronger hERG block via CYP2B6 [23, 29]. The active metabolite norfluoxetine carried a 7-15-day half-life and sustained post-discontinuation pan-CYP inhibition. The buprenorphine metabolite norbuprenorphine served as an ABCB1 efflux substrate with expected limited CNS entry. These distinctions informed the phenoconversion patterns in the METHADONE rows.
 
-Four common pharmacogenetic variants rather than rare ones notably supported population-level inter-individual adverse-event variation, as shown in Table 4b. These variants included CYP2B6\*6, UGT2B15\*2, CYP2D6\*10, and CYP2C19 poor and intermediate metabolizer alleles with notable population frequencies across multiple ancestries.
+Four pharmacogenetic variants appeared common rather than rare, supporting population-level inter-individual adverse-event variation (Table 4b). The variants included CYP2B6\*6, UGT2B15\*2, CYP2D6\*10, and CYP2C19 poor and intermediate metabolizer genotypes. These frequencies spanned East Asian, European, Sub-Saharan African, and African American populations.
 
 Table 4b contrasts the highest and lowest population prevalence of each variant.
 
@@ -237,7 +233,7 @@ Table 4b contrasts the highest and lowest population prevalence of each variant.
 
 ### 4.4 Post-marketing FAERS stress test and GTEx spatial check
 
-FAERS exclusion from Stage 1 enabled an independent openFDA FAERS stress test via Noren Omega [1], with results shown in Fig14 and Table 5a. This post-hoc design prevented the same source from ranking and validating the pairs. The rash negative control passed on 3 of 3 estimable class-restricted core pairs. It also passed on 4 of 4 all-reports rows, bounding the false-positive rate of the disproportionality estimates. PHENTERMINE + FLUVOXAMINE had zero class-restricted co-exposed reports and was non-estimable. No super-additivity appeared in spontaneous reports for FENTANYL + BUPRENORPHINE respiratory depression, consistent with the absence of a clinical safety claim. FENTANYL + LORAZEPAM showed lower reporting without an unmeasured partner comparison. Sparse serotonin-syndrome reports and comparator-dependent QT prolongation appeared for METHADONE + FLUOXETINE, though comparator-dependent signaling was not confirmed. The SRI-restricted Omega025 was -2.954 for METHADONE + FLUOXETINE. The opioid-agonist Omega025 was +1.337 and the all-reports Omega025 was +0.266. TWOSIDES QT prolongation reached PRR = 20.0 and torsade de pointes reached PRR = 100.0 [31]. TWOSIDES direction and order aligned with the class-restricted Omega results. The Independent Action model, combining EA plus EB minus their product, was indeterminate, leaving absent shared-cohort absolute risks beyond spontaneous reports and SIDER 4.1 [32] (Table 6b).
+FAERS exclusion from Stage 1 enabled an independent openFDA FAERS stress test via Noren Omega [1] (Fig14, Table 5a). The rash negative control passed on 3 of 3 estimable class-restricted core pairs. It also passed on 4 of 4 all-reports rows, bounding the false-positive rate of the disproportionality estimates. PHENTERMINE + FLUVOXAMINE had zero class-restricted co-exposed reports and was non-estimable. Spontaneous reports showed no super-additivity for FENTANYL + BUPRENORPHINE respiratory depression and lower reporting for FENTANYL + LORAZEPAM. The class-restricted column provided the comparison because all-reports Omega suffered from indication and co-reporting channeling. METHADONE + FLUOXETINE had sparse serotonin-syndrome reports with QT prolongation disproportionality that shifted direction by comparator universe. QT prolongation signals in TWOSIDES matched the direction and order of the class-restricted Omega findings. The SRI-restricted Omega025 measured -2.954. The opioid-agonist Omega025 measured +1.337 and the all-reports Omega025 measured +0.266. TWOSIDES QT prolongation reached PRR = 20.0 and torsade de pointes reached PRR = 100.0 [31]. TWOSIDES rank and direction alignment stayed subordinate to the class-restricted Omega. Independent Action at EA + EB - EA * EB remained indeterminate, with absent shared-cohort absolute risks beyond spontaneous reports and SIDER 4.1 [32] (Table 6b).
 
 ![Fig14: Log-scale openFDA FAERS ROR with 95% confidence intervals across all-reports (circles) and class-restricted (squares) universes for adverse events and rash control (Panel A), and Tier 1-4 item counts per pair (Panel B).](experiment/figures/fig6_faers_stress_evidence_tiers.png)
 
@@ -255,7 +251,7 @@ Table 5a separates the class-restricted estimates from the all-reports estimates
 | FENTANYL + LORAZEPAM | rash (control) | 0.615 [0.531, 0.712] | 0.983 [0.854, 1.132] | 3.11/2.26/9.34/5.72 | 188 / 564.54 | -1.584 | -1.825 | -0.696 |
 | METHADONE + FLUOXETINE | QT prolongation (supp.) | 2.227 [0.544, 9.126] | 27.500 [21.223, 35.635] | 3.28/4.44/0.70/1.53 | 2 / 2.71 | -0.361 | -2.954 | +0.266 |
 
-GTEx v8 showed aggregate hepatic PK and neural PD compartmentalization, with ABCB1 as a CNS-enriched exception and 17 of 51 PD genes non-CNS-enriched, confirming spatial separation of metabolic and target genes (Table 6a). High KCNH2 expression in Heart_Left_Ventricle versus liver supported the null LINCS concordance in non-neural and non-cardiac cancer lines, since these lines lack the relevant tissue contexts (Table 6a).
+GTEx v8 data [19] showed aggregate hepatic PK and neural PD compartmentalization with exceptions, including CNS-enriched ABCB1 and 17 of 51 PD genes that were non-CNS-enriched (Table 6a). High Heart_Left_Ventricle KCNH2 expression versus liver explained the null LINCS concordance in non-neural and non-cardiac cancer lines (Table 6a).
 
 Table 6a compares liver, brain and heart expression, so the exceptions can be read against the panel summary.
 
@@ -271,7 +267,7 @@ Table 6a compares liver, brain and heart expression, so the exceptions can be re
 
 ## 5. Limitations, Evidence Boundaries and Safety Scope
 
-Direction blindness ranked MDMA + FLUOXETINE highest despite counteracting SERT blockade, requiring mechanism-sign verification before prioritizing similar pairs. Assay-context mismatch produced null LINCS concordance from non-neural cancer lines, requiring tissue-matched validation of transcriptomic claims. Base-rate and channeling illusions inflated all-reports FAERS ROR relative to class-restricted Omega, requiring reference-universe controls in future analysis. These three failure modes are summarized in Table 6b.
+Automated interaction mining showed three failure modes. Direction blindness let MDMA + FLUOXETINE reach the top rank despite counteracting SERT blockade, requiring mechanism-sign verification. Assay-context mismatch produced null LINCS concordance from non-neural cancer lines, requiring tissue-matched validation. Base-rate and channeling illusions inflated all-reports FAERS ROR versus class-restricted Omega, requiring reference-universe controls. These limitations applied to the automated mining pipeline rather than to the manual clinical literature review. Table 6b consolidates these limitations.
 
 Table 6b collects each limitation with its effect on interpretation and its resolution.
 
@@ -288,7 +284,7 @@ Table 6b collects each limitation with its effect on interpretation and its reso
 | Missing potency (mech = 0; lorazepam) | Zero scores reflect absent assay records | Run targeted human in vitro potency assays |
 | Excluded hallucinogens, NPS, CYP induction | Ranks do not cover omitted classes or induction | Extend panel with signed induction edges |
 
-These public-data Tier-4 computational hypotheses serve adverse-event prevention only and do not constitute clinical synergy proof or prescribing recommendations. They do not constitute clinical prescribing advice, dosing guidance, or validated antidotes for any combination. Targeted experimental and clinical cohort validation is a prerequisite before any clinical application of these findings.
+Public-data Tier-4 computational hypotheses served adverse-event prevention only rather than clinical synergy proof, dosing guidance, validated antidotes, or prescribing advice. Targeted experimental and clinical cohort validation remained a prerequisite before any clinical application.
 
 ## References
 

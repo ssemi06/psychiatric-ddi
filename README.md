@@ -56,7 +56,7 @@ python skill/validate_and_build.py `
 <!-- AUTOSYNC:context START (skill/finalize_submission.py) -->
 | 컨텍스트 | 모델 최대 (`512K`) | 위 설정의 귀결 |
 
-> **프롬프트 크기 각주.** 고정 프롬프트는 디스크상 `236,477`바이트(`report/solar_frozen_prompt.md`, SHA-256 `80e2689ca952…`)이고, `call_solar()`는 이를 자르지 않고 그대로 전송한다. 그런데 같은 호출의 영수증 `tokens.prompt_tokens`는 `7,602`로 기록된다 — 바이트당 `31.1`자로, 일반적인 토크나이저 비율과 맞지 않는다. 이 값은 제공자(Upstage)가 반환한 집계를 그대로 옮긴 것이며, 이 저장소는 이를 재계산하지 않는다. 프롬프트의 실제 크기는 토큰 수가 아니라 위 바이트 수와 SHA-256으로 검증한다.
+> **프롬프트 크기 각주.** 고정 프롬프트는 디스크상 `237,809`바이트(`report/solar_frozen_prompt.md`, SHA-256 `3a8e463adc74…`)이고, `call_solar()`는 이를 자르지 않고 그대로 전송한다. 그런데 같은 호출의 영수증 `tokens.prompt_tokens`는 `8,229`로 기록된다 — 바이트당 `28.9`자로, 일반적인 토크나이저 비율과 맞지 않는다. 이 값은 제공자(Upstage)가 반환한 집계를 그대로 옮긴 것이며, 이 저장소는 이를 재계산하지 않는다. 프롬프트의 실제 크기는 토큰 수가 아니라 위 바이트 수와 SHA-256으로 검증한다.
 <!-- AUTOSYNC:context END -->
 
 `solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 단어 예산과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
@@ -80,7 +80,7 @@ python skill/run_solar_report.py --run-id 1 --until-pass
 |---|---|---|
 <!-- AUTOSYNC:artifacts START (skill/finalize_submission.py) -->
 | **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **16쪽**(≤20쪽 준수), 영문, 표 14개(`Table 2c` 포함), 그림 14개, 참고문헌 32편 |
-| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **1/1 독립 실행 통과 · 채택 실행(run 1)은 5번째 시도(수리 2단계)에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 · 수동 편집 없음 |
+| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **1/1 독립 실행 통과 · 채택 실행(run 1)은 1번째 시도(수리 3단계)에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 · 수동 편집 없음 |
 <!-- AUTOSYNC:artifacts END -->
 
 ### 그림 번호 ↔ 파일명 매핑
