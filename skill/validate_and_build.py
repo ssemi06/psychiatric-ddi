@@ -4187,13 +4187,47 @@ CIMETIDINE_RE = re.compile(r"\bcimetidine\b", re.I)
 CYP_CONCEPT_RE = re.compile(r"\bCYP\d*[A-Z]*\d*\b|\bcytochrome\s+P\s*-?450\b", re.I)
 GLUC_CONCEPT_RE = re.compile(r"\bglucuronidat\w*\b|\bUGT\d*[A-Z]*\d*\b", re.I)
 
+#: The inversions themselves: CYP cast as the thing that is spared, or
+#: lorazepam's glucuronidation relabelled as a CYP route. These fail whatever
+#: else the sentence says, because a negation or a contrast elsewhere in the
+#: sentence does not make them true - 'spared from CYP interaction by
+#: cimetidine rather than by midazolam' is still backwards.
+CIMETIDINE_INVERSIONS = [
+    (r"\bCYP\d*[A-Z]*\d*[\s-]*sparing\b",
+     "CYP is never what is spared: cimetidine inhibits CYPs"),
+    (r"\bspar\w*\b[^.]{0,40}?\bCYP\d*[A-Z]*\d*\b",
+     "cimetidine does not spare a CYP; lorazepam is spared, by not using one"),
+    (r"\bspared\s+from\s+CYP\d*[A-Z]*\d*\b",
+     "lorazepam is spared because its route is UGT2B15, not because cimetidine "
+     "spares a CYP"),
+    (r"\bCYP\d*[A-Z]*\d*[\s-]*mediated\s+glucuronidat\w*\b",
+     "glucuronidation is a UGT reaction, never CYP-mediated"),
+]
+
+#: A correct sentence may legitimately name both, because identifying
+#: cimetidine as a broad CYP inhibitor is what makes the unchanged lorazepam
+#: clearance informative ('Cimetidine, a broad CYP inhibitor, did not alter
+#: lorazepam glucuronidation'). The marker has to sit in the same sentence as
+#: the CYP token, and the sentence still has to name the spared route, so the
+#: exemption cannot be reached by a sentence that simply omits the pathway.
+CIMETIDINE_CONTRAST_RE = re.compile(
+    r"\b(?:not|never|without|rather\s+than|instead\s+of|unlike|"
+    r"independent\s+of|independently\s+of|free\s+of|outside|avoid\w*|"
+    r"bypass\w*|unaffected|unaltered|unchanged)\b", re.I)
+
 
 def gate_cimetidine_pathway(body: str, rep: Report):
-    """Gate A12: the cimetidine sentence names glucuronidation, never a CYP.
+    """Gate A14: the cimetidine sentence states the UGT2B15 route, not a CYP one.
 
     Scoped to body prose, so the Reference [28] title ('Cimetidine spares the
     glucuronidation of lorazepam and oxazepam') is never audited: it is the
     source's own wording and sits outside the body.
+
+    Naming cimetidine and a CYP in one sentence is not itself the error. The
+    error is the direction: cimetidine INHIBITS CYPs, and lorazepam is spared
+    because UGT2B15 glucuronidation carries no CYP step at all. So the four
+    inversions above fail unconditionally, while a sentence that negates or
+    contrasts the CYP route and still names the glucuronidation route passes.
     """
     sents = []
     for ln in body.splitlines():
@@ -4206,29 +4240,53 @@ def gate_cimetidine_pathway(body: str, rep: Report):
                   "lorazepam PK-sparing link on reference [28], so the UGT2B15 "
                   "glucuronidation evidence has gone missing")
         return
-    bad = [s for s in carrying if CYP_CONCEPT_RE.search(s)]
-    missing = [s for s in carrying if not GLUC_CONCEPT_RE.search(s)]
-    for s in bad[:4]:
-        hit = CYP_CONCEPT_RE.search(s).group(0)
-        rep.error("A14 cimetidine pathway",
-                  f"cimetidine and {hit!r} share one sentence: {s[:110]!r}. "
-                  f"Cimetidine INHIBITS CYPs; it is never 'CYP-sparing'. What is "
-                  f"spared is lorazepam, because its UGT2B15 glucuronidation "
-                  f"route carries no CYP step [28]. Write the cimetidine "
-                  f"sentence with glucuronidation or UGT2B15 and no CYP token, "
-                  f"e.g. 'Cimetidine did not inhibit lorazepam glucuronidation, "
-                  f"leaving clearance unchanged [28].', and keep any CYP "
-                  f"contrast in a separate sentence")
-    for s in missing[:4]:
-        if CYP_CONCEPT_RE.search(s):
+
+    advice = ("Write it as 'Cimetidine did not inhibit lorazepam glucuronidation, "
+              "leaving clearance unchanged [28].', or name cimetidine as the CYP "
+              "inhibitor whose effect is absent ('Cimetidine, a broad CYP "
+              "inhibitor, did not alter lorazepam glucuronidation [28].')")
+    flagged = 0
+    for s in carrying:
+        inverted = None
+        for pat, why in CIMETIDINE_INVERSIONS:
+            m = re.search(pat, s, re.I)
+            if m:
+                inverted = (m.group(0), why)
+                break
+        if inverted:
+            hit, why = inverted
+            flagged += 1
+            rep.error("A14 cimetidine pathway",
+                      f"inverted pharmacology {hit!r}: {why} [28]. {advice} -> "
+                      f"{s[:100]!r}")
             continue
-        rep.error("A14 cimetidine pathway",
-                  f"the cimetidine sentence names neither glucuronidation nor "
-                  f"UGT2B15, so the spared pathway is unstated: {s[:110]!r}")
-    if not bad and not missing:
+        cyp = CYP_CONCEPT_RE.search(s)
+        has_route = GLUC_CONCEPT_RE.search(s)
+        if cyp and not CIMETIDINE_CONTRAST_RE.search(s):
+            flagged += 1
+            rep.error("A14 cimetidine pathway",
+                      f"cimetidine and {cyp.group(0)!r} share one sentence with no "
+                      f"negation or contrast between them, so the sentence reads as "
+                      f"cimetidine acting on lorazepam through a CYP. {advice} -> "
+                      f"{s[:100]!r}")
+            continue
+        if cyp and not has_route:
+            flagged += 1
+            rep.error("A14 cimetidine pathway",
+                      f"the cimetidine sentence contrasts a CYP route but never "
+                      f"names the route that is actually spared (glucuronidation "
+                      f"or UGT2B15), so the contrast has no referent -> {s[:100]!r}")
+            continue
+        if not cyp and not has_route:
+            flagged += 1
+            rep.error("A14 cimetidine pathway",
+                      f"the cimetidine sentence names neither glucuronidation nor "
+                      f"UGT2B15, so the spared pathway is unstated -> {s[:100]!r}")
+    if not flagged:
         rep.ok("A14 cimetidine pathway",
-               f"{len(carrying)} cimetidine sentence(s) name the UGT2B15 "
-               f"glucuronidation route and no CYP enzyme")
+               f"{len(carrying)} cimetidine sentence(s) state the UGT2B15 "
+               f"glucuronidation route, with no inverted CYP attribution "
+               f"({len(CIMETIDINE_INVERSIONS)} inversion patterns checked)")
 
 
 #: An evidence gap stated as 'required no measured ...' reads as 'did not need
