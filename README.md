@@ -3,7 +3,7 @@
 > 공개 데이터베이스 **22종**과 임상 문헌을 통합해 **INCB 국제통제물질 전체(Yellow List 65th + Green List 36th)**와 **정신과 병용약물 14종**의 2-약물 조합 **1,261쌍**을 객관적으로 스크리닝하고, **핵심 3개 조합**의 기전·약물유전체(ClinPGx)·정신질환 임상시험 제외 공백·시판 후 이상사례(openFDA FAERS / TWOSIDES)·조직 발현(GTEx v8)을 검증한 데이터 마이닝 기말 프로젝트입니다.
 
 > **어떤 한 문장 요청(예: "보고서 작성")이든 진입점은 하나다.**
-> - 실행: `python skill/run_solar_report.py --runs 3 --until-pass` (API 키 없는 에이전트 자체 집필은 아래 `--dump-prompt` -> `--assemble` -> `validate_and_build.py` 경로).
+> - 실행: `python skill/run_solar_report.py --run-id 1 --until-pass` (여러 번 독립 실행하려면 `--runs N`; API 키 없는 에이전트 자체 집필은 아래 `--dump-prompt` -> `--assemble` -> `validate_and_build.py` 경로).
 > - **금지:** `report/final_report.*`, `solar_generation_receipt.json`, `final_report_gate_log.txt`, `solar_frozen_prompt.md` 등 locked 6개 파일 수정 / 파이프라인 없이 수동 집필 / `--ship` / `finalize_submission.py`.
 > - `PASSED`는 `report/runs/run<N>.docx`, `.pdf`, `.gate_log.txt`가 모두 있을 때만 유효하다.
 > - **권장:** 제출 증빙을 덮어쓰지 않도록 별도 클린 클론 또는 `git worktree`에서 실행한다(아래 4절 3).
@@ -14,7 +14,7 @@
 
 **기본 동작 ("보고서 작성", "새로 작성", "재현 테스트" 요청): 새 원고를 생성한다.** 기존 `report/final_report.md`는 읽거나 복사하지 않고, 새 원고로 덮어쓰지도 않는다.
 
-- **API 키(`UPSTAGE_API_KEY`)가 있으면:** `python skill/run_solar_report.py --runs 3 --until-pass`를 실행한다. 제출 증빙을 덮어쓰지 않도록 아래 명령대로 `git worktree`로 만든 별도 폴더에서 실행한다.
+- **API 키(`UPSTAGE_API_KEY`)가 있으면:** `python skill/run_solar_report.py --run-id 1 --until-pass`를 실행한다(여러 번 독립 실행하려면 `--runs N`). 제출 증빙을 덮어쓰지 않도록 아래 명령대로 `git worktree`로 만든 별도 폴더에서 실행한다.
 - **에이전트 자체가 `solar-pro4`로 직접 집필하면(API 키 미사용):** 다음 4단계를 실행한다.
   1. `python skill/run_solar_report.py --dump-prompt repro_prompt.md`로 고정 프롬프트를 추출한다.
   2. `repro_prompt.md`의 규칙과 SOURCE DATA만 근거로 순수 영문 산문 `repro.prose.md`를 집필한다(표·그림·캡션·파이프 문자 금지).
@@ -237,7 +237,7 @@ python skill/validate_and_build.py `
 git worktree add --detach ../psychiatric-ddi-repro HEAD
 Set-Location ../psychiatric-ddi-repro
 $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
-python skill/run_solar_report.py --runs 3 --until-pass
+python skill/run_solar_report.py --run-id 1 --until-pass
 ```
 
 > [!WARNING]

@@ -137,6 +137,7 @@ DOCX_MAX_SENT_WORDS = 40
 DOCX_MAX_NUMS_PER_SENT = 2
 DOCX_MAX_ABSTRACT_WORDS = 150
 DOCX_MIN_ABSTRACT_PARAS = 3
+DOCX_MAX_ABSTRACT_NUMS = 5
 DOCX_MAX_CAPTION_WORDS = 60
 DOCX_MAX_CELL_WORDS = 10
 
@@ -481,6 +482,12 @@ def abstract_required(facts: dict):
          "state that non-neural LINCS concordance remains 0.000"),
         ("TWOSIDES benchmark", r"\bTWOSIDES\b",
          "the external TWOSIDES benchmark that S_conv beats S_base on"),
+        ("TWOSIDES AUROC S_conv",
+         re.escape(f"{_twosides_delong(facts)['auc_1']:.4f}") if _twosides_delong(facts) else r"0\.7017",
+         "the S_conv AUROC value (0.7017) on the external TWOSIDES benchmark"),
+        ("TWOSIDES AUROC S_base",
+         re.escape(f"{_twosides_delong(facts)['auc_2']:.4f}") if _twosides_delong(facts) else r"0\.6504",
+         "the S_base AUROC value (0.6504) on the external TWOSIDES benchmark"),
     ]
 
 
@@ -854,17 +861,21 @@ ERRATA_PATTERNS = [
      "the trial exclusion gap and phenoconversion matrix are overlapping "
      "evidence blind spots, not proven compounding risk"),
     (r"\bconfirming\s+comparator-dependent\s+signaling\b", True,
-     "state the comparator-dependent pattern without claiming 'confirming'"),
-    # Section 4.2 cites observational studies [25, 26]; they report an
-    # association, so the sentence may not assert causation.
+     "state the comparator-dependent pattern directly without 'confirming', e.g., "
+     "'QT prolongation disproportionality shifted direction by comparator universe'"),
+    (r"\bcomparator-dependent\s+(?:QT\s+)?signaling\s+was\s+not\s+confirmed\b", True,
+     "do not negate 'confirmed' into a self-contradiction; write "
+     "'QT prolongation disproportionality shifted direction by comparator universe'"),
+    # Section 4.2 cites prospective sedation study [25] and observational cohort [26];
+    # avoid asserting universal causation.
     (r"\bcauses?\s+(?:frequent\s+)?hypoxemia\b", True,
-     "the opioid-benzodiazepine hypoxemia/apnea finding [25] is observational; "
-     "write 'Human studies document ...' instead of 'causes'"),
+     "the prospective sedation study [25] documents frequent hypoxemia and apnea; "
+     "write 'A prospective sedation study documented ...' instead of 'causes'"),
     # paraphrases of the same causal overreach
     (r"\b(?:produces?|induces?|triggers?|results?\s+in|leads?\s+to)\s+"
      r"(?:frequent\s+|severe\s+|profound\s+)?hypoxemia\b", True,
-     "the opioid-benzodiazepine hypoxemia/apnea finding [25] is observational; "
-     "write 'Human studies document ...' instead of 'produces/induces' hypoxemia"),
+     "the prospective sedation study [25] documents frequent hypoxemia and apnea; "
+     "write 'A prospective sedation study documented ...' instead of 'produces/induces' hypoxemia"),
     (r"\b(?:raises?|increases?|doubles?|drives?)\s+(?:the\s+)?overdose\s+"
      r"(?:risk|mortality)\b", True,
      "the overdose HR = 6.98 [26] is an observational association; write "
@@ -3885,6 +3896,7 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
             tbl.allow_autofit = False
             _set_table_grid_and_width(tbl, col_twips)
 
+            is_compact_table = len(texts) <= 7
             for r, cells in enumerate(texts):
                 row = tbl.add_row()
                 _cant_split(row)
@@ -3898,6 +3910,8 @@ def build_with_docx(md: str, root: Path, out: Path, title: str) -> bool:
                     par = cell.add_paragraph()
                     pf = par.paragraph_format
                     pf.space_after, pf.space_before = Pt(0.8), Pt(0.8)
+                    if r == 0 or (is_compact_table and r < len(texts) - 1):
+                        pf.keep_with_next = True
                     par.alignment = WD_ALIGN_PARAGRAPH.LEFT
                     _runs(par, text, t_size, base_bold=(r == 0))
                     for run in par.runs:
@@ -4345,9 +4359,9 @@ def gate_benchmark_anchor(body: str, facts: dict, rep: Report):
     result that the whole Stage-1 claim turns on.
 
     The three values cannot share one sentence: Gate F caps a sentence at
-    DOCX_MAX_NUMS_PER_SENT numbers. They also cannot go in the Abstract, which
-    is already at its 3-number ceiling. So this gate requires them in body
-    prose, spread over at least two sentences.
+    DOCX_MAX_NUMS_PER_SENT numbers. State the AUROC pair once in the Abstract
+    (<= DOCX_MAX_ABSTRACT_NUMS total numbers) and state the DeLong p-value once
+    in Section 3 without repeating the AUROC numbers.
     """
     d = _twosides_delong(facts)
     if not d:
@@ -4380,12 +4394,10 @@ def gate_benchmark_anchor(body: str, facts: dict, rep: Report):
                   f"body prose does not state {', '.join(missing)}. The external "
                   f"TWOSIDES benchmark is the study's only out-of-sample "
                   f"validation, and Table 3b alone does not carry it to a reader "
-                  f"of the prose. State it in Section 3 as TWO sentences, because "
-                  f"{DOCX_MAX_NUMS_PER_SENT} numbers per sentence is the cap and "
-                  f"the Abstract is already at its 3-number ceiling: "
-                  f"'External TWOSIDES benchmarking raised AUROC to {conv} for "
-                  f"S_conv from {base} for S_base. The DeLong test placed that "
-                  f"gain at p = {pval:g}.'")
+                  f"of the prose. State AUROC {conv} versus {base} once in the "
+                  f"Abstract and state DeLong p = {pval:g} once in Section 3 "
+                  f"(without repeating {conv} or {base}), keeping at most "
+                  f"{DOCX_MAX_NUMS_PER_SENT} numbers per sentence.")
         return
 
     tokens = [conv, base, p_hit]
@@ -4665,9 +4677,10 @@ def gate_docx_readability(docx_path: Path, facts: dict, rep: Report) -> dict:
     if abs_paras < DOCX_MIN_ABSTRACT_PARAS:
         rep.error("F docx readability",
                   f"docx Abstract has {abs_paras} paragraph(s) < {DOCX_MIN_ABSTRACT_PARAS}")
-    if len(abs_nums) > 3:
+    if len(abs_nums) > DOCX_MAX_ABSTRACT_NUMS:
         rep.error("F docx readability",
-                  f"docx Abstract contains {len(abs_nums)} numeric values (max 3): {abs_nums}")
+                  f"docx Abstract contains {len(abs_nums)} numeric values "
+                  f"(max {DOCX_MAX_ABSTRACT_NUMS}): {abs_nums}")
     for wc, snip in long_caps[:6]:
         rep.error("F docx readability",
                   f"caption exceeds {DOCX_MAX_CAPTION_WORDS} words ({wc}w): {snip!r}")
