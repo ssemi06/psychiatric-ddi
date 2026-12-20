@@ -8,7 +8,11 @@ Usage (PowerShell):
 Gates (any failure -> non-zero exit, no PDF kept):
   A. zero prompt leakage        instruction artefacts, internal JSON keys, raw
                                 `nan`, non-Latin script, broken table delimiters
-                                and `p = X` potency mis-notation are all banned
+                                and `p = X` potency mis-notation are all banned;
+                                version-22 adds the Introduction constraint
+                                echo ('No quantitative result is previewed'),
+                                the inclusion-criterion key ('Option 2') and
+                                the schema's 'licensed comparison'
   A3. Arabic numerals           spelled-out data figures ("forty-eight",
                                 "four hundred eighty", "ninety-four point five
                                 eight") are banned in the body
@@ -22,7 +26,14 @@ Gates (any failure -> non-zero exit, no PDF kept):
   A6. residual errata           'CDT' (CTD), 'n111_tot' (n11_tot),
                                 'Yellow-Ladder'/'Green-Ladder' (any 'Ladder'),
                                 lower-case metaboliser phenotypes ('im/nm',
-                                'to pm', 'um to im')
+                                'to pm', 'um to im'); and the three version-22
+                                content errata: an inverted fentanyl selection
+                                rationale ('fentanyl ... underrepresented'),
+                                a rash negative control read as proof
+                                ('confirming successful assay validation',
+                                'validating the Omega metric'), and the
+                                ambiguous 'produced zero ties' (726 of 1,261
+                                pairs ARE tied at zero)
   A7. no duplicated accounting  the ClinPGx matrix accounting ('6 unique
                                 pharmacogenes', '216 allele-annotation rows',
                                 '9 of 56' cells) appears exactly once
@@ -328,6 +339,41 @@ LEAKAGE_PATTERNS = [
     # the same self-reference family as 'this paragraph names ...', with the
     # verbs the RULE rewrite introduced
     r"\bthis\s+(?:paragraph|section|subsection)\s+(?:carries|holds|contains)\b",
+    # prompt-checklist constraint echoes leaked into body prose
+    r"\bexact\s+tokens?\b",
+    r"\binvented\s+comparators?\b",
+    # --- version-22 leak family (found in the shipped run2/run3 drafts) -----
+    # 1. The Section 1 drafting constraint 'constraint: zero quantitative
+    #    result preview' was copied into the Introduction as its closing
+    #    sentence ('No quantitative result is previewed here.'). The
+    #    constraint holds by not previewing a result; announcing that nothing
+    #    is previewed is itself a sentence about the specification.
+    r"\bno\s+quantitative\s+results?\b",
+    r"\bresults?\s+(?:is|are)\s+previewed\b",
+    r"\bpreviewed\s+here\b",
+    r"\bresult\s+preview\b",
+    # 2. 'Option 2' is the internal label of the inclusion criterion as it is
+    #    keyed in verified_facts.json ('Option 2 (openfda.generic_name)').
+    #    The manuscript states the criterion - single PubChem CID plus
+    #    mechanistic support plus clinical presence - and never its key.
+    r"\bOption\s+\d\b",
+    # 3. 'the licensed comparison' is the schema's own word for which FAERS
+    #    universe the argument is allowed to read. The manuscript says why
+    #    the class-restricted universe is the comparator (channeling), not
+    #    that it has been licensed to use it.
+    r"\blicensed\s+comparison\b",
+    r"\bserved\s+as\s+the\s+licensed\b",
+    # --- version-23 leak family (found in the run5 draft) ------------------
+    # 4. The Section 4.1 bullet 'cyp2b6_bottleneck_opening' instructs the
+    #    writer to make an "explicit forward link to CYP2B6*6/*6 ... in
+    #    Section 4.3". Run 5 copied the instruction into the manuscript
+    #    ("creating an explicit forward link to the CYP2B6*6/*6 genetic
+    #    bottleneck in Section 4.3"), so the paragraph describes its own
+    #    construction instead of the pharmacology. The link is made by
+    #    naming CYP2B6 and letting Section 4.3 pick it up, never by
+    #    announcing that a link has been made.
+    r"\bexplicit\s+forward\s+link\b",
+    r"\bforward\s+link\s+to\b",
 ]
 
 # Gate A2: internal data-structure keys, raw missing values, encoding artefacts
@@ -480,6 +526,14 @@ def abstract_forbidden(facts: dict):
          "the third axis is transcriptomic (S_TX), not toxicity"),
         (r"\btoxicity\s+(?:axis|term|axes)\b",
          "no axis of S_conv is a toxicity axis; the third axis is transcriptomic"),
+        # MDMA + FLUOXETINE is the excluded data-driven rank-1 pair (66.246);
+        # the retained core pairs never ranked above it
+        (r"ranked\s+(?:above|higher\s+than)[^.\n]{0,80}\bMDMA\b",
+         "MDMA + FLUOXETINE was data-driven rank 1 (66.246) and excluded for PK-PD conflict; retained core pairs did not rank above it"),
+        (r"\bMDMA\s*\+\s*FLUOXETINE\b[^.\n]{0,60}\branked\s+(?:below|lower|behind)\b",
+         "MDMA + FLUOXETINE was data-driven rank 1 (66.246) and excluded for PK-PD conflict; it did not rank below the retained pairs"),
+        (r"\b(?:outranked|outperformed)\b[^.\n]{0,60}\bMDMA\b",
+         "MDMA + FLUOXETINE was data-driven rank 1 (66.246) and excluded for PK-PD conflict; retained pairs did not outrank it"),
     ]
 
 # Gate A5: a raw '|' inside a table cell silently eats a column. The two source
@@ -512,6 +566,82 @@ ERRATA_PATTERNS = [
     (r"\bconfirm(?:s|ing)?\s+(?:the\s+)?assay\s+validity\b", True,
      "a passing negative control bounds the signal, it does not confirm assay "
      "validity"),
+    # Version 22, same family, two further forms that reached the shipped
+    # drafts: run2 closed the rash sentence with 'confirming successful assay
+    # validation' and run3 with 'validating the Omega metric'. A rash control
+    # that passes bounds the false-positive rate of the disproportionality
+    # estimate on an event with no expected interaction signal. It certifies
+    # neither the assay nor the Omega estimator, and the distinction is the
+    # whole reason the control is reported.
+    (r"\bconfirm(?:s|ing|ed)?\s+(?:the\s+)?(?:successful\s+)?"
+     r"assay\s+validation\b", True,
+     "a passing rash control is a false-positive bound, not assay validation; "
+     "state what the control bounds"),
+    (r"\bvalidat(?:es|ing|ed)\s+(?:the\s+)?Omega\s+(?:metric|estimator|"
+     r"statistic)\b"
+     r"|\bvalidation\s+of\s+(?:the\s+)?Omega\s+(?:metric|estimator|"
+     r"statistic)\b", True,
+     "the rash control bounds the Omega false-positive rate; it does not "
+     "validate the Omega metric"),
+    (r"\b(?:successful|successfully)\s+(?:assay\s+)?validat", True,
+     "a negative control is never described as a successful validation; "
+     "report the bound it places"),
+    # Version 22: run2 wrote 'S_base produced zero ties across 726 pairs',
+    # which reads as 'produced no ties' - the exact opposite of the fact it
+    # reports, that 726 of 1,261 pairs (57.6%) are tied at zero and cannot be
+    # ranked. The Fig4 caption's 'orange marks zero ties' is a legend label
+    # rather than a claim, and does not match this verb-anchored form.
+    (r"\b(?:produced|yielded|had|showed|shows|generated|gave|returned)\s+"
+     r"zero\s+ties\b", True,
+     "'produced zero ties' reads as 'produced no ties'; write that S_base "
+     "tied 726 pairs at zero (57.6%) and cannot rank them"),
+    # Version 22: the Section 3 selection rationale shipped inverted. Fentanyl
+    # already carries two of the three core pairs (FENTANYL + BUPRENORPHINE
+    # and FENTANYL + LORAZEPAM), so METHADONE + FLUOXETINE is chosen over
+    # FENTANYL + FLUOXETINE precisely to avoid over-representing fentanyl.
+    # A draft that calls fentanyl 'underrepresented' states the reason for the
+    # opposite decision, so the clause argues against the conclusion it is
+    # attached to. The correct form - 'to avoid over-representing fentanyl
+    # among the three core pairs' - carries no 'under-' token and never trips.
+    (r"\bfentanyl\b[^.\n]{0,40}\bunder-?represent", True,
+     "inverted selection rationale: fentanyl already carries 2 of the 3 core "
+     "pairs, so METHADONE + FLUOXETINE is selected to AVOID over-representing "
+     "fentanyl; write 'to avoid over-representing fentanyl among the three "
+     "core pairs'"),
+    (r"\bunder-?represent[a-z]*\b[^.\n]{0,40}\bfentanyl\b", True,
+     "inverted selection rationale: fentanyl is not underrepresented among "
+     "the core pairs; write 'to avoid over-representing fentanyl among the "
+     "three core pairs'"),
+    # --- version-23 content errata (found in the run5 draft) --------------
+    # 'all but one outside the Top-50' counts PAIRS inside the 355-pair
+    # zero-target stratum (S0_ZeroTarget: n = 355, S_conv_max = 40.991
+    # against the 40.0 Top-50 cutoff, so exactly one of the 355 clears it).
+    # Run 5 wrote 'rank' and dropped the 355 anchor, which re-reads the
+    # stratum statistic as a claim about FENTANYL + LORAZEPAM's own ranks -
+    # and every one of those ranks in Table 3c sits outside the Top-50, so
+    # the sentence becomes checkably false.
+    (r"\ball\s+but\s+one\s+rank\b", True,
+     "the 'all but one' statistic counts pairs in the 355-pair zero-target "
+     "stratum, not the sensitivity ranks of FENTANYL + LORAZEPAM (all of "
+     "those sit outside the Top-50); write 'pair', not 'rank'"),
+    (r"(?:^|(?<=[.!?] )|(?<=\n))(?![^.\n]*\b355\b)"
+     r"[^.\n]*\ball but one (?:pair|rank)\b[^.\n]*\bTop-50\b", True,
+     "'all but one ... outside the Top-50' is a property of the 355-pair "
+     "zero-target stratum; name the 355-pair stratum in the same sentence "
+     "so the count has a denominator"),
+    # The ClinPGx matrix spans 6 pharmacogenes and 216 allele-annotation
+    # rows across CYP2B6, OPRM1 and SLC6A4 as well; only 9 cells - 3 each in
+    # CYP2D6, CYP2C19 and CYP3A4 - phenoconvert. Binding the matrix totals
+    # to the phenoconversion claim inflates its evidentiary support.
+    (r"\b216\b[^.\n]{0,90}\bphenoconversion\b"
+     r"|\bphenoconversion\b[^.\n]{0,90}\b216\b", True,
+     "6 pharmacogenes and 216 allele-annotation rows span the whole ClinPGx "
+     "matrix (CYP2B6, OPRM1 and SLC6A4 included) and do not support the "
+     "phenoconversion claim; the phenoconversion quantity is 9 cells, 3 "
+     "each in CYP2D6, CYP2C19 and CYP3A4"),
+    (r"\bphenoconversion\s+conversions?\b", True,
+     "redundant: write 'phenoconversion cells' or 'these phenotype "
+     "conversions'"),
     # Version 19 padded short paragraphs with sentences whose only content was
     # that the method had worked: "The ablation confirms the four-axis design
     # works", "This convergence creates a neurotoxicity hub". Both promote a

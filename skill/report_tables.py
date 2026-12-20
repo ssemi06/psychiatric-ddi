@@ -390,7 +390,7 @@ GUIDES: dict[str, tuple[str, int | None]] = {
     "2c": ("Table 2c breaks down how each axis converts raw evidence into a "
            "cohort-relative score.", None),
     "3a": ("Table 3a compares the retained and excluded pairs axis by axis.", None),
-    "3b": ("Table 3b gives the ablation metrics beside the external TWOSIDES "
+    "3b": ("Table 3b gives the ablation metrics beside the published TWOSIDES "
            "benchmark.", None),
     "3c": ("Table 3c contrasts the rank of each core pair across the "
            "sensitivity models.", None),

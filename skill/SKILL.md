@@ -86,7 +86,7 @@ description: INCB 규제물질과 정신과 병용약물의 2단계 약물상호
 | 섹션 | 문단 수 | 목표 산문 단어 수 | 포함 시각자료 (문서 등장순) |
 |---|---:|---:|---|
 | Title | - | `10–20` | 메타 선언줄 없음 |
-| Abstract | 3 | `75–100` | 없음 |
+| Abstract | 3 | `105–140` (목표 `115`) | 없음 |
 | 1. Introduction | 3 | `90–120` | 없음 |
 | 2.1 Registry & integration | 2 | `185–235` | `Fig1`, `Fig2`, `Fig3`, `Table 1a`–`Table 1c` |
 | 2.2 Tiers & edge filtering | 2 | `80–120` | `Table 2a`, `Table 2b` |
@@ -338,11 +338,11 @@ Every generated `.docx` is audited automatically across all body paragraphs, tab
 ---
 
 ## 3. Zero Prompt Leakage and Strict Fact-Locking (Gates A, A2, A3, A6, D)
-- **No leakage**: never emit `TODO`, `TBD`, `placeholder`, `word budget`, `Frame A/B/C`, `verified_facts`, `focus_pair_`, `comparator_`, `caveat_`, `nan`, Hangul/CJK, `||`, raw local paths (`experiment/tables/...`), or self-referential comments (`in prose`, `table rows`, `build failure`).
+- **No leakage**: never emit `TODO`, `TBD`, `placeholder`, `word budget`, `Frame A/B/C`, `verified_facts`, `focus_pair_`, `comparator_`, `caveat_`, `nan`, Hangul/CJK, `||`, raw local paths (`experiment/tables/...`), prompt-constraint echoes (`exact tokens`, `invented comparators`), or self-referential comments (`in prose`, `table rows`, `build failure`).
 - **Never copy a blueprint imperative**: the section blueprints below are instructions to the writer. Do what they say and write the finished sentence. No manuscript sentence may begin with `Contrast`, `Explain`, `Reconcile`, `Present`, `Describe`, `State that`, `State why`, `Note that`, `Open by`, `Close with`, `Cite Table`, `Cite Fig`, `Place`, or `Keep`, and none may say how many times something is to be cited. A reader must not be able to tell that a blueprint existed.
 - **Labels sit inside sentences**: write `(Fig10)` or `(Table 4a)` inside the sentence that makes the claim. A label standing alone in front of a sentence, as in `(Table 4a) In 695 trials ...`, reads as editing residue and fails the build.
 - **No filler**: never write a sentence whose only content is that a result matters or that the method worked. Convergence is a Tier 4 hypothesis, so it never "creates a hub" and an ablation never "confirms the design works".
-- **Arabic numerals**: every data figure >= 13 and every decimal/percentage/count is written in Arabic numerals (`50`, `354`, `96.6%`, `0-6`, `0-100`). Never spell out numbers >= 13 or magnitude words (`hundred`, `thousand`).
+- **Arabic numerals**: every data figure >= 13 and every decimal/percentage/count is written in Arabic numerals (`50`, `354`, `96.6%`, `0-6`, `0-100`). Never spell out numbers >= 13 or magnitude words (`hundred`, `thousand`), and never mix spelled-out numerals with Arabic numerals in the same sentence (write `11 ... and 3 ...`, never `Eleven ... and 3 ...`).
 - **Exact notation**: ChEMBL potency is `pChEMBL = X` (never `p = X`). LINCS `0.000` is `null/zero` (never `negative`), which covers the three core pairs; the dropped `MIDAZOLAM + RISPERIDONE` measured `-0.1667`, so write that value. Star alleles escape asterisks (`CYP2B6\*6/\*6`, `UGT2B15\*2/\*2`). Multiplication uses spaced asterisks (`0.25 * S_PK`). Phenotypes are uppercase (`IM/NM`, `PM`, `UM`). INCB lists are `Yellow List` and `Green List` (never `Ladder`). Zero pipe characters `|` anywhere in your reply (`abs(log2FC)`, `inhibits`).
 - **Evidence tiers**: Tier 1 (clinical labels/ClinPGx 1A-1B), Tier 2 (human in vitro < 10 uM, human `GDS5047`), Tier 3 (rodent GEO `GDS1608`, `GDS2815` -> MyGene orthologs), Tier 4 (AOP-Wiki, STRING, KEGG/Reactome, `S_conv`, FAERS disproportionality). Never inflate computational Tier-4 hypotheses into causal proof or prescribing advice.
 - **Citations**: at least 15 inline bracketed citations (`[1]`, `[2, 3]`, `[23, 24]`) matching the 32 verbatim references (`[1]`-`[32]`, separated by blank lines). The reference list carries at least 5 verified clinical/PGx `PMID:` entries, and body prose carries none: a claim is cited by its bracketed number only, never by a parenthetical `(PMID: 12345678)`. Gate C20 fails any `PMID:` token outside the References block.
@@ -426,18 +426,32 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
 
 **Global sentence locks**: `<= 40` words/sentence (target `14-25`); zero `;` or clause-joining dashes (`—`, `–`, ` - `); max `2` numeric values/sentence; zero repeated distinctive statistics across body prose; zero table-cell restatement; US English only; declarative subject-first openings (zero blueprint imperatives).
 
-### Title & Abstract (`3` paragraphs, `<= 150` words total)
+> **HOW TO READ THE BULLETS BELOW — the two most common failures of this build.** Measured over one full `--until-pass` run: `21` semicolon/dash violations and `19` over-dense sentences, together `70%` of all readability failures.
+>
+> **1. The `;` in a bullet is an ITEM SEPARATOR, not prose punctuation.** `47%` of the bullets below contain one. A bullet is a packing list, not a sentence to copy. **Each `;`-separated item becomes its OWN sentence.** Never carry a `;` or a clause-joining dash into the manuscript — the gate rejects every one.
+>
+> **2. A bullet's numbers do NOT all belong in one sentence.** `14%` of the bullets below carry `3` or more values, and a sentence may hold at most `2`. Split by meaning until every sentence has `<= 2`. Splitting is always correct; dropping a value never is.
+>
+> Worked example — one dense bullet, written correctly as three sentences:
+> `empirical_cyp2b6_cohorts` packs `179`, `4.5`, `439`, `421` and `1.93`. Write: *"CYP2B6\*6/\*6 methadone monotherapy involved 179 patients, with QTc prolongation at OR = 4.5. Mean QTc measured 439 ms in CYP2B6\*6/\*6 carriers versus 421 ms in non-\*6/\*6 carriers. An independent study found a 1.93-fold higher concentration-to-dose ratio."* Three sentences, `2`/`2`/`1` numbers, zero semicolons.
+
+### Title & Abstract (`3` paragraphs, `<= 150` words total; **target `115`**)
+
+> **ABSTRACT LENGTH — WRITE SHORT.** The hard ceiling is `150` words, but the ceiling is NOT the target. Aim at **`115` words** (`105-140` band). Two abstracts that passed every gate measured **`112`** and **`119`** words, laid out as `19/70/23` and `20/78/21` words across the three paragraphs. All `12` mandatory items fit in `112` words with `38` words to spare, so there is no need to crowd them.
+>
+> Running to `145-151` words is the single most common failure of this section: the draft spends its words on connective phrasing, hits the ceiling, and then silently drops a mandatory item — usually `lincs_null`, which sits last. **Write every mandatory item first, in short declarative sentences, and stop.** Never drop an item to save words; cut adjectives and connectives instead.
 - **Title (`# ...`)**:
   - format: formal academic H1 on line 1; zero spelled-out numerals; zero provenance/timestamp line
 - **Paragraph 1 (Research question; `1-2` sentences; `0` numbers)**:
   - core_question: multi-axis network convergence vs direct target overlap for INCB-controlled substances + psychiatric co-medications DDI prioritization
-- **Paragraph 2 (Core results; `4-5` short sentences; `<= 3` numbers total, `<= 2`/sent)**:
+- **Paragraph 2 (Core results; `5-6` short sentences, ~`70-78` words; `<= 3` numbers total, `<= 2`/sent)**:
+  - **ALL SIX sub-items below are mandatory and each needs its own sentence.** The two passing abstracts used `6` and `5` sentences here, not `4`. Do not merge items to hit a lower sentence count: merging is what pushes `lincs_null` out of the draft and fails Gate A4.
   - four_axes_once (sentence 1 plain list; zero summarizing apposition): `pharmacokinetic`, `pharmacodynamic-AOP`, `transcriptomic`, `clinical-pharmacogenomic` (mandatory tokens: `transcriptomic`, `pharmacogenomic`)
-  - named_pairs (all four required; Gate A4): retained `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK-sparing `FENTANYL + LORAZEPAM`; excluded `MDMA + FLUOXETINE`
+  - named_pairs (all four required; Gate A4): retained `METHADONE + FLUOXETINE`, `FENTANYL + BUPRENORPHINE`, PK-sparing `FENTANYL + LORAZEPAM` after excluding data-driven rank-1 `MDMA + FLUOXETINE` for PK-PD conflict (NEVER `"ranked above MDMA + FLUOXETINE"`)
   - twosides_benchmark: `TWOSIDES` (published FAERS-derived DDI benchmark, 2019 snapshot) -> AUROC gain over `S_base`
   - ablation_share: circularity-free `S_indirect` ablation (never `S_conv` or four-axis score) -> `0/215` (`0.0%`) baseline-zero cross-MIE pairs in Top-50; sentence end with period; zero alternative count
   - rank_drivers: `PK` inhibition + `ClinPGx` in upper ranks (not cross-MIE alone)
-  - lincs_null: non-neural `LINCS` concordance `0.000` (zero repeat of `0/215` or `0.000` in Sections 1-5)
+  - lincs_null (**NEVER OMIT — the most frequently dropped item; Gate A4 fails without it**): non-neural `LINCS` concordance `0.000` (zero repeat of `0/215` or `0.000` in Sections 1-5). Write this sentence before trimming anything else; if the paragraph is long, shorten the other five sentences rather than cutting this one.
 - **Paragraph 3 (Non-claims & scope; `1-2` sentences; `0` numbers)**:
   - scope_boundary: Tier-4 computational hypotheses for adverse-event prevention; non-claims: clinical synergy proof, validated antidotes, prescribing advice
 - **Forbidden in Abstract**:
@@ -453,13 +467,15 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - stage_1: cohort-wide screening + pharmacological filtering
   - stage_2: mechanistic, pharmacogenomic, pharmacovigilance deep dive
   - secondary_audit: automated interaction-mining failure modes
-  - constraint: zero quantitative result preview
+  - para_ending: 문단은 `secondary_audit` 문장으로 **끝낸다**. 뒤에 문장을 덧붙이지 않는다.
+    - **DO NOT WRITE A SENTENCE ABOUT THIS RULE.** Section 1 carries no result value, no score, no rank and no count. That is achieved by *omitting* them, never by announcing the omission. Sentences such as `No quantitative result is previewed here.`, `Results are previewed in later sections.` or any phrasing built on *quantitative result* / *previewed* / *result preview* are specification leakage and are rejected by Gate A. The paragraph's last sentence is the `secondary_audit` sentence.
 
 ### 2. Multi-Database Integration and Screening Pipeline
 - **2.1 Registry, identity audit and database integration** (`2` paragraphs; visuals: `Fig1`, `Fig2`, `Fig3`, `Table 1a`-`Table 1c`):
   - **Para 1 (Stage-0 funnel & screening cohort; `<= 2` numbers/sent)**:
     - step_1_sources: INCB `Yellow List` 65th ed. `[2]` + `Green List` 36th ed. `[3]` -> `354` unique entries -> `319` single PubChem CID entities `[5]` after non-entity exclusion (`Fig1` once; `Table 1b`, `Table 1c` ascending order; zero table reading guides)
     - step_2_survivors: dual mechanistic + `openfda.generic_name` clinical criteria -> `50` INCB substances
+      - **내부 라벨 금지 (Gate A)**: `verified_facts.json`은 이 기준을 `Option 2 (openfda.generic_name)`로 키잉하지만, `Option 2`는 내부 키이지 본문 용어가 아니다. 본문은 라벨 없이 **기준 자체**(단일 PubChem CID + 기전 DB 지원 + 임상 DB 존재)만 서술한다. `Option 1`/`Option 2` 등 `Option <숫자>` 토큰은 게이트가 차단한다.
     - step_3_split (separate sentence strictly AFTER `50`, never merged with `50`): `17` Yellow List + `33` Green List substances
     - step_4_pool: + `14` psychiatric co-medications (`SSRI`, `SNRI`, `NDRI`, `TCA`, `FGA`, `SGA`) -> `64`-compound pool
     - step_5_pairs: `63`-gene CNS/PK panel -> `1,261` candidate pairs across `Yellow List x Green List` + `INCB x psychiatric` tracks (plain `x`, zero Unicode multiplication sign)
@@ -492,7 +508,8 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
 
 ### 3. Cohort-Wide Screening and Selection of Three Core Pairs (`5` paragraphs; visuals: `Fig4`-`Fig8`, `Table 3a`-`Table 3c`)
 - **Para 1 (Score distribution, ablation & TWOSIDES benchmark; `Fig4`, `Fig5`, `Table 3b`)**:
-  - score_distribution: `S_base` zero ties vs continuous `S_conv` (`Fig4`)
+  - score_distribution: `S_base` zero-tie collapse vs continuous `S_conv` (`Fig4`)
+    - **중의성 차단 (Gate A6)**: `S_base produced zero ties`로 쓰면 "타이가 하나도 없었다"로 읽혀 사실과 **정반대**가 된다(실제: `726 of 1,261` 쌍, `57.6%`가 0점에서 동점이라 순위를 매길 수 없음). `produced/yielded/had/showed/generated zero ties` 형태는 게이트가 차단한다. 권장 문형: `S_base tied 726 pairs at zero (57.6%) and could not rank them, whereas S_conv produced a continuous ranking.` (`Fig4` 캡션의 `orange marks zero ties`는 범례 라벨이므로 허용)
   - ablation_finding: circularity-free `S_indirect` -> upper ranks carried by `PK` inhibition + `ClinPGx` (not cross-MIE alone)
   - twosides_benchmark: `TWOSIDES` `[31]` as published FAERS-derived DDI benchmark (2019 snapshot) -> higher AUROC for `S_conv` vs `S_base` (`Fig5`, `Table 3b`)
 - **Para 2 (Sensitivity, FAERS leakage & annotation/degree bias audit; `Fig6`, `Fig7`, `Table 3c`; `<= 1` citation each)**:
@@ -502,7 +519,8 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - degree_corr_log: log-rescaled correlation in `Fig7` Panel A -> `0.795` (zero `Table 3c` or `Fig6` citation)
   - excess_convergence: OLS residuals + annotation-stratified percentiles + degree-preserving null permutations -> excess convergence for `METHADONE + FLUOXETINE` and `FENTANYL + BUPRENORPHINE` above degree and annotation expectations
   - bipartite_rewiring: bipartite degree-preserving target rewiring -> PD specificity (`FENTANYL + BUPRENORPHINE`) vs multi-axis PK + ClinPGx amplification (`METHADONE + FLUOXETINE`)
-  - zero_target_stratum: `FENTANYL + LORAZEPAM` in `355`-pair zero-target stratum (zero mapped human Tier-2 `GABRA` assays; six unfiltered CTD records); Panel A -> all but one outside Top-50 (zero `354` in prose); structural Tier-2 missingness vs UGT PK-sparing
+  - zero_target_stratum: `FENTANYL + LORAZEPAM` in `355`-pair zero-target stratum (zero mapped human Tier-2 `GABRA` assays; six unfiltered CTD records); **the `355`-pair stratum placed all but one PAIR outside the Top-50** (zero `354` in prose); structural Tier-2 missingness vs UGT PK-sparing
+    - **지시 대상 고정 (Gate A6)**: `all but one`은 **`355`쌍 층위의 통계**다. 주어는 반드시 `the 355-pair zero-target stratum`이고 세는 단위는 `pair`다. `rank`로 쓰면 `FENTANYL + LORAZEPAM`의 민감도 모델 순위(`Table 3c`: `335`–`1191`) 이야기로 읽히는데 그 순위는 **전부** Top-50 밖이므로 문장이 거짓이 된다. `355`를 같은 문장에 반드시 남긴다(분모 없는 `all but one`은 게이트가 차단한다). 권장 문형: `FENTANYL + LORAZEPAM sat in the 355-pair zero-target stratum with no mapped human Tier-2 GABRA assays, and that stratum placed all but one pair outside the Top-50.`
   - constraints: zero numeric cell restatement from `Table 3a`/`3b`/`3c` (`0.5557`, `31.762`, `10.096`, `0.0137`, `0.0170`)
 - **Para 3 (Two-axis descriptive landscape; `Fig8`)**:
   - landscape: descriptive `S_PK` vs `S_PD_AOP` map (`Fig8` once, opening sentence); dual-positive share `43/50` of Top-50 ranks
@@ -513,7 +531,8 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - excluded_2: `PHENTERMINE + FLUVOXAMINE` -> experimental CTD filter `3` -> `0` edges; collapsed mechanistic support (zero figure/table label; zero `2.358`, `512`)
   - excluded_3: `MIDAZOLAM + RISPERIDONE` -> non-neural LINCS concordance `-0.1667` (exact `-0.1667`, never `null`/`0.000`, Gate C17); zero validated antagonism comparator
 - **Para 5 (Three retained core pairs; `Table 3a`)**:
-  - selection_rationale (formal academic register; zero colloquial slot phrasing): `METHADONE + FLUOXETINE` over `FENTANYL + FLUOXETINE` -> non-over-representation of fentanyl among core pairs + triple-CYP inhibition linked to clinical QT-prolongation and serotonin-toxicity cohorts
+  - selection_rationale (formal academic register; zero colloquial slot phrasing): `METHADONE + FLUOXETINE` over `FENTANYL + FLUOXETINE` -> **to avoid over-representing fentanyl among the three core pairs** + triple-CYP inhibition linked to clinical QT-prolongation and serotonin-toxicity cohorts
+    - **방향 고정 (Gate A6)**: 펜타닐은 이미 Core 1(`FENTANYL + BUPRENORPHINE`)과 Core 3(`FENTANYL + LORAZEPAM`)로 3쌍 중 2쌍을 차지한다. 따라서 근거는 **과다대표 회피(avoid over-representing)** 방향으로만 쓴다. `fentanyl ... underrepresented` / `under-represented ... fentanyl`처럼 과소대표로 쓰면 `FENTANYL + FLUOXETINE`을 **채택할** 이유가 되어 결론과 정반대가 되므로 게이트가 차단한다. 권장 문형: `METHADONE + FLUOXETINE was selected over FENTANYL + FLUOXETINE to avoid over-representing fentanyl among the three core pairs, and because triple-CYP inhibition links to QT-prolongation and serotonin-toxicity cohorts.`
   - core_set: `METHADONE + FLUOXETINE`, direction-agnostic `FENTANYL + BUPRENORPHINE`, PK-sparing `FENTANYL + LORAZEPAM` (`Table 3a`)
 
 ### 4. Deep-Dive Mechanistic and Clinical Validation of the Three Core Pairs
@@ -526,9 +545,13 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
     - pd_aop_convergence: shared `KCNH2` + `OPRK1` Tier 1-2 edges + `SLC6A4`, `HTR2A`, AOP key events `[9]`, KEGG/Reactome `[12, 13]`, dashed STRING PPI arcs `[11]` -> convergence on QT prolongation + serotonin toxicity (`Fig9`)
     - wording_locks: `dashed` STRING PPI arcs (never `dotted`); `converge on`/`point toward` (never `drift toward`)
   - **Para 3 (`14`-partner mitigation contrast; `Fig10`; `<= 6` sentences, mean `>= 12` words/sent per Gate C22, `<= 2` numbers/sent)**:
-    - cyp2b6_bottleneck_opening: simultaneous fluoxetine inhibition of `CYP2D6`, `CYP2C19`, `CYP3A4` (`Fig10` Panel A, sole `Fig10` citation in Para 3, inside sentence; zero meta-sentence on omitted values) -> oxidative clearance load shift onto `CYP2B6` (no fluoxetine inhibition `< 10 uM` in ChEMBL) -> genetic bottleneck in `CYP2B6\*6/\*6` carriers (Section 4.3); zero `"no open CYP route"` claim
-    - partner_pk_split: `0` of `14` psychiatric partners free of PK edge (`11` CYP inhibition, `3` `ABCB1` efflux only; Arabic `11` and `3`; never `"free of a CYP inhibition edge"`)
+    - cyp2b6_bottleneck_opening: simultaneous fluoxetine inhibition of `CYP2D6`, `CYP2C19`, `CYP3A4` (`Fig10` Panel A, sole `Fig10` citation in Para 3, inside sentence; zero meta-sentence on omitted values) -> oxidative clearance load shift onto `CYP2B6` (**`no CYP2B6 inhibition below 10 uM` in ChEMBL** — 효소명 `CYP2B6`를 반드시 명시) -> `CYP2B6\*6/\*6` 유전적 병목(4.3절)으로 이어지는 연결을 **만든다**; zero `"no open CYP route"` claim
+      - **DO NOT WRITE A SENTENCE ABOUT THIS LINK.** 연결은 `CYP2B6`라는 **효소명을 적는 것만으로** 성립하고, 4.3절이 그 이름을 받아 이어간다. `creating an explicit forward link to the CYP2B6\*6/\*6 genetic bottleneck in Section 4.3` 처럼 **문서가 제 구성을 해설하는 문장은 사양 누출**이며 Gate A가 차단한다(`explicit forward link`, `forward link to`). 권장 문형: `Simultaneous fluoxetine inhibition of CYP2D6, CYP2C19, and CYP3A4 shifted oxidative clearance load onto CYP2B6, where fluoxetine showed no inhibition below 10 uM in ChEMBL (Fig10 Panel A).` — 4.3절은 이 `CYP2B6`를 그대로 받아 `CYP2B6\*6/\*6`로 시작한다.
+      - **효소명 생략 금지**: `as fluoxetine showed no inhibition below 10 uM in ChEMBL`처럼 효소명을 빼면 **플루옥세틴이 아무 억제도 하지 않는다**는 뜻으로 읽혀 같은 문장 앞의 `CYP2D6`/`CYP2C19`/`CYP3A4` 삼중 억제 서술과 정면 충돌한다. 반드시 `no CYP2B6 inhibition below 10 uM`로 효소를 한정한다.
+    - partner_pk_split: `0` of `14` psychiatric partners free of PK edge (`11` CYP inhibition, `3` `ABCB1` efflux only; consistent Arabic `11` and `3`, never `"Eleven ... and 3 ..."`; never `"free of a CYP inhibition edge"`)
+      - **2문장으로 분할 (Gate F: 문장당 숫자 `2`개)**: `14`·`11`·`3`을 한 문장에 넣으면 숫자 `3`개로 실패한다. 권장: `None of the 14 psychiatric partners lacked a PK edge. Across those partners, 11 showed CYP inhibition and 3 showed ABCB1 efflux only.` (숫자 `1`/`2`개) — 두 번째 문장을 숫자로 시작하지 말 것.
     - escitalopram_contrast: `ESCITALOPRAM` sole partner lower across PK, PD, ClinPGx (`rank 168`, zero `168/1,261`; `S_conv = 29.934`, `S_PK = 15.385`); vs `SERTRALINE` (fluoxetine-level PK burden)
+      - **귀속 고정 (수치 오귀속 방지)**: `rank 168`, `S_conv = 29.934`, `S_PK = 15.385`는 **모두 `ESCITALOPRAM`의 값**이다. `SERTRALINE`의 `S_PK`는 `73.077`이며 본문에 쓰지 않는다. 두 약물을 한 문장에 넣을 때 **대명사(`Its S_PK`, `its`)로 받지 말고 약물명을 반복**한다. 최근접 선행사 규칙 때문에 `... SERTRALINE showed fluoxetine-level PK burden. Its S_PK was 15.385.`는 `15.385`를 `SERTRALINE`에 붙여 **사실 오류**가 된다. 권장 문형(**문장당 숫자 `2`개 상한을 지켜 2문장으로 분할**): `ESCITALOPRAM ranked 168 and reached S_conv = 29.934. ESCITALOPRAM carried S_PK = 15.385, whereas SERTRALINE carried a fluoxetine-level PK burden.` — 한 문장에 `168`·`29.934`·`15.385`를 모두 넣으면 Gate F(`max 2 numbers/sentence`)에서 실패한다.
     - escitalopram_faers: `METHADONE + ESCITALOPRAM` all-reports FAERS `396` co-exposures `[18]` -> sparse, non-evaluable for safety (never `"safer"`)
     - cross_track_closer: lower-burden partners across both tracks -> PK edge removal, intact receptor-level liability
 - **4.2 `FENTANYL + BUPRENORPHINE` versus `FENTANYL + LORAZEPAM`** (`3` paragraphs; visual: `Fig11`):
@@ -552,7 +575,9 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
     - double_blind_spot: trial-exclusion gap + phenoconversion matrix -> two independent evidence blind spots on same co-exposed patients (never `"compounding risk beyond either mechanism alone"`)
     - constraints: zero `Fig13`, zero Tier-4 caveat, zero population prevalence
   - **Para 2 (ClinPGx phenoconversion, empirical `CYP2B6` cohorts & Tier-4 disclaimer; `Fig13`; `<= 2` numbers/sent)**:
-    - phenoconversion_cells: `METHADONE` rows under `FLUOXETINE` (never fentanyl under midazolam) -> modeled shifts across `CYP2D6`, `CYP2C19`, `CYP3A4`; exact tokens `IM/NM -> PM` + `UM -> IM` (Gate C8); `6 unique pharmacogenes`, `216 allele-annotation rows` `[14, 15]` (`Fig13` Panel B, sole `Fig13` label)
+    - phenoconversion_cells: `METHADONE` rows under `FLUOXETINE` (never fentanyl under midazolam) -> modeled shifts across `CYP2D6`, `CYP2C19`, `CYP3A4`; notation `IM/NM -> PM` + `UM -> IM` (Gate C8); **표현형이 전환되는 셀은 `9`개** (`CYP2D6`·`CYP2C19`·`CYP3A4` 각 `3`개) `[14, 15]` (`Fig13` Panel B, sole `Fig13` label)
+      - **귀속 고정 (Gate A6)**: `9` phenoconversion cells 가 **전환 셀의 수**이고, `Fig13` Panel B 의 화살표 수와 일치한다. `6 unique pharmacogenes` / `216 allele-annotation rows` 는 **ClinPGx 매트릭스 전체**(`CYP2B6`, `OPRM1`, `SLC6A4` 포함, 56행)의 회계이지 phenoconversion 의 근거가 아니다. 둘을 한 문장에 묶어 `216 allele-annotation rows supported these phenoconversion ...` 처럼 쓰면 **근거를 부풀리는 서술**이 되어 게이트가 차단한다. 매트릭스 회계를 쓰려면 Gate A7에 따라 별도 문장에서 한 번만, 전체 매트릭스의 규모로 쓴다. 권장 문형: `Nine phenoconversion cells converted metabolic phenotypes under fluoxetine co-exposure, three each in CYP2D6, CYP2C19, and CYP3A4 [14, 15].`
+      - `phenoconversion conversions` 처럼 같은 어근을 겹쳐 쓰지 않는다 (`phenoconversion cells` 또는 `these phenotype conversions`).
     - clinpgx_levels: ClinPGx `Level 3` (`CYP2D6`, `CYP3A4`), `Level 4` (`CYP2C19`)
     - gate_c5_disclaimer (ONCE in Para 2 only; 1-2 adjacent sentences): mandatory anchor phrases `"Tier 4 phenoconversion hypotheses"` (or `"hypothesis"`) + `"no measured clinical CYP2B6-by-SSRI interaction"`
     - empirical_cyp2b6_cohorts (short sentences, `<= 2` numbers each): `CYP2B6\*6/\*6` methadone monotherapy -> `179` patients, QTc prolongation `OR = 4.5`, stronger `(S)`-methadone hERG block `[29]`; mean QTc `439 ms` vs `421 ms` in `non-\*6/\*6` (`Panel A`, zero repeat of `Fig13`); independent `1.93`-fold higher concentration-to-dose ratio `[30]`
@@ -568,7 +593,9 @@ Original concise academic prose only, synthesized directly from SOURCE DATA (`ve
   - **Para 1 (Independent FAERS check, TWOSIDES & Independent Action; `Fig14`, `Table 5a`; `<= 2` numbers/sent)**:
     - independent_test: FAERS exclusion from Stage 1 -> independent openFDA FAERS `[18]` post-hoc stress test via Noren Omega `[1]` (`Fig14`, `Table 5a`)
     - rash_control (one integrated sentence): `3/3` estimable class-restricted core pairs + `4/4` all-reports rows -> `rash` negative-control pass (`3/3` and `4/4` once; zero `3/4 overall`); `PHENTERMINE + FLUVOXAMINE` zero class-restricted co-exposed reports (non-estimable)
-    - class_restricted_outcomes (`Table 5a`): `no super-additivity` in spontaneous reports for `FENTANYL + BUPRENORPHINE` respiratory depression (zero clinical safety claim); lower reporting for `FENTANYL + LORAZEPAM` (zero invented comparators); sparse serotonin-syndrome reports + comparator-dependent QT prolongation for `METHADONE + FLUOXETINE` (zero `"confirming comparator-dependent signaling"`)
+      - **과잉 해석 금지 (Gate A6)**: 통과한 `rash` 음성 대조군은 상호작용 신호가 기대되지 않는 사건에서의 **위양성 상한(false-positive bound)**일 뿐이다. assay나 Omega 추정량을 확정하지 않는다. `confirming (successful) assay validation`, `validating the Omega metric`, `successful validation` 계열 문구는 게이트가 차단한다. 권장 문형(**문장당 숫자 `2`개 상한 때문에 반드시 2문장으로 분할**): `The rash negative control passed on 3 of 3 estimable class-restricted core pairs. It also passed on 4 of 4 all-reports rows, bounding the false-positive rate of the disproportionality estimates.` — `3 of 3`와 `4 of 4`를 한 문장에 넣으면 숫자 `4`개가 되어 Gate F에서 실패한다. (상위 bullet의 `one integrated sentence`보다 이 분할 규칙이 우선한다.)
+      - **`licensed comparison` 금지 (Gate A)**: class-restricted 열을 쓰는 이유는 **적응증·동시보고 channeling 때문에 all-reports Omega가 오염되기 때문**이다. 이 사유를 서술하고, `the licensed comparison`처럼 사양의 허가 어휘를 본문에 쓰지 않는다.
+    - class_restricted_outcomes (`Table 5a`): `no super-additivity` in spontaneous reports for `FENTANYL + BUPRENORPHINE` respiratory depression (zero clinical safety claim); lower reporting for `FENTANYL + LORAZEPAM` (no unmeasured partner comparison); sparse serotonin-syndrome reports + comparator-dependent QT prolongation for `METHADONE + FLUOXETINE` (zero `"confirming comparator-dependent signaling"`)
     - five_qt_metrics (each once across short sentences): SRI-restricted `Omega025 = -2.954`; opioid-agonist `Omega025 = +1.337` + all-reports `Omega025 = +0.266`; `TWOSIDES` (published FAERS-derived DDI benchmark, 2019 snapshot) QT prolongation `PRR = 20.0` + torsade de pointes `PRR = 100.0` `[31]`
     - twosides_and_ia: `TWOSIDES` published FAERS-derived DDI benchmark (2019 snapshot) `[31]` direction/order alignment (subordinate to class-restricted Omega); Independent Action (`EA + EB - EA * EB`) indeterminacy -> absent shared-cohort absolute risks beyond spontaneous reports + SIDER 4.1 `[32]` (`Table 6b`)
   - **Para 2 (GTEx v8 spatial check; `Table 6a`; strictly `2` sentences max)**:
@@ -688,7 +715,7 @@ Because 14 figures and 14 compact tables carry the quantitative detail, prose st
 
 | Section | Paragraphs | Target prose words | Embedded assets |
 |---|---:|---:|---|
-| Abstract | 3 | 75-100 | none |
+| Abstract | 3 | 105-140 (target 115) | none |
 | 1. Introduction | 3 | 90-120 | none |
 | 2.1 Registry & integration | 2 | 185-235 | `Fig1`, `Fig2`, `Fig3`, Table 1a-Table 1c |
 | 2.2 Tiers & edge filtering | 2 | 80-120 | Table 2a, Table 2b |
@@ -713,7 +740,7 @@ Because 14 figures and 14 compact tables carry the quantitative detail, prose st
 6. **Zero repeated numeric tokens**: state each distinctive measured statistic (such as `0.7342`, `29.934`, `15.385`, `439`, `421`, `1.93`, `0.81`) at most once in body prose. If a number is already in a table cell (e.g., `60.178`, `32.199`, `34,623`, `1,177`, `96.6%`, `0.8672`, `0.9985`, `57.75%`, `0.5557`, `31.762`, `10.096`, `0.0137`, `0.0170`, `14.346`, `1.379`, `-0.679`, `26.58`, `42.0%`), do NOT repeat it in prose unless it is absent from tables, and never print any distinctive statistic twice across prose paragraphs. The schema overrides this for five Section 4.4 values that the comparator-dependence argument needs in prose: `Omega025 = -2.954`, `Omega025 = +1.337`, `Omega025 = +0.266`, `PRR = 20.0` and `PRR = 100.0`. Write each of those exactly once.
 7. **No captions**: the build supplies them.
 7a. **No meta-sentences about the figures and tables**: never write a sentence whose subject is the manuscript's own layout. Sentences of the shape "the outlined cells of `FigN` carry the evidence for this subsection, and their values are not restated", "this figure holds the numbers, so prose does not repeat them", or "the table below lists the values" are forbidden anywhere in the body. State the mechanism or the finding, cite the figure inside that sentence, and say nothing about what prose does or does not repeat.
-8. **Arabic numerals**: every data count >= 13 and every decimal/percentage uses digits (`50`, `354`, `1,261`, `0-6`, `0-100`). Structural words `one`-`twelve` are allowed (`two-stage design`, `three core pairs`, `four axes`).
+8. **Arabic numerals**: every data count >= 13 and every decimal/percentage uses digits (`50`, `354`, `1,261`, `0-6`, `0-100`). Structural words `one`-`twelve` are allowed (`two-stage design`, `three core pairs`, `four axes`), but never mix spelled-out and Arabic numerals in the same sentence (`11 ... and 3 ...`, never `Eleven ... and 3 ...`).
 9. **US English only**: every word of body prose, every table cell and every figure caption uses US spelling. `analyzed` not `analysed`, `metabolizer` not `metaboliser`, `compartmentalization` not `compartmentalisation`, `channeling` not `channelling`, `color` not `colour`, `gray` not `grey`, `labeled` not `labelled`, `modeled` not `modelled`, `prioritization` not `prioritisation`, `artifact` not `artefact`. No `-ise`, `-ised`, `-ising` or `-isation` form of a verb appears anywhere (Gate C19).
 10. **No inline PMID**: body prose cites a study by its bracketed reference number alone. `PMID:` appears only inside the References block, where every clinical entry already prints it. A parenthetical `(PMID: 10950475)` beside `[23]` states the same source twice (Gate C20).
 11. **Exact notation**:

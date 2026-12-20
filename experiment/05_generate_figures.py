@@ -736,7 +736,7 @@ def fig3():
             min_source_margin=10, min_target_margin=11, alpha=0.85,
         )
 
-    # Draw METHADONE -> CYP2B6 dashed substrate edge (S-methadone; *6/*6 bottleneck)
+    # Draw METHADONE -> CYP2B6 dashed substrate edge (S-methadone (*6/*6) bottleneck)
     nx.draw_networkx_edges(
         G, pos, edgelist=[("METHADONE", "CYP2B6")], ax=ax,
         edge_color=ps.darken(OI["orange"], 0.82), width=1.40, style=(0, (4.5, 2.2)),
@@ -744,11 +744,15 @@ def fig3():
         connectionstyle="arc3,rad=-0.04",
         min_source_margin=11, min_target_margin=10, alpha=0.92,
     )
-    ax.text(-1.52, 1.38, "S-methadone;\n*6/*6 bottleneck", ha="center", va="center",
-            fontsize=6.1, fontweight="bold", color=ps.darken(OI["orange"], 0.68),
-            linespacing=1.08,
-            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec=OI["orange"], lw=0.5, alpha=0.90),
-            zorder=7)
+    ax.annotate(
+        "S-methadone\n(*6/*6)",
+        xy=(-2.35, 1.42), xytext=(-2.26, 1.06),
+        ha="center", va="center", fontsize=5.9, fontweight="bold",
+        color=ps.darken(OI["orange"], 0.68), linespacing=1.05,
+        bbox=dict(boxstyle="round,pad=0.11", fc="white", ec=OI["orange"], lw=0.5, alpha=0.95),
+        arrowprops=dict(arrowstyle="-", color=ps.darken(OI["orange"], 0.78), lw=0.75, shrinkA=0, shrinkB=1),
+        zorder=7,
+    )
 
     # Draw PK-sparing edge (LORAZEPAM -> UGT2B15, dashed blue)
     nx.draw_networkx_edges(

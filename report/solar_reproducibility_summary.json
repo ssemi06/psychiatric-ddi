@@ -1,94 +1,17 @@
 [
  {
-  "git_commit": "4efa1834b8d19ea70b14a016e17dfd5ac3ae7668",
-  "git_dirty": false,
+  "git_commit": "2ffec2c81bd89e0ee2e4f4eced7908b63409b074",
+  "git_dirty": true,
   "model": "solar-pro4",
   "reasoning_effort": "max",
   "max_tokens": null,
-  "prompt_sha256": "20f43d49cbb5c69210a4fc96e1a98b6f72a792dc20d26d292f8674729419b4e9",
-  "timestamp_utc": "2026-12-19T23:36:47.209704+00:00",
-  "run": 1,
+  "prompt_sha256": "d17a1f4f13e4bf80f6c53850a09020708a93e323d7a99d37b184c759275ed1a9",
+  "timestamp_utc": "2026-12-20T12:19:18.738596+00:00",
+  "run": 5,
   "attempts": 1,
   "passed": true,
   "failures": [],
   "repairs": 1,
-  "gate_log": "report/runs/run1.gate_log.txt"
- },
- {
-  "git_commit": "4efa1834b8d19ea70b14a016e17dfd5ac3ae7668",
-  "git_dirty": false,
-  "model": "solar-pro4",
-  "reasoning_effort": "max",
-  "max_tokens": null,
-  "prompt_sha256": "20f43d49cbb5c69210a4fc96e1a98b6f72a792dc20d26d292f8674729419b4e9",
-  "timestamp_utc": "2026-12-19T23:36:47.209704+00:00",
-  "run": 2,
-  "attempts": 5,
-  "passed": true,
-  "failures": [
-   {
-    "attempt": 1,
-    "errors": [
-     "FAIL  [A6 errata] line 274: a failure-mode audit documents limitations; it does not validate the selection process -> 'validate the selection process' in 'Direction blindness unsigned convergence ranked MDMA + FLUOX'",
-     "FAIL  [A6 errata] line 207: the trial exclusion gap and phenoconversion matrix are overlapping evidence blind spots, not proven compounding risk -> 'compounding risk beyond either mechanism alone' in 'Open Targets serves solely as a 63-gene panel-background con'",
-     "FAIL  [A6 errata] line 240: state the comparator-dependent pattern without claiming 'confirming' -> 'confirming comparator-dependent signaling' in 'Because FAERS is excluded from Stage-1 scoring, openFDA FAER'",
-     "FAIL  [A10 rank-1 pair] Section 3 does not name MDMA + FLUOXETINE as the data-driven rank-1 excluded pair"
-    ]
-   },
-   {
-    "attempt": 2,
-    "errors": [
-     "FAIL  [A4 abstract] abstract does not state 0.0% share (the percentage form of the 0/215 share: '0/215 (0.0%)')",
-     "FAIL  [C22 sentence rhythm] line 23: 5 sentences averaging 11.2 words ([15, 5, 16, 9, 11]); join the clipped statements with a conjunction or a relative clause until the paragraph averages at least 12 words, keeping every sentence under 40 words -> 'The INCB Yellow List 65th edition [2] and Green List 36th ed'",
-     "FAIL  [F docx readability] repeated numeric token '1261' appears 2 times in prose (1st: 'Mapping onto the 63-gene CNS/PK panel yielded 1,261 candidate pairs across the Yellow List x Gr'; 2nd: 'FENTANYL + LORAZEPAM ranks 168/1261 within the 355-pair zero-target stratum.')"
-    ]
-   },
-   {
-    "attempt": 3,
-    "errors": [
-     "FAIL  [B2 section budget] section 2 runs 525 prose words, over the 520 ceiling; move numbers into its tables and figures",
-     "FAIL  [A11 sampling basis] Section 2.1 does not state the Stage-0 objective funnel: the SSRI/SNRI/NDRI/TCA composition of the 14 psychiatric co-medications is absent",
-     "FAIL  [A11 sampling basis] Section 4.3 prose must state the 63-gene panel-background check"
-    ]
-   },
-   {
-    "attempt": 4,
-    "errors": [
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired"
-    ]
-   }
-  ],
-  "repairs": 13,
-  "stalled_repairs": 6,
-  "rollbacks": 3,
-  "gate_log": "report/runs/run2.gate_log.txt"
- },
- {
-  "git_commit": "4efa1834b8d19ea70b14a016e17dfd5ac3ae7668",
-  "git_dirty": false,
-  "model": "solar-pro4",
-  "reasoning_effort": "max",
-  "max_tokens": null,
-  "prompt_sha256": "20f43d49cbb5c69210a4fc96e1a98b6f72a792dc20d26d292f8674729419b4e9",
-  "timestamp_utc": "2026-12-19T23:36:47.209704+00:00",
-  "run": 3,
-  "attempts": 2,
-  "passed": true,
-  "failures": [
-   {
-    "attempt": 1,
-    "errors": [
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'IM/NM -> PM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
-     "FAIL  [C8 phenotype shift] Section 4.3 is missing the 'UM -> IM' shift; both phenotype shifts must be stated alongside Fig13 Panel B now that the ClinPGx matrix table is retired",
-     "FAIL  [A6 errata] line 240: state the comparator-dependent pattern without claiming 'confirming' -> 'confirming comparator-dependent signaling' in 'Because FAERS is excluded from Stage-1 scoring, openFDA FAER'",
-     "FAIL  [C9 citations] only 17 inline bracketed numeric citations ([1], [2, 3]) found in body prose; at least 25 are required. Carry the bracketed citations the section blueprint places on each claim instead of dropping them",
-     "FAIL  [C9 citations] reference(s) [23], [24], [25], [26], [27], [28] are listed but never cited in body prose; every entry of [1]-32 must be cited at least once",
-     "FAIL  [A10 rank-1 pair] the Section 5 direction-blindness item does not name MDMA + FLUOXETINE"
-    ]
-   }
-  ],
-  "repairs": 1,
-  "gate_log": "report/runs/run3.gate_log.txt"
+  "gate_log": "report/runs/run5.gate_log.txt"
  }
 ]
