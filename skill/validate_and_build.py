@@ -4172,6 +4172,188 @@ def gate_inline_pmid(body: str, rep: Report):
                "no inline 'PMID:' citation outside the References block")
 
 
+#: Reference [28] (Patwardhan 1980) reports that cimetidine - a broad
+#: cytochrome P450 inhibitor - leaves lorazepam disposition unaltered, because
+#: lorazepam clears by UGT2B15 glucuronidation and never enters a CYP route.
+#: An early blueprint compressed that to 'cimetidine CYP-sparing', and three
+#: independent runs expanded the shorthand back into pharmacology that is
+#: simply wrong: 'cimetidine showing CYP-sparing effects' (run5, shipped) and
+#: 'cimetidine spares its CYP metabolism' (run3). Both recast the inhibitor as
+#: the agent that spares CYPs, and both relabel a glucuronidation route as a
+#: CYP route - the exact fact Core Pair 3's PK-sparing contrast rests on. Every
+#: gate passed. The blueprint now states the finished fact; this gate keeps the
+#: two concepts out of one sentence so the compression cannot return.
+CIMETIDINE_RE = re.compile(r"\bcimetidine\b", re.I)
+CYP_CONCEPT_RE = re.compile(r"\bCYP\d*[A-Z]*\d*\b|\bcytochrome\s+P\s*-?450\b", re.I)
+GLUC_CONCEPT_RE = re.compile(r"\bglucuronidat\w*\b|\bUGT\d*[A-Z]*\d*\b", re.I)
+
+
+def gate_cimetidine_pathway(body: str, rep: Report):
+    """Gate A12: the cimetidine sentence names glucuronidation, never a CYP.
+
+    Scoped to body prose, so the Reference [28] title ('Cimetidine spares the
+    glucuronidation of lorazepam and oxazepam') is never audited: it is the
+    source's own wording and sits outside the body.
+    """
+    sents = []
+    for ln in body.splitlines():
+        if _is_prose(ln):
+            sents.extend(_split_docx_sentences(ln.strip()))
+    carrying = [s for s in sents if CIMETIDINE_RE.search(s)]
+    if not carrying:
+        rep.error("A14 cimetidine pathway",
+                  "no body sentence mentions cimetidine; Section 4.2 states the "
+                  "lorazepam PK-sparing link on reference [28], so the UGT2B15 "
+                  "glucuronidation evidence has gone missing")
+        return
+    bad = [s for s in carrying if CYP_CONCEPT_RE.search(s)]
+    missing = [s for s in carrying if not GLUC_CONCEPT_RE.search(s)]
+    for s in bad[:4]:
+        hit = CYP_CONCEPT_RE.search(s).group(0)
+        rep.error("A14 cimetidine pathway",
+                  f"cimetidine and {hit!r} share one sentence: {s[:110]!r}. "
+                  f"Cimetidine INHIBITS CYPs; it is never 'CYP-sparing'. What is "
+                  f"spared is lorazepam, because its UGT2B15 glucuronidation "
+                  f"route carries no CYP step [28]. Write the cimetidine "
+                  f"sentence with glucuronidation or UGT2B15 and no CYP token, "
+                  f"e.g. 'Cimetidine did not inhibit lorazepam glucuronidation, "
+                  f"leaving clearance unchanged [28].', and keep any CYP "
+                  f"contrast in a separate sentence")
+    for s in missing[:4]:
+        if CYP_CONCEPT_RE.search(s):
+            continue
+        rep.error("A14 cimetidine pathway",
+                  f"the cimetidine sentence names neither glucuronidation nor "
+                  f"UGT2B15, so the spared pathway is unstated: {s[:110]!r}")
+    if not bad and not missing:
+        rep.ok("A14 cimetidine pathway",
+               f"{len(carrying)} cimetidine sentence(s) name the UGT2B15 "
+               f"glucuronidation route and no CYP enzyme")
+
+
+#: An evidence gap stated as 'required no measured ...' reads as 'did not need
+#: any', which turns the manuscript's own Tier-4 admission into a dismissal of
+#: the missing evidence. run5 shipped 'These Tier 4 phenoconversion hypotheses
+#: required no measured clinical CYP2B6-by-SSRI interaction'; the submitted
+#: 15-page draft and run6 both wrote 'rest on no measured ...', which is the
+#: admission the Tier-4 framing depends on.
+EVIDENCE_GAP_INVERSIONS = [
+    (r"\b(?:require[sd]?|need(?:s|ed)?|demand(?:s|ed)?)\s+no\s+"
+     r"(?:measured|published|clinical|direct|prospective|experimental|"
+     r"validated|confirmatory)\b"),
+    (r"\b(?:require[sd]?|need(?:s|ed)?)\s+no\s+(?:further\s+)?evidence\b"),
+]
+
+
+def gate_evidence_gap_phrasing(body: str, rep: Report):
+    """Gate A13: an absent-evidence admission is never phrased as 'required no'."""
+    hits = []
+    lines = body.splitlines()
+    for pat in EVIDENCE_GAP_INVERSIONS:
+        for m in re.finditer(pat, body, re.I):
+            ln = body[: m.start()].count("\n") + 1
+            if not _is_prose(lines[ln - 1]):
+                continue
+            hits.append(
+                f"line {ln}: {m.group(0)!r} inverts the admission - it reads as "
+                f"'did not need any', which dismisses the missing evidence "
+                f"instead of conceding it. Write 'rest on no measured ...' (or "
+                f"'are not supported by any measured ...') so the Tier-4 framing "
+                f"still carries its gap -> {lines[ln - 1].strip()[:80]!r}")
+    if hits:
+        for h in hits[:6]:
+            rep.error("A13 evidence-gap phrasing", h)
+    else:
+        rep.ok("A13 evidence-gap phrasing",
+               f"no inverted absent-evidence phrasing "
+               f"({len(EVIDENCE_GAP_INVERSIONS)} pattern families checked)")
+
+
+def _twosides_delong(facts: dict) -> dict | None:
+    try:
+        return (facts["robustness"]["twosides_cohort_benchmark"]["benchmarks"]
+                     ["full_cohort_prr2_a5"]["delong_tests"]["S_conv_vs_S_base"])
+    except (KeyError, TypeError):
+        return None
+
+
+def gate_benchmark_anchor(body: str, facts: dict, rep: Report):
+    """Gate D2: the external TWOSIDES benchmark is quantified in body prose.
+
+    The DeLong-tested AUROC gain is the study's only external validation, and
+    run5 shipped it as the unquantified phrases 'yielding AUROC gain' (Abstract)
+    and 'yielding higher AUROC' (Section 3), leaving the three numbers in the
+    Table 3b cell alone. A reader who does not open the table never meets the
+    result that the whole Stage-1 claim turns on.
+
+    The three values cannot share one sentence: Gate F caps a sentence at
+    DOCX_MAX_NUMS_PER_SENT numbers. They also cannot go in the Abstract, which
+    is already at its 3-number ceiling. So this gate requires them in body
+    prose, spread over at least two sentences.
+    """
+    d = _twosides_delong(facts)
+    if not d:
+        rep.error("D2 benchmark anchor",
+                  "verified_facts.json has no robustness.twosides_cohort_benchmark"
+                  ".benchmarks.full_cohort_prr2_a5.delong_tests.S_conv_vs_S_base")
+        return
+    conv, base, pval = f"{d['auc_1']:.4f}", f"{d['auc_2']:.4f}", d["p_value"]
+    p_variants = [f"{pval:.3e}".replace("e-0", "e-0"), f"{pval:g}",
+                  f"{pval:.4g}", "4.015e-05", "4.015e-5"]
+    p_variants = sorted({v for v in p_variants})
+
+    prose_lines = [ln.strip() for ln in body.splitlines() if _is_prose(ln)]
+    sents = []
+    for ln in prose_lines:
+        sents.extend(_split_docx_sentences(ln))
+    prose = "\n".join(prose_lines)
+
+    missing = []
+    if conv not in prose:
+        missing.append(f"S_conv AUROC {conv}")
+    if base not in prose:
+        missing.append(f"S_base AUROC {base}")
+    p_hit = next((v for v in p_variants if v in prose), None)
+    if not p_hit:
+        missing.append(f"DeLong p-value {pval:g}")
+
+    if missing:
+        rep.error("D2 benchmark anchor",
+                  f"body prose does not state {', '.join(missing)}. The external "
+                  f"TWOSIDES benchmark is the study's only out-of-sample "
+                  f"validation, and Table 3b alone does not carry it to a reader "
+                  f"of the prose. State it in Section 3 as TWO sentences, because "
+                  f"{DOCX_MAX_NUMS_PER_SENT} numbers per sentence is the cap and "
+                  f"the Abstract is already at its 3-number ceiling: "
+                  f"'External TWOSIDES benchmarking raised AUROC to {conv} for "
+                  f"S_conv from {base} for S_base. The DeLong test placed that "
+                  f"gain at p = {pval:g}.'")
+        return
+
+    tokens = [conv, base, p_hit]
+    together = [s for s in sents if sum(tok in s for tok in tokens) == 3]
+    if together:
+        rep.error("D2 benchmark anchor",
+                  f"all three benchmark numbers share one sentence, which Gate F "
+                  f"rejects at {DOCX_MAX_NUMS_PER_SENT} numbers per sentence: "
+                  f"{together[0][:110]!r}. Split the AUROC pair and the DeLong "
+                  f"p-value into two sentences")
+        return
+
+    dupes = [tok for tok in tokens if prose.count(tok) > 1]
+    if dupes:
+        rep.error("D2 benchmark anchor",
+                  f"benchmark value(s) {dupes} appear more than once in body "
+                  f"prose, which Gate F rejects as a repeated numeric token. The "
+                  f"Table 3b cell does not count: state each exactly once in prose")
+        return
+
+    n_sents = len([s for s in sents if any(tok in s for tok in tokens)])
+    rep.ok("D2 benchmark anchor",
+           f"TWOSIDES AUROC {conv} vs {base} and DeLong p = {p_hit} stated in "
+           f"body prose across {n_sents} sentences, once each")
+
+
 #: Section 2.2 prose may name one tier in passing. Four consecutive
 #: definitions ('Tier 1 covers ..., Tier 2 includes ...') duplicate Table 2a
 #: line for line, which is the table's whole job.
@@ -4623,6 +4805,9 @@ def main(argv=None) -> int:
     gate_figure_reference_density(md_gates, rep)
     gate_us_spelling(body, rep)
     gate_inline_pmid(body, rep)
+    gate_cimetidine_pathway(body, rep)
+    gate_evidence_gap_phrasing(body, rep)
+    gate_benchmark_anchor(body, facts, rep)
     gate_tier_delegation(md_gates, rep)
     gate_sentence_rhythm(body, rep)
     gate_entity_spelling(md_gates, rep)

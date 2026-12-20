@@ -1,2 +1,0 @@
-﻿[21:15:28] ABORT: UPSTAGE_API_KEY is not set in this shell.
-[21:15:28] Set it, then re-run:  $env:UPSTAGE_API_KEY = "<key>"

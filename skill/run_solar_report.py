@@ -429,7 +429,7 @@ def _layout_rules(facts: dict) -> str:
         "    - clinical_anchors: observational hypoxemia/apnea [25]; HR = 6.98 in 37,879 Medicare beneficiaries [26] (observational wording only; zero causal verbs, zero PMID tokens)\n"
         "  * Para 2 (4 points in order; < 40 words/sent, <= 2 numbers/sent, zero dashes; pharmacology only, zero line styles as mechanisms):\n"
         "    - point_1: FENTANYL + MIDAZOLAM -> CYP3A4 inhibition (pChEMBL = 7.3 [6])\n"
-        "    - point_2: LORAZEPAM -> UGT2B15-mediated glucuronidation (UGT2B15\\*2/\\*2 0.58-fold clearance reduction [27]) + cimetidine CYP-sparing [28] -> PK-sparing link in Fig9\n"
+        "    - point_2: LORAZEPAM -> UGT2B15-mediated glucuronidation (UGT2B15\\*2/\\*2 0.58-fold clearance reduction [27]) + cimetidine does not inhibit lorazepam glucuronidation (UGT2B15), leaving lorazepam clearance unchanged [28] -> PK-sparing link in Fig9 (that sentence names glucuronidation or UGT2B15 and no CYP enzyme)\n"
         "    - point_3: lorazepam substitution for midazolam -> CYP PK-amplification removal; vs Core Pair 1 (FENTANYL + BUPRENORPHINE) zero baseline PK term\n"
         "    - point_4: lorazepam GABRA1 link -> Tier-4 CTD-only edge (absent Tier-2 human binding assays)\n"
         "  * Para 3:\n"

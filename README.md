@@ -53,7 +53,11 @@ python skill/validate_and_build.py `
 | `reasoning_effort` | **`max`** | 같은 파일의 `REASONING_EFFORT` |
 | `max_tokens` | **생략** — `MAX_OUTPUT_TOKENS = None`이면 payload에 넣지 않아 서버 기본 최대값 `128K` 적용(영수증에는 `null`) | `skill/run_solar_report.py`의 `MAX_OUTPUT_TOKENS`, `call_solar()` |
 | `timeout` | `1800` | 같은 파일 |
-| 컨텍스트 | 모델 최대 (`512K`, 프롬프트는 약 `67.4K` 토큰) | 위 설정의 귀결 |
+<!-- AUTOSYNC:context START (skill/finalize_submission.py) -->
+| 컨텍스트 | 모델 최대 (`512K`) | 위 설정의 귀결 |
+
+> **프롬프트 크기 각주.** 고정 프롬프트는 디스크상 `230,564`바이트(`report/solar_frozen_prompt.md`, SHA-256 `d17a1f4f13e4…`)이고, `call_solar()`는 이를 자르지 않고 그대로 전송한다. 그런데 같은 호출의 영수증 `tokens.prompt_tokens`는 `7,835`로 기록된다 — 바이트당 `29.4`자로, 일반적인 토크나이저 비율과 맞지 않는다. 이 값은 제공자(Upstage)가 반환한 집계를 그대로 옮긴 것이며, 이 저장소는 이를 재계산하지 않는다. 프롬프트의 실제 크기는 토큰 수가 아니라 위 바이트 수와 SHA-256으로 검증한다.
+<!-- AUTOSYNC:context END -->
 
 `solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 단어 예산과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
 
@@ -72,8 +76,33 @@ python skill/run_solar_report.py --runs 3 --until-pass
 
 | 구분 | 파일 | 핵심 요약 |
 |---|---|---|
-| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **15쪽**(≤20쪽 준수), 영문, 표 14개(`Table 2c` 포함), 그림 14개, 참고문헌 32편 |
-| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **3/3 독립 실행 통과 · 채택 실행(run 1)은 1번째 시도(수리 1단계)에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 |
+<!-- AUTOSYNC:artifacts START (skill/finalize_submission.py) -->
+| **최종 영문 보고서** | [`report/final_report.pdf`](report/final_report.pdf) · [`final_report.docx`](report/final_report.docx) · [`final_report.md`](report/final_report.md) | **16쪽**(≤20쪽 준수), 영문, 표 14개(`Table 2c` 포함), 그림 14개, 참고문헌 32편 |
+| **Solar Pro 4 증빙** | [`report/solar_generation_receipt.json`](report/solar_generation_receipt.json) · [`solar_reproducibility_summary.json`](report/solar_reproducibility_summary.json) · [`solar_frozen_prompt.md`](report/solar_frozen_prompt.md) | `solar-pro4-260806` (Upstage API), **1/1 독립 실행 통과 · 채택 실행(run 5)은 1번째 시도(수리 1단계)에서 전체 게이트 통과**([`final_report_gate_log.txt`](report/final_report_gate_log.txt)), 4종 SHA-256 검증 · **게이트 통과 후 수동 편집 있음**(`post_hoc_manual_edit`, 2026-12-20T14:25:24.792815+00:00) |
+<!-- AUTOSYNC:artifacts END -->
+
+### 그림 번호 ↔ 파일명 매핑
+
+보고서의 `Fig` 번호는 **서술 순서**이고, `experiment/figures/`의 파일명은 **생성 순서**라 둘이 일치하지 않는다. 단일 진실원천은 `skill/validate_and_build.py`의 `FIG_SEQUENCE`이고, 아래 표는 거기서 자동 생성된다.
+
+<!-- AUTOSYNC:figmap START (skill/finalize_submission.py) -->
+| 보고서 표기 | 파일 | 수록 절 |
+|---|---|---|
+| `Fig1` | `experiment/figures/fig8_incb_selection_funnel.png` | 2절 |
+| `Fig2` | `experiment/figures/fig7_db_integration_architecture.png` | 2절 |
+| `Fig3` | `experiment/figures/fig1_pipeline_coverage.png` | 2절 |
+| `Fig4` | `experiment/figures/fig9_score_distribution_histogram.png` | 3절 |
+| `Fig5` | `experiment/figures/fig2_discovery_ablation_volcano.png` | 3절 |
+| `Fig6` | `experiment/figures/fig11_sensitivity_rank_bump.png` | 3절 |
+| `Fig7` | `experiment/figures/fig14_annotation_bias_control.png` | 3절 |
+| `Fig8` | `experiment/figures/fig10_pk_pd_quadrant_scatter.png` | 3절 |
+| `Fig9` | `experiment/figures/fig3_integrated_aop_ppi_network.png` | 4절 |
+| `Fig10` | `experiment/figures/fig12_psych_partner_potency_heatmap.png` | 4절 |
+| `Fig11` | `experiment/figures/fig4_assays_lincs_concordance.png` | 4절 |
+| `Fig12` | `experiment/figures/fig5_psych_clinpgx_gtex.png` | 4절 |
+| `Fig13` | `experiment/figures/fig13_cyp2b6_genotype_comed_grid.png` | 4절 |
+| `Fig14` | `experiment/figures/fig6_faers_stress_evidence_tiers.png` | 4절 |
+<!-- AUTOSYNC:figmap END -->
 
 > `report/final_report.md`의 그림 경로는 빌드 파이프라인용(레포 루트 기준)이라 GitHub 미리보기에서는 이미지가 표시되지 않습니다. 그림은 [`final_report.pdf`](report/final_report.pdf) 또는 [`final_report.docx`](report/final_report.docx)에서 확인하세요.
 
@@ -157,7 +186,7 @@ psychiatric-ddi/
 │   ├── validate_and_build.py                          # 자동 QA 게이트(사실·누락·과잉해석·문체·H1 정리) + PDF(ReportLab)/DOCX 빌더
 │   └── finalize_submission.py                         # 채택 런 배포 + 빌드 + SHA-256 검증
 ├── report/
-│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (15쪽, ≤20쪽 준수)
+│   ├── final_report.md / .pdf / .docx                 # 최종 영문 보고서 (16쪽, ≤20쪽 준수)
 │   ├── solar_generation_receipt.json                  # Solar Pro 4 모델·응답 ID·4종 파일 SHA-256
 │   ├── solar_reproducibility_summary.json             # 독립 실행 3회의 시도·수리 횟수 기록
 │   ├── final_report_gate_log.txt                      # 채택 실행의 QA 게이트 통과 로그
